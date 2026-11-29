@@ -92,6 +92,22 @@ $ echo $?
           <p className="text-gray-700 mt-4 text-sm">
             To expose more, edit the whitelist <strong>on the remote</strong> (<code className="bg-gray-100 px-1.5 py-0.5 rounded">.co/host.yaml</code>), e.g. add <code className="bg-gray-100 px-1.5 py-0.5 rounded">&quot;Bash(git status)&quot;</code>.
           </p>
+          <div className="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-4">
+            <p className="text-gray-700 text-sm">
+              <strong className="text-gray-900">The whitelist is the second gate, not the first.</strong>{' '}
+              The caller must be {' '}
+              <code className="bg-white px-1.5 py-0.5 rounded">admin</code> or{' '}
+              <code className="bg-white px-1.5 py-0.5 rounded">whitelist</code>; a{' '}
+              <code className="bg-white px-1.5 py-0.5 rounded">contact</code> converses and asks, and cannot
+              run a whitelisted tool through this path. That matters here because{' '}
+              <code className="bg-white px-1.5 py-0.5 rounded">co browser &lt;verb&gt;</code> drives the
+              remote&apos;s logged-in browser and is an{' '}
+              <code className="bg-white px-1.5 py-0.5 rounded">as_owner</code> call, so it stops for the
+              owner even for a caller who may execute.{' '}
+              <a href="/host#trust-levels" className="underline hover:text-gray-900">What a level may run</a>{' '}
+              has the full gate, including who may approve a call.
+            </p>
+          </div>
         </section>
 
         {/* Driving a remote browser */}
