@@ -39,7 +39,7 @@ pip install connectonion
 co init    # Create agent identity, mailbox, and managed keys ($5 free credits)
 ```
 
-Normal `pip install connectonion` installs the stable channel (`1.9.6`) and ignores alpha, beta, and RC releases. To test an opt-in preview, pin its exact version: `python -m pip install --upgrade 'connectonion==1.9.7rc40'`.
+Normal `pip install connectonion` installs the stable channel (`1.9.6`) and ignores alpha, beta, and RC releases. To test an opt-in preview, pin its exact version: `python -m pip install --upgrade 'connectonion==1.9.7rc41'`.
 
 ---
 
