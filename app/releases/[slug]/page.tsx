@@ -3,6 +3,7 @@ import path from 'node:path'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { InstallCommand } from '../ReleasesClient'
 import { makeMetadata } from '../../metadata'
 import { renderBlogMarkdown } from '../../../lib/blog-content.mjs'
 import { PREVIEW_VERSION, STABLE_VERSION } from '../../../lib/version'
@@ -79,6 +80,14 @@ export default async function ReleaseNotes({ params }: { params: Promise<{ slug:
   const file = slug === 'archive' ? path.join(process.cwd(), 'public', 'releases.md') : path.join(releases, `${slug}.md`)
   const markdown = fs.readFileSync(file, 'utf8').replace(/\]\((?:releases\/)?(\d+\.\d+\.\d+(?:a\d+|b\d+|rc\d+)?)\.md\)/g, '](/releases/$1)')
 
+  const html = renderBlogMarkdown(markdown)
+  const command = `python -m pip install --upgrade 'connectonion==${slug}'`
+  const fencedCommand = ['```bash', command, '```'].join('\n')
+  const installSection = renderBlogMarkdown(`## Install this preview\n\n${fencedCommand}`)
+  const installAt = html.indexOf(installSection)
+  const intro = installAt === -1 ? html : html.slice(0, installAt)
+  const prose = `blog-prose break-words [&_h1]:mb-8 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:leading-tight [&_pre]:whitespace-pre-wrap [&_pre]:break-normal md:[&_h1]:text-4xl ${slug === 'archive' ? '[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center' : ''}`
+
   return (
     <div className="px-4 py-12 md:px-8 md:py-20">
       <article className="mx-auto max-w-3xl min-w-0">
@@ -87,10 +96,14 @@ export default async function ReleaseNotes({ params }: { params: Promise<{ slug:
           <span className="mx-2" aria-hidden="true">/</span>
           <span>{slug === 'archive' ? 'Archive' : slug}</span>
         </nav>
-        <div
-          className={`blog-prose break-words [&_h1]:mb-8 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:leading-tight [&_pre]:whitespace-pre-wrap [&_pre]:break-normal md:[&_h1]:text-4xl ${slug === 'archive' ? '[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center' : ''}`}
-          dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(markdown) }}
-        />
+        <div className={prose} dangerouslySetInnerHTML={{ __html: intro }} />
+        {installAt !== -1 && (
+          <>
+            <h2 id="install-this-preview" className="mb-3 mt-6 text-xl font-bold">Install this preview</h2>
+            <InstallCommand command={command} />
+            <div className={prose} dangerouslySetInnerHTML={{ __html: html.slice(installAt + installSection.length) }} />
+          </>
+        )}
         <p className="mt-12 border-t border-gray-200 pt-6 text-sm text-gray-600">
           <a href={source} className="inline-flex min-h-11 items-center underline underline-offset-4">View Markdown source</a>
         </p>
