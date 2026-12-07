@@ -20,7 +20,7 @@ const channels = [
   { name: 'Stable / LTS', version: 'X.Y.Z', description: 'Recommended for normal installs.', icon: HiOutlineShieldCheck },
 ]
 
-function InstallCommand({ command }: { command: string }) {
+export function InstallCommand({ command }: { command: string }) {
   const [copied, setCopied] = useState(false)
   return (
     <div className="flex min-w-0 flex-col gap-2 rounded-lg bg-gray-950 px-4 py-3 text-white sm:flex-row sm:items-start">
