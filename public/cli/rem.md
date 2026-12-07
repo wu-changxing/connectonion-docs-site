@@ -13,6 +13,24 @@ also available through `co rem --help` and each subcommand's `--help` page.
 Old command names (`unfinished`, `people`, `daily`, `subscribe`, `subscriptions`,
 `unsubscribe`, `route`, `usage`) remain compatibility aliases and print their new name.
 
+## Find your other device through Gmail
+
+On each device, connect the same Google account with `co auth google` and
+keep a distinct ConnectOnion identity. Run `co rem devices scan` on both
+devices, then repeat it on the first device. The command prints the other
+device's full address and the ID of its pending question in the notebook's
+`tasks/<id>.md`. Add `--json` before `devices` for machine-readable output.
+
+The command creates or refreshes an unsent, recipient-free Gmail draft. It
+holds the device name, public key, Google account ID, and last published
+time. A new name or a scan after 24 hours refreshes your own card. This
+preview discovers candidates and records pending questions. Today approval,
+ownership and notebook storage permissions are separate steps.
+
+To remove your announcement, delete the “ConnectOnion REM device card
+(do not send)” draft whose body contains the address printed for your
+own card. Only explicit scans publish it. Pending Task records stay local.
+
 ## Paired project Markdown preview
 
 Use `co rem fleet` to exchange reviewed Markdown for one agreed project
@@ -722,6 +740,7 @@ line's shares). The same rows are under `stages` in `--json`, each sentence whol
 | `co rem start` | Print the source/model/schedule summary (a diff after changes), then proceed in a terminal. First approval runs a bounded sync and installs upkeep; after `stop`, resume without a batch. Use `co rem sync` for an update now. Noninteractive runs ask nothing; new consent needs `--yes`. |
 | `co rem start --yes` | Explicit noninteractive consent for start. |
 | `co rem stop` | Remove that notebook's background job; preserve pages and progress. |
+| `co rem models` | Which model providers REM can reach — Ollama, the managed `co/` models, OpenAI, Anthropic, Gemini, Groq, OpenRouter, xAI, Mistral — the endpoint each answers on, the models each holds (Ollama with parameter count, quantisation and context), and the one command that connects one that does not. Reads only. `co rem config set models.levelN ollama/<model>` then saves under runner `coai` and is refused, with the fix, under `codex` or `claude-code`. |
 | `co rem sync` | The whole update: one batch of new material; then the day's first run investigates unfinished pages, most recent first, and every later run updates only the people and projects with something new. What the schedule runs (`sync --scheduled`). |
 | `co rem collect [--source NAME] [--with ADDRESS] [--dry-run]` | Read one batch of approved new material only, using the existing extraction/page updates. No investigation, deepen, abstract or translation. Dry run reads metadata only. |
 | `co rem map [people\|orgs\|projects\|knowledge] --source NAME [--dry-run]` | Make pages for what one source holds, without a model (#3331). Each source yields its own kinds of page: gmail/outlook people and orgs, wechat people, codex/claude-code projects; `co rem sources` lists them. A person already on a page from another source gets the new handle on that page; nothing is removed or rewritten. A kind the source doesn't yield is refused (exit 2, nothing written). `co rem map people` maps people from every enabled source. Next: `co rem investigate people --source NAME --new`. |
@@ -1444,7 +1463,7 @@ its own page; none is the generic list.
   component. You run the command in a terminal; the reader has no run button
   yet (#3086).
 
-The design rules are in [rem-visual-system.md](https://github.com/openonion/connectonion/blob/v1.9.8a4/docs/cli/rem-visual-system.md).
+The design rules are in [rem-visual-system.md](rem-visual-system.md).
 
 **The Investigate button (#3105).** A person's, organisation's and project's head
 has one button whose verb never changes: **Investigate** (调查), or **Up to date**
@@ -1473,6 +1492,30 @@ measured run of it; there is no estimator, so nothing is guessed. Your own page
 has no button (it is `investigate me`). In a file snapshot the button is off,
 with the snapshot line pointing at the live reader. A name in a mail card with no
 page has no "create and investigate" yet: `co rem stub` can make the page.
+
+**Models in Settings (#3496 PR 2).** The Settings sheet now carries the model
+mapping, which used to be reachable only through `co rem config set`: a runner
+row — Codex, Claude Code, ConnectOnion, each with the one thing it cannot do
+("Runs its own model catalogue; a local model cannot run here.") — then one row
+per level showing `provider · model at effort` and a picker built from
+`GET /rem/models` (the same document as `co rem models --json`, asked when the
+sheet opens, never during a page build). A stage can be given its own model
+(`route.<stage>`) from the row it belongs to, and the row then says
+"translate uses ollama/x, the rest of level 1 uses ollama/y". Two one-click
+switches apply atomically — *Use Ollama for every level* (which also moves the
+runner to ConnectOnion, because that is the loop that can run a local model)
+and *Use my cloud models* — and each says what it will do, including the stage
+overrides it clears, before it is pressed. A provider that does not answer is
+listed with the one command that connects it, never hidden.
+
+Every change is one `POST /rem/models` — `save`, `runner`, `preset` or `undo` —
+and goes through `set_config(check=True)`, so a model the runner cannot run is
+refused here in the same words the CLI uses, and nothing is written. Undo puts
+back the exact files the change replaced (`config.yaml`, `.state/config-explicit.json`,
+`.state/routing.json`), byte for byte, so a saved value that equals an old
+default is not silently rewritten as today's; it is one step, held in memory by
+the Host, and it goes when the Host restarts. A saved copy shows the mapping
+read-only and says so.
 
 Opening is a file read. The reader keeps its last render outside the notebook,
 in a private per-user folder in the temporary directory (`co-rem-cache-<uid>`,
@@ -2798,6 +2841,88 @@ default. Old coai configs which retained the unused Codex default migrate to
 their previous effective behavior (COAI's default). No credential belongs in
 co rem configuration.
 
+### Which providers REM can reach
+
+`co rem models` asks every provider once — Ollama's `/api/tags`, `/models` for
+the OpenAI-compatible ones — and prints the endpoint each answers on, the models
+it holds, and, for one that does not answer, the single command that connects
+it:
+
+```
+Provider         endpoint
+  ✓ ollama       http://localhost:11434/v1 · 10 models · this Mac
+                 deepseek-v4.1-flash:cloud  763B · FP8 · 1M ctx
+  ✓ co           https://oo.openonion.ai/v1 · connected, managed catalogue · OpenOnion credits
+  ✗ openai       https://api.openai.com/v1 · not connected · your OpenAI key
+                 → co env set OPENAI_API_KEY <key>
+```
+
+Every row also says **whose money it spends**, because that is the question in
+front of a switch. `ollama` runs on this Mac — except a model named `:cloud`,
+which bills to your Ollama plan; `co` spends OpenOnion credits and `co rem models
+--json` carries the balance when it can be read; every other provider bills the
+key you gave it. OpenAI, Anthropic, Google, Groq, OpenRouter, xAI and Mistral
+publish no remaining balance for a project key, so the row names the key and does
+not invent a number.
+
+The last block is the runner's own plan, read the same way `co rem status` reads
+it: Codex reports a used percentage without starting a model turn.
+
+```
+Funding          whose money, and what is left of it
+  plan           your Codex plan · 18% used
+```
+
+A level's row names the funding it will spend (`· your Codex plan`), which is the
+one thing a switch cannot tell you after the fact.
+
+The provider list is the one `co ai` routes with, so a name means the same thing
+in both: `ollama/<model>`, `co/<model>`, `groq/<model>`, `openrouter/<model>`,
+`grok/<model>`, `mistral/<model>`, plus the bare families (`gpt-*`,
+`claude-*`, `gemini-*`) that `co ai` infers. `OLLAMA_BASE_URL` moves Ollama's
+endpoint, and the command shows the one in force, not the default.
+
+`--json` prints the same rows as a document the reader's Models sheet draws
+without parsing prose; every provider carries the same keys whether or not it
+answered:
+
+```json
+{"provider": "ollama", "endpoint": "http://localhost:11434/v1",
+ "reachable": true, "connected": true, "reason": "", "detail": "",
+ "models": [{"id": "deepseek-v4.1-flash:cloud", "params": "763B",
+             "quantization": "FP8", "context": 1048576}],
+ "connect_command": ""}
+```
+
+`connect_command` is empty when there is nothing to fix, and otherwise the one
+command that connects the provider (`ollama serve`, `co auth`,
+`co env set OPENAI_API_KEY <key>`). There is no cost or quota field: a local
+model has no plan window, so what a level may spend is a REM setting, not a
+provider property.
+
+**A provider-qualified model runs on runner `coai` only.** `codex` and
+`claude-code` run on their own catalogue and cannot be handed an `ollama/`
+name; the save is refused before anything is written, naming the command that
+fixes it:
+
+```bash
+co rem config set runner coai models.level1 ollama/deepseek-v4.1-flash:cloud
+```
+
+Saving a `models.level*`/`models.investigate` value checks three things, and
+every refusal names the fix: the provider is known, it answers (a dead
+`OLLAMA_BASE_URL` is refused with the variable's name and `ollama serve`), and
+the model is in its list (`ollama pull <model>` when it is not). `--no-check`
+saves without asking the provider, and without the tier check.
+
+Each level may use a different provider, so a local model can take `tag` and
+`translate` while a cloud model does `abstract` and investigation:
+
+```bash
+co rem config set models.level1 ollama/deepseek-v4.1-flash:cloud
+co rem config set models.investigate co/gemini-3.8-flash
+```
+
 ### Models and reasoning effort by stage
 
 Codex routes each stage through its model level. Defaults are:
@@ -2814,7 +2939,9 @@ Set `models.level1` through `models.level4` and the matching `efforts.level1`
 through `efforts.level4` separately. `models.investigate` and
 `efforts.investigate` control the independent investigation group. `route.<stage>`
 overrides a stage's model; `default` clears that override. `co rem status`
-lists the model, effort and stages for each level.
+lists the provider, model, effort and stages for each level — `codex ·
+gpt-6-luna` for the harness's own catalogue, `ollama/deepseek-v4.1-flash:cloud`
+for a provider-qualified one.
 
 ```bash
 co rem config set models.level1 gpt-6-luna efforts.level1 medium
