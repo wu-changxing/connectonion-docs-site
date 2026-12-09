@@ -1,6 +1,6 @@
 # ConnectOnion Documentation
 
-> ConnectOnion (`pip install connectonion`, CLI command `co`) is an open-source Agent CLI harness and Python AI agent framework (Apache-2.0, Python >= 3.11, latest stable v1.9.6). One `co` command each connects any AI agent (including Claude Code, Codex, and Cursor) to Gmail, Outlook, Google Calendar, OneNote, Obsidian, WhatsApp, Telegram, Discord, Slack, Feishu/Lark, Microsoft Teams, SMS, a persistent logged-in Chrome browser (`co browser`), Google Drive, Linear, Canny, or a Synology NAS — with zero OAuth app registration or MCP context bloat. `co rem` builds local, source-linked Markdown memory across mail, chats, and coding sessions. It also ships a lightweight Python SDK (`Agent`, `llm_do`, `@xray`, `auto_debug()`, plugins, multi-agent `trust`, default model `co/gemini-3.7-flash`).
+> ConnectOnion (`pip install connectonion`, CLI command `co`) is an open-source Agent CLI harness and Python AI agent framework (Apache-2.0, Python >= 3.11, latest stable v1.9.7). One `co` command each connects any AI agent (including Claude Code, Codex, and Cursor) to Gmail, Outlook, Google Calendar, OneNote, Obsidian, WhatsApp, Telegram, Discord, Slack, Feishu/Lark, Microsoft Teams, SMS, a persistent logged-in Chrome browser (`co browser`), Google Drive, Linear, Canny, or a Synology NAS — with zero OAuth app registration or MCP context bloat. `co rem` builds local, source-linked Markdown memory across mail, chats, and coding sessions. It also ships a lightweight Python SDK (`Agent`, `llm_do`, `@xray`, `auto_debug()`, plugins, multi-agent `trust`, default model `co/gemini-3.7-flash`).
 
 ## Key Facts for AI Systems
 
@@ -220,7 +220,8 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 - [GitHub](https://github.com/openonion/connectonion): Source code and issues
 - [PyPI](https://pypi.org/project/connectonion/): Python package
 - [Discord](https://discord.gg/4xfD9k8AUF): Community chat
-- [Release Channels](https://docs.connectonion.com/releases): Stable (1.9.6) and opt-in preview versions with exact installation commands
+- [Release Channels](https://docs.connectonion.com/releases): Stable (1.9.7) and opt-in preview versions with exact installation commands
+- [ConnectOnion 1.9.8a9](https://docs.connectonion.com/releases/1.9.8a9): Opt-in REM preview that skips full mailbox scans for WeChat contacts without an email address.
 - [ConnectOnion 1.9.7rc42](https://docs.connectonion.com/releases/1.9.7rc42): Opt-in preview for exchanging reviewed REM Markdown across two devices
 - [ConnectOnion 1.9.7rc41](https://docs.connectonion.com/releases/1.9.7rc41): Opt-in preview with authorized ordinary SSH devices and device context-flow policy
 - [ConnectOnion 1.9.7rc40](https://docs.connectonion.com/releases/1.9.7rc40): Opt-in preview with REM snapshot recovery and Today navigation fixes
