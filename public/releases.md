@@ -37,7 +37,13 @@ Stable **1.9.6** ([notes](releases/1.9.6.md)): `co init` starts a Host and leave
 
 ## Current preview
 
-Preview **1.9.8a9** skips the full mailbox scan when REM investigates a WeChat contact whose page has no email address. [Preview notes](releases/1.9.8a9.md).
+Preview **1.9.8a18** checks selected devices overnight. REM Bots keep their conversations, privacy follows tags, and page updates preserve earlier entries. [Preview notes](releases/1.9.8a18.md).
+
+Preview **1.9.8a17** makes REM a page worth opening: every count is true, Home is quiet, each to-do is one sentence, and work goes to your Bots, which you talk to like a chat. [Preview notes](releases/1.9.8a17.md).
+
+Preview **1.9.8a10** makes WeChat and Mail tags on a person, so People filters by one row of chips. [Preview notes](releases/1.9.8a10.md).
+
+Preview **1.9.8a9** lets the night finish investigations again: a WeChat contact with no email address no longer scans the whole mailbox. [Preview notes](releases/1.9.8a9.md).
 
 Preview **1.9.8a8** shows the owner his own Agenda, calendar and to-dos when he opens co rem from another device, with the page built when the Host starts. [Preview notes](releases/1.9.8a8.md).
 
