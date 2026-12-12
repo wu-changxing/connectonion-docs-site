@@ -661,6 +661,67 @@ trust: careful  # "open", "careful", or "strict"`}
               </div>
             </div>
 
+            <div id="trust-levels">
+              <h3 className="text-xl font-semibold mb-4">What a level may run</h3>
+              <p className="text-gray-700 mb-4">
+                A level decides two things, and only the first is about admission. The second is
+                what being at that level lets a caller <em>run</em>.
+              </p>
+              <div className="space-y-3 text-gray-700 text-sm">
+                <p>
+                  <strong className="text-gray-900">Direct execution (EXEC).</strong>{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">remote.call</code> and{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">co call</code> require{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">admin</code> or{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">whitelist</code>, and the tool
+                  must be in <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">.co/host.yaml</code>{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">permissions</code>. A{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">contact</code> converses and
+                  asks; running a whitelisted tool is not part of that. Remote Browser uses the same gate.
+                </p>
+                <p>
+                  <strong className="text-gray-900">The shipped whitelist.</strong>{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">permissions</code> ships with{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">Bash(co *)</code>. Commands that
+                  act in the owner&apos;s own accounts —{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">co browser ...</code> (except its
+                  bookkeeping verbs), <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">co gmail ...</code>{' '}
+                  and <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">co outlook ...</code> reads —
+                  are <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">as_owner</code>, so they stop
+                  for the owner wherever they are reached from.{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">co email send</code> goes from
+                  the agent&apos;s own mailbox and is{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">external_effect</code>;{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">co deploy</code> is{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">publication</code>.
+                </p>
+                <p>
+                  <strong className="text-gray-900">Who approves.</strong> A special class (
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">credentials</code>,{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">authority</code>,{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">money</code>,{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">irreversible</code>,{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">as_owner</code>) and an{' '}
+                  <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">external_effect</code> call stop
+                  for the owner whenever the requester is not an admin. A connected client does not answer for
+                  the owner: the requester&apos;s level decides, not whether a socket is open.
+                </p>
+                <p className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                  <strong className="text-gray-900">Admin is the level that may run and approve.</strong> If you
+                  chat with your own agent through a connected client, add that address with{' '}
+                  <code className="bg-white px-1.5 py-0.5 rounded text-xs">co trust admin add &lt;address&gt;</code>
+                  ; until then a special-class call is refused rather than answered by the session. See{' '}
+                  <a
+                    href="https://github.com/openonion/connectonion/issues/2506"
+                    className="underline hover:text-gray-900"
+                  >
+                    #2506
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+
             <div>
               <h3 className="text-xl font-semibold mb-4">Access Control Lists</h3>
               <CodeWithResult
