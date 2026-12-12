@@ -223,6 +223,7 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 - [PyPI](https://pypi.org/project/connectonion/): Python package
 - [Discord](https://discord.gg/4xfD9k8AUF): Community chat
 - [Release Channels](https://docs.connectonion.com/releases): Stable (1.9.7) and opt-in preview versions with exact installation commands
+- [ConnectOnion 1.9.8a19](https://docs.connectonion.com/releases/1.9.8a19): Answer Tasks and review email in REM Bot conversations.
 - [ConnectOnion 1.9.8a18](https://docs.connectonion.com/releases/1.9.8a18): Opt-in REM preview with overnight device discovery, two-way verification, Bot sessions and privacy tags.
 - [ConnectOnion 1.9.8a9](https://docs.connectonion.com/releases/1.9.8a9): Opt-in REM preview that skips full mailbox scans for WeChat contacts without an email address.
 - [ConnectOnion 1.9.7rc42](https://docs.connectonion.com/releases/1.9.7rc42): Opt-in preview for exchanging reviewed REM Markdown across two devices
