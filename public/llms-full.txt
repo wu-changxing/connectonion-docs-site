@@ -20,7 +20,7 @@ One command line, `co`, gives Claude Code, Codex, Cursor, or your own Python age
 - CLI entrypoint: `co` (`co init`, `co commands`, `co <service> --help`)
 - License: Apache-2.0
 - Minimum Python version: 3.11 (`Python >= 3.11`)
-- Current channels: stable `1.9.7`; opt-in preview `1.9.8a18` ([release notes](https://docs.connectonion.com/releases/1.9.8a18))
+- Current channels: stable `1.9.7`; opt-in preview `1.9.8a19` ([release notes](https://docs.connectonion.com/releases/1.9.8a19))
 - Default model: `co/gemini-3.7-flash` (managed keys via `co init` / `co auth` include $5 credit, or bring your own OpenAI / Anthropic / Gemini / Ollama API keys)
 - Starting point: `co init` gives your agent a `0x` address, mailbox, and `$5` credit; `co create my-agent` scaffolds a working Python agent project
 - GitHub: https://github.com/openonion/connectonion
@@ -39,7 +39,7 @@ pip install connectonion
 co init    # Create agent identity, mailbox, and managed keys ($5 free credits)
 ```
 
-Normal `pip install connectonion` installs the stable channel (`1.9.7`). The current preview uses the exact pin `python -m pip install --upgrade 'connectonion==1.9.8a18'`.
+Normal `pip install connectonion` installs the stable channel (`1.9.7`). The current preview uses the exact pin `python -m pip install --upgrade 'connectonion==1.9.8a19'`.
 
 ---
 
@@ -58,7 +58,7 @@ ConnectOnion's `co` CLI harness connects any coding or custom AI agent to real-w
 
 ## Release Strategy & OIP Protocol
 
-ConnectOnion treats a version as a compatibility promise. Stable `1.9.7` is the default production channel. The current preview `1.9.8a18` requires an exact version pin. Normal `pip install` upgrades never install previews.
+ConnectOnion treats a version as a compatibility promise. Stable `1.9.7` is the default production channel. The current preview `1.9.8a19` requires an exact version pin. Normal `pip install` upgrades never install previews.
 
 OIP 0.1 is the first-party browser protocol. The Python Host serves authenticated `/ws`, `@connectonion/react` owns browser connection and event state, and O Chat renders it. Codex and Claude Code remain native backend adapters that preserve provider sessions and translate bounded activity into OIP tool events.
 
