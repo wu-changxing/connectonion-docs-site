@@ -181,6 +181,8 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 
 ## Blog — Design Decisions
 
+- [Two computers, fifteen minutes apart](https://docs.connectonion.com/blog/two-computers-fifteen-minutes-apart): How REM distinguishes signed Gmail cards from live device checks.
+
 - [Complete engineering blog index](https://docs.connectonion.com/blog/llms.txt): AI-readable catalog of every published field note, with canonical URLs, summaries, and topics
 - [Engineering blog RSS](https://docs.connectonion.com/blog/feed.xml): Chronological feed of new ConnectOnion design decisions and implementation lessons
 
@@ -221,6 +223,7 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 - [PyPI](https://pypi.org/project/connectonion/): Python package
 - [Discord](https://discord.gg/4xfD9k8AUF): Community chat
 - [Release Channels](https://docs.connectonion.com/releases): Stable (1.9.7) and opt-in preview versions with exact installation commands
+- [ConnectOnion 1.9.8a18](https://docs.connectonion.com/releases/1.9.8a18): Opt-in REM preview with overnight device discovery, two-way verification, Bot sessions and privacy tags.
 - [ConnectOnion 1.9.8a9](https://docs.connectonion.com/releases/1.9.8a9): Opt-in REM preview that skips full mailbox scans for WeChat contacts without an email address.
 - [ConnectOnion 1.9.7rc42](https://docs.connectonion.com/releases/1.9.7rc42): Opt-in preview for exchanging reviewed REM Markdown across two devices
 - [ConnectOnion 1.9.7rc41](https://docs.connectonion.com/releases/1.9.7rc41): Opt-in preview with authorized ordinary SSH devices and device context-flow policy
