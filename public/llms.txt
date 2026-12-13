@@ -223,6 +223,7 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 - [PyPI](https://pypi.org/project/connectonion/): Python package
 - [Discord](https://discord.gg/4xfD9k8AUF): Community chat
 - [Release Channels](https://docs.connectonion.com/releases): Stable (1.9.7) and opt-in preview versions with exact installation commands
+- [ConnectOnion 1.9.8a24](https://docs.connectonion.com/releases/1.9.8a24): Preview REM review recovery and retained WeChat originals for retries.
 - [ConnectOnion 1.9.8a23](https://docs.connectonion.com/releases/1.9.8a23): Search REM Bots, preview questions and keep unsent text in each conversation.
 - [ConnectOnion 1.9.8a22](https://docs.connectonion.com/releases/1.9.8a22): Preview REM catchup recovery for direct WeChat chats and compressed Codex sessions.
 - [ConnectOnion 1.9.8a21](https://docs.connectonion.com/releases/1.9.8a21): Preview Discord DM history import, search both sides offline and manage servers with a bot.
