@@ -7,5 +7,9 @@ export const metadata = {
 }
 
 export default function Page() {
-  return <ReleaseCliGuide name="discord" preview />
+  return (
+    <div className="max-sm:[&_pre]:whitespace-pre-wrap max-sm:[&_pre_code]:whitespace-pre-wrap">
+      <ReleaseCliGuide name="discord" preview />
+    </div>
+  )
 }
