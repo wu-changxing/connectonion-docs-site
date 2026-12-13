@@ -49,7 +49,7 @@
 - [co onenote](https://docs.connectonion.com/cli/onenote): Microsoft OneNote notebooks, sections and pages
 - [co whatsapp](https://docs.connectonion.com/cli/whatsapp): WhatsApp as an inbox of files
 - [co telegram](https://docs.connectonion.com/cli/telegram): A Telegram bot: send, plus experimental listen, receive and reply
-- [co discord](https://docs.connectonion.com/cli/discord): A Discord bot or account as an inbox
+- [co discord](https://docs.connectonion.com/cli/discord): Search local DMs, preview a history import and manage servers with a bot. Discord may terminate automated personal accounts.
 - [co slack](https://docs.connectonion.com/cli/slack): A Slack workspace as an inbox via Socket Mode
 - [co feishu](https://docs.connectonion.com/cli/feishu): A Feishu or Lark bot as an inbox
 - [co sms](https://docs.connectonion.com/cli/sms): An encrypted SMS inbox from a paired Android phone
@@ -223,6 +223,7 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 - [PyPI](https://pypi.org/project/connectonion/): Python package
 - [Discord](https://discord.gg/4xfD9k8AUF): Community chat
 - [Release Channels](https://docs.connectonion.com/releases): Stable (1.9.7) and opt-in preview versions with exact installation commands
+- [ConnectOnion 1.9.8a21](https://docs.connectonion.com/releases/1.9.8a21): Preview Discord DM history import, search both sides offline and manage servers with a bot.
 - [ConnectOnion 1.9.8a20](https://docs.connectonion.com/releases/1.9.8a20): Resume REM citation checks on quoted messages.
 - [ConnectOnion 1.9.8a19](https://docs.connectonion.com/releases/1.9.8a19): Answer Tasks and review email in REM Bot conversations.
 - [ConnectOnion 1.9.8a18](https://docs.connectonion.com/releases/1.9.8a18): Opt-in REM preview with overnight device discovery, two-way verification, Bot sessions and privacy tags.
