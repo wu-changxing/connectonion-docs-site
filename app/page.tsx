@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { DocsHome } from '../components/home/DocsHome'
+import { LocaleRedirect } from '../components/home/LocaleRedirect'
 import { homeAlternates } from '../lib/i18n'
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  return <DocsHome lang="en" />
+  return (
+    <>
+      <LocaleRedirect />
+      <DocsHome lang="en" />
+    </>
+  )
 }
