@@ -137,6 +137,7 @@
 .reference > div { padding: 6px 10px 40px; }
 .footerLinks { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 28px; margin: 28px 0 70px; }
 .footerLinks a { color: var(--oo-link); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.footerLinks div a { text-decoration: none; }
 
 @media (max-width: 760px) {
   .page { padding: 8px; }
