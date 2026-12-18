@@ -1,4 +1,5 @@
 import docsCatalog from './docs-catalog.json'
+import { twitterMeta } from './social'
 
 const BASE_URL = 'https://docs.connectonion.com'
 const SITE_NAME = 'ConnectOnion Docs'
@@ -352,13 +353,11 @@ export function buildMetadata(path: string) {
       locale: 'en_US',
       images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'ConnectOnion Documentation' }],
     },
-    twitter: {
-      card: 'summary_large_image' as const,
+    twitter: twitterMeta({
       title: page.title,
       description: page.description,
       images: [OG_IMAGE],
-      creator: '@connectonion',
-    },
+    }),
   }
 }
 

@@ -11,7 +11,7 @@ output shown is what the CLI prints, with addresses shortened.
 pip install connectonion
 ```
 
-Python 3.10 or newer. This installs the `co` command.
+Python 3.11 or newer. This installs the `co` command.
 
 ## 2. Give your agent an identity
 

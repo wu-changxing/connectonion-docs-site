@@ -10,6 +10,8 @@ const BASE = 'https://docs.connectonion.com'
 export function GuideArticle({ slug }: { slug: string }) {
   const g = getGuide(slug)
   const md = guideMarkdown(g)
+  const updated = g.updated ?? GUIDES_UPDATED
+  const checked = g.checked ?? 'Commands checked against ConnectOnion 1.8.8.'
   const url = `${BASE}/guides/${g.slug}`
   // Plain text for JSON-LD: no backticks, and [text](url) becomes "text (url)".
   const plain = (s: string) => s.replace(/`/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)')
@@ -23,7 +25,7 @@ export function GuideArticle({ slug }: { slug: string }) {
         description: g.description,
         abstract: plain(g.answer),
         url,
-        dateModified: GUIDES_UPDATED,
+        dateModified: updated,
         inLanguage: 'en',
         keywords: g.keywords.join(', '),
         about: { '@type': 'SoftwareApplication', name: 'ConnectOnion', url: 'https://www.connectonion.com' },
@@ -63,7 +65,7 @@ export function GuideArticle({ slug }: { slug: string }) {
       <div className="max-w-4xl mx-auto min-w-0">
         <GuideHeader title={g.title} description={g.description} markdown={md} />
         <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(md.replace(/^# .*\n/, '')) }} />
-        <p className="mt-10 text-sm text-gray-500">Updated {GUIDES_UPDATED}. Commands checked against ConnectOnion 1.8.8.</p>
+        <p className="mt-10 text-sm text-gray-500">Updated {updated}. {checked}</p>
         <ContentNavigation />
       </div>
     </div>

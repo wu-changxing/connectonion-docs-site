@@ -54,6 +54,15 @@ export const navigation = [
     section: 'Guides',
     keywords: ['guides', 'how to', 'questions'],
     prev: { href: '/vibe-coding', title: 'Vibe Coding Guide' },
+    next: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' }
+  },
+  {
+    title: 'ConnectOnion vs MCP',
+    href: '/guides/cli-vs-mcp',
+    icon: HiOutlineArrowsRightLeft,
+    section: 'Guides',
+    keywords: ['mcp', 'connectonion vs mcp', 'context', 'cli vs mcp', 'co mcp', 'tokens'],
+    prev: { href: '/guides', title: 'All guides' },
     next: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' }
   },
   {
@@ -62,16 +71,43 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['agent cli harness', 'what is', 'cli for agents'],
-    prev: { href: '/guides', title: 'All guides' },
-    next: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP (and skills)' }
+    prev: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' },
+    next: { href: '/guides/connectonion-vs-langchain', title: 'ConnectOnion vs LangChain' }
   },
   {
-    title: 'CLI vs MCP (and skills)',
-    href: '/guides/cli-vs-mcp',
-    icon: HiOutlineCommandLine,
+    title: 'ConnectOnion vs LangChain',
+    href: '/guides/connectonion-vs-langchain',
+    icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
-    keywords: ['mcp', 'skills', 'context', 'cli vs mcp', 'why not mcp'],
+    keywords: ['langchain', 'langgraph', 'comparison', 'alternative', 'framework'],
     prev: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' },
+    next: { href: '/guides/connectonion-vs-crewai', title: 'ConnectOnion vs CrewAI' }
+  },
+  {
+    title: 'ConnectOnion vs CrewAI',
+    href: '/guides/connectonion-vs-crewai',
+    icon: HiOutlineArrowsRightLeft,
+    section: 'Guides',
+    keywords: ['crewai', 'crew', 'multi-agent', 'comparison', 'roles'],
+    prev: { href: '/guides/connectonion-vs-langchain', title: 'ConnectOnion vs LangChain' },
+    next: { href: '/guides/connectonion-vs-pydantic-ai', title: 'ConnectOnion vs PydanticAI' }
+  },
+  {
+    title: 'ConnectOnion vs PydanticAI',
+    href: '/guides/connectonion-vs-pydantic-ai',
+    icon: HiOutlineArrowsRightLeft,
+    section: 'Guides',
+    keywords: ['pydantic', 'pydantic ai', 'typed agent', 'comparison', 'structured output'],
+    prev: { href: '/guides/connectonion-vs-crewai', title: 'ConnectOnion vs CrewAI' },
+    next: { href: '/guides/connectonion-vs-openai-agents-sdk', title: 'ConnectOnion vs OpenAI Agents SDK' }
+  },
+  {
+    title: 'ConnectOnion vs OpenAI Agents SDK',
+    href: '/guides/connectonion-vs-openai-agents-sdk',
+    icon: HiOutlineArrowsRightLeft,
+    section: 'Guides',
+    keywords: ['openai agents sdk', 'handoffs', 'guardrails', 'comparison'],
+    prev: { href: '/guides/connectonion-vs-pydantic-ai', title: 'ConnectOnion vs PydanticAI' },
     next: { href: '/guides/claude-code-gmail', title: 'Claude Code or Codex + Gmail' }
   },
   {
@@ -80,7 +116,7 @@ export const navigation = [
     icon: HiOutlineEnvelope,
     section: 'Guides',
     keywords: ['claude code', 'codex', 'gmail', 'skills'],
-    prev: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP (and skills)' },
+    prev: { href: '/guides/connectonion-vs-openai-agents-sdk', title: 'ConnectOnion vs OpenAI Agents SDK' },
     next: { href: '/guides/ai-agent-gmail', title: 'Gmail and Outlook for agents' }
   },
   {

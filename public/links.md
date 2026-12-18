@@ -12,7 +12,7 @@ All our platforms and resources in one place.
 - **GitHub Discussions**: [https://github.com/wu-changxing/connectonion/discussions](https://github.com/wu-changxing/connectonion/discussions)
 
 ## Social Media
-- **Twitter / X**: [https://x.com/ConnectOnionAI](https://x.com/ConnectOnionAI)
+- **X**: [https://x.com/Aaron_OpenOnion](https://x.com/Aaron_OpenOnion)
 - **YouTube**: [https://www.youtube.com/@openonionai](https://www.youtube.com/@openonionai)
 - **LinkedIn**: [https://www.linkedin.com/company/openonion/](https://www.linkedin.com/company/openonion/)
 - **Instagram**: [https://www.instagram.com/openonionai/](https://www.instagram.com/openonionai/)

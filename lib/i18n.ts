@@ -6,8 +6,15 @@
  *   /<path>. Add a locale here, to the T tables in DocsHome, SiteNav and
  *   Footer, and as app/<path>/page.tsx; the hreflang set, the sitemap, the
  *   switcher and the html lang attribute follow from this file.
+ *
+ *   Translated URLs are only LOCALE_INFO[locale].path. There is no
+ *   /zh/quickstart (or any other /<locale>/<doc>). hreflang, the sitemap
+ *   and the language switcher must link only to those home paths.
+ *   next.config.ts redirects /<locale>/<doc> to the English doc so a
+ *   crawler that invents the prefix does not get a 404.
  */
 import type { Metadata } from 'next'
+import { twitterMeta } from './social'
 
 export const BASE_URL = 'https://docs.connectonion.com'
 
@@ -39,10 +46,15 @@ export const LOCALE_INFO: Record<
   'pt-br': { path: '/pt-br', hreflang: 'pt-BR', og: 'pt_BR', name: 'Português', short: 'PT' },
 }
 
-/** The locale whose home lives at this path's first segment, else 'en'. */
+/** The locale whose home is exactly this path, else 'en'.
+ *  /zh is Chinese. /zh/quickstart is not a translated page, so it stays 'en'
+ *  (and next.config.ts redirects it to /quickstart). */
 export function localeFromPath(pathname: string | null | undefined): Locale {
-  const first = (pathname || '/').split('/')[1] || ''
-  return (LOCALES as readonly string[]).includes(first) && first !== 'en' ? (first as Locale) : 'en'
+  const path = (pathname || '/').split('?')[0].replace(/\/+$/, '') || '/'
+  for (const locale of LOCALES) {
+    if (locale !== 'en' && path === LOCALE_INFO[locale].path) return locale
+  }
+  return 'en'
 }
 
 /** True on one of the eight home pages. */
@@ -95,7 +107,7 @@ export function localeHomeMetadata(locale: Locale, title: string, description: s
       type: 'website',
       images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [image] },
+    twitter: twitterMeta({ title, description, images: [image] }),
   }
 }
 

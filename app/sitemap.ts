@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { getAllBlogPosts } from '../lib/blog-content.mjs'
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i18n'
 
 const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
@@ -22,7 +22,11 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/ai-agent-whatsapp', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/ai-agent-chat-apps', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/cli-for-ai-agents', priority: 0.9, changeFrequency: 'monthly' },
-  { path: '/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/cli-vs-mcp', priority: 0.95, changeFrequency: 'weekly' },
+  { path: '/guides/connectonion-vs-langchain', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/connectonion-vs-crewai', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/connectonion-vs-pydantic-ai', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/connectonion-vs-openai-agents-sdk', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/vibe-coding', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/cli', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/cli/ai', priority: 0.6, changeFrequency: 'monthly' },
@@ -181,8 +185,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   }
   // The eight homes list each other as alternates (hreflang), English as x-default.
+  // Every target must be a real page. Do not invent /zh/quickstart.
   for (const locale of LOCALES) {
     const path = LOCALE_INFO[locale].path
+    const pageFile = path === '/' ? 'app/page.tsx' : `app${path}/page.tsx`
+    if (!existsSync(pageFile)) {
+      throw new Error(`hreflang target has no page: ${path} (${pageFile})`)
+    }
     const entry = entries.get(path)
     entries.set(path, {
       ...entry,

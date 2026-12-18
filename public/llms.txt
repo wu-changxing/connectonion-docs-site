@@ -7,7 +7,7 @@
 - Package & CLI: `pip install connectonion` -> `co`
 - License: Apache-2.0
 - Python requirement: Python >= 3.11
-- Current stable version: `1.9.6`
+- Current stable version: `1.9.8` (Python >= 3.11). Normal `pip install connectonion` installs this stable release. Previews need `--pre` or an exact pin.
 - Default model: `co/gemini-3.7-flash` ($5 free credit via `co init` / `co auth`, or bring your own OpenAI / Anthropic / Gemini / Ollama keys)
 - GitHub: https://github.com/openonion/connectonion
 - PyPI: https://pypi.org/project/connectonion/
@@ -25,7 +25,11 @@
 
 ## Guides
 
-- [CLI vs MCP for AI agents: why a CLI harness](https://docs.connectonion.com/guides/cli-vs-mcp): MCP loads every tool definition into context up front and skills must be installed per agent; a CLI costs nothing until the agent runs it, and --help is the manual.
+- [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp): The flagship comparison. MCP clients load tool schemas into context up front (Anthropic: about 55K tokens for 58 tools). `co` stays out of the prompt until `--help`. `co mcp` calls MCP servers Codex already has. Canonical URL; `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect here.
+- [ConnectOnion vs LangChain](https://docs.connectonion.com/guides/connectonion-vs-langchain): ConnectOnion is the `co` CLI harness an existing agent runs. LangChain is a Python framework for building the agent (`create_agent`), with LangGraph for explicit stateful graphs. No benchmark scores.
+- [ConnectOnion vs CrewAI](https://docs.connectonion.com/guides/connectonion-vs-crewai): CrewAI is a crew of role-based agents and tasks. ConnectOnion is the `co` CLI plus a Python Agent whose tools are plain functions. Sub-agents, `connect()`, and host trust are not a CrewAI crew.
+- [ConnectOnion vs PydanticAI](https://docs.connectonion.com/guides/connectonion-vs-pydantic-ai): PydanticAI is a typed Python agent loop with structured output and dependency injection. ConnectOnion's `llm_do` can return a Pydantic model; the product center is the CLI harness.
+- [ConnectOnion vs the OpenAI Agents SDK](https://docs.connectonion.com/guides/connectonion-vs-openai-agents-sdk): The Agents SDK documents handoffs, guardrails, and tracing. ConnectOnion documents the `co` command, plain-function tools, and debugging with `@xray` and `.co/logs/`. A SDK tool can shell out to `co`.
 - [What is an agent CLI harness?](https://docs.connectonion.com/guides/what-is-an-agent-cli-harness): An agent CLI harness is a set of command-line tools an AI agent runs to reach email, chat apps, a browser, files and servers. How it works, and what ConnectOnion includes.
 - [How to give Claude Code or Codex access to Gmail](https://docs.connectonion.com/guides/claude-code-gmail): Connect Gmail to Claude Code or Codex in three commands: pip install connectonion, co auth google, co skills link. No Google Cloud project; credentials stay on your computer.
 - [How to give an AI agent access to Gmail and Outlook](https://docs.connectonion.com/guides/ai-agent-gmail): Connect an AI agent to Gmail with co auth google or Outlook with co auth microsoft. No OAuth app to register; the agent reads, searches, sends and replies with co gmail and co outlook.

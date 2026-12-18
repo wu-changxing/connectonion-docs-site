@@ -63,7 +63,7 @@ const sections: LinkSection[] = [
     title: 'Social',
     epigraph: 'Release notes, demos, and the occasional onion joke.',
     rows: [
-      { title: 'X / Twitter', url: 'https://x.com/ConnectOnionAI', icon: SiX, action: 'FOLLOW', external: true, available: true },
+      { title: 'X', url: 'https://x.com/Aaron_OpenOnion', icon: SiX, action: 'FOLLOW', external: true, available: true },
       { title: 'YouTube', url: 'https://www.youtube.com/@openonionai', icon: SiYoutube, action: 'SUBSCRIBE', external: true, available: true },
       { title: 'LinkedIn', url: 'https://www.linkedin.com/company/openonion/', icon: FaLinkedin, action: 'CONNECT', external: true, available: true },
       { title: 'Instagram', url: 'https://www.instagram.com/openonionai/', icon: SiInstagram, action: 'FOLLOW', external: true, available: true },

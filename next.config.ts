@@ -7,6 +7,7 @@
  *   Integration: configures images, server actions, React compiler, and performance options
  */
 import type { NextConfig } from "next";
+import { LOCALES, LOCALE_INFO } from "./lib/i18n";
 
 const nextConfig: NextConfig = {
   // Strict mode for catching bugs early
@@ -50,6 +51,16 @@ const nextConfig: NextConfig = {
         destination: '/blog/a-page-should-not-become-a-wall',
         permanent: true,
       },
+      // One canonical MCP comparison. Alias URLs must not become a second page.
+      { source: '/guides/connectonion-vs-mcp', destination: '/guides/cli-vs-mcp', permanent: true },
+      { source: '/vs/mcp', destination: '/guides/cli-vs-mcp', permanent: true },
+      // Docs are English. A locale prefix on a doc path is not a page.
+      // Send /zh/quickstart to /quickstart. Do not match the home (/zh).
+      ...LOCALES.filter((locale) => locale !== 'en').map((locale) => ({
+        source: `${LOCALE_INFO[locale].path}/:path+`,
+        destination: '/:path+',
+        permanent: true,
+      })),
     ]
   },
 };
