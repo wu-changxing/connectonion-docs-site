@@ -85,8 +85,8 @@ export default function Footer() {
   return (
     <footer className="mt-auto px-3 pb-3 pt-16 sm:px-6 sm:pb-6" lang={zh ? 'zh-CN' : undefined}>
       <div className="mx-auto w-full max-w-[1232px] rounded-[32px] bg-[var(--oo-ink)] px-6 py-10 text-[var(--oo-grey-50)] sm:px-10 sm:py-12">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="max-w-sm">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="col-span-2 max-w-sm sm:col-span-3 md:col-span-1">
             <Link href={zh ? '/zh' : '/'} className="inline-flex items-center gap-2.5 text-[20px] font-extrabold tracking-[-0.02em] text-[var(--oo-grey-50)] no-underline [font-family:var(--oo-font-display)] [font-stretch:85%]">
               {/* The official logo, used as it is. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -102,11 +102,11 @@ export default function Footer() {
                 {col.links.map((l) => (
                   <li key={l.href}>
                     {l.external ? (
-                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center text-[15px] text-[var(--oo-grey-400)] no-underline transition-colors hover:text-[var(--oo-green)]">
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center text-[15px] text-[var(--oo-grey-400)] no-underline transition-colors hover:text-[var(--oo-grey-50)]">
                         {l.label}
                       </a>
                     ) : (
-                      <Link href={l.href} className="inline-flex min-h-9 items-center text-[15px] text-[var(--oo-grey-400)] no-underline transition-colors hover:text-[var(--oo-green)]">
+                      <Link href={l.href} className="inline-flex min-h-9 items-center text-[15px] text-[var(--oo-grey-400)] no-underline transition-colors hover:text-[var(--oo-grey-50)]">
                         {l.label}
                       </Link>
                     )}
@@ -118,7 +118,7 @@ export default function Footer() {
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-[var(--oo-grey-800)] pt-6 text-[13px] text-[var(--oo-grey-400)] sm:flex-row sm:items-center sm:justify-between">
           <span>© {year} OpenOnion · Apache-2.0</span>
-          <a href="https://www.connectonion.com" className="text-[var(--oo-grey-400)] no-underline hover:text-[var(--oo-green)]">connectonion.com</a>
+          <a href="https://www.connectonion.com" className="text-[var(--oo-grey-400)] no-underline hover:text-[var(--oo-grey-50)]">connectonion.com</a>
         </div>
       </div>
     </footer>

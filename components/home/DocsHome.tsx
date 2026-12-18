@@ -78,7 +78,7 @@ export function DocsHome({ lang }: { lang: Lang }) {
   const zh = lang === 'zh'
 
   return (
-    <div lang={zh ? 'zh-CN' : 'en'} className="px-3 sm:px-6">
+    <div lang={zh ? 'zh-CN' : 'en'} className="px-4 sm:px-6">
       {/* Hero */}
       <section className="mx-auto w-full max-w-[1232px] pb-16 pt-[120px] sm:pt-[152px] md:pb-24">
         <div className="max-w-[880px]">
