@@ -11,14 +11,6 @@ preview. Do not add `--pre`: it applies to
 every dependency too, and under it 1.8.8b7 resolved httpx 1.0.dev6, which has
 no `AsyncClient`, and every remote agent call crashed.
 
-## Unreleased fixes
-
-- `co browser import` reads Chrome's encrypted cookies as bytes even when SQLite
-  stores them as TEXT. Target-cookie replies are scoped to one imported domain
-  at a time, including subdomains and all paths, so unrelated cookies no longer
-  overflow the OIP frame limit. If a target read fails, the command says
-  "nothing was written" and stops before loading any cookies ([#2887](https://github.com/openonion/connectonion/issues/2887)).
-
 ## Current release
 
 Stable **1.9.8** is the default production channel. REM is organised around To-do, Bots and Memory, Bots keep their
@@ -35,7 +27,17 @@ python -m pip install --upgrade 'connectonion==1.9.8'
 Stable **1.9.7** ([notes](releases/1.9.7.md)): REM's redesigned reader, a context-flow policy per counterpart, and a
 Host that answers through Claude Code.
 
-## Earlier previews of 1.9.8
+## Candidates for 1.9.9
+
+Preview **1.9.9a1** adds the planned 1.9.9 connector features: Outlook shared mailboxes with a read-only sign-in,
+several Microsoft accounts, OneDrive links, WhatsApp groups by name, mentions and voice notes, Google Drive checks and
+sharing, Google Sheets rows, Notion writes, live Notion, Jira and OneNote reads for REM, and Antigravity as a harness and token provider ([#3786](https://github.com/openonion/connectonion/issues/3786)). [Preview notes](releases/1.9.9a1.md).
+
+```bash
+python -m pip install --upgrade 'connectonion==1.9.9a1'
+```
+
+## Candidates for 1.9.8
 
 Preview **1.9.8a26** shows WeChat collection progress and keeps distinct messages that share a local number. [Preview notes](releases/1.9.8a26.md).
 
