@@ -854,3 +854,11 @@ section > .heading-2:first-child {
 :where(:root[data-system-dark]:not([data-theme]), [data-theme="dark"]) :is(.text-blue-600, .text-blue-700) { color: var(--oo-info-text); }
 :where(:root[data-system-dark]:not([data-theme]), [data-theme="dark"]) :is(.hover\:bg-gray-50, .hover\:bg-gray-100, .hover\:bg-gray-200):hover { background-color: var(--oo-surface-sunk); }
 :where(:root[data-system-dark]:not([data-theme]), [data-theme="dark"]) :is(.hover\:text-gray-900, .hover\:text-gray-800, .hover\:text-gray-700):hover { color: var(--oo-text); }
+
+/* Docs pages still carry the tall top padding they had under the old
+   full-width header. Inside the white surface that leaves a gap, so trim
+   the first block's top padding (unlayered, so it beats py-* utilities). */
+.doc-content > :first-child { padding-top: 40px; }
+@media (max-width: 768px) {
+  .doc-content > :first-child { padding-top: 24px; }
+}

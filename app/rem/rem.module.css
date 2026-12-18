@@ -104,11 +104,11 @@
 .truth h2,
 .start h2 { max-width: 740px; margin: 0; color: var(--oo-text); font-family: var(--oo-font-display); font-stretch: var(--oo-heading-stretch); font-size: var(--oo-text-3xl); font-weight: 800; letter-spacing: var(--oo-tracking-heading); line-height: var(--oo-leading-snug); text-wrap: balance; }
 .sectionIntro > p:last-child { max-width: 620px; margin: 20px 0 0; color: var(--oo-text-muted); font-size: 18px; line-height: 1.6; }
-.moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 62px); margin: 76px 0 0; padding: 0; list-style: none; }
+.moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 56px 0 0; padding: 0; list-style: none; }
 .moments li { min-width: 0; padding: 24px; border: 1px solid var(--oo-border); border-radius: var(--oo-radius-lg); background: var(--oo-surface); }
 .momentNumber { color: var(--oo-text-muted); font-size: 14px; font-weight: 600; }
-.moments h3 { margin: 24px 0 12px; color: var(--oo-text); font-family: var(--oo-font-display); font-stretch: var(--oo-heading-stretch); font-size: var(--oo-text-2xl); font-weight: 800; letter-spacing: var(--oo-tracking-heading); }
-.moments p { max-width: 340px; margin: 0; color: var(--oo-text-muted); font-size: 15px; line-height: 1.75; }
+.moments h3 { margin: 24px 0 12px; color: var(--oo-text); font-family: var(--oo-font-display); font-stretch: var(--oo-heading-stretch); font-size: var(--oo-text-2xl); font-weight: 800; line-height: 1.1; letter-spacing: var(--oo-tracking-heading); }
+.moments p { max-width: 340px; margin: 0; color: var(--oo-text-muted); font-size: 15px; line-height: 1.6; }
 
 .truth { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 8vw, 140px); padding-top: clamp(60px, 7vw, 100px); padding-bottom: clamp(60px, 7vw, 100px); border-block: 1px solid var(--oo-border); }
 .truthBody { padding-top: 28px; }
@@ -116,7 +116,11 @@
 .truthBody a { color: var(--oo-link); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 .start { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(30px, 7vw, 110px); align-items: center; }
-.start > div:first-child > p:last-child { max-width: 540px; margin: 23px 0 0; color: var(--oo-text-muted); font-size: 17px; line-height: 1.65; }
+.start > div:first-child > p:not(:first-child) { max-width: 540px; margin: 16px 0 0; color: var(--oo-text-muted); font-size: 17px; line-height: 1.65; }
+/* The docs column draws a rule between sections; REM's sections set their own. */
+.page .experience, .page .start { margin-top: 0; border-top: 0; padding-top: clamp(76px, 9vw, 132px); }
+.page .truth { margin-top: 0; padding-top: clamp(60px, 7vw, 100px); }
+.start h2 + p { margin-top: 20px !important; }
 .start a { color: var(--oo-link); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .terminal { min-width: 0; overflow: hidden; border-radius: var(--oo-radius-md); color: var(--oo-grey-50); background: var(--oo-ink); border: 1px solid var(--oo-grey-800); }
 .terminalTop { padding: 12px 20px; border-bottom: 1px solid var(--oo-grey-800); color: var(--oo-grey-400); font-size: 13px; }
@@ -153,7 +157,8 @@
   .phoneShot { display: block; width: 100%; height: auto; }
   .frameNote { font-size: 9px; }
   .experience, .truth, .start { padding: 74px 24px; }
-  .moments { grid-template-columns: 1fr; gap: 38px; margin-top: 52px; }
+  .page .experience, .page .truth, .page .start { padding-top: 74px; }
+  .moments { grid-template-columns: 1fr; gap: 12px; margin-top: 40px; }
   .moments h3 { margin-top: 20px; }
   .truth, .start { grid-template-columns: 1fr; gap: 20px; }
   .truthBody { padding-top: 0; }
