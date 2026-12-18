@@ -25,7 +25,7 @@
 
 ## Guides
 
-- [CLI vs MCP for AI agents: why a CLI harness](https://docs.connectonion.com/guides/cli-vs-mcp): MCP loads every tool definition into context up front and skills must be installed per agent; a CLI costs nothing until the agent runs it, and --help is the manual.
+- [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp): The flagship comparison. MCP clients load tool schemas into context up front (Anthropic: about 55K tokens for 58 tools). `co` stays out of the prompt until `--help`. `co mcp` calls MCP servers Codex already has. Canonical URL; `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect here.
 - [ConnectOnion vs LangChain](https://docs.connectonion.com/guides/connectonion-vs-langchain): ConnectOnion is the `co` CLI harness an existing agent runs. LangChain is a Python framework for building the agent (`create_agent`), with LangGraph for explicit stateful graphs. No benchmark scores.
 - [ConnectOnion vs CrewAI](https://docs.connectonion.com/guides/connectonion-vs-crewai): CrewAI is a crew of role-based agents and tasks. ConnectOnion is the `co` CLI plus a Python Agent whose tools are plain functions. Sub-agents, `connect()`, and host trust are not a CrewAI crew.
 - [ConnectOnion vs PydanticAI](https://docs.connectonion.com/guides/connectonion-vs-pydantic-ai): PydanticAI is a typed Python agent loop with structured output and dependency injection. ConnectOnion's `llm_do` can return a Pydantic model; the product center is the CLI harness.

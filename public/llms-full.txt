@@ -511,7 +511,9 @@ agent = Agent("bot", trust="prompts/my-policy.md")
 
 ## ConnectOnion vs other frameworks
 
-These pages compare architecture and workflow. They do not publish accuracy, latency, or cost benchmarks. ConnectOnion claims on them are limited to what this site documents for stable 1.9.8 (Apache-2.0, Python >= 3.11): the `co` CLI harness, plain Python functions as tools, `llm_do` with a Pydantic `output`, plugins as event handlers, `host()` trust presets, `connect()`, and the subagents plugin.
+The flagship comparison is [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp). MCP clients load tool schemas into context up front. `co` stays out of the prompt until the agent runs `--help`. `co mcp` calls MCP servers Codex already has, and a write prints the action until `--yes`. `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect to that page.
+
+The other pages compare architecture and workflow with Python frameworks. They do not publish accuracy, latency, or cost benchmarks. ConnectOnion claims on them are limited to what this site documents for stable 1.9.8 (Apache-2.0, Python >= 3.11): the `co` CLI harness, plain Python functions as tools, `llm_do` with a Pydantic `output`, plugins as event handlers, `host()` trust presets, `connect()`, and the subagents plugin.
 
 - [ConnectOnion vs LangChain](https://docs.connectonion.com/guides/connectonion-vs-langchain): `co` is the harness an existing agent runs. LangChain's docs describe `create_agent` (model, tools, prompt, middleware) and LangGraph for stateful graphs. A LangChain tool can shell out to `co`.
 - [ConnectOnion vs CrewAI](https://docs.connectonion.com/guides/connectonion-vs-crewai): CrewAI's docs define role, goal, and backstory agents inside a crew of tasks (sequential or hierarchical). ConnectOnion does not use that crew model.

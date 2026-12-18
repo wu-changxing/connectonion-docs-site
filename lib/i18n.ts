@@ -14,6 +14,7 @@
  *   crawler that invents the prefix does not get a 404.
  */
 import type { Metadata } from 'next'
+import { twitterMeta } from './social'
 
 export const BASE_URL = 'https://docs.connectonion.com'
 
@@ -106,7 +107,7 @@ export function localeHomeMetadata(locale: Locale, title: string, description: s
       type: 'website',
       images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [image] },
+    twitter: twitterMeta({ title, description, images: [image] }),
   }
 }
 

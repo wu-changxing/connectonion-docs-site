@@ -1,8 +1,10 @@
 // next build, then stamp <html lang> on the translated homes.
 // `npm run build -- --webpack` forwards the extra args to next build.
 import { spawnSync } from 'node:child_process'
+import { createRequire } from 'node:module'
 
-const nextBin = new URL('../node_modules/next/dist/bin/next', import.meta.url).pathname
+const require = createRequire(import.meta.url)
+const nextBin = require.resolve('next/dist/bin/next')
 const build = spawnSync(process.execPath, [nextBin, 'build', ...process.argv.slice(2)], { stdio: 'inherit' })
 if (build.status !== 0) process.exit(build.status ?? 1)
 

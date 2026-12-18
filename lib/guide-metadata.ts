@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getGuide } from './guides'
+import { twitterMeta } from './social'
 
 export function guideMetadata(slug: string): Metadata {
   const g = getGuide(slug)
@@ -19,11 +20,10 @@ export function guideMetadata(slug: string): Metadata {
       type: 'article',
       images: [{ url: image, width: 1200, height: 630, alt: g.title }],
     },
-    twitter: {
-      card: 'summary_large_image',
+    twitter: twitterMeta({
       title: g.seoTitle,
       description: g.description,
       images: [image],
-    },
+    }),
   }
 }

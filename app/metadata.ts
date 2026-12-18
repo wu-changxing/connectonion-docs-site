@@ -3,6 +3,7 @@
  * @context Used by individual pages to generate per-page metadata with correct canonical URLs
  */
 import type { Metadata, Viewport } from "next";
+import { twitterMeta } from "../lib/social";
 
 const BASE_URL = 'https://docs.connectonion.com'
 
@@ -26,12 +27,11 @@ export function makeMetadata(
       locale: "en_US",
       images: [{ url: `${BASE_URL}/og-image.png`, width: 1200, height: 630, alt: title }],
     },
-    twitter: {
-      card: "summary_large_image",
+    twitter: twitterMeta({
       title,
       description,
       images: [`${BASE_URL}/og-image.png`],
-    },
+    }),
   }
 }
 

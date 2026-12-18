@@ -37,6 +37,7 @@ const EN: { intro: string; cols: Col[] } = {
       links: [
         { label: 'GitHub', href: 'https://github.com/openonion/connectonion', external: true },
         { label: 'Discord', href: 'https://discord.gg/4xfD9k8AUF', external: true },
+        { label: 'X', href: 'https://x.com/Aaron_OpenOnion', external: true },
         { label: 'PyPI', href: 'https://pypi.org/project/connectonion/', external: true },
         { label: 'Design Journal', href: '/blog' },
       ],
@@ -70,6 +71,7 @@ const ZH: { intro: string; cols: Col[] } = {
       links: [
         { label: 'GitHub', href: 'https://github.com/openonion/connectonion', external: true },
         { label: 'Discord', href: 'https://discord.gg/4xfD9k8AUF', external: true },
+        { label: 'X', href: 'https://x.com/Aaron_OpenOnion', external: true },
         { label: 'PyPI', href: 'https://pypi.org/project/connectonion/', external: true },
         { label: '设计日志', href: '/blog' },
       ],
@@ -109,6 +111,7 @@ function footer(
         links: [
           { label: 'GitHub', href: 'https://github.com/openonion/connectonion', external: true },
           { label: 'Discord', href: 'https://discord.gg/4xfD9k8AUF', external: true },
+          { label: 'X', href: 'https://x.com/Aaron_OpenOnion', external: true },
           { label: 'PyPI', href: 'https://pypi.org/project/connectonion/', external: true },
           { label: journal, href: '/blog' },
         ],

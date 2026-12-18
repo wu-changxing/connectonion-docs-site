@@ -5,22 +5,34 @@ import { GUIDES } from '../../lib/guides'
 export const metadata: Metadata = {
   title: { absolute: 'Guides: connect an AI agent to Gmail, WhatsApp, a browser | ConnectOnion' },
   description:
-    'How to give an AI agent Gmail, a browser, and chat apps with the co command, and factual comparisons of ConnectOnion with LangChain, CrewAI, PydanticAI, and the OpenAI Agents SDK.',
+    'ConnectOnion vs MCP is the flagship comparison: tool schemas in the prompt, or co --help when the agent needs a command. Also Gmail, browser, and chat guides, plus LangChain, CrewAI, PydanticAI, and the OpenAI Agents SDK.',
   alternates: { canonical: 'https://docs.connectonion.com/guides' },
 }
 
-/** Every guide, question first, with its one-paragraph answer. */
+const FEATURED = 'cli-vs-mcp'
+
+/** MCP first, then every other guide. One card per slug. */
 export default function GuidesPage() {
+  const featured = GUIDES.find((g) => g.slug === FEATURED)
+  const rest = GUIDES.filter((g) => g.slug !== FEATURED)
   return (
     <main className="px-4 md:px-8 py-16 md:py-24">
       <div className="max-w-4xl mx-auto min-w-0">
         <h1 className="heading-1 mb-4">Guides</h1>
         <p className="text-lg text-gray-600 mb-12">
-          Each guide answers one question: how to connect an AI agent to a real service, or how
-          ConnectOnion compares with another framework. The service guides show the <code className="font-mono">co</code> commands.
+          The comparison people ask first is ConnectOnion and MCP. The other guides connect an agent
+          to one service, or compare ConnectOnion with a Python framework. Service guides show the{' '}
+          <code className="font-mono">co</code> commands.
         </p>
+        {featured && (
+          <Link href={`/guides/${featured.slug}`} className="mb-10 block rounded-xl border-2 border-gray-900 p-6 hover:bg-gray-50">
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Flagship comparison</p>
+            <h2 className="mt-2 text-2xl font-semibold text-gray-900">{featured.title}</h2>
+            <p className="mt-3 text-base leading-relaxed text-gray-600">{featured.answer.replace(/`/g, '')}</p>
+          </Link>
+        )}
         <div className="space-y-4">
-          {GUIDES.map((g) => (
+          {rest.map((g) => (
             <Link key={g.slug} href={`/guides/${g.slug}`} className="block rounded-xl border border-gray-200 p-5 hover:border-gray-400 hover:bg-gray-50">
               <h2 className="text-lg font-semibold text-gray-900">{g.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-gray-600">{g.answer.replace(/`/g, '')}</p>

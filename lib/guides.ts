@@ -68,7 +68,7 @@ const COMPARISONS: Guide[] = [
       },
       {
         name: 'Use both when you need both',
-        text: 'These are not exclusive. An agent written with LangChain can call `co gmail inbox` from a shell tool. ConnectOnion also has `co mcp` for MCP servers you already configured, and `co skills link` drops ConnectOnion skills into Claude Code and Codex. The [CLI vs MCP](/guides/cli-vs-mcp) guide is the one about context cost; this page is only about which layer you are choosing.',
+        text: 'These are not exclusive. An agent written with LangChain can call `co gmail inbox` from a shell tool. ConnectOnion also has `co mcp` for MCP servers you already configured, and `co skills link` drops ConnectOnion skills into Claude Code and Codex. The flagship comparison is [ConnectOnion vs MCP](/guides/cli-vs-mcp). This page is only about which library layer you are choosing.',
       },
     ],
     faq: [
@@ -90,8 +90,8 @@ const COMPARISONS: Guide[] = [
       ],
     ],
     related: [
+      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
       ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
-      ['CLI vs MCP', '/guides/cli-vs-mcp'],
       ['Agent class', '/agent'],
       ['ConnectOnion vs CrewAI', '/guides/connectonion-vs-crewai'],
     ],
@@ -151,9 +151,9 @@ const COMPARISONS: Guide[] = [
       ],
     ],
     related: [
+      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
       ['ConnectOnion vs LangChain', '/guides/connectonion-vs-langchain'],
       ['subagents plugin', '/useful-plugins/subagents'],
-      ['Trust', '/features/trust'],
       ['ConnectOnion vs PydanticAI', '/guides/connectonion-vs-pydantic-ai'],
     ],
     keywords: ['ConnectOnion vs CrewAI', 'CrewAI alternative', 'role based agents', 'multi-agent CLI', 'co command'],
@@ -212,10 +212,10 @@ const COMPARISONS: Guide[] = [
       ],
     ],
     related: [
+      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
       ['llm_do', '/llm_do'],
       ['Tools', '/tools'],
       ['ConnectOnion vs OpenAI Agents SDK', '/guides/connectonion-vs-openai-agents-sdk'],
-      ['Quick Start', '/quickstart'],
     ],
     keywords: ['ConnectOnion vs PydanticAI', 'PydanticAI alternative', 'typed agent', 'structured output', 'co command'],
     updated: COMPARED,
@@ -271,10 +271,10 @@ const COMPARISONS: Guide[] = [
       ],
     ],
     related: [
+      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
       ['Quick Start', '/quickstart'],
       ['Models', '/models'],
       ['connect()', '/connect'],
-      ['ConnectOnion vs PydanticAI', '/guides/connectonion-vs-pydantic-ai'],
     ],
     keywords: ['ConnectOnion vs OpenAI Agents SDK', 'OpenAI Agents SDK alternative', 'agent handoffs', 'co command', 'agent CLI harness'],
     updated: COMPARED,
@@ -334,10 +334,10 @@ export const GUIDES: Guide[] = [
       ['Is ConnectOnion open source?', 'Yes. It is Apache-2.0 licensed. The source is at github.com/openonion/connectonion and the package is on PyPI as connectonion.'],
     ],
     related: [
+      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
       ['All co commands', '/cli'],
       ['Quick Start', '/quickstart'],
       ['Give Claude Code access to Gmail', '/guides/claude-code-gmail'],
-      ['ConnectOnion vs LangChain', '/guides/connectonion-vs-langchain'],
     ],
     keywords: ['agent CLI harness', 'AI agent CLI', 'CLI for AI agents', 'CLI is all you need', 'agent tools command line'],
   },
@@ -597,49 +597,68 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'cli-vs-mcp',
-    title: 'CLI vs MCP for AI agents: why a CLI harness',
-    seoTitle: 'CLI vs MCP (and skills) for AI agents | ConnectOnion',
+    title: 'ConnectOnion vs MCP',
+    seoTitle: 'ConnectOnion vs MCP | ConnectOnion',
     description:
-      'MCP loads every tool definition into the model context up front; skills must be found and installed per agent. A CLI costs nothing until the agent runs it, and --help is the manual.',
+      'MCP clients load tool schemas into the model context up front. ConnectOnion\'s co CLI stays out of the prompt until the agent runs --help, and co mcp can call MCP servers you already have.',
     answer:
-      'Use a CLI when you want an agent to reach many services without paying for them in context. Most MCP clients load every tool definition into the model\'s context before the conversation starts (Anthropic measured 58 tools across five servers at about 55K tokens), and a skill helps only once someone has found it and installed it for that agent. A CLI is a program on the PATH: nothing is in context until the agent runs it, bare `co` lists the commands in about 5 KB, `--help` explains the one it needs, and each command ends by printing what to run next. Any agent with a shell can use it: Claude Code, Codex, OpenCode or Cursor.',
+      'ConnectOnion and MCP solve different seats in the same workflow. MCP is a protocol: a client loads tool definitions from servers, and most clients put those definitions into the model context before the conversation starts. Anthropic measured 58 tools across five servers at about 55,000 tokens, and wrote that moving discovery on demand cut one task from 150,000 tokens to 2,000. ConnectOnion stable 1.9.8 is a CLI harness. `co` is a program on the PATH. Nothing about Gmail, the browser, or chat is in the prompt until the agent runs a command. Bare `co` lists the commands in about 5 KB, `--help` explains the one command it needs (about a thousand tokens, spent only then), and the command prints a `Next:` line. Claude Code, Codex, Cursor, OpenCode, or a shell script can run it. This is the canonical comparison. `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect here.',
     steps: [
-      { name: 'Install once', text: 'One package gives the agent every `co` command. There is no server process to run and nothing to configure per client.', code: 'pip install connectonion\nco init' },
-      { name: 'Tell your agent to use co', text: 'In Claude Code, Codex, OpenCode or any agent with a shell, say what you want and add "use co". You don\'t list tools in the prompt.' },
       {
-        name: 'Let it discover the rest',
-        text: 'The agent reads the command list, opens `--help` on the command it needs, and follows the `Next:` line. Each step is about a thousand tokens, spent only when needed.',
+        name: 'Context: schemas up front, or --help when needed',
+        text: 'An MCP client that loads every tool definition pays for those schemas on every turn, whether the agent uses them or not. Anthropic\'s [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) (Nov 2025) says most clients "load all tool definitions upfront directly into context", and [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) records about 55K tokens for 58 tools before the conversation started. ConnectOnion\'s discovery is the shell. The agent runs `co`, then `co gmail --help`, then the one subcommand it needs. The help text is not in the prompt until that process prints it. A skill is optional: it helps only after someone has installed it into that agent\'s own folder.',
         code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
       },
-      { name: 'Add skills only as a shortcut', text: '`co skills link` puts ConnectOnion\'s skills into Claude Code and Codex. It saves the agent a step; nothing requires it.', code: 'co skills link' },
-      { name: 'Check any CLI the same way', text: 'In the 1.8.9 preview, `co audit` scores any program\'s help pages the way an agent reads them.', code: 'co audit gh pr' },
+      {
+        name: 'Composing with a shell, not a tool list',
+        text: 'A `co` command prints text. The [harness guide](/guides/what-is-an-agent-cli-harness) describes that output as something you can read, pipe, and log, and that you can run the same command the agent ran. Claude Code, Codex, and Cursor already have a shell tool, so they do not need an MCP server entry to reach Gmail or the browser. `co skills link` only adds a shortcut for Claude Code and Codex. It is not required. A script can pipe the same output: `co gmail inbox --unread` is an ordinary command.',
+        code: 'pip install connectonion\nco init\nco skills link',
+      },
+      {
+        name: 'Auth, sessions, and what you can see locally',
+        text: '`co auth google` and `co auth microsoft` save credentials on your computer. The [Gmail guide](/guides/claude-code-gmail) documents that you do not create a cloud project for that consent, and the token stays in the env file the CLI selected. `co browser` keeps one real Chrome profile between commands, so a login you finish by hand, including 2FA, is still there for the next command. When something looks wrong, you run the command yourself and read stdout and stderr. `co audit` scores a program\'s `--help` the way an agent would. The Python agent also writes `.co/logs/`. Write actions that this site documents as previews, including [`co mcp`](/cli/mcp) calls that are not read-only and `co youtube` uploads, print what they would do and wait for `--yes` (or, for YouTube, the digest of that preview).',
+      },
+      {
+        name: 'ConnectOnion can call MCP, and MCP can call co',
+        text: '[`co mcp`](/cli/mcp) is the bridge the other way. It is experimental and uses Codex\'s app-server. `co mcp ls` lists the servers Codex already has, `co mcp tools` lists one server\'s tools, and `co mcp call` runs one tool. Codex holds the credential. co does not log in a second time and does not spend a model turn on the call. A read-only tool runs and prints JSON. Anything else prints the action and runs only with `--yes`. On the machine recorded in that page (2026-10-11), `codex_apps` listed 537 tools. An MCP client that already has a shell tool can run `co` beside its servers. The two are not exclusive.',
+        code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
+      },
+      {
+        name: 'When to use which',
+        text: 'Use the row that matches the thing you already have. This is not a quality ranking.\n\n| You have | Use |\n| --- | --- |\n| Claude Code, Codex, Cursor, or a script, and you want Gmail, a browser, or chat without loading every schema | `co` |\n| A client whose tool list is MCP, and the server you want is already connected there | MCP, inside that client |\n| Connectors already enabled in Codex, and you want one tool from the terminal with no model turn | `co mcp` |\n| Both a shell and MCP servers | Run `co` from the shell, and keep the MCP servers for the client that speaks MCP |\n\nThe other framework pages ([LangChain](/guides/connectonion-vs-langchain), [CrewAI](/guides/connectonion-vs-crewai), [PydanticAI](/guides/connectonion-vs-pydantic-ai), [OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk)) compare libraries you embed in a Python program. They are not substitutes for this page.',
+      },
     ],
     faq: [
       [
-        'Why not MCP?',
-        'MCP works, but most clients load every tool definition into context up front: "Most MCP clients load all tool definitions upfront directly into context", and moving to on-demand discovery cut one task from 150,000 tokens to 2,000 ([Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp), Anthropic, Nov 2025). A five-server setup with 58 tools took about 55K tokens before the conversation started ([Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use), Anthropic, Nov 2025). A CLI is on-demand by nature.',
+        'Should I uninstall MCP?',
+        'No. Use MCP when the client in front of you loads MCP servers and that is how that product exposes the tool. Use `co` when the agent has a shell and you do not want every schema in the prompt. `co mcp` exists so a ConnectOnion command can call an MCP server Codex already logged into.',
       ],
       [
-        'Why not skills?',
-        'A skill helps only once someone has found it and put it in that agent\'s own folder, such as ~/.claude/skills or ~/.codex, and each agent keeps its own. With a CLI, the program is the list: a new command appears the next time the agent runs `co`.',
+        'Where do the token numbers come from?',
+        'The 55K-token and 150,000-to-2,000 figures are Anthropic\'s measurements of MCP clients, linked above, not a ConnectOnion benchmark. The "about 5 KB" for bare `co` and "about a thousand tokens" for one `--help` are this site\'s description of the ConnectOnion CLI. This page does not publish a head-to-head of answer quality.',
       ],
       [
-        'Is ConnectOnion for people or for AI agents?',
-        'For agents. You install it and tell your agent to use `co`. You can run the same commands to check what it did, but you don\'t need to learn them.',
+        'Does co mcp replace the MCP client inside Claude Code?',
+        'No. The co mcp page says Claude\'s own connectors are reached through a Claude turn, and `co mcp` does not call them. It calls MCP servers Codex exposes through `codex app-server`.',
       ],
-      ['Which agents can use it?', 'Any agent that can run shell commands: Claude Code, Codex, OpenCode, Cursor, ConnectOnion\'s own `co ai`, or a script.'],
       [
-        'Can I use MCP or skills as well?',
-        'Yes. They are not mutually exclusive. ConnectOnion ships skills for Claude Code and Codex (`co skills link`), and an agent that has MCP servers can run `co` beside them.',
+        'Can I pipe a co command?',
+        'Yes. The output is text on stdout, the same text the agent sees. Read-only `co mcp call` prints the tool\'s JSON unchanged, which is what a pipe would read.',
+      ],
+      [
+        'Which page is canonical?',
+        'This one: https://docs.connectonion.com/guides/cli-vs-mcp. The paths /guides/connectonion-vs-mcp and /vs/mcp redirect here.',
       ],
     ],
     related: [
+      ['co mcp', '/cli/mcp'],
       ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
-      ['How to tell if a CLI works for an AI agent', '/guides/cli-for-ai-agents'],
       ['All co commands', '/cli'],
       ['ConnectOnion vs LangChain', '/guides/connectonion-vs-langchain'],
     ],
-    keywords: ['CLI vs MCP', 'why not MCP', 'MCP context window', 'MCP token cost', 'CLI for AI agents', 'skills vs MCP', 'OpenCode', 'Claude Code CLI tools'],
+    keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP context window', 'MCP token cost', 'co mcp', 'progressive disclosure', 'Claude Code MCP'],
+    updated: COMPARED,
+    checked: COMPARED_NOTE,
   },
   ...COMPARISONS,
 ]

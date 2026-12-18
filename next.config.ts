@@ -51,6 +51,9 @@ const nextConfig: NextConfig = {
         destination: '/blog/a-page-should-not-become-a-wall',
         permanent: true,
       },
+      // One canonical MCP comparison. Alias URLs must not become a second page.
+      { source: '/guides/connectonion-vs-mcp', destination: '/guides/cli-vs-mcp', permanent: true },
+      { source: '/vs/mcp', destination: '/guides/cli-vs-mcp', permanent: true },
       // Docs are English. A locale prefix on a doc path is not a page.
       // Send /zh/quickstart to /quickstart. Do not match the home (/zh).
       ...LOCALES.filter((locale) => locale !== 'en').map((locale) => ({

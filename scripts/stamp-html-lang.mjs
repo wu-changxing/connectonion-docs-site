@@ -8,6 +8,8 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { join } from 'node:path'
 import { localeHomes } from './locale-homes.mjs'
 
+const X_HANDLE = '@Aaron_OpenOnion'
+
 const ROOT = '.next/server/app'
 
 function stamp(text, hreflang) {
@@ -71,3 +73,30 @@ for (const [routePath, hreflang] of Object.entries(homes)) {
   console.log(`html lang ${hreflang} → ${routePath}`)
 }
 console.log(`Stamped html lang on ${stamped} translated homes`)
+
+// Pages that export their own twitter object replace the root card, so site
+// and creator would otherwise be missing from the HTML X's crawler reads.
+function walkHtml(dir, out = []) {
+  for (const name of readdirSync(dir, { withFileTypes: true })) {
+    const file = join(dir, name.name)
+    if (name.isDirectory()) walkHtml(file, out)
+    else if (name.name.endsWith('.html')) out.push(file)
+  }
+  return out
+}
+
+const siteTag = `<meta name="twitter:site" content="${X_HANDLE}"/>`
+const creatorTag = `<meta name="twitter:creator" content="${X_HANDLE}"/>`
+let cards = 0
+for (const file of walkHtml(ROOT)) {
+  let text = readFileSync(file, 'utf8')
+  if (text.includes('name="twitter:site"') && text.includes('name="twitter:creator"')) continue
+  const next = text.replace(
+    /<meta name="twitter:card" content="[^"]*"\s*\/?>/,
+    (tag) => `${tag}${siteTag}${creatorTag}`,
+  )
+  if (next === text) continue
+  writeFileSync(file, next)
+  cards += 1
+}
+console.log(`Stamped twitter:site and twitter:creator on ${cards} pages`)

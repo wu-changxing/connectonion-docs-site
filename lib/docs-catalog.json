@@ -555,8 +555,8 @@
     "path": "/guides/cli-for-ai-agents"
   },
   "/guides/cli-vs-mcp": {
-    "title": "CLI vs MCP (and skills) for AI agents | ConnectOnion",
-    "description": "MCP loads every tool definition into the model context up front; skills must be found and installed per agent. A CLI costs nothing until the agent runs it.",
+    "title": "ConnectOnion vs MCP | ConnectOnion",
+    "description": "MCP clients load tool schemas into the model context up front. ConnectOnion's co CLI stays out of the prompt until the agent runs --help, and co mcp can call MCP servers you already have.",
     "path": "/guides/cli-vs-mcp"
   },
   "/guides/connectonion-vs-langchain": {

@@ -54,6 +54,15 @@ export const navigation = [
     section: 'Guides',
     keywords: ['guides', 'how to', 'questions'],
     prev: { href: '/vibe-coding', title: 'Vibe Coding Guide' },
+    next: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' }
+  },
+  {
+    title: 'ConnectOnion vs MCP',
+    href: '/guides/cli-vs-mcp',
+    icon: HiOutlineArrowsRightLeft,
+    section: 'Guides',
+    keywords: ['mcp', 'connectonion vs mcp', 'context', 'cli vs mcp', 'co mcp', 'tokens'],
+    prev: { href: '/guides', title: 'All guides' },
     next: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' }
   },
   {
@@ -62,16 +71,7 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['agent cli harness', 'what is', 'cli for agents'],
-    prev: { href: '/guides', title: 'All guides' },
-    next: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP (and skills)' }
-  },
-  {
-    title: 'CLI vs MCP (and skills)',
-    href: '/guides/cli-vs-mcp',
-    icon: HiOutlineCommandLine,
-    section: 'Guides',
-    keywords: ['mcp', 'skills', 'context', 'cli vs mcp', 'why not mcp'],
-    prev: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' },
+    prev: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' },
     next: { href: '/guides/connectonion-vs-langchain', title: 'ConnectOnion vs LangChain' }
   },
   {
@@ -80,7 +80,7 @@ export const navigation = [
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
     keywords: ['langchain', 'langgraph', 'comparison', 'alternative', 'framework'],
-    prev: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP (and skills)' },
+    prev: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' },
     next: { href: '/guides/connectonion-vs-crewai', title: 'ConnectOnion vs CrewAI' }
   },
   {

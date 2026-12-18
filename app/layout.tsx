@@ -5,6 +5,7 @@ import ClientLayout from "../components/ClientLayout";
 import GitHubStarBanner from "../components/GitHubStarBanner";
 import { STABLE_VERSION } from "../lib/version";
 import { LOCALES, LOCALE_INFO } from "../lib/i18n";
+import { OFFICIAL_SAME_AS, twitterMeta } from "../lib/social";
 
 /* The OpenOnion design system's three faces (openonion/design): Bricolage
    Grotesque for headings, with the width axis so headings can be condensed;
@@ -82,12 +83,11 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
+  twitter: twitterMeta({
     title: "Agent CLI harness docs: Gmail, WhatsApp, browser, Claude Code | ConnectOnion",
     description: "Each `co` command connects your AI agent to one service: Gmail, Outlook, WhatsApp, Telegram, a real browser, Google Drive, Claude Code or Codex, without an OAuth app or DNS records.",
     images: [`${BASE_URL}/og-image.png`],
-  },
+  }),
   icons: {
     icon: '/onion-logo.png',
     shortcut: '/onion-logo.png',
@@ -139,15 +139,7 @@ const structuredData = {
   "releaseNotes": "https://github.com/openonion/connectonion/releases",
   "license": "https://opensource.org/licenses/Apache-2.0",
   "programmingLanguage": "Python",
-  "sameAs": [
-    "https://github.com/openonion/connectonion",
-    "https://www.connectonion.com",
-    "https://pypi.org/project/connectonion/",
-    "https://www.linkedin.com/company/openonion",
-    "https://discord.gg/4xfD9k8AUF",
-    "https://www.youtube.com/@openonionai",
-    "https://github.com/openonion"
-  ],
+  "sameAs": OFFICIAL_SAME_AS,
 };
 
 // Organization structured data
@@ -159,15 +151,7 @@ const organizationData = {
   "alternateName": ["OpenOnion", "ConnectOnion Team"],
   "url": BASE_URL,
   "logo": `${BASE_URL}/onion-logo.png`,
-  "sameAs": [
-    "https://github.com/openonion/connectonion",
-    "https://www.connectonion.com",
-    "https://pypi.org/project/connectonion/",
-    "https://www.linkedin.com/company/openonion",
-    "https://discord.gg/4xfD9k8AUF",
-    "https://www.youtube.com/@openonionai",
-    "https://github.com/openonion"
-  ],
+  "sameAs": OFFICIAL_SAME_AS,
   "description": "ConnectOnion — the open-source agent CLI harness and Python AI agent framework. Apache-2.0, Python 3.11+."
 };
 
