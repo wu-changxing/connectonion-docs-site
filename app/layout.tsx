@@ -1,29 +1,37 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "../components/ClientLayout";
 import GitHubStarBanner from "../components/GitHubStarBanner";
 import { STABLE_VERSION } from "../lib/version";
 
-const inter = Inter({ 
+/* The OpenOnion design system's three faces (openonion/design): Bricolage
+   Grotesque for headings, with the width axis so headings can be condensed;
+   Plus Jakarta Sans for everything else; JetBrains Mono only for code,
+   commands, addresses and IDs. globals.css points --oo-font-* at these. */
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-bricolage",
+  display: "swap",
+  axes: ["wdth", "opsz"],
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-jbmono",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
+/* Follow the reader's light or dark setting the way tokens.css expects:
+   data-system-dark on <html> flips every --oo- role (data-theme, set by
+   ?theme=light|dark, overrides it). /zh pages get lang="zh-CN" before paint. */
+const THEME_SCRIPT = `(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)');var r=document.documentElement;if(/^\\/zh(\\/|$)/.test(location.pathname)){r.setAttribute('lang','zh-CN')}var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){r.setAttribute('data-theme',q)}var s=function(){if(m.matches){r.setAttribute('data-system-dark','')}else{r.removeAttribute('data-system-dark')}};s();m.addEventListener('change',s)}catch(e){}})();`;
 
 const BASE_URL = 'https://docs.connectonion.com'
 
@@ -84,6 +92,11 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#e9ecf0' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f1411' },
+  ],
 };
 
 // Structured data for the software application
@@ -157,8 +170,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`scroll-smooth ${bricolage.variable} ${jakarta.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Structured Data */}
         <script
           id="structured-data"
@@ -178,7 +192,7 @@ export default function RootLayout({
         {/* AI crawler hints */}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly content index" />
       </head>
-      <body className={`${inter.className} bg-white text-gray-900`}>
+      <body className={jakarta.className}>
         <ClientLayout>
           {children}
         </ClientLayout>

@@ -6,7 +6,7 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import Link from 'next/link'
 import { CopyMarkdownButton } from '../../../components/CopyMarkdownButton'
 import { PageHeader } from '../../../components/PageHeader'
-import { okaidia } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { ooPrism } from '../../../lib/ooPrism'
 
 export default function XrayTracePage() {
   const [copiedId, setCopiedId] = useState<string | null>(null)
@@ -606,7 +606,7 @@ Works seamlessly with:
                   <div className="overflow-x-auto max-h-[400px] sm:max-h-[500px] lg:max-h-[600px]">
                     <SyntaxHighlighter 
                       language="python" 
-                      style={okaidia}
+                      style={ooPrism}
                       customStyle={{
                         background: 'transparent',
                         padding: '1rem',

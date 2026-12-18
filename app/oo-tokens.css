@@ -1,0 +1,176 @@
+/*
+ * Copied from openonion/design tokens.css (font @import removed: app/layout.tsx
+ * loads the same three fonts with next/font). Re-copy, never edit by hand.
+ */
+/*
+ * OpenOnion design tokens.
+ * Link this one file from any site:
+ *   <link rel="stylesheet" href="https://design.openonion.ai/tokens.css">
+ * Spec and examples: https://design.openonion.ai
+ *
+ * Principle: black carries the words, green marks what is alive.
+ * Dark theme: put data-theme="dark" on <html>.
+ */
+
+:root {
+  /* ---- Palette (raw values; prefer the role tokens below) ---- */
+  --oo-green: #22d27a;        /* fills only: buttons, highlights, status dots */
+  --oo-green-ink: #0b7a44;    /* the only green allowed as text on white/paper (5.41:1) */
+  --oo-ink: #0f1411;          /* headings, body text, primary button */
+  --oo-white: #ffffff;
+  --oo-canvas: #e9ecf0;       /* cool grey around the working surface */
+  --oo-paper: var(--oo-white); /* unprinted light paper */
+
+  --oo-grey-50: #f3f5f7;      /* sunken fills, table stripes, code background */
+  --oo-grey-200: #d6dae0;     /* borders and dividers */
+  --oo-grey-400: #a3aab3;     /* placeholder icons, disabled; never body text on white */
+  --oo-grey-600: #565e68;     /* secondary text (6.57:1 on white) */
+  --oo-grey-800: #30353c;     /* borders on dark surfaces */
+
+  --oo-warning: #a64a08;
+  --oo-danger: #c62828;
+  --oo-info: #1d4ed8;
+
+  /* ---- Roles (these flip in dark theme) ---- */
+  --oo-bg: var(--oo-canvas);
+  --oo-surface: var(--oo-white);
+  --oo-glass: var(--oo-surface);
+  --oo-glass-filter: none;
+  --oo-surface-sunk: var(--oo-grey-50);
+  --oo-text: var(--oo-ink);
+  --oo-text-muted: var(--oo-grey-600);
+  --oo-text-faint: var(--oo-grey-400);
+  --oo-border: var(--oo-grey-200);
+  --oo-border-strong: var(--oo-ink);
+
+  --oo-primary-bg: var(--oo-ink);
+  --oo-primary-fg: var(--oo-white);
+  --oo-accent-bg: var(--oo-green);
+  --oo-accent-fg: var(--oo-ink);
+  --oo-link: var(--oo-ink);
+  --oo-link-hover: var(--oo-green-ink);
+  --oo-focus: var(--oo-ink);
+
+  --oo-success: var(--oo-green-ink);
+  --oo-success-soft: #e2f7ec;
+  --oo-warning-text: var(--oo-warning);
+  --oo-warning-soft: #fdf3e7;
+  --oo-danger-text: var(--oo-danger);
+  --oo-danger-soft: #fbe9e9;
+  --oo-info-text: var(--oo-info);
+  --oo-info-soft: #e8eefc;
+
+  /* ---- Type ---- */
+  --oo-font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --oo-font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --oo-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --oo-text-xs: 0.75rem;    /* 12 */
+  --oo-text-sm: 0.875rem;   /* 14 */
+  --oo-text-base: 1rem;     /* 16 */
+  --oo-text-lg: 1.125rem;   /* 18, leads */
+  --oo-text-xl: 1.375rem;   /* 22, H4 / card titles */
+  --oo-text-2xl: 1.75rem;   /* 28, H3 */
+  --oo-text-3xl: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);    /* 32 -> 44, H2 */
+  --oo-text-4xl: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);      /* 40 -> 64, page H1 */
+  --oo-text-display: clamp(3.25rem, 2rem + 5.4vw, 6.5rem); /* 52 -> 104, hero only */
+
+  --oo-leading-tight: 0.95;  /* display */
+  --oo-leading-snug: 1.15;   /* headings */
+  --oo-leading-body: 1.6;
+  --oo-tracking-display: -0.035em;
+  --oo-tracking-heading: -0.02em;
+  --oo-heading-stretch: 85%; /* Bricolage width axis: condensed headings are the signature */
+  --oo-measure: 68ch;
+
+  /* ---- Space (4px base) ---- */
+  --oo-space-1: 4px;
+  --oo-space-2: 8px;
+  --oo-space-3: 12px;
+  --oo-space-4: 16px;
+  --oo-space-5: 24px;
+  --oo-space-6: 32px;
+  --oo-space-7: 48px;
+  --oo-space-8: 64px;
+  --oo-space-9: 96px;
+  --oo-space-10: 128px;
+
+  --oo-container: 1280px;
+  --oo-gutter: 24px;
+  --oo-section-y: clamp(80px, 6rem + 2vw, 128px);
+  --oo-nav-h: 64px;
+
+  /* ---- Shape ---- */
+  --oo-radius-sm: 6px;      /* checkbox, inline code, sidebar items */
+  --oo-radius-md: 14px;     /* inputs, selects, code blocks, callouts, list rows */
+  --oo-radius-lg: 24px;     /* cards */
+  --oo-radius-xl: 32px;     /* feature panels, CTA blocks, footer block */
+  --oo-radius-pill: 999px;  /* buttons, nav bar, badges, pills */
+
+  --oo-border-width: 1px;
+  --oo-shadow-raised: 0 1px 2px rgb(21 33 49 / 4%), 0 10px 28px -12px rgb(21 33 49 / 16%);
+
+  /* ---- Motion ---- */
+  --oo-dur-fast: 120ms;     /* colour and border changes */
+  --oo-dur: 200ms;          /* hover lift, press */
+  --oo-dur-slow: 520ms;     /* the one entrance per page */
+  --oo-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-system-dark]:not([data-theme]),
+[data-theme="dark"] {
+  --oo-bg: var(--oo-ink);
+  --oo-surface: #171b20;
+  --oo-glass: var(--oo-surface);
+  --oo-surface-sunk: #0c1014;
+  --oo-text: var(--oo-grey-50);
+  --oo-text-muted: var(--oo-grey-400);
+  --oo-text-faint: var(--oo-grey-600);
+  --oo-border: var(--oo-grey-800);
+  --oo-border-strong: var(--oo-grey-50);
+
+  --oo-primary-bg: var(--oo-grey-50);  /* porcelain on ink; green stays the accent */
+  --oo-primary-fg: var(--oo-ink);
+  --oo-accent-bg: var(--oo-green);
+  --oo-accent-fg: var(--oo-ink);
+  --oo-link: var(--oo-grey-50);
+  --oo-link-hover: var(--oo-green);
+  --oo-focus: var(--oo-green);
+
+  --oo-success: var(--oo-green);
+  --oo-success-soft: rgba(34, 210, 122, 0.14);
+  --oo-warning-text: #f0a23b;
+  --oo-warning-soft: rgba(240, 162, 59, 0.14);
+  --oo-danger-text: #f87171;
+  --oo-danger-soft: rgba(248, 113, 113, 0.14);
+  --oo-info-text: #60a5fa;
+  --oo-info-soft: rgba(96, 165, 250, 0.14);
+
+  --oo-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --oo-dur-fast: 0ms;
+    --oo-dur: 0ms;
+    --oo-dur-slow: 0ms;
+  }
+}
+
+dialog.manual { width:min(420px,92vw); color:var(--oo-text); background:var(--oo-surface); border:1px solid var(--oo-border); border-radius:var(--oo-radius-lg); padding:24px; }
+.manual textarea { width:100%; margin:16px 0; font:14px var(--oo-font-mono); background:var(--oo-bg); color:inherit; padding:8px; }
+.manual::backdrop { background:rgba(0,0,0,.5); }
+
+/* Moving controls alone use glass. Keep an opaque fallback in both themes. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (background: color-mix(in srgb, white, transparent)) {
+  :root, [data-theme="dark"] {
+    --oo-glass: color-mix(in srgb, var(--oo-surface) 86%, transparent);
+    --oo-glass-filter: blur(16px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :root, [data-theme="dark"] {
+    --oo-glass: var(--oo-surface);
+    --oo-glass-filter: none;
+  }
+}

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
-import { okaidia } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { ooPrism } from '../lib/ooPrism'
 
 interface ComparisonSection {
   title: string
@@ -315,7 +315,7 @@ export function FrameworkComparison() {
               <div className="overflow-x-auto flex-1" style={{ background: '#111827' }}>
                 <SyntaxHighlighter
                   language="python"
-                  style={okaidia}
+                  style={ooPrism}
                   customStyle={{ margin: 0, padding: '1rem', background: '#111827', fontSize: '0.8125rem', lineHeight: '1.6', height: '100%' }}
                   wrapLongLines={false}
                 >
@@ -335,7 +335,7 @@ export function FrameworkComparison() {
               <div className="overflow-x-auto flex-1" style={{ background: '#111827' }}>
                 <SyntaxHighlighter
                   language="python"
-                  style={okaidia}
+                  style={ooPrism}
                   customStyle={{ margin: 0, padding: '1rem', background: '#111827', fontSize: '0.8125rem', lineHeight: '1.6', height: '100%' }}
                   wrapLongLines={false}
                 >

@@ -5,7 +5,7 @@ import { HiOutlineClipboard, HiOutlineCheck, HiOutlineArrowRight, HiOutlineInfor
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import Link from 'next/link'
 import { ContentNavigation } from '../../../components/ContentNavigation'
-import { okaidia } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { ooPrism } from '../../../lib/ooPrism'
 
 export default function FormatsPage() {
   const [copied, setCopied] = useState(false)
@@ -79,7 +79,7 @@ agent = Agent("bot", system_prompt="prompts/assistant")          # No extension`
             <div className="p-4">
               <SyntaxHighlighter
                 language="python"
-                style={okaidia}
+                style={ooPrism}
                 customStyle={{ background: 'transparent', padding: 0, margin: 0, fontSize: '0.875rem', lineHeight: '1.6' }}
               >
                 {codeExample}

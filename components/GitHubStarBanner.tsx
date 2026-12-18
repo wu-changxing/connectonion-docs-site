@@ -85,41 +85,35 @@ export default function GitHubStarBanner() {
       }`}
     >
       {isExpanded ? (
-        <div className="bg-gray-950 border border-gray-800 rounded-2xl shadow-2xl p-5 sm:p-6 max-w-[300px] sm:max-w-[340px] relative overflow-hidden">
-          {/* Subtle glow behind star */}
-          <div className="absolute -top-6 -right-6 w-24 h-24 bg-green-400/10 rounded-full blur-2xl pointer-events-none" />
+        <div className="relative max-w-[300px] overflow-hidden rounded-[24px] border border-gray-200 bg-white p-5 shadow-2xl sm:max-w-[340px] sm:p-6">
 
           <button
             onClick={handleDismiss}
-            className="absolute top-1 right-1 min-h-[48px] min-w-[48px] flex items-center justify-center text-gray-600 hover:text-gray-400 transition-colors"
+            className="absolute top-1 right-1 min-h-[48px] min-w-[48px] flex items-center justify-center rounded-full text-gray-500 hover:text-gray-900 transition-colors"
             aria-label="Close banner"
           >
             <FaTimes className="w-3 h-3" />
           </button>
 
-          {/* Star icon with pulse ring */}
-          <div className="relative inline-flex mb-4">
-            <div className="absolute inset-0 bg-green-400/20 rounded-full animate-ping" />
-            <div className="relative w-11 h-11 bg-green-400/15 border border-green-400/30 rounded-full flex items-center justify-center">
-              <FaStar className="w-5 h-5 text-green-400" />
-            </div>
+          <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-200">
+            <FaStar className="h-5 w-5 text-gray-900" />
           </div>
 
-          <h3 className="font-bold text-base text-white mb-1">
+          <h3 className="mb-1 text-xl font-extrabold text-gray-900">
             Star us on GitHub
           </h3>
-          <p className="text-gray-400 text-sm leading-relaxed mb-4">
-            If ConnectOnion saves you time, a ⭐ goes a long way — and earns you a coffee chat with our founder.
+          <p className="mb-4 text-sm leading-relaxed text-gray-600">
+            If ConnectOnion saves you time, a star goes a long way — and earns you a coffee chat with our founder.
           </p>
 
           <button
             onClick={handleStarClick}
-            className="w-full min-h-[48px] bg-green-500 hover:bg-green-400 text-gray-950 font-semibold py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm"
+            className="oo-btn oo-btn-primary w-full text-sm"
           >
             <FaStar className="w-3.5 h-3.5" />
             <span>Star on GitHub</span>
             {starCount !== null && (
-              <span className="text-gray-700 text-xs font-normal">· {starCount.toLocaleString()} stars</span>
+              <span className="text-xs font-normal opacity-70">· {starCount.toLocaleString()} stars</span>
             )}
           </button>
         </div>
@@ -127,7 +121,7 @@ export default function GitHubStarBanner() {
         <button
           type="button"
           onClick={() => setIsExpanded(true)}
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-green-400/40 bg-gray-950 text-green-400 shadow-xl hover:bg-gray-900"
+          className="oo-glass flex h-12 w-12 items-center justify-center rounded-full text-gray-900"
           aria-label="Show GitHub star options"
           title="Star ConnectOnion on GitHub"
         >

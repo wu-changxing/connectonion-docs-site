@@ -7,7 +7,7 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { ContentNavigation } from '../../components/ContentNavigation'
 import { PageHeader } from '../../components/PageHeader'
 import { MacOSDownload } from '../../components/MacOSDownload'
-import { okaidia } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { ooPrism } from '../../lib/ooPrism'
 
 export default function VibeCodingPage() {
   const [copiedCode, setCopiedCode] = useState<string | null>(null)
@@ -89,7 +89,7 @@ The same vibe-coding approach works with Cursor, Copilot, or any AI coding assis
       </button>
       <SyntaxHighlighter 
         language={language} 
-        style={okaidia}
+        style={ooPrism}
         customStyle={{
           borderRadius: '0.5rem',
           padding: '1.25rem',

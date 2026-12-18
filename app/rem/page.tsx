@@ -12,14 +12,14 @@ import { REM_SAMPLE_VERSION } from '../../lib/rem-sample'
 import styles from './rem.module.css'
 
 const URL = 'https://docs.connectonion.com/rem'
-const TITLE = 'co rem: Overnight AI Memory and Morning Recall | ConnectOnion'
+const TITLE = 'co rem: build your personal context, the open-source Grok bot | ConnectOnion'
 const DESCRIPTION =
-  'co rem works through approved sources while you sleep, carries context into the morning, and helps you remember it. Explore the stable 1.9.1 release and its limits.'
+  'REM is a tool for building your personal context. co rem turns your mail and coding sessions into local notes on people, projects and decisions, each traceable to its source, on your Codex quota alone. An open-source Grok bot. Open source and free.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ['co rem', 'AI memory', 'overnight memory', 'personal knowledge', 'Codex', 'Claude Code'],
+  keywords: ['co rem', 'REM', 'personal context', 'open-source Grok bot', 'AI memory', 'Codex', 'Claude Code'],
   alternates: { canonical: URL },
   openGraph: {
     title: TITLE,
@@ -63,17 +63,17 @@ export default function Page() {
           <div className={styles.heroMeta}>
             <span className={styles.wordmark}>
               <LuEye className={styles.eyeMark} aria-hidden="true" />
-              CONNECTONION / co rem
+              ConnectOnion / co rem
             </span>
             <span className={styles.previewBadge}>Stable {STABLE_VERSION}</span>
           </div>
 
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>A memory with a night cycle</p>
-            <h1 id="rem-title">Wake up with the <em>context</em> you need.</h1>
+            <p className={styles.eyebrow}>An open-source Grok bot</p>
+            <h1 id="rem-title">Build your personal context.</h1>
             <p className={styles.heroLead}>
-              Your first run investigates every eligible person, mapped project, related organization and installed skill in its 180-day source window, then deepens people with up to two years of older mail.
-              After you approve a schedule, co rem keeps that context current overnight.
+              co rem turns your mail and coding sessions into local notes on people, projects and decisions,
+              each traceable to its source. It builds them on your Codex quota alone. Open source and free.
             </p>
             <div className={styles.heroActions}>
               <Link className={styles.primaryAction} href="/rem/demo">Explore a sample notebook <span aria-hidden="true">↗</span></Link>
@@ -83,7 +83,7 @@ export default function Page() {
 
           <div className={styles.readerFrame}>
             <div className={styles.frameBar}>
-              <span><span className={styles.liveDot} aria-hidden="true" /> THE MORNING READER</span>
+              <span><span className={styles.liveDot} aria-hidden="true" /> The morning reader</span>
               <span>Local snapshot · invented notebook</span>
             </div>
             <Image
@@ -165,7 +165,7 @@ export default function Page() {
             </p>
           </div>
           <div className={styles.terminal}>
-            <div className={styles.terminalTop}><span>TERMINAL</span><span>{STABLE_VERSION}</span></div>
+            <div className={styles.terminalTop}><span>Terminal</span><span>{STABLE_VERSION}</span></div>
             <pre><code>{`python -m pip install --upgrade connectonion\nco rem init\nco rem open`}</code></pre>
             <p>Connect a mailbox first with <code>co auth google</code> or <code>co auth microsoft</code>. On macOS, <code>co rem start</code> shows sources and asks before scheduling. On Linux and Windows, run <code>co rem sync</code> manually when you want an update; background scheduling is macOS-only.</p>
           </div>

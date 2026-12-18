@@ -480,8 +480,8 @@
     "path": "/cli/discord"
   },
   "/rem": {
-    "title": "co rem: Overnight AI Memory and Morning Recall | ConnectOnion",
-    "description": "co rem works through approved sources while you sleep, carries context into the morning, and helps you remember it. Explore the opt-in co rem preview and its limits.",
+    "title": "co rem: build your personal context, the open-source Grok bot | ConnectOnion",
+    "description": "REM is a tool for building your personal context. co rem turns your mail and coding sessions into local notes on people, projects and decisions, each traceable to its source, on your Codex quota alone. Open source and free.",
     "path": "/rem"
   },
   "/rem/demo": {

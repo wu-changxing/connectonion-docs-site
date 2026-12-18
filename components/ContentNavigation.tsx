@@ -25,21 +25,21 @@ export function ContentNavigation() {
   const nextPage = next ? getPageByHref(next.href) : null
 
   return (
-    <div className="mt-20 pt-10 border-t border-gray-100">
+    <div className="mt-16 pt-10 border-t border-gray-200">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {prev ? (
           <Link
             href={prev.href}
-            className="group flex flex-col gap-1.5 px-5 py-4 bg-gray-50 hover:bg-white border border-gray-200 hover:border-gray-400 hover:shadow-sm rounded-xl transition-all"
+            className="oo-card oo-card-link group flex flex-col gap-1.5 px-6 py-5"
           >
             <div className="flex items-center gap-1.5 text-gray-500 group-hover:text-gray-600 transition-colors">
               <HiOutlineArrowLeft className="w-3.5 h-3.5" />
-              <span className="text-[11px] font-semibold uppercase tracking-widest">Previous</span>
+              <span className="text-[13px] font-semibold">Previous</span>
             </div>
             {prevPage?.section && (
               <div className="text-[11px] text-gray-500 font-mono">{prevPage.section}</div>
             )}
-            <div className="text-sm font-semibold text-gray-900 group-hover:text-black transition-colors leading-snug">{prev.title}</div>
+            <div className="text-base font-semibold text-gray-900 leading-snug">{prev.title}</div>
           </Link>
         ) : (
           <div />
@@ -48,16 +48,16 @@ export function ContentNavigation() {
         {next ? (
           <Link
             href={next.href}
-            className="group flex flex-col gap-1.5 px-5 py-4 bg-gray-50 hover:bg-white border border-gray-200 hover:border-gray-400 hover:shadow-sm rounded-xl transition-all sm:items-end sm:text-right"
+            className="oo-card oo-card-link group flex flex-col gap-1.5 px-6 py-5 sm:items-end sm:text-right"
           >
             <div className="flex items-center gap-1.5 text-gray-500 group-hover:text-gray-600 transition-colors sm:flex-row-reverse">
               <HiOutlineArrowRight className="w-3.5 h-3.5" />
-              <span className="text-[11px] font-semibold uppercase tracking-widest">Next</span>
+              <span className="text-[13px] font-semibold">Next</span>
             </div>
             {nextPage?.section && (
               <div className="text-[11px] text-gray-500 font-mono">{nextPage.section}</div>
             )}
-            <div className="text-sm font-semibold text-gray-900 group-hover:text-black transition-colors leading-snug">{next.title}</div>
+            <div className="text-base font-semibold text-gray-900 leading-snug">{next.title}</div>
           </Link>
         ) : (
           <div />

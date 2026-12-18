@@ -53,18 +53,18 @@ export function MobileSectionJump() {
   }
 
   return (
-    <div className="md:hidden sticky top-[3.25rem] z-30 bg-white border-b border-gray-200 px-4 py-2.5">
-      <div className="relative flex items-center gap-2.5 bg-gray-900 rounded-md px-3 py-2">
+    <div className="md:hidden sticky top-[76px] z-30 pb-2">
+      <div className="oo-glass relative flex min-h-11 items-center gap-2.5 rounded-full px-4">
         <HiOutlineListBullet className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
         <select
           onChange={handleChange}
           defaultValue=""
-          className="w-full text-[13px] text-gray-300 font-medium bg-transparent appearance-none cursor-pointer focus:outline-none pr-5 font-mono"
+          className="w-full min-h-11 text-[14px] text-gray-900 font-medium bg-transparent appearance-none cursor-pointer pr-5"
           aria-label="Jump to section"
         >
-          <option value="" disabled className="bg-gray-900 text-gray-400">Jump to section…</option>
+          <option value="" disabled className="text-gray-500">Jump to section…</option>
           {headings.map(h => (
-            <option key={h.id} value={h.id} className="bg-gray-900 text-gray-100">
+            <option key={h.id} value={h.id} className="text-gray-900">
               {h.level === 3 ? '  · ' : ''}{h.text}
             </option>
           ))}

@@ -5,7 +5,7 @@
  *   Data flow: receives {code: string, result?: string, language?: string} → syntax highlights code via Prism → colorizes REPL output → vertical stack (code on top, output below)
  *   State/Effects: manages copied state (2s timeout) | writes to clipboard | no external API calls
  *   Integration: exposes CodeWithResult component | supports python/typescript/javascript syntax | Python REPL formatting (>>>, ..., colored outputs)
- *   Performance: uses react-syntax-highlighter with monokai theme | inline REPL colorization (regex pattern matching) | responsive clamp() font sizing
+ *   Performance: uses react-syntax-highlighter with lib/ooPrism (ink slab) | inline REPL colorization (regex pattern matching) | responsive clamp() font sizing
  *   UX: 44px copy button | vertical layout for full-width code display | interactive status indicator | language icons (Python/TS/JS)
  */
 /*
@@ -40,12 +40,9 @@
 import { useState } from 'react'
 import { HiOutlineClipboard, HiOutlineCheck, HiOutlineCommandLine, HiOutlineCodeBracket } from 'react-icons/hi2'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
-import { okaidia } from 'react-syntax-highlighter/dist/esm/styles/prism'
-// ⚠️ DO NOT replace `okaidia` with a custom theme object.
-// okaidia is the canonical monokai palette — all tokens have calibrated
-// colors and there are no problematic per-token backgrounds. The container
-// bg `#272822` below is monokai's native pre background; matching them
-// means no stripping, no CSS hacks, no invisible identifiers.
+import { ooPrism } from '../lib/ooPrism'
+// lib/ooPrism is the design system's code theme: no per-token backgrounds,
+// strings in green, keywords bold, comments muted italic, on the ink slab.
 
 interface CodeWithResultProps {
   code: string
@@ -87,7 +84,7 @@ export default function CodeWithResult({
 
         return (
           <div key={index} className="font-mono text-[0.8125rem] md:text-sm leading-6">
-            <span className="text-emerald-400 select-none">{' '.repeat(indent)}{prompt}</span>
+            <span className="text-green-500 select-none">{' '.repeat(indent)}{prompt}</span>
             <span className="text-gray-100">{code}</span>
           </div>
         )
@@ -102,7 +99,7 @@ export default function CodeWithResult({
         return (
           <div key={index} className="font-mono text-[0.8125rem] md:text-sm leading-6">
             <span className="text-gray-100">{beforeComment}</span>
-            <span className="text-gray-500">#{comment}</span>
+            <span className="text-gray-400 italic">#{comment}</span>
           </div>
         )
       }
@@ -111,7 +108,7 @@ export default function CodeWithResult({
       if (trimmedLine.match(/^["'].*["']$/)) {
         return (
           <div key={index} className="font-mono text-[0.8125rem] md:text-sm leading-6">
-            <span className="text-amber-400">{line}</span>
+            <span className="text-green-500">{line}</span>
           </div>
         )
       }
@@ -120,7 +117,7 @@ export default function CodeWithResult({
       if (trimmedLine.match(/^\d+(\.\d+)?$/)) {
         return (
           <div key={index} className="font-mono text-[0.8125rem] md:text-sm leading-6">
-            <span className="text-cyan-400">{line}</span>
+            <span className="text-gray-100">{line}</span>
           </div>
         )
       }
@@ -138,7 +135,7 @@ export default function CodeWithResult({
       if (trimmedLine.startsWith('{') || trimmedLine.startsWith('[') || trimmedLine.startsWith('(')) {
         return (
           <div key={index} className="font-mono text-[0.8125rem] md:text-sm leading-6">
-            <span className="text-blue-400">{line}</span>
+            <span className="text-gray-100">{line}</span>
           </div>
         )
       }
@@ -147,7 +144,7 @@ export default function CodeWithResult({
       if (trimmedLine.match(/^<.*>$/)) {
         return (
           <div key={index} className="font-mono text-[0.8125rem] md:text-sm leading-6">
-            <span className="text-violet-400">{line}</span>
+            <span className="text-gray-300">{line}</span>
           </div>
         )
       }
@@ -162,11 +159,11 @@ export default function CodeWithResult({
   }
 
   return (
-    <div className={`code-block bg-[#272822] rounded-lg overflow-hidden shadow-lg shadow-black/40 border border-[#3e3d32] ${className}`}>
-      <div className="flex flex-col divide-y divide-[#3e3d32]">
+    <div className={`code-block bg-gray-950 rounded-[14px] overflow-hidden border border-gray-800 ${className}`}>
+      <div className="flex flex-col divide-y divide-gray-800">
         {/* Code Section */}
         <div className="relative">
-          <div className="flex items-center justify-between bg-[#1e1f1c] px-4 py-3 border-b border-[#3e3d32]">
+          <div className="flex items-center justify-between py-1.5 pl-4 pr-1.5 border-b border-gray-800">
             <div className="flex items-center gap-2">
               {language === 'python' ? (
                 <div className="flex items-center gap-2">
@@ -180,14 +177,14 @@ export default function CodeWithResult({
                 </div>
               ) : language === 'typescript' || language === 'javascript' ? (
                 <div className="flex items-center gap-2">
-                  <div className="w-5 h-5 bg-blue-600 rounded flex items-center justify-center">
-                    <span className="text-white text-xs font-bold">{language === 'typescript' ? 'TS' : 'JS'}</span>
+                  <div className="w-5 h-5 border border-gray-800 rounded flex items-center justify-center">
+                    <span className="text-gray-50 text-[10px] font-bold">{language === 'typescript' ? 'TS' : 'JS'}</span>
                   </div>
                   <span className="text-sm text-gray-100 font-mono">{fileName || `app.${language === 'typescript' ? 'ts' : 'js'}`}</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-2">
-                  <HiOutlineCodeBracket className="w-4 h-4 text-blue-400" />
+                  <HiOutlineCodeBracket className="w-4 h-4 text-gray-400" />
                   <span className="text-sm text-gray-100 font-mono">{fileName || 'code'}</span>
                 </div>
               )}
@@ -196,19 +193,19 @@ export default function CodeWithResult({
               <span className="text-[11px] font-mono text-gray-500 select-none hidden sm:block">{language}</span>
               <button
                 onClick={handleCopy}
-                className="text-gray-500 hover:text-gray-200 focus:text-white focus:outline-none focus:ring-2 focus:ring-[#3e3d32] focus:ring-offset-2 focus:ring-offset-[#1e1f1c] transition-colors p-2.5 rounded hover:bg-[#3e3d32] min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${copied ? 'bg-green-500 text-gray-950' : 'text-gray-400 hover:bg-gray-800 hover:text-gray-50'}`}
                 title="Copy code"
                 aria-label="Copy code to clipboard"
               >
-                {copied ? <HiOutlineCheck className="w-5 h-5 text-green-400" /> : <HiOutlineClipboard className="w-5 h-5" />}
+                {copied ? <HiOutlineCheck className="h-4 w-4" /> : <HiOutlineClipboard className="h-4 w-4" />}
               </button>
             </div>
           </div>
-          <div className="relative bg-[#272822]">
+          <div className="relative">
             <div className="p-4 md:p-6 overflow-x-auto custom-scrollbar">
               <SyntaxHighlighter
                 language={language}
-                style={okaidia}
+                style={ooPrism}
                 customStyle={{
                   background: 'transparent',
                   padding: 0,
@@ -223,18 +220,18 @@ export default function CodeWithResult({
                 {code}
               </SyntaxHighlighter>
             </div>
-            <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#272822] to-transparent pointer-events-none lg:hidden" />
+            
           </div>
         </div>
 
         {/* Result Section */}
         {result && (
           <div>
-            <div className="flex items-center gap-2 px-4 py-2 border-b border-[#3e3d32]">
-              <HiOutlineCommandLine className="w-3.5 h-3.5 text-green-500" />
+            <div className="flex items-center gap-2 px-4 py-2 border-b border-gray-800">
+              <HiOutlineCommandLine className="w-3.5 h-3.5 text-gray-400" />
               <span className="text-xs font-mono text-gray-400">output</span>
             </div>
-            <div className="p-4 md:p-6 overflow-x-auto custom-scrollbar bg-[#272822]">
+            <div className="p-4 md:p-6 overflow-x-auto custom-scrollbar">
               <div className="space-y-0.5">
                 {renderPythonRepl(result)}
               </div>

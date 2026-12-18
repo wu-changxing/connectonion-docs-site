@@ -8,7 +8,7 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { CommandBlock } from '../../../components/CommandBlock'
 import { ContentNavigation } from '../../../components/ContentNavigation'
 import { PageHeader } from '../../../components/PageHeader'
-import { okaidia } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { ooPrism } from '../../../lib/ooPrism'
 
 export default function SendEmailPage() {
   const [copiedCode, setCopiedCode] = useState<string | null>(null)
@@ -34,7 +34,7 @@ export default function SendEmailPage() {
       </button>
       <SyntaxHighlighter 
         language={language} 
-        style={okaidia}
+        style={ooPrism}
         customStyle={{
           borderRadius: '0.5rem',
           padding: '1.25rem',

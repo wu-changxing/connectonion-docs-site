@@ -183,22 +183,14 @@ export function DocsSidebar() {
   }
 
   return (
-    <div className="w-full sm:w-64 lg:w-64 xl:w-72 bg-white border-r border-gray-100 flex flex-col h-screen sticky top-0 lg:top-10 z-40 lg:h-[calc(100vh-2.5rem)]">
+    <div className="flex h-full w-full flex-col">
       {/* Header — only shown in mobile drawer; desktop has top bar */}
-      <div className="lg:hidden px-4 py-3 border-b border-gray-100">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <img src="/onion-logo.png" alt="ConnectOnion Logo" className="w-7 h-7 rounded-md object-cover" />
-          <div className="flex-1 min-w-0">
-            <div className="text-sm font-semibold text-gray-900 leading-tight">ConnectOnion</div>
-            <div className="text-[11px] text-gray-500 leading-tight">Docs</div>
-          </div>
-        </Link>
-      </div>
+
 
       {/* Search */}
-      <div className="px-3 py-2.5 border-b border-gray-100">
+      <div className="px-2 pb-3 pt-2">
         <div className="relative group">
-          <HiOutlineMagnifyingGlass className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 transition-colors group-focus-within:text-green-600" aria-hidden="true" />
+          <HiOutlineMagnifyingGlass className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 transition-colors group-focus-within:text-gray-900" aria-hidden="true" />
           <input
             ref={searchInputRef}
             type="text"
@@ -206,7 +198,7 @@ export function DocsSidebar() {
             aria-label="Search documentation"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-8 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 focus:bg-white focus:border-green-500 focus:ring-2 focus:ring-green-500/10 focus:outline-none transition-all text-sm"
+            className="h-10 w-full rounded-full border border-[var(--oo-border)] bg-[var(--oo-surface)] pl-8 pr-10 text-sm text-[var(--oo-text)] placeholder:text-[var(--oo-text-muted)] transition-colors focus:border-[var(--oo-border-strong)]"
           />
           {searchQuery ? (
             <button
@@ -217,7 +209,7 @@ export function DocsSidebar() {
               <HiOutlineXMark className="w-3 h-3 text-gray-400" />
             </button>
           ) : (
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-500 font-mono px-1 py-0.5 bg-white rounded border border-gray-200">
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-[var(--oo-border)] px-1 py-0.5 font-mono text-[10px] text-[var(--oo-text-muted)]">
               ⌘K
             </div>
           )}
@@ -230,12 +222,12 @@ export function DocsSidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-2 px-2 custom-scrollbar bg-white">
+      <nav className="custom-scrollbar flex-1 overflow-y-auto px-1 pb-4" aria-label="Documentation">
         {/* Search Results */}
         {searchQuery && searchResults.length > 0 && (
           <div className="mb-3 mx-1">
-            <div className="bg-green-50 rounded-lg p-3 border border-green-100">
-              <div className="text-xs font-semibold text-green-700 mb-2">
+            <div className="rounded-[14px] border border-[var(--oo-border)] bg-[var(--oo-surface)] p-2">
+              <div className="mb-1 px-2 pt-1 text-xs font-semibold text-[var(--oo-text-muted)]">
                 {searchResults.length} result{searchResults.length !== 1 ? 's' : ''}
               </div>
               <div className="space-y-1">
@@ -245,13 +237,13 @@ export function DocsSidebar() {
                     href={result.item.href}
                     className={`block px-3 py-2 rounded-md text-sm transition-all ${
                       idx === selectedIndex
-                        ? 'bg-green-600 text-white'
-                        : 'hover:bg-green-100 text-gray-700 hover:text-green-800'
+                        ? 'bg-[var(--oo-surface-sunk)] text-[var(--oo-text)]'
+                        : 'text-[var(--oo-text)] hover:bg-[var(--oo-surface-sunk)]'
                     }`}
                   >
                     <div className="flex items-start gap-2">
                       {result.item.icon && (
-                        <result.item.icon className={`w-4 h-4 mt-0.5 flex-shrink-0 ${idx === selectedIndex ? 'text-white' : 'text-gray-400'}`} />
+                        <result.item.icon className={`w-4 h-4 mt-0.5 flex-shrink-0 text-gray-400`} />
                       )}
                       <div className="flex-1 min-w-0">
                         <SearchHighlight text={result.item.title} query={searchQuery} />
@@ -272,13 +264,13 @@ export function DocsSidebar() {
 
         {/* Regular Navigation */}
         {Object.entries(navigationSections).map(([section, items], idx) => (
-          <div key={section} className={`mb-3 ${idx > 0 ? 'border-t border-gray-100 pt-2' : ''}`}>
+          <div key={section} className={`mb-2 ${idx > 0 ? 'pt-1' : ''}`}>
             <button
               onClick={() => toggleSection(section)}
-              className={`w-full flex items-center justify-between px-2 py-1 mb-1 text-left text-xs font-semibold tracking-wide transition-colors rounded-md ${
+              className={`w-full flex min-h-8 items-center justify-between px-3 py-1 text-left text-[13px] font-semibold transition-colors rounded-md ${
                 openSections.includes(section)
-                  ? 'text-gray-800 hover:text-gray-900'
-                  : 'text-gray-400 hover:text-gray-700'
+                  ? 'text-gray-900'
+                  : 'text-gray-500 hover:text-gray-900'
               }`}
             >
               <span className="flex-1 truncate">
@@ -302,17 +294,19 @@ export function DocsSidebar() {
                       <div className="relative group">
                         <Link
                           href={item.href}
-                          className={`block px-2.5 py-1.5 text-sm rounded-md mx-0.5 transition-all ${
+                          className={`block rounded-md px-3 py-1.5 text-sm transition-colors ${
                             isActive
-                              ? 'bg-green-50 text-green-900 font-semibold border-l-[3px] border-green-600 pl-[7px]'
-                              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 pl-2.5'
+                              ? 'bg-[var(--oo-surface)] font-semibold text-[var(--oo-text)]'
+                              : 'text-[var(--oo-text-muted)] hover:bg-[var(--oo-surface)] hover:text-[var(--oo-text)]'
                           }`}
                           aria-current={isActive ? 'page' : undefined}
                         >
                           <div className="flex items-center gap-2">
-                            {IconComponent && (
-                              <IconComponent className={`w-3.5 h-3.5 flex-shrink-0 ${isActive ? 'text-green-700' : 'text-gray-400'}`} />
-                            )}
+                            {isActive ? (
+                              <span className="oo-dot" aria-hidden="true" />
+                            ) : IconComponent ? (
+                              <IconComponent className="h-3.5 w-3.5 flex-shrink-0 text-gray-400" />
+                            ) : null}
                             <SearchHighlight text={item.title} query={searchQuery} className="truncate flex-1 text-[13px]" />
                           </div>
                         </Link>
@@ -330,7 +324,7 @@ export function DocsSidebar() {
                             {itemCopyStatus === 'loading' && copiedPath === item.href ? (
                               <HiOutlineArrowPath className="w-4 h-4 text-gray-400 animate-spin" />
                             ) : itemCopyStatus === 'success' && copiedPath === item.href ? (
-                              <HiOutlineCheck className="w-4 h-4 text-green-600" />
+                              <HiOutlineCheck className="w-4 h-4 text-gray-900" />
                             ) : (
                               <HiOutlineClipboard className="w-4 h-4 text-gray-400 hover:text-gray-600" />
                             )}
@@ -339,7 +333,7 @@ export function DocsSidebar() {
                       </div>
 
                       {children.length > 0 && (
-                        <ul className="ml-3.5 mt-px space-y-px border-l border-gray-100 pl-2.5" role="list">
+                        <ul className="ml-4 mt-px space-y-px border-l border-[var(--oo-border)] pl-2" role="list">
                           {children.map((child) => {
                             const isChildActive = pathname === child.href
                             const ChildIcon = child.icon
@@ -347,17 +341,19 @@ export function DocsSidebar() {
                               <li key={child.href} role="listitem" className="relative group">
                                 <Link
                                   href={child.href}
-                                  className={`block px-2.5 py-1 text-[12px] rounded-md transition-all ${
+                                  className={`block rounded-md px-2.5 py-1 text-[13px] transition-colors ${
                                     isChildActive
-                                      ? 'bg-green-50 text-green-900 font-semibold border-l-[3px] border-green-600 pl-[7px]'
-                                      : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50 pl-2.5'
+                                      ? 'bg-[var(--oo-surface)] font-semibold text-[var(--oo-text)]'
+                                      : 'text-[var(--oo-text-muted)] hover:bg-[var(--oo-surface)] hover:text-[var(--oo-text)]'
                                   }`}
                                   aria-current={isChildActive ? 'page' : undefined}
                                 >
                                   <div className="flex items-center gap-1.5">
-                                    {ChildIcon && (
-                                      <ChildIcon className={`w-3 h-3 flex-shrink-0 ${isChildActive ? 'text-gray-600' : 'text-gray-400'}`} />
-                                    )}
+                                    {isChildActive ? (
+                                      <span className="oo-dot" aria-hidden="true" />
+                                    ) : ChildIcon ? (
+                                      <ChildIcon className="h-3 w-3 flex-shrink-0 text-gray-400" />
+                                    ) : null}
                                     <SearchHighlight text={child.title} query={searchQuery} className="truncate flex-1" />
                                   </div>
                                 </Link>
@@ -383,7 +379,7 @@ export function DocsSidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="border-t border-gray-100 px-2 py-2">
+      <div className="border-t border-[var(--oo-border)] px-1 py-2">
         <div className="flex items-center gap-1">
           <a href="https://github.com/openonion/connectonion" target="_blank" rel="noopener noreferrer"
             className="p-2 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-all" title="GitHub">
@@ -407,14 +403,14 @@ export function DocsSidebar() {
             {copyStatus === 'copying' ? (
               <div className="w-3.5 h-3.5 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
             ) : copyStatus === 'success' ? (
-              <HiOutlineCheck className="w-3.5 h-3.5 text-green-600" />
+              <HiOutlineCheck className="w-3.5 h-3.5 text-gray-900" />
             ) : (
               <HiOutlineClipboard className="w-3.5 h-3.5" />
             )}
           </button>
           <div className="ml-auto flex items-center gap-1 pr-1">
-            <div className="w-1.5 h-1.5 bg-green-500 rounded-full" />
-            <span className="text-[10px] text-gray-500 font-mono">v{VERSION}</span>
+            <span className="oo-dot" aria-hidden="true" />
+            <span className="text-[11px] font-mono text-[var(--oo-text-muted)]">v{VERSION}</span>
           </div>
         </div>
       </div>

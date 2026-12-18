@@ -55,7 +55,7 @@ export function PageHeader({
   return (
     <>
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-gray-500 mb-8">
+      <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-6">
         {breadcrumbs.map((crumb, index) => (
           <span key={index} className="flex items-center gap-2">
             {index > 0 && <HiOutlineArrowRight className="w-3.5 h-3.5 text-gray-400" />}
@@ -72,17 +72,14 @@ export function PageHeader({
 
       {/* Header */}
       <div className="mb-12">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 bg-gray-100 rounded-xl border border-gray-200">
-              <Icon className={`w-8 h-8 ${iconColor}`} />
-            </div>
             <div>
               <div className="flex items-center gap-3 flex-wrap">
                 <h1 className="heading-1">{title}</h1>
                 {badge}
               </div>
-              <p className="text-lg text-gray-500 font-[family-name:var(--font-instrument-serif)] italic">{description}</p>
+              <p className="oo-lead mt-3 max-w-[60ch]">{description}</p>
             </div>
           </div>
           {(markdownPath || markdownContent) && (

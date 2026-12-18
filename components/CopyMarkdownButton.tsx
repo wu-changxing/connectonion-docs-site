@@ -128,12 +128,12 @@ export function CopyMarkdownButton({
           onClick={handleCopy}
           disabled={loading || !content}
           className={`
-            relative flex min-h-11 min-w-11 items-center justify-center gap-2 px-3 py-1.5
+            relative flex min-h-9 min-w-9 items-center justify-center gap-2 px-4 py-1.5
             ${copied
-              ? 'bg-green-50 border-green-300 text-green-700'
-              : 'bg-white border-gray-200 text-gray-600 hover:border-gray-400 hover:text-gray-900'
+              ? 'bg-white border-gray-900 text-gray-900'
+              : 'bg-white border-gray-200 text-gray-900 hover:border-gray-900'
             }
-            border rounded-lg
+            border rounded-full
             transition-all duration-200 ease-out
             text-sm font-medium
             ${loading || !content ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
@@ -167,10 +167,10 @@ export function CopyMarkdownButton({
               href={markdownPath}
               download={markdownPath.split('/').pop() || filename}
               className="
-                flex min-h-11 items-center gap-2 px-3 py-1.5
-                bg-white border border-gray-200 text-gray-600
-                hover:border-gray-400 hover:text-gray-900
-                rounded-lg
+                flex min-h-9 items-center gap-2 px-4 py-1.5
+                bg-white border border-gray-200 text-gray-900
+                hover:border-gray-900
+                rounded-full
                 transition-all duration-200 ease-out
                 text-sm font-medium cursor-pointer
                 active:scale-95
@@ -185,10 +185,10 @@ export function CopyMarkdownButton({
               onClick={handleDownload}
               disabled={loading || !content}
               className={`
-                flex min-h-11 items-center gap-2 px-3 py-1.5
-                bg-white border border-gray-200 text-gray-600
-                hover:border-gray-400 hover:text-gray-900
-                rounded-lg
+                flex min-h-9 items-center gap-2 px-4 py-1.5
+                bg-white border border-gray-200 text-gray-900
+                hover:border-gray-900
+                rounded-full
                 transition-all duration-200 ease-out
                 text-sm font-medium
                 ${loading || !content ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
@@ -214,13 +214,12 @@ export function CopyMarkdownButton({
             onClick={handleCopy}
             disabled={loading || !content}
             className={`
-              p-4 rounded-full shadow-2xl
+              p-3.5 rounded-full shadow-2xl
               transition-all duration-200 transform active:scale-95
               ${copied 
-                ? 'bg-green-600 hover:bg-green-700' 
-                : 'bg-gray-800 hover:bg-gray-800'
+                ? 'bg-green-500 text-gray-900'
+                : 'bg-gray-900 text-white'
               }
-              text-white
               ${loading || !content ? 'opacity-50 cursor-not-allowed' : ''}
             `}
             title={copied ? "Copied!" : "Copy page as markdown"}

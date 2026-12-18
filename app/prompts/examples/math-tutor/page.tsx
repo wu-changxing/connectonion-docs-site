@@ -5,7 +5,7 @@ import { HiOutlineClipboard, HiOutlineCheck, HiOutlineCodeBracket, HiOutlineArro
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import Link from 'next/link'
 import { CopyMarkdownButton } from '../../../../components/CopyMarkdownButton'
-import { okaidia } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { ooPrism } from '../../../../lib/ooPrism'
 
 const promptContent = `# Math Tutor Assistant
 
@@ -197,7 +197,7 @@ ${expectedOutput}
             <div className="p-6">
               <SyntaxHighlighter 
                 language="markdown" 
-                style={okaidia}
+                style={ooPrism}
                 customStyle={{
                   background: 'transparent',
                   padding: 0,
@@ -244,7 +244,7 @@ ${expectedOutput}
             <div className="p-6">
               <SyntaxHighlighter 
                 language="python" 
-                style={okaidia}
+                style={ooPrism}
                 customStyle={{
                   background: 'transparent',
                   padding: 0,

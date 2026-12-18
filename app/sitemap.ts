@@ -6,6 +6,7 @@ const BASE_URL = 'https://docs.connectonion.com'
 
 const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1.0, changeFrequency: 'daily' },
+  { path: '/zh', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/quickstart', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/guides', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/guides/what-is-an-agent-cli-harness', priority: 0.9, changeFrequency: 'monthly' },
