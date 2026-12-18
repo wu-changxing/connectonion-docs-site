@@ -254,6 +254,24 @@ export const navigation = [
     section: 'CLI: Mail & Calendar',
     keywords: ['Microsoft', 'OneNote', 'notebooks', 'sections', 'pages', 'numbered rows', 'notes'],
     prev: { href: '/cli/outlook', title: 'co outlook' },
+    next: { href: '/cli/notion', title: 'co notion' }
+  },
+  {
+    title: 'co notion',
+    href: '/cli/notion',
+    icon: HiOutlineDocumentText,
+    section: 'CLI: Mail & Calendar',
+    keywords: ["Notion", "pages", "databases", "data source", "changes", "create", "append", "update", "REM"],
+    prev: { href: '/cli/onenote', title: 'co onenote' },
+    next: { href: '/cli/jira', title: 'co jira' }
+  },
+  {
+    title: 'co jira',
+    href: '/cli/jira',
+    icon: HiOutlineDocumentText,
+    section: 'CLI: Mail & Calendar',
+    keywords: ["Jira", "Atlassian", "issues", "comments", "changes", "project", "REM", "JSON"],
+    prev: { href: '/cli/notion', title: 'co notion' },
     next: { href: '/cli/gcalendar', title: 'co gcalendar' }
   },
   {
@@ -262,7 +280,7 @@ export const navigation = [
     icon: HiOutlineCalendar,
     section: 'CLI: Mail & Calendar',
     keywords: ['google calendar', 'meet', 'events', 'free slots'],
-    prev: { href: '/cli/onenote', title: 'co onenote' },
+    prev: { href: '/cli/jira', title: 'co jira' },
     next: { href: '/cli/whatsapp', title: 'co whatsapp' }
   },
   // ─── CLI: Chat Apps ──────────────────────────────────────────────
@@ -355,6 +373,24 @@ export const navigation = [
     section: 'CLI: Browser & Files',
     keywords: ['gdrive', 'google drive', 'drive', 'files', 'list', 'search', 'download', 'upload', 'get', 'put', 'rm', 'trash', 'export', 'google docs', 'sheets', 'slides', 'scope', 'oauth'],
     prev: { href: '/cli/proxy', title: 'co proxy' },
+    next: { href: '/cli/gsheet', title: 'co gsheet' }
+  },
+  {
+    title: 'co gsheet',
+    href: '/cli/gsheet',
+    icon: HiOutlineFolderOpen,
+    section: 'CLI: Browser & Files',
+    keywords: ["Google Sheets", "gsheet", "spreadsheet", "rows", "append", "update", "JSON"],
+    prev: { href: '/cli/gdrive', title: 'co gdrive' },
+    next: { href: '/cli/onedrive', title: 'co onedrive' }
+  },
+  {
+    title: 'co onedrive',
+    href: '/cli/onedrive',
+    icon: HiOutlineFolderOpen,
+    section: 'CLI: Browser & Files',
+    keywords: ["OneDrive", "SharePoint", "Microsoft", "shared link", "download", "upload", "folder"],
+    prev: { href: '/cli/gsheet', title: 'co gsheet' },
     next: { href: '/cli/mcp', title: 'co mcp' }
   },
   {
@@ -363,7 +399,7 @@ export const navigation = [
     icon: HiOutlineGlobeAlt,
     section: 'CLI: Browser & Files',
     keywords: ['mcp', 'codex', 'connector', 'connectors', 'gmail', 'calendar', 'github', 'tools', 'app-server'],
-    prev: { href: '/cli/gdrive', title: 'co gdrive' },
+    prev: { href: '/cli/onedrive', title: 'co onedrive' },
     next: { href: '/cli/synology', title: 'co syno' }
   },
   {

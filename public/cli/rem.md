@@ -1514,6 +1514,17 @@ translation-only exec rounds skip the slot.
 
 ### What the reader shows
 
+The reader opens on **To Do**. Use the calendar button to inspect a day. **Bot**
+opens conversations. Select a Bot’s portrait to inspect its settings. **Memory**
+starts with the categories. Open Knowledge to switch between entries and
+the graph. Reviews opens the existing run history.
+
+On a phone the three destinations share a floating bar. Search and settings
+remain in the top row. When reading a person, expand More for secondary facts.
+On wide screens an adjacent list lets you move between nearby records.
+The list heading opens the complete category. Source and privacy controls
+continue to apply to the same notebook.
+
 **Principles, Decisions, Opportunities, Works (#3095).** Each of these places has
 its own page; none is the generic list.
 
@@ -2105,6 +2116,10 @@ pinned to that edge: it comes into view with the draft.
 - **Hand to [Bot name]** starts work on an unfinished row. The nightly headline and `co rem headlines --write` save the active Bot role that fits the obligation. When that role is unavailable, REM uses the prepared work, repository, tags and wording. **Other Bots** lets you choose a different colleague.
   The owner reader posts the Task ID, question revision and selected option to `/rem/task-answer`. It saves the answer in Task history and submits it to the asking Bot’s Host session.
 
+  **To Do decisions on a paired device** (#3760). A pending Bot question is a message. The Host serves eligible choices directly from Task history through owner-only `WIKI_READ` with `op=task_choices` or loopback `GET /rem/task-choices`. It excludes marked content, drafts, runtime approvals and questions without options. No local snapshot or session identifier travels in the response.
+
+  To reply, send a signed `REM_TASK_ANSWER` with a fresh request ID and `choice` containing exactly `task`, `revision` and `option`. The loopback equivalent is `POST /rem/task-choice` with the choice object. The Host verifies the current question under the Task lock and routes the reply to the original Bot. `REM_TASK_RESULT` with `accepted` confirms recording. Delivery can still be queued. The Bot decides when work is complete and may ask again with a new revision. Refresh the choice list after an ambiguous result. Never automatically replay a write.
+
   The live reader posts `{"action":"run","key":"…","bot":"bots/correspondence"}` to `/rem/task`. Set `harness: codex` or `harness: claude-code` in the Bot card’s YAML header to choose its runtime. The Host uses `codex` when the `harness` field is absent. The receipt keeps the Bot and runtime together. Older pages can still send `agent`, and notebooks with no active Bots retain the two runtime choices.
   The row names the Bot while it works. **See result** opens its report, and **Take back** returns the item to you. In a saved snapshot (no Host, or a `file://` page) the
   closes and hand-offs are still shown but disabled, since nothing would carry a snapshot's mark to the notebook:
@@ -2670,7 +2685,17 @@ pinned to that edge: it comes into view with the draft.
   header, so these are what it judges by. Each carries its channel and source
   mark; and
   the dated exchanges. Contact, organisation, what REM is not sure of (dashed,
-  REM's pencil) and the local graph sit in the rail. On Today, a card REM
+  REM's pencil) and the local graph sit in the rail. On a person's page that
+  graph, **In the knowledge graph**, draws two rings (#3033): the records the
+  page links to round the face, and, for someone with four direct links or
+  fewer, an outer ring of up to eight more reached only through them. A
+  pointer resting on a mark, or a tap, lights it, its lines and the marks at
+  their other ends, and a small card says why it is there, worded as Related
+  pages words it, or *Through* the records it is reached by. A first-ring mark
+  opens its page; an outer mark takes no tab stop, the keyboard lights it from
+  the first-ring mark it comes through. The foot is the one every local graph
+  has: *N directly linked* and **Open in the knowledge graph →**. Organisation
+  and project pages keep the one-ring local graph. On Today, a card REM
   thinks your reply already handled offers **Not done yet** (**还没办完**)
   beside **Mark done**; it is kept on this device, and the item stays in
   Today and on the People list. Project and organisation pages show each date once,
