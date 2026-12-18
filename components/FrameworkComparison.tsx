@@ -312,11 +312,11 @@ export function FrameworkComparison() {
                 <span className="text-xs font-bold px-2 py-1 rounded bg-white text-gray-900">ConnectOnion</span>
                 <span className="text-xs font-mono text-gray-300">{active.connectonion.lines}</span>
               </div>
-              <div className="overflow-x-auto flex-1" style={{ background: '#111827' }}>
+              <div className="overflow-x-auto flex-1" style={{ background: 'var(--oo-ink)' }}>
                 <SyntaxHighlighter
                   language="python"
                   style={ooPrism}
-                  customStyle={{ margin: 0, padding: '1rem', background: '#111827', fontSize: '0.8125rem', lineHeight: '1.6', height: '100%' }}
+                  customStyle={{ margin: 0, padding: '1rem', background: 'var(--oo-ink)', fontSize: '0.8125rem', lineHeight: '1.6', height: '100%' }}
                   wrapLongLines={false}
                 >
                   {active.connectonion.code}
@@ -332,11 +332,11 @@ export function FrameworkComparison() {
                   {active.other.lines}
                 </span>
               </div>
-              <div className="overflow-x-auto flex-1" style={{ background: '#111827' }}>
+              <div className="overflow-x-auto flex-1" style={{ background: 'var(--oo-ink)' }}>
                 <SyntaxHighlighter
                   language="python"
                   style={ooPrism}
-                  customStyle={{ margin: 0, padding: '1rem', background: '#111827', fontSize: '0.8125rem', lineHeight: '1.6', height: '100%' }}
+                  customStyle={{ margin: 0, padding: '1rem', background: 'var(--oo-ink)', fontSize: '0.8125rem', lineHeight: '1.6', height: '100%' }}
                   wrapLongLines={false}
                 >
                   {active.other.code}

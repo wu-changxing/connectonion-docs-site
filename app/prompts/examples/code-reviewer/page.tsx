@@ -258,7 +258,7 @@ ${expectedOutput}
                 wrapLongLines={true}
                 showLineNumbers={true}
                 lineNumberStyle={{ 
-                  color: '#6b7280', 
+                  color: 'var(--oo-grey-400)', 
                   paddingRight: '1rem',
                   userSelect: 'none'
                 }}
@@ -303,7 +303,7 @@ ${expectedOutput}
                 }}
                 showLineNumbers={true}
                 lineNumberStyle={{ 
-                  color: '#6b7280', 
+                  color: 'var(--oo-grey-400)', 
                   paddingRight: '1rem',
                   userSelect: 'none'
                 }}

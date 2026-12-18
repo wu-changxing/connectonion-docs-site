@@ -618,7 +618,7 @@ Works seamlessly with:
                       wrapLongLines={false}
                       showLineNumbers={true}
                       lineNumberStyle={{ 
-                        color: '#6b7280', 
+                        color: 'var(--oo-grey-400)', 
                         paddingRight: '1rem',
                         userSelect: 'none',
                         fontSize: '0.75rem'

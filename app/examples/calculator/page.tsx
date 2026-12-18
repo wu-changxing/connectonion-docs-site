@@ -305,7 +305,7 @@ Build on this foundation for more complex agents that need to handle user input 
                 }}
                 showLineNumbers={true}
                 lineNumberStyle={{ 
-                  color: '#6b7280', 
+                  color: 'var(--oo-grey-400)', 
                   paddingRight: '1rem',
                   userSelect: 'none'
                 }}
@@ -350,7 +350,7 @@ Build on this foundation for more complex agents that need to handle user input 
                 }}
                 showLineNumbers={true}
                 lineNumberStyle={{ 
-                  color: '#6b7280', 
+                  color: 'var(--oo-grey-400)', 
                   paddingRight: '1rem',
                   userSelect: 'none'
                 }}
