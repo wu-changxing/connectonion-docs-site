@@ -31,7 +31,6 @@ export function makeMetadata(
       title,
       description,
       images: [`${BASE_URL}/og-image.png`],
-      creator: "@connectonion",
     },
   }
 }

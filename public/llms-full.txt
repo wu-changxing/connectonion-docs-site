@@ -509,20 +509,14 @@ agent = Agent("bot", trust="prompts/my-policy.md")
 
 ---
 
-## ConnectOnion vs Other Frameworks
+## ConnectOnion vs other frameworks
 
-**vs LangChain:**
-- ConnectOnion: 2 lines to create agent, functions auto-convert to tools
-- LangChain: 30+ lines, requires Tool() wrappers, chains, and prompts
-- ConnectOnion has built-in debugging (@xray), plugin system, multi-agent networking
+These pages compare architecture and workflow. They do not publish accuracy, latency, or cost benchmarks. ConnectOnion claims on them are limited to what this site documents for stable 1.9.8 (Apache-2.0, Python >= 3.11): the `co` CLI harness, plain Python functions as tools, `llm_do` with a Pydantic `output`, plugins as event handlers, `host()` trust presets, `connect()`, and the subagents plugin.
 
-**vs AutoGen:**
-- ConnectOnion: single file, no config YAML, functions as tools
-- AutoGen: YAML configuration, more complex multi-agent setup
-
-**vs CrewAI:**
-- ConnectOnion: YAGNI philosophy, minimal abstractions
-- CrewAI: Role-based agents, more opinionated structure
+- [ConnectOnion vs LangChain](https://docs.connectonion.com/guides/connectonion-vs-langchain): `co` is the harness an existing agent runs. LangChain's docs describe `create_agent` (model, tools, prompt, middleware) and LangGraph for stateful graphs. A LangChain tool can shell out to `co`.
+- [ConnectOnion vs CrewAI](https://docs.connectonion.com/guides/connectonion-vs-crewai): CrewAI's docs define role, goal, and backstory agents inside a crew of tasks (sequential or hierarchical). ConnectOnion does not use that crew model.
+- [ConnectOnion vs PydanticAI](https://docs.connectonion.com/guides/connectonion-vs-pydantic-ai): PydanticAI's docs describe a typed agent loop with dependency injection and a structured output type. ConnectOnion's one-shot `llm_do` can return a Pydantic model; the agent loop is not documented as that generic type.
+- [ConnectOnion vs the OpenAI Agents SDK](https://docs.connectonion.com/guides/connectonion-vs-openai-agents-sdk): The SDK documents handoffs, input and output guardrails, and tracing. ConnectOnion's remote call is `connect()` / `co call`, and its debugging path is `@xray`, `auto_debug()`, and `.co/logs/`. Those are different primitives. An Agents SDK tool can shell out to `co`.
 
 ---
 
@@ -543,7 +537,8 @@ Environment variable: `CONNECTONION_LOG=path/to/log.log`
 
 ## Version History
 
-- 1.9.6 — Current stable release: cross-platform background Host from `co init`, `model: claude-code`, `co rem` Today desk, knowledge graph & three privacy levels, `co send`/`co receive`, and local `co wechat` reader
+- 1.9.8 — Current stable release (Python >= 3.11): REM Home, Bots and Memory, Task replies that stay with the Task, WeChat catchup, and the fixes in the 1.9.8 notes. Normal `pip install connectonion` installs this release.
+- 1.9.6 — Cross-platform background Host from `co init`, `model: claude-code`, `co rem` Today desk, knowledge graph and three privacy levels, `co send`/`co receive`, and a local `co wechat` reader
 - 1.9.0 → 1.9.5 — `co rem` source-linked Markdown memory across mail, chats, and coding sessions
 - 1.8.x — Agent CLI harness (`co`), `co audit`, `co benchmark`, OneNote, Slack, web search, and `co schedule`
 - 1.7.0 — OIP 0.1 Work Room, native Codex and Claude Code delegation

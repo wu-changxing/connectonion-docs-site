@@ -11,7 +11,7 @@
  * the framework repo. Check `co <command> --help` before adding a claim.
  */
 
-export type GuideStep = { name: string; text: string; code?: string }
+export type GuideStep = { name: string; text: string; code?: string; lang?: string }
 export type Guide = {
   slug: string
   /** The question, as people type it. The page H1. */
@@ -25,9 +25,262 @@ export type Guide = {
   faq: [string, string][]
   related: [string, string][]
   keywords: string[]
+  /** ISO date for this guide. Defaults to GUIDES_UPDATED. */
+  updated?: string
+  /** Sentence after the date in the footer. */
+  checked?: string
 }
 
 export const GUIDES_UPDATED = '2026-09-26'
+
+const COMPARED = '2026-12-18'
+const COMPARED_NOTE =
+  'ConnectOnion claims checked against the 1.9.8 docs on this site. The other framework is described from its public documentation, linked on this page. This page does not compare accuracy, latency, or cost.'
+
+/** Framework comparisons. ConnectOnion facts come from this site; the other side is its public docs. */
+const COMPARISONS: Guide[] = [
+  {
+    slug: 'connectonion-vs-langchain',
+    title: 'ConnectOnion vs LangChain',
+    seoTitle: 'ConnectOnion vs LangChain | ConnectOnion',
+    description:
+      'ConnectOnion is the co CLI harness an agent runs. LangChain is a Python framework for building the agent, with LangGraph when the workflow is a stateful graph. When to choose each.',
+    answer:
+      'ConnectOnion and LangChain are different layers. ConnectOnion stable 1.9.8 (Apache-2.0, Python 3.11+) gives you the `co` command: Claude Code, Codex, Cursor, or a Python agent you write runs ordinary shell commands for Gmail, Outlook, a logged-in browser, chat apps, and files, and reads `--help` only for the command it is about to run. LangChain\'s docs describe a framework for building that agent in code: `create_agent` composes a model, tools, a prompt, and middleware, and LangGraph is the lower-level runtime when you want an explicit graph of state, durable execution, and human-in-the-loop. Use ConnectOnion when an agent you already have needs those services from the shell. Use LangChain when the program you are writing is the agent and you want that framework\'s model integrations or a LangGraph workflow. A LangChain tool can still run `co`.',
+    steps: [
+      {
+        name: 'Start with the job, not the logo',
+        text: 'If the job is "let Claude Code read my Gmail" or "give this agent a browser that stays logged in", the interface in these docs is a shell command: `pip install connectonion`, `co init`, then `co gmail` or `co browser`. If the job is "this Python service is the agent, and I want to own its loop", LangChain\'s [overview](https://docs.langchain.com/oss/python/langchain/overview) starts from `create_agent`.',
+      },
+      {
+        name: 'How a tool is declared',
+        text: 'In ConnectOnion\'s Python SDK a tool is a normal function. Type hints are the arguments and the docstring is the description; you pass the function in `tools` and do not wrap it. LangChain\'s [tools](https://docs.langchain.com/oss/python/langchain/tools) docs use the `@tool` decorator: the docstring becomes the description and type hints are required so the model gets a schema.',
+        lang: 'python',
+        code: 'from connectonion import Agent\n\ndef search(query: str) -> str:\n    """Search for a query."""\n    return query\n\nagent = Agent("helper", tools=[search])',
+      },
+      {
+        name: 'Where the capability lives',
+        text: 'A `co` command is a program on the PATH. Nothing about Gmail is in the prompt until the agent runs `co gmail --help` or `co gmail inbox`. LangChain tools run inside the Python process you deploy. LangGraph, documented as a [stateful graph runtime](https://docs.langchain.com/oss/python/langgraph/overview), adds checkpoints, streaming, and pauses for a person. ConnectOnion does not ship that graph runtime.',
+      },
+      {
+        name: 'ConnectOnion\'s own agent loop',
+        text: 'You can skip the shell and build the agent in Python. `Agent` takes a name, tools, a system prompt, and a model (the documented default is `co/gemini-3.7-flash`, or your own OpenAI, Anthropic, or Gemini key). `llm_do` is the one-shot call, including a Pydantic model as `output`. Plugins are lists of event handlers. `host()` publishes the agent, and trust (`open`, `careful`, `strict`) is configured on the host, not on the agent. See [Agent](/agent), [Tools](/tools), [llm_do](/llm_do), [Plugins](/plugin), and [Trust](/features/trust).',
+      },
+      {
+        name: 'Use both when you need both',
+        text: 'These are not exclusive. An agent written with LangChain can call `co gmail inbox` from a shell tool. ConnectOnion also has `co mcp` for MCP servers you already configured, and `co skills link` drops ConnectOnion skills into Claude Code and Codex. The [CLI vs MCP](/guides/cli-vs-mcp) guide is the one about context cost; this page is only about which layer you are choosing.',
+      },
+    ],
+    faq: [
+      [
+        'Does this page rank one framework faster or cheaper?',
+        'No. It compares architecture and the day-to-day workflow. Accuracy, latency, and token cost depend on the model, the task, and the host, and this site does not publish a head-to-head measurement against LangChain.',
+      ],
+      [
+        'Is LangChain a CLI I install for Claude Code?',
+        'LangChain\'s own [product map](https://docs.langchain.com/oss/python/concepts/products) calls LangChain a framework (models, tools, agent loop) and LangGraph a runtime (durable execution, streaming, human-in-the-loop). ConnectOnion\'s `co` command is the harness those coding agents run.',
+      ],
+      [
+        'Which Python version does ConnectOnion stable use?',
+        '1.9.8 requires Python 3.11 or newer. `pip install connectonion` installs that stable release. Previews need `--pre` or an exact pin.',
+      ],
+      [
+        'Can I keep LangGraph and still use ConnectOnion?',
+        'Yes. LangGraph can own the graph and the checkpoints. Where a node needs Gmail, a browser, or the agent\'s mailbox, it can run the `co` command. You do not have to rebuild those integrations as LangChain tools.',
+      ],
+    ],
+    related: [
+      ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
+      ['CLI vs MCP', '/guides/cli-vs-mcp'],
+      ['Agent class', '/agent'],
+      ['ConnectOnion vs CrewAI', '/guides/connectonion-vs-crewai'],
+    ],
+    keywords: ['ConnectOnion vs LangChain', 'LangChain alternative', 'LangGraph vs CLI', 'agent CLI harness', 'co command'],
+    updated: COMPARED,
+    checked: COMPARED_NOTE,
+  },
+  {
+    slug: 'connectonion-vs-crewai',
+    title: 'ConnectOnion vs CrewAI',
+    seoTitle: 'ConnectOnion vs CrewAI | ConnectOnion',
+    description:
+      'CrewAI models work as a crew of role-based agents and tasks. ConnectOnion is the co CLI harness, plus a Python Agent whose tools are plain functions. When to choose each.',
+    answer:
+      'CrewAI and ConnectOnion start from different shapes. CrewAI\'s docs define an agent by a role, a goal, and a backstory, then group agents into a crew of tasks that run sequentially or hierarchically. ConnectOnion stable 1.9.8 is the `co` CLI: one command reaches Gmail, Outlook, a logged-in browser, chat apps, or files, and any agent with a shell can run it. Its Python SDK is one `Agent` with plain functions as tools, not a crew file of roles. Use CrewAI when the program you want is that crew. Use ConnectOnion when an agent you already run needs those services, or when you want a small Python agent without the role-and-task model.',
+    steps: [
+      {
+        name: 'What CrewAI asks you to write',
+        text: 'CrewAI\'s [agents](https://docs.crewai.com/en/concepts/agents) docs describe an autonomous unit with a role, a goal, and a backstory. A [crew](https://docs.crewai.com/en/concepts/crews) holds the agents and the tasks, and a process is sequential or hierarchical. New projects from `crewai create crew` are configured as crew and agent files. That is an application structure: the crew is the program.',
+      },
+      {
+        name: 'What ConnectOnion asks you to run',
+        text: 'Install the package (Python 3.11+), run `co init`, and use a command. `co commands` lists them. `co skills link` teaches Claude Code and Codex which command to run. You can also ignore the shell and write the agent yourself.',
+        code: 'pip install connectonion\nco init\nco gmail inbox',
+      },
+      {
+        name: 'A ConnectOnion agent is not a crew',
+        text: 'The Python [Agent](/agent) takes a name and a list of functions. There is no role, goal, or backstory field in that constructor. A plugin is a list of event handlers you pass as `plugins`. That is the extension point documented in [Plugins](/plugin), not a crew process.',
+        lang: 'python',
+        code: 'from connectonion import Agent\n\ndef search(query: str) -> str:\n    """Search for a query."""\n    return query\n\nagent = Agent("helper", tools=[search])',
+      },
+      {
+        name: 'When ConnectOnion does use more than one agent',
+        text: 'Three mechanisms are in these docs, and none of them is a CrewAI crew. The [subagents](/useful-plugins/subagents) plugin lets a parent call `task(prompt, agent_type)` and get a result back from an agent with its own tools, model, and system prompt. [connect()](/connect) makes a proxy to a remote agent. [host()](/host) with [trust](/features/trust) (`open`, `careful`, or `strict`) decides who may call the agent you published. `co call` runs one command on a remote agent.',
+      },
+      {
+        name: 'Choose by the thing you want to maintain',
+        text: 'Choose CrewAI when you want roles, tasks, and a process, and you are happy maintaining that crew as the product. Choose ConnectOnion when the thing you want to maintain is a set of shell commands (and, optionally, one Python file of functions) that Claude Code, Codex, Cursor, or your own script can run. A CrewAI tool can call `co` if the crew needs Gmail or the browser.',
+      },
+    ],
+    faq: [
+      [
+        'Is a ConnectOnion sub-agent the same as a CrewAI agent?',
+        'No. A sub-agent here is a delegated call with its own tools and prompt, started by the parent through the subagents plugin. CrewAI\'s agent is a role inside a crew, with a goal and a backstory, and tasks carry the work between agents. The docs for each describe different objects.',
+      ],
+      [
+        'Does ConnectOnion assign tasks sequentially or hierarchically?',
+        'Not as a crew process. Those words are CrewAI\'s. ConnectOnion\'s agent loop is the model calling tools until it stops or hits `max_iterations` (the Agent page documents the default of 100). Ordering work across several remote agents is something you write, using `connect()` or `co call`.',
+      ],
+      [
+        'Which one should a coding agent use to reach Gmail?',
+        'The commands on this site: `co auth google`, then `co gmail`. `co skills link` puts that knowledge in Claude Code and Codex. You do not need a crew to do that.',
+      ],
+      [
+        'Are there benchmark numbers on this page?',
+        'No. There is no published comparison here of quality, speed, or cost against CrewAI.',
+      ],
+    ],
+    related: [
+      ['ConnectOnion vs LangChain', '/guides/connectonion-vs-langchain'],
+      ['subagents plugin', '/useful-plugins/subagents'],
+      ['Trust', '/features/trust'],
+      ['ConnectOnion vs PydanticAI', '/guides/connectonion-vs-pydantic-ai'],
+    ],
+    keywords: ['ConnectOnion vs CrewAI', 'CrewAI alternative', 'role based agents', 'multi-agent CLI', 'co command'],
+    updated: COMPARED,
+    checked: COMPARED_NOTE,
+  },
+  {
+    slug: 'connectonion-vs-pydantic-ai',
+    title: 'ConnectOnion vs PydanticAI',
+    seoTitle: 'ConnectOnion vs PydanticAI | ConnectOnion',
+    description:
+      'PydanticAI is a typed Python agent loop with structured output and dependency injection. ConnectOnion is the co CLI harness, and its SDK turns plain functions into tools. When to choose each.',
+    answer:
+      'PydanticAI and ConnectOnion both let a Python function be a tool, and they are still different products. PydanticAI\'s docs describe a typed agent loop: instructions, function tools, a structured output type, and dependency injection, with the model chosen as a string. ConnectOnion stable 1.9.8 is first the `co` CLI harness for Gmail, a logged-in browser, chat apps, and files, and second a Python SDK where `Agent(..., tools=[fn])` takes plain functions and `llm_do(..., output=Model)` returns a Pydantic model. Use PydanticAI when the program you are writing is that typed agent and the result type is the center of the design. Use ConnectOnion when an existing agent should run `co`, or when you want that SDK plus the service commands.',
+    steps: [
+      {
+        name: 'What PydanticAI centers',
+        text: 'The [PydanticAI overview](https://pydantic.dev/docs/ai/overview/) calls it a typed Python agent loop: structured outputs, typed tools, and dependency injection, with the model swappable by name. An [agent](https://pydantic.dev/docs/ai/core-concepts/agent/) holds instructions, tools, an output type, a dependency type, and a model. Tools can be plain functions passed to `Agent`, or registered with `@agent.tool` and `@agent.tool_plain`.',
+      },
+      {
+        name: 'What ConnectOnion centers',
+        text: 'The quick start on this site is three shell commands: install, `co init`, then a service command. The CLI is how Claude Code, Codex, and Cursor reach Gmail (`co gmail`), a real Chrome profile (`co browser`), and chat apps. The Python SDK is there when you are the one building the agent.',
+        code: 'pip install connectonion\nco init\nco browser go_to https://example.com',
+      },
+      {
+        name: 'Tools on the ConnectOnion side',
+        text: 'A tool is a function with type hints and a docstring. [Tools](/tools) documents that the signature becomes the schema and the docstring becomes the description the model sees. You pass the function itself. There is no decorator in that basic path.',
+        lang: 'python',
+        code: 'from connectonion import Agent\n\ndef search(query: str) -> str:\n    """Search for a query."""\n    return query\n\nagent = Agent("helper", tools=[search])',
+      },
+      {
+        name: 'Structured output',
+        text: 'ConnectOnion\'s [llm_do](/llm_do) accepts a Pydantic model as `output` and returns an instance. That is a one-shot call, not the agent loop. PydanticAI\'s agent is generic over the dependency type and the output type, which is the stronger typing story if the whole loop must return one model. ConnectOnion does not document that generic agent type.',
+      },
+      {
+        name: 'When to pick which',
+        text: 'Pick PydanticAI when you are building a Python service whose contract is a typed result, injected dependencies, and tools validated before your function runs. Pick ConnectOnion when the work is outside the process: a mailbox, Gmail, Outlook, WhatsApp, or a browser that stays logged in between commands. The two can sit side by side. A PydanticAI tool can run `co`.',
+      },
+    ],
+    faq: [
+      [
+        'Does ConnectOnion replace Pydantic?',
+        'No. `llm_do` uses Pydantic models for one-shot structured output. PydanticAI is a separate agent framework from the Pydantic project. Installing ConnectOnion does not install that framework, and this page does not claim API compatibility with it.',
+      ],
+      [
+        'Do both turn functions into tools without a wrapper class?',
+        'ConnectOnion\'s documented path is `tools=[function]`. PydanticAI\'s docs also allow plain functions via the `tools` argument, and they additionally document `@agent.tool` when the function needs the run context. The difference to design around is the rest of the product: CLI harness versus a typed agent loop.',
+      ],
+      [
+        'Which has dependency injection?',
+        'PydanticAI documents a dependency type on the agent, available to tools and instructions. ConnectOnion\'s Agent page does not document that pattern. Pass what the function needs as ordinary Python arguments, or close over them.',
+      ],
+      [
+        'Is there a scoreboard?',
+        'No. This page does not report accuracy, latency, or cost against PydanticAI.',
+      ],
+    ],
+    related: [
+      ['llm_do', '/llm_do'],
+      ['Tools', '/tools'],
+      ['ConnectOnion vs OpenAI Agents SDK', '/guides/connectonion-vs-openai-agents-sdk'],
+      ['Quick Start', '/quickstart'],
+    ],
+    keywords: ['ConnectOnion vs PydanticAI', 'PydanticAI alternative', 'typed agent', 'structured output', 'co command'],
+    updated: COMPARED,
+    checked: COMPARED_NOTE,
+  },
+  {
+    slug: 'connectonion-vs-openai-agents-sdk',
+    title: 'ConnectOnion vs the OpenAI Agents SDK',
+    seoTitle: 'ConnectOnion vs OpenAI Agents SDK | ConnectOnion',
+    description:
+      'The OpenAI Agents SDK is a Python runtime with handoffs, guardrails, and tracing. ConnectOnion is the co CLI harness and a Python Agent with plain-function tools. When to choose each.',
+    answer:
+      'The OpenAI Agents SDK and ConnectOnion are both ways to write a Python agent, and they do not occupy the same seat. The Agents SDK docs center on `Agent`, handoffs to other agents, input and output guardrails, and tracing of generations, tool calls, handoffs, and guardrails. ConnectOnion stable 1.9.8 centers on the `co` command an existing agent runs for Gmail, a logged-in browser, chat, and files, plus a Python `Agent` whose tools are plain functions and whose default model is `co/gemini-3.7-flash` (or your own key). Use the Agents SDK when you want those handoffs, guardrails, and traces as the runtime of an app you ship. Use ConnectOnion when the missing piece is the shell access to those services.',
+    steps: [
+      {
+        name: 'What the OpenAI Agents SDK documents',
+        text: 'The SDK\'s [handoffs](https://openai.github.io/openai-agents-python/handoffs/) are tools the model uses to transfer to another agent. [Guardrails](https://openai.github.io/openai-agents-python/guardrails/) check input and final output and can stop a run. [Tracing](https://openai.github.io/openai-agents-python/tracing/) is on by default and records generations, tool calls, handoffs, and guardrails for the OpenAI traces dashboard. You run the agent with `Runner.run`.',
+      },
+      {
+        name: 'What you do first with ConnectOnion',
+        text: 'Python 3.11+, then the CLI. `co init` creates the address, the mailbox, and managed-model credit. From there a coding agent runs `co` itself. `co skills link` is the step that points Claude Code and Codex at those commands.',
+        code: 'pip install connectonion\nco init\nco skills link',
+      },
+      {
+        name: 'The Python agent, when you write it',
+        text: 'ConnectOnion\'s [Agent](/agent) is `Agent(name, tools=[...])`. Debugging on this site is `@xray`, `auto_debug()`, logs under `.co/logs/`, and `trace()`. Those are not the OpenAI Agents SDK traces. Models are documented on [Models](/models): managed `co/` models, or your own OpenAI, Anthropic, or Gemini key.',
+      },
+      {
+        name: 'Handoffs are not connect()',
+        text: 'An Agents SDK handoff transfers the run to another agent inside that SDK. ConnectOnion\'s [connect()](/connect) is a proxy to a remote ConnectOnion agent, and `co call` runs one command on a remote agent. [Trust](/features/trust) on `host()` decides whether a caller is a stranger, must be verified, or must be on a whitelist. Do not treat those as the same primitive.',
+      },
+      {
+        name: 'They compose',
+        text: 'A function tool in the Agents SDK can shell out to `co gmail` or `co browser`. You then keep handoffs and guardrails in the SDK, and keep the mailbox, Gmail, and the logged-in browser as ConnectOnion commands. You do not have to reimplement either side to do that.',
+      },
+    ],
+    faq: [
+      [
+        'Does ConnectOnion replace the OpenAI Agents SDK?',
+        'No. It does not implement that SDK\'s `Runner`, handoff objects, or guardrail tripwires. If those are the control flow of your app, use the SDK. If the app also needs the services in the [quick start](/quickstart), call `co` from a tool.',
+      ],
+      [
+        'Does ConnectOnion only talk to OpenAI models?',
+        'No. The Agent page and the Models page document `co/gemini-3.7-flash` as the default, and your own OpenAI, Anthropic, and Gemini keys. This page does not claim the Agents SDK is limited to one provider; that SDK\'s model support is whatever its current docs say.',
+      ],
+      [
+        'Where do I look when a ConnectOnion tool misbehaves?',
+        'The [xray](/xray) decorator, [auto_debug](/auto-debug), and the log files under `.co/logs/`. That is the debugging path in these docs. It is separate from the OpenAI traces dashboard the Agents SDK writes to.',
+      ],
+      [
+        'Why is there no benchmark table?',
+        'This site has not measured the two against each other. The comparison is the shape of the workflow: shell harness and a small Python agent, versus handoffs, guardrails, and SDK tracing.',
+      ],
+    ],
+    related: [
+      ['Quick Start', '/quickstart'],
+      ['Models', '/models'],
+      ['connect()', '/connect'],
+      ['ConnectOnion vs PydanticAI', '/guides/connectonion-vs-pydantic-ai'],
+    ],
+    keywords: ['ConnectOnion vs OpenAI Agents SDK', 'OpenAI Agents SDK alternative', 'agent handoffs', 'co command', 'agent CLI harness'],
+    updated: COMPARED,
+    checked: COMPARED_NOTE,
+  },
+]
 
 export const GUIDES: Guide[] = [
   {
@@ -41,7 +294,7 @@ export const GUIDES: Guide[] = [
     steps: [
       {
         name: 'Install the harness',
-        text: 'ConnectOnion is a Python package (3.10 or newer) that installs the `co` command.',
+        text: 'ConnectOnion stable 1.9.8 is a Python package (3.11 or newer) that installs the `co` command.',
         code: 'pip install connectonion',
       },
       {
@@ -84,6 +337,7 @@ export const GUIDES: Guide[] = [
       ['All co commands', '/cli'],
       ['Quick Start', '/quickstart'],
       ['Give Claude Code access to Gmail', '/guides/claude-code-gmail'],
+      ['ConnectOnion vs LangChain', '/guides/connectonion-vs-langchain'],
     ],
     keywords: ['agent CLI harness', 'AI agent CLI', 'CLI for AI agents', 'CLI is all you need', 'agent tools command line'],
   },
@@ -383,9 +637,11 @@ export const GUIDES: Guide[] = [
       ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
       ['How to tell if a CLI works for an AI agent', '/guides/cli-for-ai-agents'],
       ['All co commands', '/cli'],
+      ['ConnectOnion vs LangChain', '/guides/connectonion-vs-langchain'],
     ],
     keywords: ['CLI vs MCP', 'why not MCP', 'MCP context window', 'MCP token cost', 'CLI for AI agents', 'skills vs MCP', 'OpenCode', 'Claude Code CLI tools'],
   },
+  ...COMPARISONS,
 ]
 
 export function getGuide(slug: string): Guide {
@@ -399,7 +655,7 @@ export function guideMarkdown(g: Guide): string {
   const out = [`# ${g.title}`, '', g.answer, '']
   g.steps.forEach((s, i) => {
     out.push(`## ${i + 1}. ${s.name}`, '', s.text, '')
-    if (s.code) out.push('```bash', s.code, '```', '')
+    if (s.code) out.push('```' + (s.lang || 'bash'), s.code, '```', '')
   })
   out.push('## FAQ', '')
   for (const [q, a] of g.faq) out.push(`### ${q}`, '', a, '')

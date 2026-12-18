@@ -31,12 +31,15 @@ const jetbrainsMono = JetBrains_Mono({
 
 /* Follow the reader's light or dark setting the way tokens.css expects:
    data-system-dark on <html> flips every --oo- role (data-theme, set by
-   ?theme=light|dark, overrides it). A translated home (/zh, /ja, ... in
-   lib/i18n.ts) gets its own lang before paint. */
+   ?theme=light|dark, overrides it). Only an exact translated home (/zh,
+   /ja, … — not /zh/quickstart) gets that locale's lang. The prerendered
+   attribute is rewritten for those homes by scripts/stamp-html-lang.mjs,
+   because this one root layout is shared and headers() would drop the
+   static HTML the SEO gate reads. */
 const HOME_LANGS = JSON.stringify(
-  Object.fromEntries(LOCALES.filter((l) => l !== 'en').map((l) => [l, LOCALE_INFO[l].hreflang])),
+  Object.fromEntries(LOCALES.filter((l) => l !== 'en').map((l) => [LOCALE_INFO[l].path, LOCALE_INFO[l].hreflang])),
 );
-const THEME_SCRIPT = `(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)');var r=document.documentElement;var L=${HOME_LANGS};var p=location.pathname.split('/')[1];if(Object.prototype.hasOwnProperty.call(L,p)){r.setAttribute('lang',L[p])}var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){r.setAttribute('data-theme',q)}var s=function(){if(m.matches){r.setAttribute('data-system-dark','')}else{r.removeAttribute('data-system-dark')}};s();m.addEventListener('change',s)}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)');var r=document.documentElement;var L=${HOME_LANGS};var p=location.pathname.replace(/\\/+$/,'')||'/';r.setAttribute('lang',Object.prototype.hasOwnProperty.call(L,p)?L[p]:'en');var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){r.setAttribute('data-theme',q)}var s=function(){if(m.matches){r.setAttribute('data-system-dark','')}else{r.removeAttribute('data-system-dark')}};s();m.addEventListener('change',s)}catch(e){}})();`;
 
 const BASE_URL = 'https://docs.connectonion.com'
 
@@ -84,7 +87,6 @@ export const metadata: Metadata = {
     title: "Agent CLI harness docs: Gmail, WhatsApp, browser, Claude Code | ConnectOnion",
     description: "Each `co` command connects your AI agent to one service: Gmail, Outlook, WhatsApp, Telegram, a real browser, Google Drive, Claude Code or Codex, without an OAuth app or DNS records.",
     images: [`${BASE_URL}/og-image.png`],
-    creator: "@connectonion",
   },
   icons: {
     icon: '/onion-logo.png',
@@ -137,6 +139,15 @@ const structuredData = {
   "releaseNotes": "https://github.com/openonion/connectonion/releases",
   "license": "https://opensource.org/licenses/Apache-2.0",
   "programmingLanguage": "Python",
+  "sameAs": [
+    "https://github.com/openonion/connectonion",
+    "https://www.connectonion.com",
+    "https://pypi.org/project/connectonion/",
+    "https://www.linkedin.com/company/openonion",
+    "https://discord.gg/4xfD9k8AUF",
+    "https://www.youtube.com/@openonionai",
+    "https://github.com/openonion"
+  ],
 };
 
 // Organization structured data
@@ -149,11 +160,13 @@ const organizationData = {
   "url": BASE_URL,
   "logo": `${BASE_URL}/onion-logo.png`,
   "sameAs": [
-    "https://www.connectonion.com",
-    "https://github.com/openonion",
     "https://github.com/openonion/connectonion",
+    "https://www.connectonion.com",
     "https://pypi.org/project/connectonion/",
-    "https://discord.gg/4xfD9k8AUF"
+    "https://www.linkedin.com/company/openonion",
+    "https://discord.gg/4xfD9k8AUF",
+    "https://www.youtube.com/@openonionai",
+    "https://github.com/openonion"
   ],
   "description": "ConnectOnion — the open-source agent CLI harness and Python AI agent framework. Apache-2.0, Python 3.11+."
 };

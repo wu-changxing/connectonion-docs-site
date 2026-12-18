@@ -15,7 +15,7 @@ import {
   HiOutlineLink as LinkIcon,
   HiOutlineArrowRight
 } from 'react-icons/hi2'
-import { SiGithub, SiDiscord, SiX, SiYoutube, SiInstagram, SiTiktok, SiPypi } from 'react-icons/si'
+import { SiGithub, SiDiscord, SiYoutube, SiInstagram, SiTiktok, SiPypi } from 'react-icons/si'
 import { FaLinkedin, FaUsers } from 'react-icons/fa6'
 import Link from 'next/link'
 import { ContentNavigation } from '../../components/ContentNavigation'
@@ -63,7 +63,6 @@ const sections: LinkSection[] = [
     title: 'Social',
     epigraph: 'Release notes, demos, and the occasional onion joke.',
     rows: [
-      { title: 'X / Twitter', url: 'https://x.com/ConnectOnionAI', icon: SiX, action: 'FOLLOW', external: true, available: true },
       { title: 'YouTube', url: 'https://www.youtube.com/@openonionai', icon: SiYoutube, action: 'SUBSCRIBE', external: true, available: true },
       { title: 'LinkedIn', url: 'https://www.linkedin.com/company/openonion/', icon: FaLinkedin, action: 'CONNECT', external: true, available: true },
       { title: 'Instagram', url: 'https://www.instagram.com/openonionai/', icon: SiInstagram, action: 'FOLLOW', external: true, available: true },

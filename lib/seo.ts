@@ -357,7 +357,6 @@ export function buildMetadata(path: string) {
       title: page.title,
       description: page.description,
       images: [OG_IMAGE],
-      creator: '@connectonion',
     },
   }
 }

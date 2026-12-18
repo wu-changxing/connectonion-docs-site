@@ -559,6 +559,26 @@
     "description": "MCP loads every tool definition into the model context up front; skills must be found and installed per agent. A CLI costs nothing until the agent runs it.",
     "path": "/guides/cli-vs-mcp"
   },
+  "/guides/connectonion-vs-langchain": {
+    "title": "ConnectOnion vs LangChain | ConnectOnion",
+    "description": "ConnectOnion is the co CLI harness an agent runs. LangChain is a Python framework for building the agent, with LangGraph when the workflow is a stateful graph. When to choose each.",
+    "path": "/guides/connectonion-vs-langchain"
+  },
+  "/guides/connectonion-vs-crewai": {
+    "title": "ConnectOnion vs CrewAI | ConnectOnion",
+    "description": "CrewAI models work as a crew of role-based agents and tasks. ConnectOnion is the co CLI harness, plus a Python Agent whose tools are plain functions. When to choose each.",
+    "path": "/guides/connectonion-vs-crewai"
+  },
+  "/guides/connectonion-vs-pydantic-ai": {
+    "title": "ConnectOnion vs PydanticAI | ConnectOnion",
+    "description": "PydanticAI is a typed Python agent loop with structured output and dependency injection. ConnectOnion is the co CLI harness, and its SDK turns plain functions into tools. When to choose each.",
+    "path": "/guides/connectonion-vs-pydantic-ai"
+  },
+  "/guides/connectonion-vs-openai-agents-sdk": {
+    "title": "ConnectOnion vs OpenAI Agents SDK | ConnectOnion",
+    "description": "The OpenAI Agents SDK is a Python runtime with handoffs, guardrails, and tracing. ConnectOnion is the co CLI harness and a Python Agent with plain-function tools. When to choose each.",
+    "path": "/guides/connectonion-vs-openai-agents-sdk"
+  },
   "/cli/search": {
     "title": "Web search CLI for AI agents (co search, co fetch) | ConnectOnion",
     "description": "Search the web and read a page as Markdown from the terminal or co ai: grounded answers with sources, or free DuckDuckGo results.",
