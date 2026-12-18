@@ -862,3 +862,11 @@ section > .heading-2:first-child {
 @media (max-width: 768px) {
   .doc-content > :first-child { padding-top: 24px; }
 }
+
+/* Gradients are retired. Older pages still use from-/to- utilities, so
+   collapse every gradient to its first colour: a flat fill or tint. */
+[class*="bg-gradient-to-"],
+[class*="bg-linear-to-"] {
+  --tw-gradient-to: var(--tw-gradient-from);
+  --tw-gradient-via-stops: initial;
+}
