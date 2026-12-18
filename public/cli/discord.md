@@ -1,9 +1,5 @@
 # Discord CLI (`co discord`)
 
-> **Preview [1.9.8a21](/releases/1.9.8a21)** adds local search, history import,
-> server management and the co-discord skill. The stable 1.9.7 inbox has
-> fewer commands. Check `co --version` and `co discord --help` first.
-
 **Experimental.** Use a bot for server administration. A linked personal
 account only changes the inbox identity. Run `co discord bot` to check the
 management identity and `co discord check` to check the inbox.
@@ -41,8 +37,7 @@ The following commands are offline previews.
 
 ```bash
 co discord backfill --limit 20
-co discord backfill --chat 234 \
-  --before 345 --limit 20
+co discord backfill --chat 234 --before 345 --limit 20
 ```
 
 Adding `--yes` contacts Discord using the linked personal account and stores
@@ -55,8 +50,7 @@ last one. A refusal or rate limit stops the import without an automatic retry.
 
 ```bash
 co discord inbox --dm --include-sent
-co discord search "agenda" --dm \
-  --include-sent --json
+co discord search "agenda" --dm --include-sent --json
 ```
 
 The archive keeps message text and attachment placeholders. It skips bots,

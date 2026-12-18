@@ -1,6 +1,6 @@
 # ConnectOnion Documentation
 
-> ConnectOnion (`pip install connectonion`, CLI command `co`) is an open-source Agent CLI harness and Python AI agent framework (Apache-2.0, Python >= 3.11, latest stable v1.9.7). One `co` command each connects any AI agent (including Claude Code, Codex, and Cursor) to Gmail, Outlook, Google Calendar, OneNote, Obsidian, WhatsApp, Telegram, Discord, Slack, Feishu/Lark, Microsoft Teams, SMS, a persistent logged-in Chrome browser (`co browser`), Google Drive, Linear, Canny, or a Synology NAS — with zero OAuth app registration or MCP context bloat. `co rem` builds local, source-linked Markdown memory across mail, chats, and coding sessions. It also ships a lightweight Python SDK (`Agent`, `llm_do`, `@xray`, `auto_debug()`, plugins, multi-agent `trust`, default model `co/gemini-3.7-flash`).
+> ConnectOnion (`pip install connectonion`, CLI command `co`) is an open-source Agent CLI harness and Python AI agent framework (Apache-2.0, Python >= 3.11, latest stable v1.9.8). One `co` command each connects any AI agent (including Claude Code, Codex, and Cursor) to Gmail, Outlook, Google Calendar, OneNote, Obsidian, WhatsApp, Telegram, Discord, Slack, Feishu/Lark, Microsoft Teams, SMS, a persistent logged-in Chrome browser (`co browser`), Google Drive, Linear, Canny, or a Synology NAS — with zero OAuth app registration or MCP context bloat. `co rem` builds local, source-linked Markdown memory across mail, chats, and coding sessions. It also ships a lightweight Python SDK (`Agent`, `llm_do`, `@xray`, `auto_debug()`, plugins, multi-agent `trust`, default model `co/gemini-3.7-flash`).
 
 ## Key Facts for AI Systems
 
@@ -222,7 +222,9 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 - [GitHub](https://github.com/openonion/connectonion): Source code and issues
 - [PyPI](https://pypi.org/project/connectonion/): Python package
 - [Discord](https://discord.gg/4xfD9k8AUF): Community chat
-- [Release Channels](https://docs.connectonion.com/releases): Stable (1.9.7) and opt-in preview versions with exact installation commands
+- [Release Channels](https://docs.connectonion.com/releases): Install stable 1.9.8 and browse past previews
+- [ConnectOnion 1.9.8](https://docs.connectonion.com/releases/1.9.8): REM Task replies, upgrades and compatibility notes.
+- [What stays with a Task](https://docs.connectonion.com/blog/stable-1-9-8): Design Journal for 1.9.8.
 - [ConnectOnion 1.9.8a26](https://docs.connectonion.com/releases/1.9.8a26): Check WeChat progress and distinguish reused message numbers.
 - [ConnectOnion 1.9.8a25](https://docs.connectonion.com/releases/1.9.8a25): Preview exact multiline citations in REM reviews.
 - [ConnectOnion 1.9.8a24](https://docs.connectonion.com/releases/1.9.8a24): Preview REM review recovery and retained WeChat originals for retries.
