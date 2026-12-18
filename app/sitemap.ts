@@ -1,12 +1,17 @@
 import { MetadataRoute } from 'next'
 import { getAllBlogPosts } from '../lib/blog-content.mjs'
 import { readdirSync } from 'node:fs'
-
-const BASE_URL = 'https://docs.connectonion.com'
+import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i18n'
 
 const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1.0, changeFrequency: 'daily' },
   { path: '/zh', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/ja', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/ko', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/es', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/fr', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/de', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/pt-br', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/quickstart', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/guides', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/guides/what-is-an-agent-cli-harness', priority: 0.9, changeFrequency: 'monthly' },
@@ -173,6 +178,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: '2026-09-03',
       changeFrequency,
       priority,
+    })
+  }
+  // The eight homes list each other as alternates (hreflang), English as x-default.
+  for (const locale of LOCALES) {
+    const path = LOCALE_INFO[locale].path
+    const entry = entries.get(path)
+    entries.set(path, {
+      ...entry,
+      url: homeUrl(locale),
+      alternates: { languages: homeLanguages() },
     })
   }
   for (const file of readdirSync('public/releases')) {
