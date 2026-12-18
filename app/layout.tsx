@@ -4,6 +4,7 @@ import "./globals.css";
 import ClientLayout from "../components/ClientLayout";
 import GitHubStarBanner from "../components/GitHubStarBanner";
 import { STABLE_VERSION } from "../lib/version";
+import { LOCALES, LOCALE_INFO } from "../lib/i18n";
 
 /* The OpenOnion design system's three faces (openonion/design): Bricolage
    Grotesque for headings, with the width axis so headings can be condensed;
@@ -30,8 +31,12 @@ const jetbrainsMono = JetBrains_Mono({
 
 /* Follow the reader's light or dark setting the way tokens.css expects:
    data-system-dark on <html> flips every --oo- role (data-theme, set by
-   ?theme=light|dark, overrides it). /zh pages get lang="zh-CN" before paint. */
-const THEME_SCRIPT = `(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)');var r=document.documentElement;if(/^\\/zh(\\/|$)/.test(location.pathname)){r.setAttribute('lang','zh-CN')}var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){r.setAttribute('data-theme',q)}var s=function(){if(m.matches){r.setAttribute('data-system-dark','')}else{r.removeAttribute('data-system-dark')}};s();m.addEventListener('change',s)}catch(e){}})();`;
+   ?theme=light|dark, overrides it). A translated home (/zh, /ja, ... in
+   lib/i18n.ts) gets its own lang before paint. */
+const HOME_LANGS = JSON.stringify(
+  Object.fromEntries(LOCALES.filter((l) => l !== 'en').map((l) => [l, LOCALE_INFO[l].hreflang])),
+);
+const THEME_SCRIPT = `(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)');var r=document.documentElement;var L=${HOME_LANGS};var p=location.pathname.split('/')[1];if(Object.prototype.hasOwnProperty.call(L,p)){r.setAttribute('lang',L[p])}var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){r.setAttribute('data-theme',q)}var s=function(){if(m.matches){r.setAttribute('data-system-dark','')}else{r.removeAttribute('data-system-dark')}};s();m.addEventListener('change',s)}catch(e){}})();`;
 
 const BASE_URL = 'https://docs.connectonion.com'
 

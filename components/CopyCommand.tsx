@@ -2,6 +2,19 @@
 
 import { useState } from 'react'
 import { HiOutlineCheck, HiOutlineClipboard } from 'react-icons/hi2'
+import type { Locale } from '../lib/i18n'
+
+/** The button's label ("Copy: <cmd>") and the "Copied" announcement. */
+const COPY: Record<Locale, { copy: string; copied: string }> = {
+  en: { copy: 'Copy: ', copied: 'Copied' },
+  zh: { copy: '复制：', copied: '已复制' },
+  ja: { copy: 'コピー：', copied: 'コピーしました' },
+  ko: { copy: '복사: ', copied: '복사됨' },
+  es: { copy: 'Copiar: ', copied: 'Copiado' },
+  fr: { copy: 'Copier : ', copied: 'Copié' },
+  de: { copy: 'Kopieren: ', copied: 'Kopiert' },
+  'pt-br': { copy: 'Copiar: ', copied: 'Copiado' },
+}
 
 /**
  * The design system's copy command: an ink pill, the command in mono after a
@@ -16,11 +29,11 @@ export function CopyCommand({
 }: {
   cmd: string
   size?: 'md' | 'lg'
-  lang?: 'en' | 'zh'
+  lang?: Locale
   className?: string
 }) {
   const [done, setDone] = useState(false)
-  const zh = lang === 'zh'
+  const t = COPY[lang] ?? COPY.en
   const lg = size === 'lg'
 
   return (
@@ -35,7 +48,7 @@ export function CopyCommand({
           () => {},
         )
       }}
-      aria-label={zh ? `复制：${cmd}` : `Copy: ${cmd}`}
+      aria-label={`${t.copy}${cmd}`}
       className={`group inline-flex max-w-full items-center rounded-full border border-[var(--oo-grey-800)] bg-[var(--oo-ink)] text-left font-mono text-[var(--oo-grey-50)] transition-transform active:scale-[0.98] ${
         lg ? 'min-h-14 gap-3 pl-6 pr-2 text-[15px]' : 'min-h-11 gap-2.5 pl-4 pr-1.5 text-[13px]'
       } ${className}`}
@@ -51,7 +64,7 @@ export function CopyCommand({
         {done ? <HiOutlineCheck className="h-4 w-4" /> : <HiOutlineClipboard className="h-4 w-4" />}
       </span>
       <span className="sr-only" aria-live="polite">
-        {done ? (zh ? '已复制' : 'Copied') : ''}
+        {done ? t.copied : ''}
       </span>
     </button>
   )

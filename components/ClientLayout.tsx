@@ -4,12 +4,13 @@
  * @llm-note OpenOnion design system layout. Every route gets the floating
  *   SiteNav pill. Docs pages sit on the cool grey canvas: the sidebar on the
  *   canvas at left, the article on one white surface (radius 32), the
- *   "On this page" list beside it. Home (/ and /zh) and the blog get the nav
+ *   "On this page" list beside it. The homes (/ and the seven translated
+ *   ones in lib/i18n.ts) and the blog get the nav
  *   and the ink footer without the sidebar.
  */
 'use client'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { DocsSidebar } from './DocsSidebar'
 import { MobileDocsDrawer } from './MobileDocsNav'
@@ -18,6 +19,7 @@ import Footer from './Footer'
 import { OnThisPage } from './OnThisPage'
 import { HeadingAnchors } from './HeadingAnchors'
 import { SiteNav } from './SiteNav'
+import { LOCALE_INFO, isLocaleHome, localeFromPath } from '../lib/i18n'
 
 export default function ClientLayout({
   children,
@@ -25,10 +27,16 @@ export default function ClientLayout({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
-  const isHome = pathname === '/' || pathname === '/zh'
+  const isHome = isLocaleHome(pathname)
   const isBlog = pathname.startsWith('/blog')
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
+
+  // The head script sets <html lang> on a full load; keep it right after a
+  // client-side move between a translated home and the English docs.
+  useEffect(() => {
+    document.documentElement.setAttribute('lang', LOCALE_INFO[localeFromPath(pathname)].hreflang)
+  }, [pathname])
 
   // The released reader snapshot needs the whole viewport for its own
   // navigation and source panes; the docs sidebar would make it unreadable.
