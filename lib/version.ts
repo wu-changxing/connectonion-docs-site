@@ -6,8 +6,8 @@
  * channel during a release. Preview publication must never replace the stable
  * version shown on the homepage or in structured metadata.
  */
-export const STABLE_VERSION = '1.9.7'
-export const PREVIEW_VERSION: string | null = '1.9.8a26'
+export const STABLE_VERSION = '1.9.8'
+export const PREVIEW_VERSION: string | null = null
 // There is no separate stabilizing channel.
 export const STABILIZING_VERSION: string | null = null
 
