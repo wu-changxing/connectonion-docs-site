@@ -208,7 +208,7 @@ const T: Record<Locale, Strings> = {
   ja: {
     eyebrow: 'ConnectOnion · エージェントのための CLI ツールキット',
     stable: `安定版 ${STABLE_VERSION}`,
-    h1: '必要なのは CLI だけ。',
+    h1: 'CLI だけでいい。',
     lead: 'co のドキュメントです。コマンドひとつで、エージェントがメール、チャット、ブラウザ、ファイルにつながります。',
     quickstart: 'クイックスタートを始める',
     commands: 'コマンド一覧',

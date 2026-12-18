@@ -207,6 +207,11 @@ h1, h2, h3, h4 {
 h1 { font-weight: 800; }
 
 /* Focus everywhere: 2px outline, never removed. */
+/* Translated homes: Korean wraps between words, not between syllables;
+   Japanese wraps between phrases where the browser can tell them apart. */
+:lang(ko) { word-break: keep-all; }
+:lang(ja) { word-break: auto-phrase; }
+
 *:focus-visible {
   outline: 2px solid var(--oo-focus);
   outline-offset: 3px;
