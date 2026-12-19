@@ -598,5 +598,25 @@
     "title": "Hand your AI coding session to a teammate (co handoff) | ConnectOnion",
     "description": "Give a Codex or Claude Code session to a teammate's agent: private sentences removed first, encrypted on your machine, sent only on your yes.",
     "path": "/cli/handoff"
+  },
+  "/cli/notion": {
+    "title": "Notion pages and databases from the terminal (co notion) | ConnectOnion",
+    "description": "List, search and read the Notion pages your key can read, query a database, list recent changes for REM, and create, append, add or update with a preview first.",
+    "path": "/cli/notion"
+  },
+  "/cli/jira": {
+    "title": "Your Jira issues and comments from the terminal (co jira) | ConnectOnion",
+    "description": "Read the Jira Cloud issues you are assignee, reporter or watcher on, one issue with its status and comments, and what changed since a time, as text or JSON.",
+    "path": "/cli/jira"
+  },
+  "/cli/gsheet": {
+    "title": "Google Sheets rows from the terminal (co gsheet) | ConnectOnion",
+    "description": "List your Google Sheets, read rows as JSON with a filter, append a row and update a row by its header names.",
+    "path": "/cli/gsheet"
+  },
+  "/cli/onedrive": {
+    "title": "OneDrive and SharePoint shared folders from the terminal (co onedrive) | ConnectOnion",
+    "description": "List, download and upload in a OneDrive or SharePoint folder that someone shared with you by link.",
+    "path": "/cli/onedrive"
   }
 }
