@@ -39,7 +39,7 @@ for (const match of sitemap.matchAll(/hreflang="[^"]+" href="([^"]+)"/g)) {
 const blogIndex = readFileSync('.next/server/app/blog.html', 'utf8')
 const blogCatalog = readFileSync('.next/server/app/blog/llms.txt.body', 'utf8')
 for (const route of routes) {
-  const path = '.next/server/app' + (route === '/' ? '/index' : route) + '.html'
+  const path = (process.env.CF_PAGES === '1' ? 'out' : '.next/server/app') + (route === '/' ? '/index' : route) + '.html'
   if (!existsSync(path)) { fail(route + ': static HTML missing'); continue }
   const html = readFileSync(path, 'utf8')
   const head = html.split('</head>')[0]
