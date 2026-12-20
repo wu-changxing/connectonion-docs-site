@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test:blog": "node scripts/check-blog.mjs",
-    "test:blog:build": "node scripts/check-blog-build.mjs"
+    "test:blog:build": "node scripts/check-blog-build.mjs",
+    "build:pages": "CF_PAGES=1 node scripts/build.mjs --webpack && node scripts/pages-output.mjs"
   },
   "dependencies": {
     "@types/react-syntax-highlighter": "^15.5.13",

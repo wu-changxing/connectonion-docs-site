@@ -24,7 +24,7 @@ function findRoot() {
   return candidates.find((dir) => existsSync(join(dir, 'zh.html')))
 }
 
-const ROOT = findRoot()
+const ROOT = process.env.CF_PAGES === '1' ? 'out' : findRoot()
 if (!ROOT) {
   const message = 'No prerendered translated homes (zh.html) under any build directory'
   if (!process.env.VERCEL) throw new Error(message)

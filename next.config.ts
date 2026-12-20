@@ -9,7 +9,9 @@
 import type { NextConfig } from "next";
 import { LOCALES, LOCALE_INFO } from "./lib/i18n";
 
+const pages = process.env.CF_PAGES === '1';
 const nextConfig: NextConfig = {
+  ...(pages ? { output: "export" as const } : {}),
   // Strict mode for catching bugs early
   reactStrictMode: true,
 
@@ -18,6 +20,7 @@ const nextConfig: NextConfig = {
 
   // Image optimization configuration
   images: {
+    unoptimized: pages,
     formats: ['image/avif', 'image/webp'],
     localPatterns: [
       {
@@ -40,6 +43,7 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
+    if (pages) return []
     return [
       { source: '/cli/wiki', destination: '/cli/rem', permanent: true },
       { source: '/cli/wiki.md', destination: '/cli/rem.md', permanent: true },

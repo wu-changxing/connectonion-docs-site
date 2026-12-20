@@ -33,3 +33,5 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: 'https://docs.connectonion.com/sitemap.xml',
   }
 }
+
+export const dynamic = 'force-static'

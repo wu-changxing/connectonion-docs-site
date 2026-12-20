@@ -229,3 +229,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   })
   return [...entries.values()]
 }
+
+export const dynamic = 'force-static'

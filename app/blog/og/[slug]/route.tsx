@@ -23,3 +23,5 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     { width: 1200, height: 630 },
   )
 }
+
+export const dynamic = 'force-static'
