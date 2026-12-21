@@ -12,14 +12,13 @@ import { REM_SAMPLE_VERSION } from '../../lib/rem-sample'
 import styles from './rem.module.css'
 
 const URL = 'https://docs.connectonion.com/rem'
-const TITLE = 'co rem: build your personal context, the open-source Grok bot | ConnectOnion'
-const DESCRIPTION =
-  'REM is a tool for building your personal context. co rem turns your mail and coding sessions into local notes on people, projects and decisions, each traceable to its source, on your Codex quota alone. An open-source Grok bot. Open source and free.'
+const TITLE = 'Build a personal AI notebook from mail and coding sessions | ConnectOnion'
+const DESCRIPTION = 'Use REM to turn approved email and coding sessions into local notes. Explore a sample project, trace a decision to its source and set up your first notebook.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ['co rem', 'REM', 'personal context', 'open-source Grok bot', 'AI memory', 'Codex', 'Claude Code'],
+  keywords: ['co rem', 'REM', 'personal context', 'source-linked notes', 'AI memory', 'Codex', 'Claude Code'],
   alternates: { canonical: URL },
   openGraph: {
     title: TITLE,
@@ -69,8 +68,8 @@ export default function Page() {
           </div>
 
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>An open-source Grok bot</p>
-            <h1 id="rem-title">Build your personal context.</h1>
+            <p className={styles.eyebrow}>REM for coding agents</p>
+            <h1 id="rem-title">Build your personal notebook.</h1>
             <p className={styles.heroLead}>
               co rem turns your mail and coding sessions into local notes on people, projects and decisions,
               each traceable to its source. It builds them on your Codex quota alone. Open source and free.
@@ -177,6 +176,7 @@ export default function Page() {
             <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(technicalDetails) }} />
           </details>
           <div className={styles.footerLinks}>
+            <a href="https://rem.openonion.ai/">Install REM</a>
             <Link href="/cli/rem">Read the CLI reference</Link>
             <Link href="/releases">Compare release channels</Link>
             <CopyMarkdownButton markdownPath="/rem.md" filename="rem.md" floatingMobile={false} />

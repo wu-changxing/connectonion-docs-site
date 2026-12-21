@@ -2,14 +2,14 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 
 export const metadata: Metadata = {
-  title: 'Quick Start — ConnectOnion',
-  description: 'CLI is all you need. pip install connectonion, then co init: your agent gets an address, a mailbox and $5 of credit. Connect Gmail, a real browser, chat apps and Claude Code — one co command each.',
+  title: 'Install ConnectOnion and run your first co commands | ConnectOnion',
+  description: 'Install the Python package, run co init and connect your AI agent to Gmail, a browser or chat apps. Check the setup from your terminal.',
   alternates: { canonical: 'https://docs.connectonion.com/quickstart' },
   openGraph: {
-    title: 'Quick Start — ConnectOnion',
-    description: 'Connect your AI agent to email, Gmail, a real browser, chat apps and Claude Code from the command line.',
+    title: 'Install ConnectOnion and run your first co commands | ConnectOnion',
+    description: 'Install the Python package, run co init and connect your AI agent to Gmail, a browser or chat apps. Check the setup from your terminal.',
     url: 'https://docs.connectonion.com/quickstart',
-    images: [{ url: 'https://docs.connectonion.com/og-image.png', width: 1200, height: 630, alt: 'Quick Start — ConnectOnion' }],
+    images: [{ url: 'https://docs.connectonion.com/og-image.png', width: 1200, height: 630, alt: 'Install ConnectOnion and run your first co commands | ConnectOnion' }],
   },
 }
 

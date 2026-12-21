@@ -1,4 +1,6 @@
-# co rem — wake up with the context you need
+# REM personal notebook for coding agents
+
+[Install REM](https://rem.openonion.ai/) · [CLI reference](https://docs.connectonion.com/cli/rem)
 
 co rem is named for rapid eye movement sleep. It turns mail and local coding
 sessions you approve into a private notebook about people, projects and skills.

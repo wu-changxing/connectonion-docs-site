@@ -38,6 +38,10 @@ export default function CliHandoffPage() {
             <p className="text-lg font-semibold text-gray-900">
               Tell your agent: <span className="text-green-700">&ldquo;Hand this to Bob.&rdquo;</span> Bob pastes one line into his own Codex or Claude Code, and it picks up where you stopped.
             </p>
+            <p className="mt-3">
+              <a className="underline" href="https://handoff.openonion.ai/#how">See a session handoff</a>
+              {' '}or <a className="underline" href="https://handoff.openonion.ai/#privacy">review what gets shared</a>.
+            </p>
           </div>
         </section>
 

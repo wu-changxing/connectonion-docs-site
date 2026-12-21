@@ -66,11 +66,12 @@
 - [co tiktok](https://docs.connectonion.com/cli/tiktok): Experimental: TikTok post plans and read-only readiness
 - [co skills](https://docs.connectonion.com/cli/skills): Link ConnectOnion's skills into Claude Code and Codex
 - [co mcp](https://docs.connectonion.com/cli/mcp): Bridge MCP servers into progressive-disclosure CLI commands
+- [REM installation and privacy](https://rem.openonion.ai/)
 - [co rem](https://docs.connectonion.com/rem): Local, source-linked Markdown memory, knowledge graph, and live reader across mail, chats, and coding sessions
 - [co rem CLI reference](https://docs.connectonion.com/cli/rem): Full command reference for co rem mapping, investigation, search, and live reader
 - [co benchmark](https://docs.connectonion.com/cli/benchmark): Benchmark a skill, then co eval it on the real agent
 - [co audit](https://docs.connectonion.com/cli/audit): Is a CLI fit for an agent harness? Scores its help pages
-- [co handoff](https://docs.connectonion.com/cli/handoff): Watch and pick up live agent hand-offs
+- [co handoff](https://docs.connectonion.com/cli/handoff): Share a coding session with a teammate using Codex or Claude Code. [Handoff walkthrough](https://handoff.openonion.ai/#how)
 - [co call](https://docs.connectonion.com/cli/call): Run one command on a remote agent
 - [co sub](https://docs.connectonion.com/cli/sub): Subscribe to and follow remote agents
 - [co server](https://docs.connectonion.com/cli/server): Servers you own, for co deploy --to; co server ssh opens a shell

@@ -344,9 +344,8 @@ export const GUIDES: Guide[] = [
   {
     slug: 'claude-code-gmail',
     title: 'How to give Claude Code or Codex access to Gmail',
-    seoTitle: 'Give Claude Code or Codex access to Gmail | ConnectOnion',
-    description:
-      'Connect Gmail to Claude Code or Codex in three commands: pip install connectonion, co auth google, co skills link. No Google Cloud project; credentials stay on your computer.',
+    seoTitle: 'Connect Gmail to Claude Code or Codex in three steps | ConnectOnion',
+    description: 'Install ConnectOnion, authorize Google and link the Gmail skill. Check your inbox from Claude Code or Codex and learn where credentials are stored.',
     answer:
       'Install ConnectOnion, run `co auth google` to connect your Google account, then run `co skills link`. That links ConnectOnion\'s bundled skills, including co-google, into Claude Code and Codex. When you ask either agent about your mail, it can run `co gmail inbox`, `co gmail read` and `co gmail send` from its shell. You don\'t create a Google Cloud project, and the credentials are saved only on your computer.',
     steps: [
@@ -598,11 +597,10 @@ export const GUIDES: Guide[] = [
   {
     slug: 'cli-vs-mcp',
     title: 'ConnectOnion vs MCP',
-    seoTitle: 'ConnectOnion vs MCP | ConnectOnion',
-    description:
-      'MCP clients load tool schemas into the model context up front. ConnectOnion\'s co CLI stays out of the prompt until the agent runs --help, and co mcp can call MCP servers you already have.',
+    seoTitle: 'CLI vs MCP for AI agents | Tool discovery and context cost | ConnectOnion',
+    description: 'Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.',
     answer:
-      'ConnectOnion and MCP solve different seats in the same workflow. MCP is a protocol: a client loads tool definitions from servers, and most clients put those definitions into the model context before the conversation starts. Anthropic measured 58 tools across five servers at about 55,000 tokens, and wrote that moving discovery on demand cut one task from 150,000 tokens to 2,000. ConnectOnion stable 1.9.8 is a CLI harness. `co` is a program on the PATH. Nothing about Gmail, the browser, or chat is in the prompt until the agent runs a command. Bare `co` lists the commands in about 5 KB, `--help` explains the one command it needs (about a thousand tokens, spent only then), and the command prints a `Next:` line. Claude Code, Codex, Cursor, OpenCode, or a shell script can run it. This is the canonical comparison. `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect here.',
+      'Choose a CLI when your agent can run a shell command and you want a workflow you can repeat in a terminal. Choose MCP when a client needs to discover tools from a server through a shared protocol. You can combine them with `co mcp`. The context cost depends on which tool definitions the client loads before a task and which it fetches on demand.',
     steps: [
       {
         name: 'Context: schemas up front, or --help when needed',

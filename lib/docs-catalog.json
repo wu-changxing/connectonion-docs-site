@@ -450,8 +450,8 @@
     "path": "/cli/telegram"
   },
   "/cli/feishu": {
-    "title": "Feishu and Lark bot CLI for AI agents (co feishu, co lark) | ConnectOnion",
-    "description": "Turn a Feishu or Lark bot into a directory of files: listen, receive the next message as JSON, send and reply from the terminal.",
+    "title": "Feishu and Lark CLI for receiving and replying to bot messages | ConnectOnion",
+    "description": "Set up a Feishu or Lark bot, check its connection, receive messages as JSON and reply from the terminal using co feishu or co lark.",
     "path": "/cli/feishu"
   },
   "/cli/sms": {
@@ -480,8 +480,8 @@
     "path": "/cli/discord"
   },
   "/rem": {
-    "title": "co rem: build your personal context, the open-source Grok bot | ConnectOnion",
-    "description": "REM is a tool for building your personal context. co rem turns your mail and coding sessions into local notes on people, projects and decisions, each traceable to its source, on your Codex quota alone. Open source and free.",
+    "title": "Build a personal AI notebook from mail and coding sessions | ConnectOnion",
+    "description": "Use REM to turn approved email and coding sessions into local notes. Explore a sample project, trace a decision to its source and set up your first notebook.",
     "path": "/rem"
   },
   "/rem/demo": {
@@ -490,8 +490,8 @@
     "path": "/rem/demo"
   },
   "/cli/rem": {
-    "title": "co rem CLI reference for the opt-in preview | ConnectOnion",
-    "description": "Commands, source controls, review steps, and limits for the opt-in co rem 1.9.0 preview. Read the exact release-synced CLI guide.",
+    "title": "co rem commands for sources, status and notebook review | ConnectOnion",
+    "description": "Choose sources, check notebook coverage with co rem status, open local notes and configure scheduled updates. Includes recovery steps for interrupted runs.",
     "path": "/cli/rem"
   },
   "/cli/benchmark": {
@@ -515,8 +515,8 @@
     "path": "/guides/what-is-an-agent-cli-harness"
   },
   "/guides/claude-code-gmail": {
-    "title": "Give Claude Code or Codex access to Gmail | ConnectOnion",
-    "description": "Connect Gmail to Claude Code or Codex in three commands: pip install connectonion, co auth google, co skills link. No Google Cloud project; credentials stay on your computer.",
+    "title": "Connect Gmail to Claude Code or Codex in three steps | ConnectOnion",
+    "description": "Install ConnectOnion, authorize Google and link the Gmail skill. Check your inbox from Claude Code or Codex and learn where credentials are stored.",
     "path": "/guides/claude-code-gmail"
   },
   "/guides/ai-agent-gmail": {
@@ -555,8 +555,8 @@
     "path": "/guides/cli-for-ai-agents"
   },
   "/guides/cli-vs-mcp": {
-    "title": "ConnectOnion vs MCP | ConnectOnion",
-    "description": "MCP clients load tool schemas into the model context up front. ConnectOnion's co CLI stays out of the prompt until the agent runs --help, and co mcp can call MCP servers you already have.",
+    "title": "CLI vs MCP for AI agents | Tool discovery and context cost | ConnectOnion",
+    "description": "Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.",
     "path": "/guides/cli-vs-mcp"
   },
   "/guides/connectonion-vs-langchain": {
@@ -595,8 +595,8 @@
     "path": "/cli/mcp"
   },
   "/cli/handoff": {
-    "title": "Hand your AI coding session to a teammate (co handoff) | ConnectOnion",
-    "description": "Give a Codex or Claude Code session to a teammate's agent: private sentences removed first, encrypted on your machine, sent only on your yes.",
+    "title": "Share a Codex or Claude Code session with co handoff | ConnectOnion",
+    "description": "Preview a session, check redactions and send a teammate the context to continue in Codex or Claude Code. Track pickup or withdraw a pending handoff.",
     "path": "/cli/handoff"
   },
   "/cli/notion": {
@@ -618,5 +618,10 @@
     "title": "OneDrive and SharePoint shared folders from the terminal (co onedrive) | ConnectOnion",
     "description": "List, download and upload in a OneDrive or SharePoint folder that someone shared with you by link.",
     "path": "/cli/onedrive"
+  },
+  "/cli/synology": {
+    "title": "Synology NAS CLI for file search, transfers and sharing | ConnectOnion",
+    "description": "Connect with co syno, list NAS folders, search for files, download a document and manage expiring share links from the terminal.",
+    "path": "/cli/synology"
   }
 }

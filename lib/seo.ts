@@ -21,8 +21,8 @@ export const pageSEO: Record<string, PageSEO> = {
     section: 'Home',
   },
   '/quickstart': {
-    title: 'Quick Start - CLI is all you need | ConnectOnion',
-    description: 'pip install connectonion, then co init: an address, a mailbox and $5 of credit. Connect Gmail, a real browser, WhatsApp and Claude Code, one co command each.',
+    title: 'Install ConnectOnion and run your first co commands | ConnectOnion',
+    description: 'Install the Python package, run co init and connect your AI agent to Gmail, a browser or chat apps. Check the setup from your terminal.',
     path: '/quickstart',
     section: 'Getting Started',
   },

@@ -1,5 +1,7 @@
 # co handoff (experimental)
 
+[Session handoff walkthrough](https://handoff.openonion.ai/#how) · [Privacy](https://handoff.openonion.ai/#privacy)
+
 Hand the context of what you discussed with your coding agent to another
 person's coding agent. A handoff is one message: every message you wrote in the session, word for
 word, the AI's replies quoted, and where the code is. Their Codex (or Claude
