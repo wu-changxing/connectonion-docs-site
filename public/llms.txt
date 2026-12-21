@@ -156,7 +156,7 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 
 ## TUI Components
 
-- [Overview](https://docs.connectonion.com/tui): Terminal UI component library
+- [Overview](https://docs.connectonion.com/tui): Python terminal UI component library with examples for CLI apps
 - [pick](https://docs.connectonion.com/tui/pick): Single-select menu
 - [Input](https://docs.connectonion.com/tui/input): Text input with autocomplete
 - [Dropdown](https://docs.connectonion.com/tui/dropdown): Dropdown selection list

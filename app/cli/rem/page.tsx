@@ -3,7 +3,7 @@ import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
   title: 'co rem CLI reference | ConnectOnion',
-  description: 'Commands, source controls, progress, page review, and nightly upkeep for co rem.',
+  description: 'Use co rem to build local notes about people and projects from your sources. Learn how to choose sources, review evidence and schedule updates.',
   alternates: { canonical: '/cli/rem' },
 }
 
@@ -15,6 +15,7 @@ export default function Page() {
       intro={
         <div className="mb-8 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950">
           <p>
+            <a href="https://rem.openonion.ai/" className="underline underline-offset-4">REM installation and privacy</a>.{' '}
             This guide covers preview 1.9.7rc25. Levels 1–3 use Luna at medium effort;
             level 4 and independent investigation use Sol at low effort.{' '}
             <Link href="/releases/1.9.7rc25" className="underline underline-offset-4">Preview notes →</Link>

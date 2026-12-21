@@ -39,7 +39,7 @@ export default function TUIPage() {
           icon={HiOutlineCommandLine}
           iconColor="icon-ui"
           title="TUI Components"
-          description="Terminal UI components from connectonion.tui"
+          description="Build interactive Python command-line apps with connectonion.tui. Start with a keyboard menu, add autocomplete to a prompt or launch a chat with an agent."
           markdownPath="/tui.md"
           markdownFilename="tui.md"
         />

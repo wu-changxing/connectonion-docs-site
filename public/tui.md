@@ -1,6 +1,6 @@
 # TUI Components
 
-Terminal UI components from `connectonion.tui`
+Build interactive Python command-line apps with connectonion.tui. Start with a keyboard menu, add autocomplete to a prompt or launch a chat with an agent.
 
 ## Quick Start
 

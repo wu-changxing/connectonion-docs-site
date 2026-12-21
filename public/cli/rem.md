@@ -1,5 +1,7 @@
 # co rem — command guide
 
+[REM installation and privacy](https://rem.openonion.ai/)
+
 **Start with `co init`.** It runs the same first notebook build as `co rem init`, which maps the last 180 days and investigates
 every eligible page. Run `co rem status` to see coverage and `co rem open` to
 read it. A refused page stays visible in the run history with its retry command.
