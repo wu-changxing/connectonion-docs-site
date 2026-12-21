@@ -344,34 +344,49 @@ export const GUIDES: Guide[] = [
   {
     slug: 'claude-code-gmail',
     title: 'How to give Claude Code or Codex access to Gmail',
-    seoTitle: 'Connect Gmail to Claude Code or Codex in three steps | ConnectOnion',
-    description: 'Install ConnectOnion, authorize Google and link the Gmail skill. Check your inbox from Claude Code or Codex and learn where credentials are stored.',
+    seoTitle: 'Connect Gmail to Claude Code or Codex in four commands | ConnectOnion',
+    description: 'Install ConnectOnion, sign in, authorize Google and link the Gmail skill. Read one message yourself first, then let Claude Code or Codex use your inbox.',
     answer:
-      'Install ConnectOnion, run `co auth google` to connect your Google account, then run `co skills link`. That links ConnectOnion\'s bundled skills, including co-google, into Claude Code and Codex. When you ask either agent about your mail, it can run `co gmail inbox`, `co gmail read` and `co gmail send` from its shell. You don\'t create a Google Cloud project, and the credentials are saved only on your computer.',
+      'On a fresh install it takes four commands: `pip install connectonion`, `co init` to sign in to OpenOnion, `co auth google` to connect your Google account, and `co skills link` to link ConnectOnion\'s bundled skills, including co-google, into Claude Code and Codex. Then read one message yourself with `co gmail inbox` and `co gmail read`, so you know the connection works before an agent uses it. You don\'t create a Google Cloud project, and the credentials are saved only on your computer.',
     steps: [
       {
         name: 'Install ConnectOnion and sign in',
-        text: '`co init` creates your identity and signs in to OpenOnion, which the Google connection needs.',
+        text: '`co init` creates your identity and signs in to OpenOnion, which the Google connection needs. Skip it if you have run it on this computer before.',
         code: 'pip install connectonion\nco init',
       },
       {
         name: 'Connect your Google account',
-        text: 'Consent runs through OpenOnion\'s Google app. The credentials come back encrypted to a one-time key your CLI generated. By default it asks for Gmail, Calendar, Drive and YouTube; pass `--scopes` to ask for less.',
+        text: 'Consent runs through OpenOnion\'s Google app. The credentials come back encrypted to a one-time key your CLI generated. By default it asks for Gmail, Calendar, Drive and YouTube; pass `--scopes` to ask for less. The [co auth reference](/cli/auth) lists the scopes and how to reconnect.',
         code: 'co auth google\n# Opening Google consent. Credentials will be saved only on this computer.\n# Google connected. Actual granted scopes saved locally. Next: co status',
       },
       {
         name: 'Link the skills into Claude Code and Codex',
-        text: 'This links 30 bundled skills into both agents. co-google routes Google account work to the Gmail, Drive, Calendar and YouTube commands.',
+        text: 'This links the bundled skills into both agents. co-google routes Google account work to the Gmail, Drive, Calendar and YouTube commands.',
         code: 'co skills link',
+      },
+      {
+        name: 'List your inbox and copy the Listing line',
+        text: '`co gmail inbox` prints a `Listing:` line above the rows. A row number only works together with that listing ID. The output below is an example; your rows and ID will differ.',
+        code: 'co gmail inbox --unread\n# Listing: 4f2a9c0e8b7d4e61a3c5b2d9e0f1a7c3 (expires in 15 minutes; use --listing 4f2a9c0e8b7d4e61a3c5b2d9e0f1a7c3 with a row number)\n#  #  From                 Subject              Received\n#  1  Alice <alice@…>      ● Notes from today   Dec 21 09:14',
+      },
+      {
+        name: 'Read that message',
+        text: 'Pass the row number and the listing ID from the line you just copied. Reading does not change the mailbox: the message stays unread unless you add `--mark-read`. When this prints the message, Gmail is connected.',
+        code: 'co gmail read 1 --listing 4f2a9c0e8b7d4e61a3c5b2d9e0f1a7c3',
+      },
+      {
+        name: 'If the listing has expired',
+        text: 'A listing lasts 15 minutes. After that, `read` says the listing is unavailable or expired. Run `co gmail inbox` again and pick the row from the new listing, or use the message\'s full ID, which needs no listing. Don\'t reuse a row number from an old listing.',
+        code: 'co gmail inbox --unread\nco gmail read <message-id>',
       },
       {
         name: 'Ask your agent',
         text: 'In Claude Code or Codex, ask something like "summarise my unread Gmail from today". The agent runs `co gmail` through its normal shell tool, so its usual command-approval settings apply.',
       },
       {
-        name: 'Check it yourself',
-        text: 'Every command the agent runs, you can run too. A row number needs the listing ID that `co gmail inbox` prints beside the rows.',
-        code: 'co gmail inbox --unread\nco gmail read 3 --listing <listing-id>\nco gmail send alice@example.com "Hello" "Thanks for today."',
+        name: 'Optional: send mail',
+        text: 'Sending is separate from the first read. Create a draft, look at it, and send it only after its review; the [co gmail reference](/cli/gmail) covers draft, review and send in full.',
+        code: 'co gmail draft create alice@example.com "Hello" "Thanks for today."\nco gmail draft preview <draft-id>\nco gmail draft review <draft-id> --json\nco gmail draft send <draft-id> --confirm <review-token> --json',
       },
     ],
     faq: [
