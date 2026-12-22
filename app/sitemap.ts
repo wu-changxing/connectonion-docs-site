@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { getAllBlogPosts } from '../lib/blog-content.mjs'
 import { existsSync, readdirSync } from 'node:fs'
 import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i18n'
+import { isPrerelease } from '../lib/prerelease'
 import { docLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
 
 const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
@@ -197,7 +198,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       !file.endsWith('page.tsx') ||
       file.includes('[') ||
       file.startsWith('evidence/') ||
-      file.startsWith('design-evidence/')
+      file.startsWith('design-evidence/') ||
+      isPrerelease(file.split('/')[1] ?? '')
     ) continue
     const path = '/' + file.replace(/\/?page\.tsx$/, '')
     entries.set(path, { url: `${BASE_URL}${path}`, changeFrequency: 'monthly', priority: 0.6 })
@@ -240,6 +242,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   for (const file of readdirSync('public/releases')) {
     if (!/^\d+\.\d+\.\d+(?:a\d+|b\d+|rc\d+)?\.md$/.test(file)) continue
+    if (isPrerelease(file.slice(0, -3))) continue
     const path = `/releases/${file.slice(0, -3)}`
     entries.set(path, { url: `${BASE_URL}${path}`, changeFrequency: 'monthly', priority: 0.5 })
   }

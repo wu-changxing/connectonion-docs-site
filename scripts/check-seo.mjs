@@ -64,7 +64,11 @@ for (const route of routes) {
   if (!title || (route !== '/' && title.includes('Python AI Agents from a Working Template'))) fail(route + ': missing or inherited title')
   if (!description) fail(route + ': missing description')
   if (canonical?.replace(/\/$/, '') !== expected) fail(route + ': canonical ' + canonical + ', expected ' + expected)
-  if (!route.startsWith('/evidence/') && !route.startsWith('/design-evidence/') && !sitemap.includes('<loc>' + BASE_URL + route + '</loc>') && !sitemap.includes('<loc>' + expected + '</loc>')) fail(route + ': absent from built sitemap')
+  const prerelease = /^\/releases\/\d+\.\d+\.\d+(?:a|b|rc)\d+$/.test(route)
+  const noindex = /<meta name="robots" content="[^"]*noindex/.test(head)
+  if (route.startsWith('/releases') && noindex !== prerelease) fail(route + (prerelease ? ': prerelease notes must be noindex' : ': must stay indexed'))
+  if (prerelease && sitemap.includes('<loc>' + expected + '</loc>')) fail(route + ': prerelease notes must stay out of the sitemap')
+  if (!prerelease && !route.startsWith('/evidence/') && !route.startsWith('/design-evidence/') && !sitemap.includes('<loc>' + BASE_URL + route + '</loc>') && !sitemap.includes('<loc>' + expected + '</loc>')) fail(route + ': absent from built sitemap')
   if (route.startsWith('/blog/')) {
     if (!blogIndex.includes('href="' + route + '"')) fail(route + ': absent from server-rendered blog index')
     if (!blogCatalog.includes(expected)) fail(route + ': absent from AI blog catalog')

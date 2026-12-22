@@ -3,13 +3,17 @@ import path from 'node:path'
 import Link from 'next/link'
 import { makeMetadata } from '../../metadata'
 import { renderBlogMarkdown } from '../../../lib/blog-content.mjs'
+import { PRERELEASE_ROBOTS } from '../../../lib/prerelease'
 import { InstallCommand } from '../ReleasesClient'
 
-export const metadata = makeMetadata(
+export const metadata = {
+  ...makeMetadata(
   'ConnectOnion 1.9.8a4 release notes',
   'REM’s Porcelain skin shows one principle per row, links each principle to its supporting decisions, and restores your place when you return.',
   '/releases/1.9.8a4',
-)
+  ),
+  robots: PRERELEASE_ROBOTS,
+}
 
 export default function PorcelainPreview() {
   const note = fs.readFileSync(path.join(process.cwd(), 'public/releases/1.9.8a4.md'), 'utf8')
