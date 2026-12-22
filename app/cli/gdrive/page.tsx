@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "Google Drive CLI: search, download, upload (co gdrive) | ConnectOnion",
-  "description": "A Google Drive CLI with no Google Cloud project to set up. Search, download and upload files; Google Docs arrive as Markdown and Sheets as CSV.",
+  "title": "Google Drive CLI (co gdrive) | ConnectOnion",
+  "description": "Search, download and upload Google Drive files from the terminal with co gdrive. Export Google Docs as Markdown and Sheets as CSV without a Google Cloud project.",
   "alternates": {
     "canonical": "/cli/gdrive"
   }
