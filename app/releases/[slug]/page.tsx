@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { makeMetadata } from '../../metadata'
 import { renderBlogMarkdown } from '../../../lib/blog-content.mjs'
+import { isPrerelease, PRERELEASE_ROBOTS } from '../../../lib/prerelease'
 import { PREVIEW_VERSION, STABLE_VERSION } from '../../../lib/version'
 
 const releases = path.join(process.cwd(), 'public', 'releases')
@@ -63,13 +64,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = slug === 'archive'
     ? `Compare stable ${STABLE_VERSION}${PREVIEW_VERSION ? ` with opt-in preview ${PREVIEW_VERSION}` : ''}, use exact pip pins, and browse earlier ConnectOnion release notes and channel policy.`
     : releaseSummaries[slug] || releaseDescription(fs.readFileSync(path.join(releases, `${slug}.md`), 'utf8'))
-  return makeMetadata(
+  const metadata = makeMetadata(
     slug === 'archive' ? 'ConnectOnion release archive'
       : slug === '1.9.0a30' ? 'ConnectOnion 1.9.0a30 — never published'
       : `ConnectOnion ${slug} release notes`,
     description,
     `/releases/${slug}`,
   )
+  return isPrerelease(slug) ? { ...metadata, robots: PRERELEASE_ROBOTS } : metadata
 }
 
 export default async function ReleaseNotes({ params }: { params: Promise<{ slug: string }> }) {
