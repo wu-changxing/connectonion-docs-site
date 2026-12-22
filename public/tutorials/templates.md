@@ -57,7 +57,7 @@ A skill is a procedure the agent follows on demand. Drop one in
 
 ```bash
 co skills copy commit                               # from the bundled library
-co deploy --skills ~/skills/linkedin-post-submit    # or bring your own
+cp -r ~/skills/linkedin-post-submit .co/skills/       # or bring your own
 ```
 
 A skill is markdown with frontmatter:

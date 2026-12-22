@@ -16,66 +16,19 @@ This provides two equivalent commands:
 
 ## Commands
 
-### `co deploy`
+### `co deploy --to`
 
-Deploy your agent to the ConnectOnion cloud platform for production hosting.
-
-#### Basic Usage
+Deploy your agent to a server you own, over SSH.
 
 ```bash
-# Deploy current project
-co deploy
-
-# Deploy with specific entrypoint
-co deploy --entrypoint main.py
+co server add prod --ssh ubuntu@203.0.113.10   # register a machine you can already ssh into
+co server check prod                           # check it has what a deploy needs
+co deploy --to prod                            # run from your agent project
 ```
 
-#### Prerequisites
-
-1. **Git Repository**: Project must be in a git repo with committed changes
-2. **ConnectOnion Project**: Must have `.co/` folder with `host.yaml`
-3. **API Key**: Set `OPENONION_API_KEY` in environment or `.env` file
-
-#### Options
-
-- `--entrypoint, -e`: Python file to run (default: `agent.py`)
-- `--env-vars`: Comma-separated environment variables to pass during deploy (e.g., `KEY1=value1,KEY2=value2`)
-
-#### What Happens
-
-1. Creates a tarball of your git-tracked files
-2. Uploads to ConnectOnion platform
-3. Builds a Docker container with your agent
-4. Deploys to cloud infrastructure
-5. Returns your agent's public URL
-
-#### Example Output
-
-```bash
-$ co deploy
-📦 Packaging agent...
-🚀 Deploying to ConnectOnion...
-✅ Deployed!
-
-Your agent is live at:
-https://my-agent-abc123.agents.openonion.ai
-```
-
-#### Managing Deployments
-
-```bash
-# List your deployments
-co deploy list
-
-# Get deployment status
-co deploy status <deployment_id>
-
-# View logs
-co deploy logs <deployment_id>
-
-# Delete deployment
-co deploy delete <deployment_id>
-```
+> **ConnectOnion Cloud was retired on 21 December 2026.** `co deploy` without `--to` no
+> longer works. Deploy to a server you own over SSH, as below. If you need us to host an
+> agent for you, contact OpenOnion at https://openonion.ai.
 
 For detailed deployment documentation, see the [Deploy Guide](/deploy).
 

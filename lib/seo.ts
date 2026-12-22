@@ -99,8 +99,8 @@ export const pageSEO: Record<string, PageSEO> = {
     section: 'Network',
   },
   '/deploy': {
-    title: 'Deploy Agents to Production - Docker, AWS, GCP | ConnectOnion',
-    description: 'Run co deploy, create a dedicated server with co server new --region, or self-host using the Dockerfile, Cloud Run and AWS ECS examples.',
+    title: 'Deploy an AI Agent to Your Own Server over SSH | ConnectOnion',
+    description: 'Deploy an AI agent to a server you own with co deploy --to, over SSH and without Docker. Or self-host it with Docker, Google Cloud Run or AWS.',
     path: '/deploy',
     section: 'Network',
   },

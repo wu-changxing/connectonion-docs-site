@@ -1,12 +1,12 @@
 /**
  * @purpose Deploy page - deploy ConnectOnion agents to production
- * @context Shows how to deploy agents to Docker, GCP, AWS, and other platforms
- * @llm-note Progressive tutorial: 60s start -> Docker -> Cloud providers -> Best practices
+ * @context SSH deploy onto a server the reader owns, then self-hosting with Docker, GCP and AWS
+ * @llm-note ConnectOnion Cloud (bare `co deploy`) was retired on 2026-12-21; only `co deploy --to` deploys
  */
 
 'use client'
 
-import { HiOutlineArrowUpTray, HiOutlineArrowRight, HiOutlineBolt, HiOutlineServer, HiOutlineCloud, HiOutlineShieldCheck, HiOutlineCheck, HiOutlineCommandLine, HiOutlineCodeBracket, HiOutlineSquare3Stack3D, HiOutlineGlobeAlt, HiOutlineCube, HiOutlineCog6Tooth } from 'react-icons/hi2'
+import { HiOutlineArrowUpTray, HiOutlineServer, HiOutlineCloud, HiOutlineShieldCheck, HiOutlineCheck, HiOutlineCodeBracket, HiOutlineSquare3Stack3D, HiOutlineGlobeAlt, HiOutlineCube, HiOutlineCog6Tooth } from 'react-icons/hi2'
 import Link from 'next/link'
 import CodeWithResult from '../../components/CodeWithResult'
 import { ContentNavigation } from '../../components/ContentNavigation'
@@ -25,225 +25,67 @@ export default function DeployPage() {
           icon={HiOutlineArrowUpTray}
           iconColor="icon-ui"
           title="Deploy"
-          description="Deploy your ConnectOnion agents to production. Docker, GCP, AWS - your choice."
+          description="Deploy an AI agent to your own server over SSH, or self-host it with Docker, Google Cloud or AWS."
           badge={<span className="px-3 py-1 bg-gray-100 text-gray-600 text-sm font-semibold rounded-full border border-gray-200">Beta</span>}
         />
 
-        {/* Key Benefit */}
         <section className="mb-16">
           <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-            <p className="text-lg font-semibold text-gray-900">
-              <strong>Why deploy?</strong> Run agents 24/7, scale horizontally, integrate with existing infrastructure. Your agents become production services.
+            <p className="text-gray-900">
+              <strong>ConnectOnion Cloud was retired on 21 December 2026.</strong> Running <code>co deploy</code> without{' '}
+              <code>--to</code> no longer works. Deploy to a server you own, as below. If you need us to host an agent for you,{' '}
+              <a href="https://openonion.ai" className="underline hover:text-gray-900">contact OpenOnion</a>.
             </p>
           </div>
         </section>
 
-        {/* Two Options */}
-        <section className="mb-20">
-          <h2 className="heading-2">Two Deployment Options</h2>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white border-2 border-gray-900 rounded-lg p-6 relative">
-              <div className="absolute -top-2.5 left-4 px-2 py-0.5 bg-gray-900 text-white text-[10px] font-bold uppercase tracking-widest rounded">
-                Recommended
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <HiOutlineCloud className="w-6 h-6" />
-                co deploy
-              </h3>
-              <p className="text-gray-700 mb-4">
-                Quick deployment to ConnectOnion Cloud. Managed hosting, no infrastructure to manage.
-              </p>
-              <ul className="space-y-2 text-gray-700 text-sm">
-                <li className="flex items-start gap-2">
-                  <HiOutlineCheck className="w-4 h-4 text-green-600 mt-0.5" />
-                  <span>One command deployment</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <HiOutlineCheck className="w-4 h-4 text-green-600 mt-0.5" />
-                  <span>Automatic HTTPS</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <HiOutlineCheck className="w-4 h-4 text-green-600 mt-0.5" />
-                  <span>Re-deploy updates same URL</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <HiOutlineServer className="w-6 h-6" />
-                Self-Host
-              </h3>
-              <p className="text-gray-700 mb-4">
-                Full control with your own infrastructure. Use Docker, GCP, AWS, or any VPS.
-              </p>
-              <ul className="space-y-2 text-gray-700 text-sm">
-                <li className="flex items-start gap-2">
-                  <HiOutlineCheck className="w-4 h-4 icon-ui mt-0.5" />
-                  <span>Full control</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <HiOutlineCheck className="w-4 h-4 icon-ui mt-0.5" />
-                  <span>Custom domains</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <HiOutlineCheck className="w-4 h-4 icon-ui mt-0.5" />
-                  <span>Compliance requirements</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 60-Second Quick Start */}
-        <section className="mb-20">
-          <h2 className="heading-2">60-Second Quick Start</h2>
-
+        <section className="mb-20" id="deploy-over-ssh">
+          <h2 className="heading-2">Deploy to your own server over SSH</h2>
           <p className="text-gray-700 mb-6 text-lg">
-            Deploy your agent with the CLI - one command:
+            You need a machine you can already reach with <code>ssh</code>. Register it once, check it, then deploy from your project folder:
           </p>
-
           <CodeWithResult
-            code={`# Create an agent project
-co create my-agent
+            code={`# Register the machine (no password or key is stored)
+co server add prod --ssh ubuntu@203.0.113.10
 
-# Navigate to the project
-cd my-agent
+# Check it has what a deploy needs
+co server check prod
 
-# Deploy to ConnectOnion Cloud
-co deploy`}
-            result={`Deploying to ConnectOnion Cloud...
-
-  Project: my-agent
-  Source: /Users/me/my-agent
-  Package: 12.3 KB (8 files)
-  Env: /Users/me/my-agent/.env (3 keys)
-
-Uploading package to https://oo.openonion.ai...
-Deployment: a1b2c3d4
-Building container on ConnectOnion Cloud...
-  [1/100] status: deploying
-  [2/100] status: running
-
-Deployed!
-Agent URL: https://my-agent-0x7a9f3b2c.agents.openonion.ai
-Dashboard: https://o.openonion.ai/dashboard`}
+# From your agent project
+co deploy --to prod`}
             language="bash"
             fileName="Terminal"
           />
-
-          <div className="mt-6 bg-gray-50 border border-gray-200 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">co deploy Requirements</h3>
-            <div className="space-y-2 text-gray-700">
-              <div className="flex items-start gap-2">
-                <HiOutlineCheck className="w-5 h-5 text-gray-500 mt-0.5 flex-shrink-0" />
-                <span>Initialized ConnectOnion project</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <HiOutlineCheck className="w-5 h-5 text-purple-400 mt-0.5 flex-shrink-0" />
-                <span><code className="bg-gray-800 px-2 py-0.5 rounded">.co/host.yaml</code> (created by <code className="bg-gray-800 px-2 py-0.5 rounded">co create</code> or <code className="bg-gray-800 px-2 py-0.5 rounded">co init</code>)</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <HiOutlineCheck className="w-5 h-5 text-gray-500 mt-0.5 flex-shrink-0" />
-                <span>Authenticated (<code className="bg-gray-100 px-2 py-0.5 rounded text-gray-800">co auth</code>)</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6">
-            <h3 className="text-xl font-semibold mb-4">Configuration</h3>
-            <CodeWithResult
-              code={`# .co/host.yaml
-name: my-agent
-entrypoint: agent.py
-env: .env`}
-              language="yaml"
-              fileName=".co/host.yaml"
-            />
-          </div>
-
-          <div className="mt-6">
-            <h3 className="text-xl font-semibold mb-4">Environment Variables</h3>
-            <p className="text-slate-100 mb-4">
-              Environment variables from <code className="bg-gray-800 px-2 py-0.5 rounded">.env</code> are securely passed to your agent:
-            </p>
-            <CodeWithResult
-              code={`# .env
-OPENAI_API_KEY=sk-xxx
-DATABASE_URL=postgres://...`}
-              language="bash"
-              fileName=".env"
-            />
-          </div>
-
-          <div className="mt-6 bg-gray-50 border border-gray-200 rounded-lg p-4">
-            <p className="text-gray-700 text-sm">
-              <strong>Note:</strong> URL format is <code className="bg-gray-100 px-2 py-0.5 rounded text-gray-800">{'{project_name}-{your_address[:10]}.agents.openonion.ai'}</code>. Re-deploying updates the same URL.
-            </p>
-          </div>
-        </section>
-
-        {/* Template Deploys with Skills */}
-        <section className="mb-20">
-          <h2 className="heading-2">Template Deploys with Skills</h2>
-
-          <p className="text-gray-700 mb-6 text-lg">
-            Deploy a built-in template plus any combination of skills — no local project needed.
-            The CLI creates a temporary project, bundles your skills into <code className="bg-gray-100 px-2 py-1 rounded">.co/skills/</code>, deploys, and cleans up:
+          <ul className="mt-6 space-y-2 text-gray-700">
+            <li className="flex items-start gap-2">
+              <HiOutlineCheck className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+              <span>The first deploy sets up Python, a virtual environment and a systemd service. No Docker is involved.</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <HiOutlineCheck className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+              <span>Later deploys keep the agent&apos;s keys, address, logs and evals.</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <HiOutlineCheck className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+              <span>A machine you register yourself gets no HTTPS hostname from us; set up your own domain if you need one.</span>
+            </li>
+          </ul>
+          <p className="text-gray-700 mt-6">
+            The project needs <code>.co/host.yaml</code>, which <code>co create</code> writes for you, and an entrypoint that calls <code>host()</code>.
+            See the <Link href="/cli/server" className="underline hover:text-gray-900">co server guide</Link> for every option.
           </p>
-
-          <CodeWithResult
-            code={`co deploy --template co-ai --name linkedin-agent \\
-  --skills ~/skills/linkedin-login ~/skills/linkedin-post-submit`}
-            result={`Creating temporary co-ai project...
-
-Deploying to ConnectOnion Cloud...
-
-  Project: linkedin-agent
-  Skills:
-    ~/skills/linkedin-login -> .co/skills/
-    ~/skills/linkedin-post-submit -> .co/skills/
-
-Deployment: aea819bb
-Building container on ConnectOnion Cloud...
-
-Deployed!
-Agent URL: https://linkedin-agent-0x7a9f3b2c.agents.openonion.ai`}
-            language="bash"
-            fileName="Terminal"
-          />
-
-          <div className="mt-6 bg-gray-50 border border-gray-200 rounded-lg p-6">
-            <div className="space-y-3 text-gray-700">
-              <p>
-                <code className="bg-gray-100 px-2 py-1 rounded">--name</code> sets the project name and URL (default: <code className="bg-gray-100 px-2 py-1 rounded">{'{template}-agent'}</code>) — different skill combinations run side by side instead of overwriting each other.
-              </p>
-              <p>
-                <code className="bg-gray-100 px-2 py-1 rounded">--skills</code> takes one or more paths. A path that is itself a skill (contains <code className="bg-gray-100 px-2 py-1 rounded">SKILL.md</code>) lands at <code className="bg-gray-100 px-2 py-1 rounded">{'.co/skills/{dirname}/'}</code>; a directory of skills has its contents merged in.
-              </p>
-              <p>
-                The <code className="bg-gray-100 px-2 py-1 rounded">co-ai</code> image ships Chrome + Xvfb + Node.js, so browser skills and their node scripts work out of the box.
-              </p>
-              <p>
-                Builds run in the background — if the CLI stops polling before a slow image finishes, the deploy continues server-side. Check progress with <code className="bg-gray-100 px-2 py-1 rounded">co status</code>.
-              </p>
-            </div>
-          </div>
         </section>
 
         <section className="mb-20" id="dedicated-server-regions">
-          <h2 className="heading-2">Choose a Dedicated Server Region</h2>
+          <h2 className="heading-2">No server yet? Have one created</h2>
           <p className="text-gray-700 mb-6">
-            Use <code>co server new</code> for a separate machine, then deploy your agent onto it.
-            Sydney remains the default. Melbourne offers another Australian location;
-            Singapore, Iowa, and Oregon are also available when explicitly selected.
+            <code>co server new</code> creates a dedicated machine, paid from your credits, and registers it for you.
+            Sydney is the default region.
           </p>
           <CodeWithResult
-            code={`# Create one dedicated browser-agent server in Melbourne
+            code={`# Create a server in Melbourne; the price is shown before it asks
 co server new prod --machine e2-medium --region australia-southeast2
 
-# Deploy your initialized agent project onto it
 co deploy --to prod`}
             language="bash"
             fileName="Terminal"
@@ -251,15 +93,7 @@ co deploy --to prod`}
           <p className="text-gray-700 mt-6">
             Region IDs: <code>australia-southeast1</code> (Sydney),{' '}
             <code>australia-southeast2</code> (Melbourne), <code>asia-southeast1</code> (Singapore),{' '}
-            <code>us-central1</code> (Iowa), and <code>us-west1</code> (Oregon).
-            The CLI reads available regions from the pricing API. Region selection does not
-            migrate an existing server, and quota or capacity can still prevent creation.
-          </p>
-          <p className="text-gray-700 mt-4">
-            Server credit is charged for 12 months up front: US$360 for <code>e2-small</code>
-            {' '}or US$660 for <code>e2-medium</code>, with the same price in every listed region.
-            Review the live quote before confirming. Failed provisioning reports whether the
-            full refund succeeded; do not retry an uncertain purchase until its status is checked.
+            <code>us-central1</code> (Iowa), and <code>us-west1</code> (Oregon). Quota or capacity can still prevent creation.
           </p>
         </section>
 
