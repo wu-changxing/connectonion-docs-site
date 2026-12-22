@@ -728,5 +728,40 @@
     "title": "Synology NAS CLI: search, transfer, share (co syno) | ConnectOnion",
     "description": "A Synology NAS CLI over HTTPS or QuickConnect, with no SSH needed. Search, download and upload files, and create share links that expire.",
     "path": "/cli/synology"
+  },
+  "/cli/linear": {
+    "title": "Linear CLI: list, create and update issues (co linear) | ConnectOnion",
+    "description": "A Linear CLI for the terminal and AI agents. Search, read, create, update and comment on issues. Writes show a preview until you add --yes.",
+    "path": "/cli/linear"
+  },
+  "/cli/asana": {
+    "title": "Asana CLI: tasks, due dates and comments (co asana) | ConnectOnion",
+    "description": "An Asana CLI to read projects and tasks, change a due date, complete a task or comment. Writes show a preview until you confirm.",
+    "path": "/cli/asana"
+  },
+  "/cli/obsidian": {
+    "title": "Obsidian CLI: list, read and search notes (co obsidian) | ConnectOnion",
+    "description": "An Obsidian CLI that works offline. List vaults, read and search notes, and create or append with a preview. Good for Claude Code and Codex.",
+    "path": "/cli/obsidian"
+  },
+  "/cli/teams": {
+    "title": "Microsoft Teams CLI: read and send chats (co teams) | ConnectOnion",
+    "description": "A Microsoft Teams CLI for work and school accounts. Read chats, list teams and channels, and send a message after a preview.",
+    "path": "/cli/teams"
+  },
+  "/cli/wechat": {
+    "title": "WeChat CLI for Mac: read and search chats (co wechat) | ConnectOnion",
+    "description": "A read-only WeChat CLI for Mac. List recent chats, read one, search your messages and find contacts from the terminal. It cannot send.",
+    "path": "/cli/wechat"
+  },
+  "/cli/granola": {
+    "title": "Granola CLI: read meeting summaries (co granola) | ConnectOnion",
+    "description": "A read-only Granola CLI. List your personal folders and notes, and read a meeting summary as Markdown or JSON from the terminal.",
+    "path": "/cli/granola"
+  },
+  "/cli/canny": {
+    "title": "Canny CLI: feedback, votes and changelog (co canny) | ConnectOnion",
+    "description": "A Canny CLI to find top-voted requests, read comments, change a status, reply and write changelog entries. Writes preview first.",
+    "path": "/cli/canny"
   }
 }

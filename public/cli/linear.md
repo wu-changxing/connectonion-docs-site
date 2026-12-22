@@ -1,4 +1,4 @@
-# Linear issues: `co linear`
+# Linear CLI (`co linear`)
 
 List, read, search, create, update and comment on Linear issues from the
 terminal, as yourself. Built on Linear's GraphQL API

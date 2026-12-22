@@ -416,6 +416,51 @@ export const navigation = [
     section: 'CLI: Mail & Calendar',
     keywords: ["Jira", "Atlassian", "issues", "comments", "changes", "project", "REM", "JSON"],
     prev: { href: '/cli/notion', title: 'co notion' },
+    next: { href: '/cli/linear', title: 'co linear' }
+  },
+  {
+    title: 'co linear',
+    href: '/cli/linear',
+    icon: HiOutlineDocumentText,
+    section: 'CLI: Mail & Calendar',
+    keywords: ['linear', 'cli', 'terminal'],
+    prev: { href: '/cli/jira', title: 'co jira' },
+    next: { href: '/cli/asana', title: 'co asana' }
+  },
+  {
+    title: 'co asana',
+    href: '/cli/asana',
+    icon: HiOutlineDocumentText,
+    section: 'CLI: Mail & Calendar',
+    keywords: ['asana', 'cli', 'terminal'],
+    prev: { href: '/cli/linear', title: 'co linear' },
+    next: { href: '/cli/canny', title: 'co canny' }
+  },
+  {
+    title: 'co canny',
+    href: '/cli/canny',
+    icon: HiOutlineDocumentText,
+    section: 'CLI: Mail & Calendar',
+    keywords: ['canny', 'cli', 'terminal'],
+    prev: { href: '/cli/asana', title: 'co asana' },
+    next: { href: '/cli/obsidian', title: 'co obsidian' }
+  },
+  {
+    title: 'co obsidian',
+    href: '/cli/obsidian',
+    icon: HiOutlineDocumentText,
+    section: 'CLI: Mail & Calendar',
+    keywords: ['obsidian', 'cli', 'terminal'],
+    prev: { href: '/cli/canny', title: 'co canny' },
+    next: { href: '/cli/granola', title: 'co granola' }
+  },
+  {
+    title: 'co granola',
+    href: '/cli/granola',
+    icon: HiOutlineDocumentText,
+    section: 'CLI: Mail & Calendar',
+    keywords: ['granola', 'cli', 'terminal'],
+    prev: { href: '/cli/obsidian', title: 'co obsidian' },
     next: { href: '/cli/gcalendar', title: 'co gcalendar' }
   },
   {
@@ -424,7 +469,7 @@ export const navigation = [
     icon: HiOutlineCalendar,
     section: 'CLI: Mail & Calendar',
     keywords: ['google calendar', 'meet', 'events', 'free slots'],
-    prev: { href: '/cli/jira', title: 'co jira' },
+    prev: { href: '/cli/granola', title: 'co granola' },
     next: { href: '/cli/whatsapp', title: 'co whatsapp' }
   },
   // ─── CLI: Chat Apps ──────────────────────────────────────────────
@@ -471,6 +516,24 @@ export const navigation = [
     section: 'CLI: Chat Apps',
     keywords: ['feishu', 'lark', 'bot', 'inbox', 'chat'],
     prev: { href: '/cli/slack', title: 'co slack' },
+    next: { href: '/cli/teams', title: 'co teams' }
+  },
+  {
+    title: 'co teams',
+    href: '/cli/teams',
+    icon: VscComment,
+    section: 'CLI: Chat Apps',
+    keywords: ['teams', 'cli', 'terminal'],
+    prev: { href: '/cli/feishu', title: 'co feishu · co lark' },
+    next: { href: '/cli/wechat', title: 'co wechat' }
+  },
+  {
+    title: 'co wechat',
+    href: '/cli/wechat',
+    icon: VscComment,
+    section: 'CLI: Chat Apps',
+    keywords: ['wechat', 'cli', 'terminal'],
+    prev: { href: '/cli/teams', title: 'co teams' },
     next: { href: '/cli/sms', title: 'co sms' }
   },
   {
@@ -479,7 +542,7 @@ export const navigation = [
     icon: HiOutlineChatBubbleBottomCenterText,
     section: 'CLI: Chat Apps',
     keywords: ['sms', 'android', 'phone', 'pair', 'inbox'],
-    prev: { href: '/cli/feishu', title: 'co feishu · co lark' },
+    prev: { href: '/cli/wechat', title: 'co wechat' },
     next: { href: '/cli/browser-command', title: 'co browser' }
   },
   // ─── CLI: Browser & Files ────────────────────────────────────────
