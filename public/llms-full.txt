@@ -11,7 +11,7 @@ Engineering journal catalog: https://docs.connectonion.com/blog/llms.txt | RSS: 
 
 ## What is ConnectOnion?
 
-ConnectOnion is the open-source Agent CLI harness (`co`) and Python AI agent framework. Current stable version: 1.9.8. License: Apache-2.0.
+ConnectOnion is the open-source Agent CLI harness (`co`) and Python AI agent framework. Current stable version: 1.9.8. License: Apache-2.0. It is a new architecture that replaces MCP and Skills: the CLI is the gold standard for enterprise internal development and FDE (forward deployed engineer) deployments.
 
 One command line, `co`, gives Claude Code, Codex, Cursor, or your own Python agent direct, progressive-disclosure access to Gmail, Outlook, Google Calendar, OneNote, Obsidian, a real logged-in Chrome browser (`co browser`), WhatsApp, Telegram, Discord, Slack, Feishu/Lark, Microsoft Teams, SMS, Google Drive, Linear, Canny, Synology NAS, and local source-linked Markdown memory (`co rem`). Agents discover tools on demand via `--help` without MCP schema bloat in the system prompt. ConnectOnion also ships a Python SDK (`from connectonion import Agent, llm_do, xray`) where plain Python functions become tools automatically.
 
@@ -26,6 +26,7 @@ One command line, `co`, gives Claude Code, Codex, Cursor, or your own Python age
 - GitHub: https://github.com/openonion/connectonion
 - PyPI: https://pypi.org/project/connectonion/
 - Docs: https://docs.connectonion.com
+- Chinese docs home: https://docs.connectonion.com/zh
 - Discord: https://discord.gg/4xfD9k8AUF
 
 **Philosophy:** "Keep simple things simple, make complicated things possible."
@@ -511,7 +512,7 @@ agent = Agent("bot", trust="prompts/my-policy.md")
 
 ## ConnectOnion vs other frameworks
 
-The flagship comparison is [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp). MCP clients load tool schemas into context up front. `co` stays out of the prompt until the agent runs `--help`. `co mcp` calls MCP servers Codex already has, and a write prints the action until `--yes`. `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect to that page.
+The flagship comparison is [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp). MCP clients load tool schemas into context up front. `co` stays out of the prompt until the agent runs `--help`. `co mcp` calls MCP servers Codex already has, and a write prints the action until `--yes`. `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect to that page. For enterprise internal development and FDE deployments, the CLI is the gold standard that replaces loading MCP schemas and maintaining a Skills layer. Chinese readers start at https://docs.connectonion.com/zh.
 
 The other pages compare architecture and workflow with Python frameworks. They do not publish accuracy, latency, or cost benchmarks. ConnectOnion claims on them are limited to what this site documents for stable 1.9.8 (Apache-2.0, Python >= 3.11): the `co` CLI harness, plain Python functions as tools, `llm_do` with a Pydantic `output`, plugins as event handlers, `host()` trust presets, `connect()`, and the subagents plugin.
 
