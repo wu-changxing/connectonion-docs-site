@@ -559,6 +559,21 @@
     "description": "Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.",
     "path": "/guides/cli-vs-mcp"
   },
+  "/zh/guides/cli-vs-mcp": {
+    "title": "CLI vs MCP：智能体如何发现工具 | ConnectOnion",
+    "description": "比较 AI 智能体使用 shell 命令和 MCP 工具的差别。看工具发现如何影响上下文窗口，以及何时从 CLI 调用已有的 MCP server。",
+    "path": "/zh/guides/cli-vs-mcp"
+  },
+  "/ja/guides/cli-vs-mcp": {
+    "title": "CLI vs MCP：エージェントのツール発見 | ConnectOnion",
+    "description": "AI エージェントがシェルコマンドと MCP ツールを使う違いを比較します。発見方法がコンテキストウィンドウに与える影響と、CLI から既存の MCP サーバーを呼ぶ場面を示します。",
+    "path": "/ja/guides/cli-vs-mcp"
+  },
+  "/ko/guides/cli-vs-mcp": {
+    "title": "CLI vs MCP: 에이전트 도구 탐색 | ConnectOnion",
+    "description": "AI 에이전트가 셸 명령과 MCP 도구를 쓰는 차이를 비교합니다. 도구 탐색이 컨텍스트 창에 미치는 영향과, CLI에서 기존 MCP 서버를 호출할 때를 설명합니다.",
+    "path": "/ko/guides/cli-vs-mcp"
+  },
   "/guides/connectonion-vs-langchain": {
     "title": "ConnectOnion vs LangChain | ConnectOnion",
     "description": "ConnectOnion is the co CLI harness an agent runs. LangChain is a Python framework for building the agent, with LangGraph when the workflow is a stateful graph. When to choose each.",

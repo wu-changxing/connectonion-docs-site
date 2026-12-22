@@ -1,0 +1,20 @@
+[
+  {
+    "locale": "zh",
+    "path": "/zh/guides/cli-vs-mcp",
+    "englishPath": "/guides/cli-vs-mcp",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/cli-vs-mcp",
+    "englishPath": "/guides/cli-vs-mcp",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ko",
+    "path": "/ko/guides/cli-vs-mcp",
+    "englishPath": "/guides/cli-vs-mcp",
+    "hreflang": "ko"
+  }
+]

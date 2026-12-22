@@ -13,10 +13,11 @@ import Link from 'next/link'
 import { HiOutlineArrowLeft, HiOutlineArrowRight } from 'react-icons/hi2'
 import { usePathname } from 'next/navigation'
 import { getPageByHref } from '../lib/navigation'
+import { translatedDocFromPath } from '../lib/translated-docs'
 
 export function ContentNavigation() {
   const pathname = usePathname()
-  const currentPage = getPageByHref(pathname)
+  const currentPage = getPageByHref(translatedDocFromPath(pathname)?.englishPath ?? pathname)
 
   if (!currentPage) return null
 

@@ -1,9 +1,11 @@
 // Validate emitted pages and discovery surfaces, including static parameters.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
 import { localeHomes } from './locale-homes.mjs'
+import { translatedDocs, translatedLangs } from './translated-docs.mjs'
 
 const BASE_URL = 'https://docs.connectonion.com'
-const homes = localeHomes()
+const homes = { ...localeHomes(), ...translatedLangs() }
+const allowedPrefixed = new Set(translatedDocs().map((doc) => doc.path))
 const pageFile = (route) => (route === '/' ? 'app/page.tsx' : `app${route}/page.tsx`)
 const manifest = JSON.parse(readFileSync('.next/prerender-manifest.json', 'utf8'))
 const files = process.argv.includes('--all')
@@ -46,8 +48,11 @@ for (const route of routes) {
   const htmlLang = head.match(/<html[^>]*\blang="([^"]+)"/)?.[1]
   const expectedLang = homes[route] || 'en'
   if (htmlLang !== expectedLang) fail(route + ': html lang "' + htmlLang + '", expected "' + expectedLang + '"')
-  const prefixed = html.match(/href="\/(?:zh|ja|ko|es|fr|de|pt-br)\//)
-  if (prefixed) fail(route + ': links to a locale-prefixed doc that is not a page: ' + prefixed[0])
+  for (const match of html.matchAll(/href="(\/(?:zh|ja|ko|es|fr|de|pt-br)\/[^"#?]+)/g)) {
+    if (!allowedPrefixed.has(match[1].replace(/\/$/, ''))) {
+      fail(route + ': links to a locale-prefixed doc that is not a page: ' + match[1])
+    }
+  }
   for (const alt of head.matchAll(/hrefLang="[^"]+" href="([^"]+)"/g)) {
     const altRoute = new URL(alt[1], BASE_URL).pathname.replace(/\/$/, '') || '/'
     if (!existsSync(pageFile(altRoute))) fail(route + ': hreflang points at a missing page: ' + alt[1])

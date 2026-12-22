@@ -21,14 +21,17 @@
 - [Complete documentation catalog](https://docs.connectonion.com/docs-index.txt): Every documentation route, description, and available Markdown source; generated with the site.
 
 - [Introduction](https://docs.connectonion.com/): The agent CLI harness, and every co command
-- [中文首页](https://docs.connectonion.com/zh): ConnectOnion 文档中文首页。文档正文目前以英文为主；带语言前缀的文档路径会跳转到对应英文页。
+- [中文首页](https://docs.connectonion.com/zh): ConnectOnion 文档中文首页。
+- [CLI vs MCP（简体中文）](https://docs.connectonion.com/zh/guides/cli-vs-mcp): 英文规范比较页的中文译本。CLI 与 MCP 如何发现工具、上下文成本和 `co mcp`。
+- [CLI vs MCP（日本語）](https://docs.connectonion.com/ja/guides/cli-vs-mcp): Japanese translation of the canonical comparison.
+- [CLI vs MCP（한국어）](https://docs.connectonion.com/ko/guides/cli-vs-mcp): Korean translation of the canonical comparison.
 - [Quick Start](https://docs.connectonion.com/quickstart): CLI only: install, co init, then connect email, Gmail, a browser, chat apps and Claude Code
 - [Vibe Coding Guide](https://docs.connectonion.com/vibe-coding): Use AI tools like Cursor to build agents
 - [All co commands](https://docs.connectonion.com/cli): All 42 commands and their subcommands, generated from co commands
 
 ## Guides
 
-- [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp): The flagship comparison. MCP clients load tool schemas into context up front (Anthropic: about 55K tokens for 58 tools). `co` stays out of the prompt until `--help`. `co mcp` calls MCP servers Codex already has. Canonical URL; `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect here. Aimed at enterprise internal development and FDE deployments, where the CLI replaces loading MCP schemas and maintaining a Skills layer.
+- [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp): The flagship comparison. MCP clients load tool schemas into context up front (Anthropic: about 55K tokens for 58 tools). `co` stays out of the prompt until `--help`. `co mcp` calls MCP servers Codex already has. Canonical URL; `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect here. Aimed at enterprise internal development and FDE deployments, where the CLI replaces loading MCP schemas and maintaining a Skills layer. Translations: [/zh/guides/cli-vs-mcp](https://docs.connectonion.com/zh/guides/cli-vs-mcp), [/ja/guides/cli-vs-mcp](https://docs.connectonion.com/ja/guides/cli-vs-mcp), [/ko/guides/cli-vs-mcp](https://docs.connectonion.com/ko/guides/cli-vs-mcp).
 - [ConnectOnion vs LangChain](https://docs.connectonion.com/guides/connectonion-vs-langchain): ConnectOnion is the `co` CLI harness an existing agent runs. LangChain is a Python framework for building the agent (`create_agent`), with LangGraph for explicit stateful graphs. No benchmark scores.
 - [ConnectOnion vs CrewAI](https://docs.connectonion.com/guides/connectonion-vs-crewai): CrewAI is a crew of role-based agents and tasks. ConnectOnion is the `co` CLI plus a Python Agent whose tools are plain functions. Sub-agents, `connect()`, and host trust are not a CrewAI crew.
 - [ConnectOnion vs PydanticAI](https://docs.connectonion.com/guides/connectonion-vs-pydantic-ai): PydanticAI is a typed Python agent loop with structured output and dependency injection. ConnectOnion's `llm_do` can return a Pydantic model; the product center is the CLI harness.

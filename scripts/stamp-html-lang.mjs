@@ -7,6 +7,7 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { localeHomes } from './locale-homes.mjs'
+import { translatedLangs } from './translated-docs.mjs'
 
 const X_HANDLE = '@Aaron_OpenOnion'
 
@@ -63,7 +64,7 @@ function filesFor(routePath) {
   return found
 }
 
-const homes = localeHomes()
+const homes = { ...localeHomes(), ...translatedLangs() }
 let stamped = 0
 for (const [routePath, hreflang] of Object.entries(homes)) {
   if (routePath === '/') continue
@@ -94,7 +95,7 @@ for (const [routePath, hreflang] of Object.entries(homes)) {
   stamped += 1
   console.log(`html lang ${hreflang} → ${routePath}`)
 }
-console.log(`Stamped html lang on ${stamped} translated homes`)
+console.log(`Stamped html lang on ${stamped} translated homes and docs`)
 
 // Pages that export their own twitter object replace the root card, so site
 // and creator would otherwise be missing from the HTML X's crawler reads.

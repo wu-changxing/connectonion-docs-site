@@ -1,18 +1,40 @@
 import { GuideHeader } from './GuideHeader'
 import { ContentNavigation } from '../ContentNavigation'
 import { renderBlogMarkdown } from '../../lib/blog-content.mjs'
-import { getGuide, guideMarkdown, GUIDES_UPDATED } from '../../lib/guides'
+import { getGuide, guideMarkdown, GUIDES_UPDATED, type Guide } from '../../lib/guides'
+import { comparisonLanguages } from '../../lib/translated-docs'
 
 const BASE = 'https://docs.connectonion.com'
 
+const COPY = {
+  en: { docs: 'Docs', guides: 'Guides', faq: 'FAQ', related: 'Related', updated: 'Updated', also: 'Also available in' },
+  zh: { docs: '文档', guides: '指南', faq: '常见问题', related: '相关页面', updated: '更新于', also: '其他语言' },
+  ja: { docs: 'ドキュメント', guides: 'ガイド', faq: 'FAQ', related: '関連ページ', updated: '更新日', also: '他の言語' },
+  ko: { docs: '문서', guides: '가이드', faq: 'FAQ', related: '관련 페이지', updated: '업데이트', also: '다른 언어' },
+} as const
+
+type ArticleLang = keyof typeof COPY
+
 /** One guide: the answer first, then numbered steps, FAQ and related pages,
  *  with JSON-LD built from the same object as the visible text. */
-export function GuideArticle({ slug }: { slug: string }) {
-  const g = getGuide(slug)
-  const md = guideMarkdown(g)
+export function GuideArticle({
+  slug,
+  guide,
+  lang = 'en',
+  path,
+}: {
+  slug: string
+  guide?: Guide
+  lang?: ArticleLang
+  path?: string
+}) {
+  const g = guide ?? getGuide(slug)
+  const md = guideMarkdown(g, lang)
   const updated = g.updated ?? GUIDES_UPDATED
   const checked = g.checked ?? 'Commands checked against ConnectOnion 1.8.8.'
-  const url = `${BASE}/guides/${g.slug}`
+  const url = `${BASE}${path ?? `/guides/${g.slug}`}`
+  const t = COPY[lang]
+  const languages = g.slug === 'cli-vs-mcp' ? comparisonLanguages() : null
   // Plain text for JSON-LD: no backticks, and [text](url) becomes "text (url)".
   const plain = (s: string) => s.replace(/`/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)')
   const graph = {
@@ -26,7 +48,7 @@ export function GuideArticle({ slug }: { slug: string }) {
         abstract: plain(g.answer),
         url,
         dateModified: updated,
-        inLanguage: 'en',
+        inLanguage: lang === 'zh' ? 'zh-CN' : lang,
         keywords: g.keywords.join(', '),
         about: { '@type': 'SoftwareApplication', name: 'ConnectOnion', url: 'https://www.connectonion.com' },
         publisher: { '@type': 'Organization', name: 'OpenOnion', url: 'https://openonion.ai' },
@@ -52,20 +74,39 @@ export function GuideArticle({ slug }: { slug: string }) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Docs', item: BASE },
-          { '@type': 'ListItem', position: 2, name: 'Guides', item: `${BASE}/guides` },
+          { '@type': 'ListItem', position: 1, name: t.docs, item: lang === 'en' ? BASE : `${BASE}/${lang === 'zh' ? 'zh' : lang}` },
+          { '@type': 'ListItem', position: 2, name: t.guides, item: `${BASE}/guides` },
           { '@type': 'ListItem', position: 3, name: g.title, item: url },
         ],
       },
     ],
   }
   return (
-    <div className="px-4 md:px-8 py-16 md:py-24">
+    <div className="px-4 md:px-8 py-16 md:py-24" lang={lang === 'zh' ? 'zh-CN' : lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
       <div className="max-w-4xl mx-auto min-w-0">
-        <GuideHeader title={g.title} description={g.description} markdown={md} />
+        <GuideHeader
+          title={g.title}
+          description={g.description}
+          markdown={md}
+          docsLabel={t.docs}
+          guidesLabel={t.guides}
+          homeHref={lang === 'en' ? '/' : `/${lang}`}
+        />
+        {languages && (
+          <p className="mb-8 text-sm text-gray-600">
+            {t.also}:{' '}
+            <a href="/guides/cli-vs-mcp">English</a>
+            {' · '}
+            <a href="/zh/guides/cli-vs-mcp">中文</a>
+            {' · '}
+            <a href="/ja/guides/cli-vs-mcp">日本語</a>
+            {' · '}
+            <a href="/ko/guides/cli-vs-mcp">한국어</a>
+          </p>
+        )}
         <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(md.replace(/^# .*\n/, '')) }} />
-        <p className="mt-10 text-sm text-gray-500">Updated {updated}. {checked}</p>
+        <p className="mt-10 text-sm text-gray-500">{t.updated} {updated}. {checked}</p>
         <ContentNavigation />
       </div>
     </div>

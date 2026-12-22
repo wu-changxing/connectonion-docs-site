@@ -1,20 +1,18 @@
 /**
  * @purpose The docs home's languages: one list of locales, their paths, hreflang
  *   codes and own names, and the metadata helpers every home page shares
- * @llm-note Only the home page is translated. The docs themselves stay in
- *   English, so every other route is 'en'. English lives at /, the rest at
- *   /<path>. Add a locale here, to the T tables in DocsHome, SiteNav and
- *   Footer, and as app/<path>/page.tsx; the hreflang set, the sitemap, the
- *   switcher and the html lang attribute follow from this file.
+ * @llm-note Home pages are translated for every locale. A few docs listed in
+ *   lib/translated-docs.json are also real pages (the CLI vs MCP comparison
+ *   in zh, ja and ko). Every other /<locale>/<doc> still redirects to the
+ *   English doc. English lives at /, locale homes at /<path>.
  *
- *   Translated URLs are only LOCALE_INFO[locale].path. There is no
- *   /zh/quickstart (or any other /<locale>/<doc>). hreflang, the sitemap
- *   and the language switcher must link only to those home paths.
- *   next.config.ts redirects /<locale>/<doc> to the English doc so a
- *   crawler that invents the prefix does not get a 404.
+ *   localeFromPath returns the locale of a home or a translated doc, so
+ *   html lang, the nav and the footer follow the page. Untranslated
+ *   locale-prefixed URLs never render: next.config.ts redirects them.
  */
 import type { Metadata } from 'next'
 import { twitterMeta } from './social'
+import { translatedDocFromPath } from './translated-docs'
 
 export const BASE_URL = 'https://docs.connectonion.com'
 
@@ -46,15 +44,16 @@ export const LOCALE_INFO: Record<
   'pt-br': { path: '/pt-br', hreflang: 'pt-BR', og: 'pt_BR', name: 'Português', short: 'PT' },
 }
 
-/** The locale whose home is exactly this path, else 'en'.
- *  /zh is Chinese. /zh/quickstart is not a translated page, so it stays 'en'
+/** The locale of a translated home or translated doc, else 'en'.
+ *  /zh is Chinese. /zh/guides/cli-vs-mcp is the Chinese comparison.
+ *  /zh/quickstart is not a translated page, so it stays 'en'
  *  (and next.config.ts redirects it to /quickstart). */
 export function localeFromPath(pathname: string | null | undefined): Locale {
   const path = (pathname || '/').split('?')[0].replace(/\/+$/, '') || '/'
   for (const locale of LOCALES) {
     if (locale !== 'en' && path === LOCALE_INFO[locale].path) return locale
   }
-  return 'en'
+  return translatedDocFromPath(path)?.locale ?? 'en'
 }
 
 /** True on one of the eight home pages. */

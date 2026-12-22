@@ -83,7 +83,7 @@ const COMMANDS: { cmd: string; href: string; icon: IconType; color: string; labe
   },
 ]
 
-const START: { href: string; text: Record<Locale, [string, string]> }[] = [
+const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Record<Locale, [string, string]> }[] = [
   {
     href: '/quickstart',
     text: {
@@ -125,6 +125,7 @@ const START: { href: string; text: Record<Locale, [string, string]> }[] = [
   },
   {
     href: '/guides/cli-vs-mcp',
+    hrefFor: { zh: '/zh/guides/cli-vs-mcp', ja: '/ja/guides/cli-vs-mcp', ko: '/ko/guides/cli-vs-mcp' },
     text: {
       en: ['CLI vs MCP', 'When to use the co CLI, MCP, or both.'],
       zh: ['CLI 与 MCP', '何时用 co CLI、MCP，或两者一起用。'],
@@ -335,11 +336,12 @@ export function DocsHome({ lang }: { lang: Locale }) {
       <section className="mx-auto w-full max-w-[1232px] pb-16 md:pb-24" aria-labelledby="start-here">
         <h2 id="start-here" className="heading-2">{t.startTitle}</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {START.map(({ href, text }) => {
+          {START.map(({ href, hrefFor, text }) => {
             const [title, sub] = text[lang]
+            const target = hrefFor?.[lang] ?? href
             return (
               <li key={href}>
-                <Link href={href} className="oo-card oo-card-link group flex h-full items-center justify-between gap-4 p-6 no-underline sm:p-7">
+                <Link href={target} className="oo-card oo-card-link group flex h-full items-center justify-between gap-4 p-6 no-underline sm:p-7">
                   <span className="min-w-0">
                     <span className="block text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-[var(--oo-text)] [font-family:var(--oo-font-display)] [font-stretch:85%]">{title}</span>
                     <span className="mt-1.5 block text-[15px] text-[var(--oo-text-muted)]">{sub}</span>

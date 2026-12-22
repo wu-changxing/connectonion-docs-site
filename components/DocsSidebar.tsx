@@ -19,6 +19,7 @@ import { useCopyMarkdown } from '../hooks/useCopyMarkdown'
 import { hasMarkdownContent } from '../lib/markdownMapping'
 import { navigation as navData } from '../lib/navigation'
 import { VERSION } from '../lib/version'
+import { translatedDocFromPath } from '../lib/translated-docs'
 
 interface SearchResult {
   item: typeof navData[0]
@@ -35,6 +36,7 @@ export function DocsSidebar() {
   const [isClientMounted, setIsClientMounted] = useState(false)
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copying' | 'success'>('idle')
   const pathname = usePathname()
+  const navPath = translatedDocFromPath(pathname)?.englishPath ?? pathname
   const router = useRouter()
   const searchInputRef = useRef<HTMLInputElement>(null)
   const activeItemRef = useRef<HTMLLIElement>(null)
@@ -65,7 +67,7 @@ export function DocsSidebar() {
 
   // On mount: open only the current section
   useEffect(() => {
-    const currentPage = navData.find(page => page.href === pathname)
+    const currentPage = navData.find(page => page.href === navPath)
     setOpenSections(currentPage ? [currentPage.section] : ['Getting Started'])
     setIsClientMounted(true)
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -74,12 +76,12 @@ export function DocsSidebar() {
   // On navigation: always collapse all, expand only current section
   useEffect(() => {
     if (!isClientMounted) return
-    const currentPage = navData.find(page => page.href === pathname)
+    const currentPage = navData.find(page => page.href === navPath)
     if (currentPage) {
       setOpenSections([currentPage.section])
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, isClientMounted])
+  }, [navPath, isClientMounted])
 
   const performSearch = useCallback(async (query: string) => {
     if (!query.trim()) { setSearchResults([]); return }
@@ -285,7 +287,7 @@ export function DocsSidebar() {
             {openSections.includes(section) && (
               <ul className="space-y-px" role="list">
                 {items.map((item) => {
-                  const isActive = pathname === item.href
+                  const isActive = navPath === item.href
                   const IconComponent = item.icon
                   const children = getChildren(item.href)
 
@@ -335,7 +337,7 @@ export function DocsSidebar() {
                       {children.length > 0 && (
                         <ul className="ml-4 mt-px space-y-px border-l border-[var(--oo-border)] pl-2" role="list">
                           {children.map((child) => {
-                            const isChildActive = pathname === child.href
+                            const isChildActive = navPath === child.href
                             const ChildIcon = child.icon
                             return (
                               <li key={child.href} role="listitem" className="relative group">

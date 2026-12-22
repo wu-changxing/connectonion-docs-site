@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getGuide } from './guides'
 import { twitterMeta } from './social'
+import { comparisonLanguages } from './translated-docs'
 
 export function guideMetadata(slug: string): Metadata {
   const g = getGuide(slug)
@@ -10,7 +11,7 @@ export function guideMetadata(slug: string): Metadata {
     title: { absolute: g.seoTitle },
     description: g.description,
     keywords: g.keywords,
-    alternates: { canonical: url },
+    alternates: slug === 'cli-vs-mcp' ? { canonical: url, languages: comparisonLanguages() } : { canonical: url },
     openGraph: {
       title: g.seoTitle,
       description: g.description,
