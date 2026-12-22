@@ -682,16 +682,24 @@ export function getGuide(slug: string): Guide {
   return g
 }
 
+const MARKDOWN_HEADINGS = {
+  en: { faq: 'FAQ', related: 'Related' },
+  zh: { faq: '常见问题', related: '相关页面' },
+  ja: { faq: 'FAQ', related: '関連ページ' },
+  ko: { faq: 'FAQ', related: '관련 페이지' },
+} as const
+
 /** The same guide as Markdown, for the Copy button and anyone who wants it. */
-export function guideMarkdown(g: Guide): string {
+export function guideMarkdown(g: Guide, lang: keyof typeof MARKDOWN_HEADINGS = 'en'): string {
+  const headings = MARKDOWN_HEADINGS[lang]
   const out = [`# ${g.title}`, '', g.answer, '']
   g.steps.forEach((s, i) => {
     out.push(`## ${i + 1}. ${s.name}`, '', s.text, '')
     if (s.code) out.push('```' + (s.lang || 'bash'), s.code, '```', '')
   })
-  out.push('## FAQ', '')
+  out.push(`## ${headings.faq}`, '')
   for (const [q, a] of g.faq) out.push(`### ${q}`, '', a, '')
-  out.push('## Related', '')
+  out.push(`## ${headings.related}`, '')
   for (const [t, h] of g.related) out.push(`- [${t}](https://docs.connectonion.com${h})`)
   return out.join('\n') + '\n'
 }

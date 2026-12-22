@@ -5,6 +5,7 @@ import ClientLayout from "../components/ClientLayout";
 import GitHubStarBanner from "../components/GitHubStarBanner";
 import { STABLE_VERSION } from "../lib/version";
 import { LOCALES, LOCALE_INFO } from "../lib/i18n";
+import { TRANSLATED_DOCS } from "../lib/translated-docs";
 import { OFFICIAL_SAME_AS, twitterMeta } from "../lib/social";
 
 /* The OpenOnion design system's three faces (openonion/design): Bricolage
@@ -32,14 +33,16 @@ const jetbrainsMono = JetBrains_Mono({
 
 /* Follow the reader's light or dark setting the way tokens.css expects:
    data-system-dark on <html> flips every --oo- role (data-theme, set by
-   ?theme=light|dark, overrides it). Only an exact translated home (/zh,
-   /ja, … — not /zh/quickstart) gets that locale's lang. The prerendered
-   attribute is rewritten for those homes by scripts/stamp-html-lang.mjs,
+   ?theme=light|dark, overrides it). Translated homes (/zh, /ja, …) and
+   translated docs in lib/translated-docs.json get that locale's lang.
+   Untranslated prefixes such as /zh/quickstart stay English and redirect.
+   The prerendered attribute is rewritten by scripts/stamp-html-lang.mjs,
    because this one root layout is shared and headers() would drop the
    static HTML the SEO gate reads. */
-const HOME_LANGS = JSON.stringify(
-  Object.fromEntries(LOCALES.filter((l) => l !== 'en').map((l) => [LOCALE_INFO[l].path, LOCALE_INFO[l].hreflang])),
-);
+const HOME_LANGS = JSON.stringify({
+  ...Object.fromEntries(LOCALES.filter((l) => l !== 'en').map((l) => [LOCALE_INFO[l].path, LOCALE_INFO[l].hreflang])),
+  ...Object.fromEntries(TRANSLATED_DOCS.map((doc) => [doc.path, doc.hreflang])),
+});
 const THEME_SCRIPT = `(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)');var r=document.documentElement;var L=${HOME_LANGS};var p=location.pathname.replace(/\\/+$/,'')||'/';r.setAttribute('lang',Object.prototype.hasOwnProperty.call(L,p)?L[p]:'en');var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){r.setAttribute('data-theme',q)}var s=function(){if(m.matches){r.setAttribute('data-system-dark','')}else{r.removeAttribute('data-system-dark')}};s();m.addEventListener('change',s)}catch(e){}})();`;
 
 const BASE_URL = 'https://docs.connectonion.com'

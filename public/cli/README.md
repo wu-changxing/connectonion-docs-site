@@ -1508,37 +1508,19 @@ co init ./  # Updates .co/docs/ without changing code
 
 ---
 
-#### `co deploy` - Deploy to Cloud
+#### `co deploy --to` - Deploy to Your Server
 
-Deploy your agent to ConnectOnion Cloud.
-
-**Basic usage:**
 ```bash
-co deploy
+co server add prod --ssh ubuntu@203.0.113.10   # register a machine you can already ssh into
+co server check prod                           # check it has what a deploy needs
+co deploy --to prod                            # run from your agent project
 ```
 
-**Requirements:**
-- Git repository with committed code
-- `.co/host.yaml` (created by `co create` or `co init ./`)
-- Authenticated (`co auth`)
+> **ConnectOnion Cloud was retired on 21 December 2026.** `co deploy` without `--to` no
+> longer works. Deploy to a server you own over SSH, as below. If you need us to host an
+> agent for you, contact OpenOnion at https://openonion.ai.
 
-**Example:**
-```bash
-$ co deploy
-
-Deploying to ConnectOnion Cloud...
-
-  Project: my-agent
-  Env vars: 3 keys
-
-Uploading...
-Building...
-
-Deployed!
-Agent URL: https://my-agent-abc123.agents.openonion.ai
-```
-
-> **Beta**: This feature is in beta. See [Deploy Guide](../network/deploy.md) for details.
+See the [Deploy Guide](../network/deploy.md).
 
 #### `co server` - Servers You Own
 
@@ -1573,7 +1555,7 @@ See [server.md](server.md).
 | `co sub` | Subscribe to a publisher's skills | No | ✅ Yes (idempotent) |
 | `co auth` | Get managed keys | No | ✅ Yes |
 | `co status` | Check balance and deployments | No | ✅ Yes |
-| `co deploy` | Deploy to cloud | No | ✅ Yes |
+| `co deploy --to` | Deploy to a server you own | No | ✅ Yes |
 | `co server` | Servers you own, and deploy targets | No | ✅ Yes (except `destroy`) |
 | `co reset` | Reset account | Yes | ⚠️ Destructive |
 | `co doctor` | Diagnose issues | No | ✅ Yes |

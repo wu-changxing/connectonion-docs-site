@@ -17,8 +17,8 @@ co deploy --to prod                       # put an agent there
 
 ## Why a server rather than a container
 
-The cloud path (`co deploy`) rebuilds an image and starts a fresh container every
-time. That is fine until you want any of this:
+A hosted container is rebuilt and started fresh on every deploy (ConnectOnion Cloud worked
+that way until it was retired on 21 December 2026). A server you own gives you:
 
 - **an identity that survives.** A redeploy used to mint a new agent address, which
   changed the agent's email and voided every trust relationship other agents had

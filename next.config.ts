@@ -7,7 +7,26 @@
  *   Integration: configures images, server actions, React compiler, and performance options
  */
 import type { NextConfig } from "next";
-import { LOCALES, LOCALE_INFO } from "./lib/i18n";
+import translatedDocs from "./lib/translated-docs.json";
+
+const LOCALE_PREFIXES = ['/zh', '/ja', '/ko', '/es', '/fr', '/de', '/pt-br'] as const
+
+/** Locale-prefixed docs redirect to English, except the real translated pages. */
+function localeDocRedirects() {
+  return LOCALE_PREFIXES.map((prefix) => {
+    const kept = translatedDocs
+      .filter((doc) => doc.path.startsWith(prefix + '/'))
+      .map((doc) => doc.path.slice(prefix.length + 1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    if (kept.length === 0) {
+      return { source: `${prefix}/:path+`, destination: '/:path+', permanent: true as const }
+    }
+    return {
+      source: `${prefix}/:path((?!${kept.join('|')}$).*)`,
+      destination: '/:path',
+      permanent: true as const,
+    }
+  })
+}
 
 const pages = process.env.CF_PAGES === '1';
 const nextConfig: NextConfig = {
@@ -58,13 +77,10 @@ const nextConfig: NextConfig = {
       // One canonical MCP comparison. Alias URLs must not become a second page.
       { source: '/guides/connectonion-vs-mcp', destination: '/guides/cli-vs-mcp', permanent: true },
       { source: '/vs/mcp', destination: '/guides/cli-vs-mcp', permanent: true },
-      // Docs are English. A locale prefix on a doc path is not a page.
-      // Send /zh/quickstart to /quickstart. Do not match the home (/zh).
-      ...LOCALES.filter((locale) => locale !== 'en').map((locale) => ({
-        source: `${LOCALE_INFO[locale].path}/:path+`,
-        destination: '/:path+',
-        permanent: true,
-      })),
+      // Docs stay English except the translated comparison pages listed in
+      // lib/translated-docs.json. Send /zh/quickstart to /quickstart. Do not
+      // match the home (/zh) or a translated comparison URL.
+      ...localeDocRedirects(),
     ]
   },
 };

@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { getAllBlogPosts } from '../lib/blog-content.mjs'
 import { existsSync, readdirSync } from 'node:fs'
 import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i18n'
+import { comparisonLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
 
 const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1.0, changeFrequency: 'daily' },
@@ -23,6 +24,9 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/ai-agent-chat-apps', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/cli-for-ai-agents', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/cli-vs-mcp', priority: 0.95, changeFrequency: 'weekly' },
+  { path: '/zh/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/ja/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/ko/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/guides/connectonion-vs-langchain', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/connectonion-vs-crewai', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/connectonion-vs-pydantic-ai', priority: 0.9, changeFrequency: 'monthly' },
@@ -201,6 +205,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...entry,
       url: homeUrl(locale),
       alternates: { languages: homeLanguages() },
+    })
+  }
+  const comparisonAlts = comparisonLanguages()
+  for (const path of ['/guides/cli-vs-mcp', ...TRANSLATED_DOCS.map((doc) => doc.path)]) {
+    const pageFile = `app${path}/page.tsx`
+    if (!existsSync(pageFile)) {
+      throw new Error(`hreflang target has no page: ${path} (${pageFile})`)
+    }
+    const entry = entries.get(path)
+    entries.set(path, {
+      ...entry,
+      url: `${BASE_URL}${path}`,
+      alternates: { languages: comparisonAlts },
     })
   }
   for (const file of readdirSync('public/releases')) {
