@@ -1,4 +1,4 @@
-# Google Drive CLI (co gdrive)
+# Google Drive CLI (`co gdrive`)
 
 List, search, download, and upload Drive files from the terminal — the same
 Drive access your agents get from the [GDrive tool](../useful_tools/gdrive.md),

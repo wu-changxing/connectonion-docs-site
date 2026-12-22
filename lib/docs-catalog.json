@@ -145,8 +145,8 @@
     "path": "/cli/email"
   },
   "/cli/gdrive": {
-    "title": "Google Drive CLI for AI agents (co gdrive) | ConnectOnion",
-    "description": "List, search, download, and upload Google Drive files from the terminal — the same Drive access your agents get from the GDrive tool, as a command.",
+    "title": "Google Drive CLI: search, download, upload (co gdrive) | ConnectOnion",
+    "description": "A Google Drive CLI with no Google Cloud project to set up. Search, download and upload files; Google Docs arrive as Markdown and Sheets as CSV.",
     "path": "/cli/gdrive"
   },
   "/cli/schedule": {
@@ -155,13 +155,13 @@
     "path": "/cli/schedule"
   },
   "/cli/gmail": {
-    "title": "Gmail CLI for AI agents and Claude Code (co gmail) | ConnectOnion",
-    "description": "Read, reply, send, and search your own Gmail account right in the terminal — the same Gmail API your agents use, as a command.",
+    "title": "Gmail CLI for Claude Code, Codex and scripts (co gmail) | ConnectOnion",
+    "description": "A Gmail CLI with no Google Cloud project to set up. Read, search, draft, send and reply from the terminal, or let Claude Code or Codex do it.",
     "path": "/cli/gmail"
   },
   "/cli/onenote": {
-    "title": "OneNote in the terminal (co onenote) | ConnectOnion",
-    "description": "List notebooks and pages by number, read notes, and safely create a new page from the terminal.",
+    "title": "OneNote CLI: read and create pages (co onenote) | ConnectOnion",
+    "description": "A OneNote CLI to list notebooks, read a page as text and create new pages from the terminal, for you or for an AI agent.",
     "path": "/cli/onenote"
   },
   "/cli/init": {
@@ -440,23 +440,23 @@
     "path": "/prompts/examples/technical-writer"
   },
   "/cli/gcalendar": {
-    "title": "Google Calendar CLI for AI agents, with Meet (co gcalendar) | ConnectOnion",
-    "description": "List, read, create, update and delete Google Calendar events, find free slots and create Meet links — one command, using your saved Google login.",
+    "title": "Google Calendar CLI with Meet links (co gcalendar) | ConnectOnion",
+    "description": "A Google Calendar CLI to list events, find free slots and create events or Google Meet links. Changes show a preview until you confirm.",
     "path": "/cli/gcalendar"
   },
   "/cli/telegram": {
-    "title": "Telegram bot CLI for AI agents (co telegram) | ConnectOnion",
-    "description": "A Telegram bot you own: send from the terminal or an agent, plus experimental listen, receive and reply. It calls Telegram directly — no OpenOnion credits.",
+    "title": "Telegram CLI: send and answer messages (co telegram) | ConnectOnion",
+    "description": "A Telegram CLI for a bot you own. Send messages from a script, or let Claude Code or Codex receive and answer them. No webhook needed.",
     "path": "/cli/telegram"
   },
   "/cli/feishu": {
-    "title": "Feishu and Lark CLI for receiving and replying to bot messages | ConnectOnion",
-    "description": "Set up a Feishu or Lark bot, check its connection, receive messages as JSON and reply from the terminal using co feishu or co lark.",
+    "title": "Feishu CLI and Lark CLI for bots (co feishu, co lark) | ConnectOnion",
+    "description": "A Feishu and Lark CLI: create a bot by QR code, receive messages as JSON and reply from the terminal. Works with Claude Code and Codex.",
     "path": "/cli/feishu"
   },
   "/cli/sms": {
-    "title": "SMS inbox for AI agents (co sms) | ConnectOnion",
-    "description": "Pair an Android phone, read locally decrypted SMS and revoke devices — the agent gets an SMS inbox from one command.",
+    "title": "SMS CLI: read texts from an Android phone (co sms) | ConnectOnion",
+    "description": "Pair an Android phone and read its text messages from the command line. Messages are decrypted on your computer, for you or an AI agent.",
     "path": "/cli/sms"
   },
   "/cli/proxy": {
@@ -470,13 +470,13 @@
     "path": "/cli/server"
   },
   "/cli/youtube": {
-    "title": "YouTube CLI for AI agents (co youtube) | ConnectOnion",
-    "description": "Read your channel and uploads, and preview an upload before it happens, with your saved Google login — like co gmail.",
+    "title": "YouTube CLI: upload and edit videos (co youtube) | ConnectOnion",
+    "description": "A YouTube CLI for uploads, titles and descriptions. Sign in with Google once, preview each upload, then confirm. Works with Claude Code and Codex.",
     "path": "/cli/youtube"
   },
   "/cli/discord": {
-    "title": "Discord bot CLI for AI agents (co discord) | ConnectOnion",
-    "description": "Experimental: a Discord bot as a directory of files — listen, receive the next message as JSON, send and reply, with the same verbs as co feishu.",
+    "title": "Discord CLI: read channels and manage a server (co discord) | ConnectOnion",
+    "description": "An experimental Discord CLI for a bot you own: read channels, post messages and manage roles and members. Server changes preview first.",
     "path": "/cli/discord"
   },
   "/rem": {
@@ -500,8 +500,8 @@
     "path": "/cli/benchmark"
   },
   "/cli/tiktok": {
-    "title": "co tiktok | ConnectOnion",
-    "description": "Experimental: prepare a local TikTok post plan and verify login readiness. Read-only — nothing is uploaded.",
+    "title": "TikTok CLI: check a post plan before upload (co tiktok) | ConnectOnion",
+    "description": "An experimental TikTok CLI. It checks a video file, caption and login, and prints a post plan. It does not upload or publish to TikTok yet.",
     "path": "/cli/tiktok"
   },
   "/guides": {
@@ -515,12 +515,12 @@
     "path": "/guides/what-is-an-agent-cli-harness"
   },
   "/guides/claude-code-gmail": {
-    "title": "Connect Gmail to Claude Code or Codex in four commands | ConnectOnion",
+    "title": "Connect Claude Code or Codex to Gmail | ConnectOnion",
     "description": "Install ConnectOnion, sign in, authorize Google and link the Gmail skill. Read one message yourself first, then let Claude Code or Codex use your inbox.",
     "path": "/guides/claude-code-gmail"
   },
   "/guides/ai-agent-gmail": {
-    "title": "Give an AI agent access to Gmail and Outlook | ConnectOnion",
+    "title": "Connect an AI agent to Gmail and Outlook | ConnectOnion",
     "description": "Connect an AI agent to Gmail with co auth google or Outlook with co auth microsoft. No OAuth app to register; the agent reads, searches, sends and replies with co gmail and co outlook.",
     "path": "/guides/ai-agent-gmail"
   },
@@ -535,7 +535,7 @@
     "path": "/guides/ai-agent-browser"
   },
   "/guides/ai-agent-whatsapp": {
-    "title": "Connect an AI agent to WhatsApp | ConnectOnion",
+    "title": "Connect an AI agent to WhatsApp: Claude Code, Codex | ConnectOnion",
     "description": "co whatsapp links a number as a companion device by QR, writes every message to ~/.co/inbox/whatsapp/, and lets an agent receive, reply and send from the command line.",
     "path": "/guides/ai-agent-whatsapp"
   },
@@ -543,6 +543,36 @@
     "title": "Connect an AI agent to Telegram, Discord, Feishu or SMS | ConnectOnion",
     "description": "Each chat app becomes an inbox of files an agent reads with receive and answers with reply: co telegram, co discord, co feishu, co lark and co sms. The listeners dial out, so no public webhook.",
     "path": "/guides/ai-agent-chat-apps"
+  },
+  "/guides/claude-code-outlook": {
+    "title": "Connect Claude Code or Codex to Outlook | ConnectOnion",
+    "description": "Sign in with co auth microsoft, then let Claude Code or Codex read, search, draft and send Outlook mail and check your calendar from the command line.",
+    "path": "/guides/claude-code-outlook"
+  },
+  "/guides/claude-code-slack": {
+    "title": "Connect Claude Code or Codex to Slack | ConnectOnion",
+    "description": "Create a Slack app you own with co auth slack, then let Claude Code or Codex read channel history, search messages and reply in threads. No public URL.",
+    "path": "/guides/claude-code-slack"
+  },
+  "/guides/claude-code-telegram": {
+    "title": "Connect Claude Code or Codex to Telegram | ConnectOnion",
+    "description": "Create a bot with BotFather, save its token, and let Claude Code or Codex send Telegram messages or answer them from your computer with co telegram.",
+    "path": "/guides/claude-code-telegram"
+  },
+  "/guides/claude-code-discord": {
+    "title": "Connect Claude Code or Codex to Discord | ConnectOnion",
+    "description": "Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Changes preview until you confirm.",
+    "path": "/guides/claude-code-discord"
+  },
+  "/guides/claude-code-google-drive": {
+    "title": "Connect Claude Code or Codex to Google Drive | ConnectOnion",
+    "description": "Let Claude Code or Codex find, download and upload Google Drive files. Google Docs arrive as Markdown and Sheets as CSV, ready for an agent to read.",
+    "path": "/guides/claude-code-google-drive"
+  },
+  "/guides/claude-code-synology": {
+    "title": "Connect Claude Code or Codex to a Synology NAS | ConnectOnion",
+    "description": "Sign in to your Synology NAS over HTTPS or QuickConnect, then let Claude Code or Codex search, download, upload and share files with co syno.",
+    "path": "/guides/claude-code-synology"
   },
   "/cli/audit": {
     "title": "Is your CLI fit for an AI agent? (co audit) | ConnectOnion",
@@ -596,17 +626,17 @@
   },
   "/cli/search": {
     "title": "Web search CLI for AI agents (co search, co fetch) | ConnectOnion",
-    "description": "Search the web and read a page as Markdown from the terminal or co ai: grounded answers with sources, or free DuckDuckGo results.",
+    "description": "A web search CLI: search from the terminal and read any page as Markdown. Use Google-grounded answers with credits, or DuckDuckGo for free.",
     "path": "/cli/search"
   },
   "/cli/slack": {
-    "title": "Slack bot CLI for AI agents (co slack) | ConnectOnion",
-    "description": "Experimental: a Slack bot as a directory of files over Socket Mode — listen, receive the next message as JSON, send and reply in the thread.",
+    "title": "Slack CLI: read, search and reply (co slack) | ConnectOnion",
+    "description": "An experimental Slack CLI for reading channel history, searching messages and replying in threads through an app you own. No public URL.",
     "path": "/cli/slack"
   },
   "/cli/mcp": {
-    "title": "Call your Codex connectors from the terminal (co mcp) | ConnectOnion",
-    "description": "List and call the MCP servers and account connectors you already have in Codex, such as Gmail and Calendar, from the terminal: no second login, no model turn.",
+    "title": "MCP CLI: call MCP server tools from the terminal (co mcp) | ConnectOnion",
+    "description": "An experimental MCP CLI. List and call the MCP servers you already have in Codex from any shell, with no second login and no model turn.",
     "path": "/cli/mcp"
   },
   "/cli/handoff": {
@@ -615,28 +645,28 @@
     "path": "/cli/handoff"
   },
   "/cli/notion": {
-    "title": "Notion pages and databases from the terminal (co notion) | ConnectOnion",
-    "description": "List, search and read the Notion pages your key can read, query a database, list recent changes for REM, and create, append, add or update with a preview first.",
+    "title": "Notion CLI: pages and databases (co notion) | ConnectOnion",
+    "description": "A Notion CLI to search pages, read them and query databases from the terminal. Reading changes nothing, and writes show a preview first.",
     "path": "/cli/notion"
   },
   "/cli/jira": {
-    "title": "Your Jira issues and comments from the terminal (co jira) | ConnectOnion",
-    "description": "Read the Jira Cloud issues you are assignee, reporter or watcher on, one issue with its status and comments, and what changed since a time, as text or JSON.",
+    "title": "Jira CLI, read-only: issues and comments (co jira) | ConnectOnion",
+    "description": "A read-only Jira Cloud CLI. List projects, read issues with their comments, and see what changed since a date. In the 1.9.9 preview.",
     "path": "/cli/jira"
   },
   "/cli/gsheet": {
-    "title": "Google Sheets rows from the terminal (co gsheet) | ConnectOnion",
-    "description": "List your Google Sheets, read rows as JSON with a filter, append a row and update a row by its header names.",
+    "title": "Google Sheets CLI: read and update rows (co gsheet) | ConnectOnion",
+    "description": "A Google Sheets CLI for scripts and AI agents: read rows as JSON, append a row, or update one by its column names. In the 1.9.9 preview.",
     "path": "/cli/gsheet"
   },
   "/cli/onedrive": {
-    "title": "OneDrive and SharePoint shared folders from the terminal (co onedrive) | ConnectOnion",
-    "description": "List, download and upload in a OneDrive or SharePoint folder that someone shared with you by link.",
+    "title": "OneDrive and SharePoint CLI for shared folders (co onedrive) | ConnectOnion",
+    "description": "List, download and upload files in a OneDrive or SharePoint folder that someone shared with you by link. In the 1.9.9 preview.",
     "path": "/cli/onedrive"
   },
   "/cli/synology": {
-    "title": "Synology NAS CLI for file search, transfers and sharing | ConnectOnion",
-    "description": "Connect with co syno, list NAS folders, search for files, download a document and manage expiring share links from the terminal.",
+    "title": "Synology NAS CLI: search, transfer, share (co syno) | ConnectOnion",
+    "description": "A Synology NAS CLI over HTTPS or QuickConnect, with no SSH needed. Search, download and upload files, and create share links that expire.",
     "path": "/cli/synology"
   }
 }

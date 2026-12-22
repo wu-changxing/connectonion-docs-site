@@ -1,4 +1,4 @@
-# co onedrive
+# OneDrive and SharePoint CLI (`co onedrive`)
 
 Files in a OneDrive or SharePoint folder that someone shared with you by link:
 the `https://<tenant>-my.sharepoint.com/:f:/g/personal/...` or

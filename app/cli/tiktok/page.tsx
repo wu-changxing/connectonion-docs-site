@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "co tiktok: plan a TikTok post and check readiness | ConnectOnion",
-  "description": "Experimental: prepare a local TikTok post plan and verify login readiness. Read-only — nothing is uploaded.",
+  "title": "TikTok CLI: check a post plan before upload (co tiktok) | ConnectOnion",
+  "description": "An experimental TikTok CLI. It checks a video file, caption and login, and prints a post plan. It does not upload or publish to TikTok yet.",
   "alternates": {
     "canonical": "/cli/tiktok"
   }

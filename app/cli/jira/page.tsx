@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "Your Jira issues and comments from the terminal (co jira) | ConnectOnion",
-  "description": "Read the Jira Cloud issues you are assignee, reporter or watcher on, one issue with its status and comments, and what changed since a time, as text or JSON.",
+  "title": "Jira CLI, read-only: issues and comments (co jira) | ConnectOnion",
+  "description": "A read-only Jira Cloud CLI. List projects, read issues with their comments, and see what changed since a date. In the 1.9.9 preview.",
   "alternates": {
     "canonical": "/cli/jira"
   }

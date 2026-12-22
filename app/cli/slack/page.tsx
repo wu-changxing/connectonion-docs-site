@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "Slack bot CLI for AI agents (co slack) | ConnectOnion",
-  "description": "Experimental: a Slack bot as a directory of files over Socket Mode — listen, receive the next message as JSON, send and reply in the thread.",
+  "title": "Slack CLI: read, search and reply (co slack) | ConnectOnion",
+  "description": "An experimental Slack CLI for reading channel history, searching messages and replying in threads through an app you own. No public URL.",
   "alternates": {
     "canonical": "/cli/slack"
   }

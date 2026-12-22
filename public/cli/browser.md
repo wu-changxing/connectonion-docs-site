@@ -1,4 +1,4 @@
-# CLI Browser
+# Browser automation CLI (`co browser`)
 
 Drive one real browser from the shell — call browser functions directly, or hand a task to the AI agent.
 

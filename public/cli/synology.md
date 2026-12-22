@@ -1,4 +1,4 @@
-# Synology CLI (co syno)
+# Synology NAS CLI (`co syno`)
 
 ConnectOnion 1.8.4 provides twenty everyday NAS commands: connection profiles,
 read-only inspections, ordinary files and sharing links. Regression tests and
