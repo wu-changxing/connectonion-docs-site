@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "SMS inbox for AI agents (co sms) | ConnectOnion",
-  "description": "Pair an Android phone, read locally decrypted SMS and revoke devices — the agent gets an SMS inbox from one command.",
+  "title": "SMS CLI: read texts from an Android phone (co sms) | ConnectOnion",
+  "description": "Pair an Android phone and read its text messages from the command line. Messages are decrypted on your computer, for you or an AI agent.",
   "alternates": {
     "canonical": "/cli/sms"
   }

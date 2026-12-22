@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import type { IconType } from 'react-icons'
 import { SiClaude, SiDiscord, SiGmail, SiGooglecalendar, SiGooglechrome, SiGoogledrive, SiGooglemeet, SiOpenai, SiTelegram, SiWhatsapp, SiYoutube } from 'react-icons/si'
-import { LuAtSign, LuBookOpen, LuBrain, LuClock, LuGlobe, LuHardDrive, LuKeyRound, LuMail, LuPackage, LuServer, LuWorkflow } from 'react-icons/lu'
+import { LuAtSign, LuBookOpen, LuBrain, LuClock, LuGlobe, LuHardDrive, LuKeyRound, LuMail, LuMessageCircle, LuPackage, LuServer, LuWorkflow } from 'react-icons/lu'
 import { PiMicrosoftOutlookLogoFill } from 'react-icons/pi'
+import { FaSlack } from 'react-icons/fa'
 
 type Connection = {
   name: string
@@ -17,7 +18,7 @@ const GROUPS: { label: string; items: Connection[] }[] = [
     label: 'identity & memory',
     items: [
       { name: '0x address', command: 'co init', href: '/cli/init', icon: LuAtSign, color: '#15803d' },
-      { name: 'Agent mailbox', command: 'co email', href: '/cli/email', icon: LuMail, color: '#15803d' },
+      { name: 'Agent mailbox', command: 'co email', href: '/guides/ai-agent-email-address', icon: LuMail, color: '#15803d' },
       { name: 'co rem', command: 'co rem', href: '/rem', icon: LuBrain, color: '#15803d' },
       { name: 'Secrets', command: 'co env', href: '/cli/env', icon: LuKeyRound, color: '#15803d' },
     ],
@@ -25,8 +26,8 @@ const GROUPS: { label: string; items: Connection[] }[] = [
   {
     label: 'mail & calendar',
     items: [
-      { name: 'Gmail', command: 'co gmail', href: '/cli/gmail', icon: SiGmail, color: '#EA4335' },
-      { name: 'Outlook', command: 'co outlook', href: '/cli/outlook', icon: PiMicrosoftOutlookLogoFill, color: '#0078D4' },
+      { name: 'Gmail', command: 'co gmail', href: '/guides/claude-code-gmail', icon: SiGmail, color: '#EA4335' },
+      { name: 'Outlook', command: 'co outlook', href: '/guides/claude-code-outlook', icon: PiMicrosoftOutlookLogoFill, color: '#0078D4' },
       { name: 'Google Calendar', command: 'co gcalendar', href: '/cli/gcalendar', icon: SiGooglecalendar, color: '#4285F4' },
       { name: 'Google Meet', command: 'co gcalendar meet', href: '/cli/gcalendar', icon: SiGooglemeet, color: '#00897B' },
     ],
@@ -34,19 +35,21 @@ const GROUPS: { label: string; items: Connection[] }[] = [
   {
     label: 'chat apps',
     items: [
-      { name: 'WhatsApp', command: 'co whatsapp', href: '/cli/whatsapp', icon: SiWhatsapp, color: '#128C7E' },
-      { name: 'Telegram', command: 'co telegram', href: '/cli/telegram', icon: SiTelegram, color: '#0088CC' },
-      { name: 'Discord', command: 'co discord', href: '/cli/discord', icon: SiDiscord, color: '#5865F2' },
+      { name: 'WhatsApp', command: 'co whatsapp', href: '/guides/ai-agent-whatsapp', icon: SiWhatsapp, color: '#128C7E' },
+      { name: 'Telegram', command: 'co telegram', href: '/guides/claude-code-telegram', icon: SiTelegram, color: '#0088CC' },
+      { name: 'Discord', command: 'co discord', href: '/guides/claude-code-discord', icon: SiDiscord, color: '#5865F2' },
+      { name: 'Slack', command: 'co slack', href: '/guides/claude-code-slack', icon: FaSlack, color: '#4A154B' },
+      { name: 'Feishu / Lark', command: 'co feishu', href: '/cli/feishu', icon: LuMessageCircle, color: '#3370FF' },
       { name: 'SMS', command: 'co sms', href: '/cli/sms', icon: LuMail, color: '#15803d' },
     ],
   },
   {
     label: 'browser & files',
     items: [
-      { name: 'Your Chrome', command: 'co browser', href: '/cli/browser-command', icon: SiGooglechrome, color: '#4285F4' },
-      { name: 'Google Drive', command: 'co gdrive', href: '/cli/gdrive', icon: SiGoogledrive, color: '#188038' },
+      { name: 'Your Chrome', command: 'co browser', href: '/guides/ai-agent-browser', icon: SiGooglechrome, color: '#4285F4' },
+      { name: 'Google Drive', command: 'co gdrive', href: '/guides/claude-code-google-drive', icon: SiGoogledrive, color: '#188038' },
       { name: 'YouTube', command: 'co youtube', href: '/cli/youtube', icon: SiYoutube, color: '#FF0000' },
-      { name: 'Synology NAS', command: 'co syno', href: '/cli/synology', icon: LuHardDrive, color: '#0086D1' },
+      { name: 'Synology NAS', command: 'co syno', href: '/guides/claude-code-synology', icon: LuHardDrive, color: '#0086D1' },
     ],
   },
   {
@@ -73,7 +76,7 @@ export function CommandLogoWall() {
   return (
     <section aria-labelledby="connections-heading" className="mt-8 overflow-hidden rounded-2xl border border-gray-200 bg-white text-left shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-gray-200 bg-gray-50 px-4 py-3">
-        <h2 id="connections-heading" className="m-0 font-mono text-xs font-medium text-gray-700">$ co commands · one command per connection</h2>
+        <h2 id="connections-heading" className="m-0 text-base font-semibold text-gray-900">Choose what to connect</h2>
         <Link href="/cli" className="font-mono text-xs font-medium text-green-700 hover:underline">Browse all commands →</Link>
       </div>
       {GROUPS.map((group) => (

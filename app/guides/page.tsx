@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { CommandLogoWall } from '../../components/CommandLogoWall'
 import { GUIDES } from '../../lib/guides'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Guides: connect an AI agent to Gmail, WhatsApp, a browser | ConnectOnion' },
+  title: { absolute: 'Connect Claude Code, Codex or any AI agent to your apps | ConnectOnion' },
   description:
-    'ConnectOnion vs MCP is the flagship comparison: tool schemas in the prompt, or co --help when the agent needs a command. Also Gmail, browser, and chat guides, plus LangChain, CrewAI, PydanticAI, and the OpenAI Agents SDK.',
+    'Step-by-step guides to connect an AI agent to Gmail, Outlook, WhatsApp, Slack, Telegram, Discord, Google Drive, a Synology NAS or a logged-in browser.',
   alternates: { canonical: 'https://docs.connectonion.com/guides' },
 }
 
@@ -18,12 +19,13 @@ export default function GuidesPage() {
   return (
     <main className="px-4 md:px-8 py-16 md:py-24">
       <div className="max-w-4xl mx-auto min-w-0">
-        <h1 className="heading-1 mb-4">Guides</h1>
-        <p className="text-lg text-gray-600 mb-12">
-          The comparison people ask first is ConnectOnion and MCP. The other guides connect an agent
-          to one service, or compare ConnectOnion with a Python framework. Service guides show the{' '}
-          <code className="font-mono">co</code> commands.
+        <h1 className="heading-1 mb-4">Connect your AI agent to your apps</h1>
+        <p className="text-lg text-gray-600">
+          Each guide takes Claude Code, Codex or your own agent from install to a first working command.
         </p>
+        <div className="mb-12">
+          <CommandLogoWall />
+        </div>
         {featured && (
           <Link href={`/guides/${featured.slug}`} className="mb-10 block rounded-xl border-2 border-gray-900 p-6 hover:bg-gray-50">
             <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Flagship comparison</p>

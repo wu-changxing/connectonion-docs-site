@@ -1,4 +1,4 @@
-# co gsheet
+# Google Sheets CLI (`co gsheet`)
 
 Read and write a Google Sheet row by row, keyed by its header row, so an agent
 can add one row or change one status without downloading the whole file and

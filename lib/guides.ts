@@ -11,6 +11,8 @@
  * the framework repo. Check `co <command> --help` before adding a claim.
  */
 
+import { APP_GUIDES } from './guides-apps'
+
 export type GuideStep = { name: string; text: string; code?: string; lang?: string }
 export type Guide = {
   slug: string
@@ -337,14 +339,15 @@ export const GUIDES: Guide[] = [
       ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
       ['All co commands', '/cli'],
       ['Quick Start', '/quickstart'],
-      ['Give Claude Code access to Gmail', '/guides/claude-code-gmail'],
+      ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
+      ['Connect Claude Code or Codex to Outlook', '/guides/claude-code-outlook'],
     ],
     keywords: ['agent CLI harness', 'AI agent CLI', 'CLI for AI agents', 'CLI is all you need', 'agent tools command line'],
   },
   {
     slug: 'claude-code-gmail',
-    title: 'How to give Claude Code or Codex access to Gmail',
-    seoTitle: 'Connect Gmail to Claude Code or Codex in four commands | ConnectOnion',
+    title: 'How to connect Claude Code or Codex to Gmail',
+    seoTitle: 'Connect Claude Code or Codex to Gmail | ConnectOnion',
     description: 'Install ConnectOnion, sign in, authorize Google and link the Gmail skill. Read one message yourself first, then let Claude Code or Codex use your inbox.',
     answer:
       'On a fresh install it takes four commands: `pip install connectonion`, `co init` to sign in to OpenOnion, `co auth google` to connect your Google account, and `co skills link` to link ConnectOnion\'s bundled skills, including co-google, into Claude Code and Codex. Then read one message yourself with `co gmail inbox` and `co gmail read`, so you know the connection works before an agent uses it. You don\'t create a Google Cloud project, and the credentials are saved only on your computer.',
@@ -390,7 +393,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
-      ['Does this work with Outlook too?', 'Yes. Run `co auth microsoft`, then the agent can use `co outlook inbox`, `co outlook read`, `co outlook send` and `co outlook calendar`.'],
+      ['Does this work with Outlook too?', 'Yes. Run `co auth microsoft`, then follow [the Outlook guide](/guides/claude-code-outlook).'],
       ['Where are the Gmail credentials stored?', 'In your global `~/.co/keys.env` by default, on your computer. To keep a project separate, put `--env-file /absolute/path/.env` before the command.'],
       ['Can I limit what the agent can access?', 'Yes. `co auth google --scopes` takes a comma-separated list of limited scopes instead of the default Gmail, Calendar, Drive and YouTube.'],
       ['Does it also work with Google Calendar and Drive?', 'Yes. The same login covers `co gcalendar` (events and Meet links) and `co gdrive` (list, search, download, upload).'],
@@ -405,8 +408,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'ai-agent-gmail',
-    title: 'How to give an AI agent access to Gmail and Outlook',
-    seoTitle: 'Give an AI agent access to Gmail and Outlook | ConnectOnion',
+    title: 'How to connect an AI agent to Gmail and Outlook',
+    seoTitle: 'Connect an AI agent to Gmail and Outlook | ConnectOnion',
     description:
       'Connect an AI agent to Gmail with co auth google or Outlook with co auth microsoft. No OAuth app to register; the agent reads, searches, sends and replies with co gmail and co outlook.',
     answer:
@@ -497,7 +500,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'ai-agent-whatsapp',
     title: 'How to connect an AI agent to WhatsApp',
-    seoTitle: 'Connect an AI agent to WhatsApp | ConnectOnion',
+    seoTitle: 'Connect an AI agent to WhatsApp: Claude Code, Codex | ConnectOnion',
     description:
       'co whatsapp links a number as a companion device by QR, writes every message to ~/.co/inbox/whatsapp/, and lets an agent receive, reply and send from the command line.',
     answer:
@@ -543,14 +546,16 @@ export const GUIDES: Guide[] = [
       ['Which parts are experimental?', '`co discord` as a whole, and Telegram\'s listen, receive and reply. Both were tested against fakes and not yet a live bot, and they say so in their help.'],
     ],
     related: [
-      ['co telegram', '/cli/telegram'],
-      ['co discord', '/cli/discord'],
+      ['Connect Claude Code or Codex to Telegram', '/guides/claude-code-telegram'],
+      ['Connect Claude Code or Codex to Discord', '/guides/claude-code-discord'],
+      ['Connect Claude Code or Codex to Slack', '/guides/claude-code-slack'],
       ['co feishu · co lark', '/cli/feishu'],
       ['co sms', '/cli/sms'],
       ['Connect an AI agent to WhatsApp', '/guides/ai-agent-whatsapp'],
     ],
     keywords: ['AI agent Telegram bot', 'AI agent Discord bot', 'Feishu bot AI agent', 'Lark bot', 'AI agent SMS', 'chat app AI agent CLI'],
   },
+  ...APP_GUIDES,
   {
     slug: 'cli-for-ai-agents',
     title: 'How to tell if a CLI works for an AI agent',

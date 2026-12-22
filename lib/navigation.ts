@@ -162,6 +162,60 @@ export const navigation = [
     section: 'Guides',
     keywords: ['telegram', 'discord', 'feishu', 'lark', 'sms'],
     prev: { href: '/guides/ai-agent-whatsapp', title: 'WhatsApp for your agent' },
+    next: { href: '/guides/claude-code-outlook', title: 'Claude Code or Codex + Outlook' }
+  },
+  {
+    title: 'Claude Code or Codex + Outlook',
+    href: '/guides/claude-code-outlook',
+    icon: HiOutlineEnvelope,
+    section: 'Guides',
+    keywords: ['outlook', 'claude code', 'codex', 'connect'],
+    prev: { href: '/guides/ai-agent-chat-apps', title: 'Telegram, Discord, Feishu, SMS' },
+    next: { href: '/guides/claude-code-slack', title: 'Claude Code or Codex + Slack' }
+  },
+  {
+    title: 'Claude Code or Codex + Slack',
+    href: '/guides/claude-code-slack',
+    icon: VscComment,
+    section: 'Guides',
+    keywords: ['slack', 'claude code', 'codex', 'connect'],
+    prev: { href: '/guides/claude-code-outlook', title: 'Claude Code or Codex + Outlook' },
+    next: { href: '/guides/claude-code-telegram', title: 'Claude Code or Codex + Telegram' }
+  },
+  {
+    title: 'Claude Code or Codex + Telegram',
+    href: '/guides/claude-code-telegram',
+    icon: VscComment,
+    section: 'Guides',
+    keywords: ['telegram', 'claude code', 'codex', 'connect'],
+    prev: { href: '/guides/claude-code-slack', title: 'Claude Code or Codex + Slack' },
+    next: { href: '/guides/claude-code-discord', title: 'Claude Code or Codex + Discord' }
+  },
+  {
+    title: 'Claude Code or Codex + Discord',
+    href: '/guides/claude-code-discord',
+    icon: VscComment,
+    section: 'Guides',
+    keywords: ['discord', 'claude code', 'codex', 'connect'],
+    prev: { href: '/guides/claude-code-telegram', title: 'Claude Code or Codex + Telegram' },
+    next: { href: '/guides/claude-code-google-drive', title: 'Claude Code or Codex + Google Drive' }
+  },
+  {
+    title: 'Claude Code or Codex + Google Drive',
+    href: '/guides/claude-code-google-drive',
+    icon: HiOutlineFolderOpen,
+    section: 'Guides',
+    keywords: ['google drive', 'claude code', 'codex', 'connect'],
+    prev: { href: '/guides/claude-code-discord', title: 'Claude Code or Codex + Discord' },
+    next: { href: '/guides/claude-code-synology', title: 'Claude Code or Codex + Synology NAS' }
+  },
+  {
+    title: 'Claude Code or Codex + Synology NAS',
+    href: '/guides/claude-code-synology',
+    icon: HiOutlineServerStack,
+    section: 'Guides',
+    keywords: ['synology nas', 'claude code', 'codex', 'connect'],
+    prev: { href: '/guides/claude-code-google-drive', title: 'Claude Code or Codex + Google Drive' },
     next: { href: '/guides/cli-for-ai-agents', title: 'Is a CLI fit for an agent?' }
   },
   {
@@ -170,7 +224,7 @@ export const navigation = [
     icon: HiOutlineCheckCircle,
     section: 'Guides',
     keywords: ['co audit', 'agent-friendly cli', 'help pages'],
-    prev: { href: '/guides/ai-agent-chat-apps', title: 'Telegram, Discord, Feishu, SMS' },
+    prev: { href: '/guides/claude-code-synology', title: 'Claude Code or Codex + Synology NAS' },
     next: { href: '/cli', title: 'All co commands' }
   },
   // ─── CLI: Start Here ─────────────────────────────────────────────

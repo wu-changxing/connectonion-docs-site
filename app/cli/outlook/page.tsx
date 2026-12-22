@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "Outlook CLI for AI agents: mail, calendar, Teams (co outlook) | ConnectOnion",
-  "description": "Read and reply to Outlook mail, manage scheduled sends, and preview calendar events or Teams meetings before confirming writes.",
+  "title": "Outlook CLI: mail, calendar and Teams (co outlook) | ConnectOnion",
+  "description": "An Outlook CLI with no Azure app to register. Read, search, draft, schedule and send mail, and manage your calendar and Teams meetings.",
   "alternates": {
     "canonical": "/cli/outlook"
   }

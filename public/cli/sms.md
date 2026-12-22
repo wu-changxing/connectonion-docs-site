@@ -1,4 +1,4 @@
-# `co sms` — encrypted Agent SMS inbox
+# SMS CLI (`co sms`)
 
 `co sms` pairs OpenOnion Messages, reads locally decrypted SMS, and manages
 revocable phone credentials.

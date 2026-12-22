@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "Feishu and Lark CLI for receiving and replying to bot messages | ConnectOnion",
-  "description": "Set up a Feishu or Lark bot, check its connection, receive messages as JSON and reply from the terminal using co feishu or co lark.",
+  "title": "Feishu CLI and Lark CLI for bots (co feishu, co lark) | ConnectOnion",
+  "description": "A Feishu and Lark CLI: create a bot by QR code, receive messages as JSON and reply from the terminal. Works with Claude Code and Codex.",
   "alternates": {
     "canonical": "/cli/feishu"
   }

@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "YouTube CLI for AI agents (co youtube) | ConnectOnion",
-  "description": "Read your channel and uploads, and preview an upload before it happens, with your saved Google login — like co gmail.",
+  "title": "YouTube CLI: upload and edit videos (co youtube) | ConnectOnion",
+  "description": "A YouTube CLI for uploads, titles and descriptions. Sign in with Google once, preview each upload, then confirm. Works with Claude Code and Codex.",
   "alternates": {
     "canonical": "/cli/youtube"
   }

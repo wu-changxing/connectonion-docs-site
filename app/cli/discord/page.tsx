@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "Discord bot CLI for AI agents (co discord) | ConnectOnion",
-  "description": "Experimental: a Discord bot as a directory of files — listen, receive the next message as JSON, send and reply, with the same verbs as co feishu.",
+  "title": "Discord CLI: read channels and manage a server (co discord) | ConnectOnion",
+  "description": "An experimental Discord CLI for a bot you own: read channels, post messages and manage roles and members. Server changes preview first.",
   "alternates": {
     "canonical": "/cli/discord"
   }

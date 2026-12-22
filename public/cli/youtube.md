@@ -1,4 +1,4 @@
-# co youtube
+# YouTube CLI (`co youtube`)
 
 Use the official YouTube Data API with your saved Google login, like `co gmail`.
 List recent uploads, read channels/videos, and preview uploads or metadata edits.
