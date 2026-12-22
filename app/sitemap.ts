@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { getAllBlogPosts } from '../lib/blog-content.mjs'
 import { existsSync, readdirSync } from 'node:fs'
 import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i18n'
-import { comparisonLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
+import { docLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
 
 const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1.0, changeFrequency: 'daily' },
@@ -28,9 +28,21 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/claude-code-discord', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-google-drive', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-synology', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/connect-claude-code-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/connect-codex-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/connect-opencode-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/connect-hermes-agent-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/claude-code-wechat', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/claude-code-google-calendar', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/claude-code-youtube', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/claude-code-notion', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/claude-code-feishu', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/codex-mcp-from-terminal', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/cli-for-ai-agents', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/cli-vs-mcp', priority: 0.95, changeFrequency: 'weekly' },
   { path: '/zh/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/zh/guides/claude-code-wechat', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/claude-code-feishu', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/ko/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/guides/connectonion-vs-langchain', priority: 0.9, changeFrequency: 'monthly' },
@@ -213,8 +225,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: homeLanguages() },
     })
   }
-  const comparisonAlts = comparisonLanguages()
-  for (const path of ['/guides/cli-vs-mcp', ...TRANSLATED_DOCS.map((doc) => doc.path)]) {
+  const englishPathOf = new Map(TRANSLATED_DOCS.flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]))
+  for (const [path, englishPath] of englishPathOf) {
     const pageFile = `app${path}/page.tsx`
     if (!existsSync(pageFile)) {
       throw new Error(`hreflang target has no page: ${path} (${pageFile})`)
@@ -223,7 +235,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.set(path, {
       ...entry,
       url: `${BASE_URL}${path}`,
-      alternates: { languages: comparisonAlts },
+      alternates: { languages: docLanguages(englishPath)! },
     })
   }
   for (const file of readdirSync('public/releases')) {

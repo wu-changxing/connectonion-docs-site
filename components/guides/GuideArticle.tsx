@@ -2,7 +2,7 @@ import { GuideHeader } from './GuideHeader'
 import { ContentNavigation } from '../ContentNavigation'
 import { renderBlogMarkdown } from '../../lib/blog-content.mjs'
 import { getGuide, guideMarkdown, GUIDES_UPDATED, type Guide } from '../../lib/guides'
-import { comparisonLanguages } from '../../lib/translated-docs'
+import { docLanguages, translatedPathsFor } from '../../lib/translated-docs'
 
 const BASE = 'https://docs.connectonion.com'
 
@@ -12,6 +12,8 @@ const COPY = {
   ja: { docs: 'ドキュメント', guides: 'ガイド', faq: 'FAQ', related: '関連ページ', updated: '更新日', also: '他の言語' },
   ko: { docs: '문서', guides: '가이드', faq: 'FAQ', related: '관련 페이지', updated: '업데이트', also: '다른 언어' },
 } as const
+
+const LANGUAGE_NAMES: Record<string, string> = { zh: '中文', ja: '日本語', ko: '한국어' }
 
 type ArticleLang = keyof typeof COPY
 
@@ -34,7 +36,11 @@ export function GuideArticle({
   const checked = g.checked ?? 'Commands checked against ConnectOnion 1.8.8.'
   const url = `${BASE}${path ?? `/guides/${g.slug}`}`
   const t = COPY[lang]
-  const languages = g.slug === 'cli-vs-mcp' ? comparisonLanguages() : null
+  const englishPath = `/guides/${g.slug}`
+  const languages = docLanguages(englishPath) && [
+    { href: englishPath, label: 'English' },
+    ...translatedPathsFor(englishPath).map((doc) => ({ href: doc.path, label: LANGUAGE_NAMES[doc.locale] ?? doc.locale })),
+  ]
   // Plain text for JSON-LD: no backticks, and [text](url) becomes "text (url)".
   const plain = (s: string) => s.replace(/`/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)')
   const graph = {
@@ -63,6 +69,7 @@ export function GuideArticle({
           '@type': 'HowToStep',
           position: i + 1,
           name: s.name,
+          ...(s.image ? { image: BASE + s.image.src } : {}),
           text: plain(s.text) + (s.code ? ' ' + s.code.split('\n').filter((l) => !l.startsWith('#')).join('; ') : ''),
         })),
       },
@@ -96,16 +103,12 @@ export function GuideArticle({
         {languages && (
           <p className="mb-8 text-sm text-gray-600">
             {t.also}:{' '}
-            <a href="/guides/cli-vs-mcp">English</a>
-            {' · '}
-            <a href="/zh/guides/cli-vs-mcp">中文</a>
-            {' · '}
-            <a href="/ja/guides/cli-vs-mcp">日本語</a>
-            {' · '}
-            <a href="/ko/guides/cli-vs-mcp">한국어</a>
+            {languages.map((l, i) => (
+              <span key={l.href}>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></span>
+            ))}
           </p>
         )}
-        <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(md.replace(/^# .*\n/, '')) }} />
+        <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(md.replace(/^# .*\n/, '').replaceAll(`](${BASE}/guides-img/`, '](/guides-img/')) }} />
         <p className="mt-10 text-sm text-gray-500">{t.updated} {updated}. {checked}</p>
         <ContentNavigation />
       </div>

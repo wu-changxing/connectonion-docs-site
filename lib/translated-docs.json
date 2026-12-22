@@ -16,5 +16,17 @@
     "path": "/ko/guides/cli-vs-mcp",
     "englishPath": "/guides/cli-vs-mcp",
     "hreflang": "ko"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-wechat",
+    "englishPath": "/guides/claude-code-wechat",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-feishu",
+    "englishPath": "/guides/claude-code-feishu",
+    "hreflang": "zh-CN"
   }
 ]

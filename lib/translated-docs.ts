@@ -30,13 +30,14 @@ export function translatedPathsFor(englishPath: string): TranslatedDoc[] {
   return TRANSLATED_DOCS.filter((doc) => doc.englishPath === englishPath)
 }
 
-export function comparisonLanguages() {
-  const english = `${BASE_URL}/guides/cli-vs-mcp`
+/** hreflang set for an English doc and its translations; null when it has none. */
+export function docLanguages(englishPath: string): Record<string, string> | null {
+  const translations = translatedPathsFor(englishPath)
+  if (translations.length === 0) return null
+  const english = `${BASE_URL}${englishPath}`
   return {
     en: english,
-    'zh-CN': `${BASE_URL}/zh/guides/cli-vs-mcp`,
-    ja: `${BASE_URL}/ja/guides/cli-vs-mcp`,
-    ko: `${BASE_URL}/ko/guides/cli-vs-mcp`,
+    ...Object.fromEntries(translations.map((doc) => [doc.hreflang, `${BASE_URL}${doc.path}`])),
     'x-default': english,
   }
 }
@@ -47,7 +48,7 @@ export function translatedGuideMetadata(doc: TranslatedDoc, title: string, descr
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url, languages: comparisonLanguages() },
+    alternates: { canonical: url, languages: docLanguages(doc.englishPath)! },
     openGraph: {
       title,
       description,

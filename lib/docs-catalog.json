@@ -574,6 +574,56 @@
     "description": "Sign in to your Synology NAS over HTTPS or QuickConnect, then let Claude Code or Codex search, download, upload and share files with co syno.",
     "path": "/guides/claude-code-synology"
   },
+  "/guides/connect-claude-code-to-apps": {
+    "title": "Connect Claude Code to your apps from the CLI | ConnectOnion",
+    "description": "Give Claude Code one command line for Gmail, Slack, Notion, YouTube and more. Install co, link its skills, then allow only the commands you trust.",
+    "path": "/guides/connect-claude-code-to-apps"
+  },
+  "/guides/connect-codex-to-apps": {
+    "title": "Connect Codex to your apps from the CLI | ConnectOnion",
+    "description": "Codex can use Gmail, Slack, Notion and YouTube through the co command, but its sandbox blocks the network. One narrow rule fixes that. Tested steps.",
+    "path": "/guides/connect-codex-to-apps"
+  },
+  "/guides/connect-opencode-to-apps": {
+    "title": "Connect OpenCode to your apps from the CLI | ConnectOnion",
+    "description": "OpenCode finds the co skills on its own, so it can use Gmail, Slack, Notion and YouTube with no plugin or MCP server. Tested with a free model.",
+    "path": "/guides/connect-opencode-to-apps"
+  },
+  "/guides/connect-hermes-agent-to-apps": {
+    "title": "Connect Hermes Agent to your apps from the CLI | ConnectOnion",
+    "description": "Point Hermes Agent at the co skills with one setting, so it can use Gmail, Slack, Notion and more from its shell. Includes the safe setting for cron jobs.",
+    "path": "/guides/connect-hermes-agent-to-apps"
+  },
+  "/guides/claude-code-wechat": {
+    "title": "Read WeChat with Claude Code or Codex on a Mac | ConnectOnion",
+    "description": "Search and summarise your own WeChat for Mac history with Claude Code, Codex, OpenCode or Hermes. Read-only, local, and clear about the risks.",
+    "path": "/guides/claude-code-wechat"
+  },
+  "/guides/claude-code-google-calendar": {
+    "title": "Connect Claude Code or Codex to Google Calendar | ConnectOnion",
+    "description": "Let Claude Code or Codex read your Google Calendar, find free time and create events or Meet links. Every change shows a preview until you confirm it.",
+    "path": "/guides/claude-code-google-calendar"
+  },
+  "/guides/claude-code-youtube": {
+    "title": "Upload to YouTube with Claude Code or Codex | ConnectOnion",
+    "description": "Use co youtube to upload videos, edit titles and read channel numbers from the terminal. Each upload needs a preview code, so nothing goes out by accident.",
+    "path": "/guides/claude-code-youtube"
+  },
+  "/guides/claude-code-notion": {
+    "title": "Connect Claude Code or Codex to Notion | ConnectOnion",
+    "description": "Choose which Notion pages your agent may see, then let Claude Code or Codex search, read and query databases with co notion. No MCP server needed.",
+    "path": "/guides/claude-code-notion"
+  },
+  "/guides/claude-code-feishu": {
+    "title": "Connect Claude Code or Codex to Feishu or Lark | ConnectOnion",
+    "description": "Scan one QR code to create a Feishu or Lark bot, then let Claude Code or Codex receive and answer its messages from your computer. No public URL.",
+    "path": "/guides/claude-code-feishu"
+  },
+  "/guides/codex-mcp-from-terminal": {
+    "title": "Call Codex MCP servers from the terminal | ConnectOnion",
+    "description": "Use the MCP servers and connectors you already have in Codex from any shell, script or agent with co mcp. No second login and no model call.",
+    "path": "/guides/codex-mcp-from-terminal"
+  },
   "/cli/audit": {
     "title": "Is your CLI fit for an AI agent? (co audit) | ConnectOnion",
     "description": "co audit runs any CLI's --help pages, including every subcommand, and scores them for an agent. Preview in 1.8.9.",
@@ -593,6 +643,16 @@
     "title": "CLI vs MCP：智能体如何发现工具 | ConnectOnion",
     "description": "比较 AI 智能体使用 shell 命令和 MCP 工具的差别。看工具发现如何影响上下文窗口，以及何时从 CLI 调用已有的 MCP server。",
     "path": "/zh/guides/cli-vs-mcp"
+  },
+  "/zh/guides/claude-code-wechat": {
+    "title": "让 Claude Code、Codex 读取微信聊天记录（Mac）| ConnectOnion",
+    "description": "用 co wechat 在 Mac 上搜索、读取和总结自己的微信聊天记录，支持 Claude Code、Codex、OpenCode 和 Hermes。只读，不能发消息。",
+    "path": "/zh/guides/claude-code-wechat"
+  },
+  "/zh/guides/claude-code-feishu": {
+    "title": "把飞书接入 Claude Code 或 Codex（命令行）| ConnectOnion",
+    "description": "扫码创建飞书机器人，让 Claude Code 或 Codex 在你的电脑上收消息、回消息。不需要公网地址，也不用进开发者后台。",
+    "path": "/zh/guides/claude-code-feishu"
   },
   "/ja/guides/cli-vs-mcp": {
     "title": "CLI vs MCP：エージェントのツール発見 | ConnectOnion",

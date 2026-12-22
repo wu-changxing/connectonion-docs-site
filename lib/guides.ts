@@ -11,9 +11,11 @@
  * the framework repo. Check `co <command> --help` before adding a claim.
  */
 
+import { AGENT_GUIDES } from './guides-agents'
 import { APP_GUIDES } from './guides-apps'
 
-export type GuideStep = { name: string; text: string; code?: string; lang?: string }
+/** `image.src` is a path under public/. */
+export type GuideStep = { name: string; text: string; code?: string; lang?: string; image?: { src: string; alt: string } }
 export type Guide = {
   slug: string
   /** The question, as people type it. The page H1. */
@@ -556,6 +558,7 @@ export const GUIDES: Guide[] = [
     keywords: ['AI agent Telegram bot', 'AI agent Discord bot', 'Feishu bot AI agent', 'Lark bot', 'AI agent SMS', 'chat app AI agent CLI'],
   },
   ...APP_GUIDES,
+  ...AGENT_GUIDES,
   {
     slug: 'cli-for-ai-agents',
     title: 'How to tell if a CLI works for an AI agent',
@@ -701,6 +704,7 @@ export function guideMarkdown(g: Guide, lang: keyof typeof MARKDOWN_HEADINGS = '
   g.steps.forEach((s, i) => {
     out.push(`## ${i + 1}. ${s.name}`, '', s.text, '')
     if (s.code) out.push('```' + (s.lang || 'bash'), s.code, '```', '')
+    if (s.image) out.push(`![${s.image.alt}](https://docs.connectonion.com${s.image.src})`, '')
   })
   out.push(`## ${headings.faq}`, '')
   for (const [q, a] of g.faq) out.push(`### ${q}`, '', a, '')

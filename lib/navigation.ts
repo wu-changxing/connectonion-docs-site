@@ -216,6 +216,96 @@ export const navigation = [
     section: 'Guides',
     keywords: ['synology nas', 'claude code', 'codex', 'connect'],
     prev: { href: '/guides/claude-code-google-drive', title: 'Claude Code or Codex + Google Drive' },
+    next: { href: '/guides/connect-claude-code-to-apps', title: 'Claude Code + your apps' }
+  },
+  {
+    title: 'Claude Code + your apps',
+    href: '/guides/connect-claude-code-to-apps',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ["claude", "code", "apps"],
+    prev: { href: '/guides/claude-code-synology', title: 'Claude Code or Codex + Synology NAS' },
+    next: { href: '/guides/connect-codex-to-apps', title: 'Codex + your apps' }
+  },
+  {
+    title: 'Codex + your apps',
+    href: '/guides/connect-codex-to-apps',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ["codex", "apps"],
+    prev: { href: '/guides/connect-claude-code-to-apps', title: 'Claude Code + your apps' },
+    next: { href: '/guides/connect-opencode-to-apps', title: 'OpenCode + your apps' }
+  },
+  {
+    title: 'OpenCode + your apps',
+    href: '/guides/connect-opencode-to-apps',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ["opencode", "apps"],
+    prev: { href: '/guides/connect-codex-to-apps', title: 'Codex + your apps' },
+    next: { href: '/guides/connect-hermes-agent-to-apps', title: 'Hermes Agent + your apps' }
+  },
+  {
+    title: 'Hermes Agent + your apps',
+    href: '/guides/connect-hermes-agent-to-apps',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ["hermes", "agent", "apps"],
+    prev: { href: '/guides/connect-opencode-to-apps', title: 'OpenCode + your apps' },
+    next: { href: '/guides/claude-code-wechat', title: 'Claude Code or Codex + WeChat' }
+  },
+  {
+    title: 'Claude Code or Codex + WeChat',
+    href: '/guides/claude-code-wechat',
+    icon: VscComment,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "wechat"],
+    prev: { href: '/guides/connect-hermes-agent-to-apps', title: 'Hermes Agent + your apps' },
+    next: { href: '/guides/claude-code-google-calendar', title: 'Claude Code or Codex + Google Calendar' }
+  },
+  {
+    title: 'Claude Code or Codex + Google Calendar',
+    href: '/guides/claude-code-google-calendar',
+    icon: HiOutlineCalendar,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "google", "calendar"],
+    prev: { href: '/guides/claude-code-wechat', title: 'Claude Code or Codex + WeChat' },
+    next: { href: '/guides/claude-code-youtube', title: 'Claude Code or Codex + YouTube' }
+  },
+  {
+    title: 'Claude Code or Codex + YouTube',
+    href: '/guides/claude-code-youtube',
+    icon: HiOutlineArrowUpTray,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "youtube"],
+    prev: { href: '/guides/claude-code-google-calendar', title: 'Claude Code or Codex + Google Calendar' },
+    next: { href: '/guides/claude-code-notion', title: 'Claude Code or Codex + Notion' }
+  },
+  {
+    title: 'Claude Code or Codex + Notion',
+    href: '/guides/claude-code-notion',
+    icon: HiOutlineDocumentText,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "notion"],
+    prev: { href: '/guides/claude-code-youtube', title: 'Claude Code or Codex + YouTube' },
+    next: { href: '/guides/claude-code-feishu', title: 'Claude Code or Codex + Feishu' }
+  },
+  {
+    title: 'Claude Code or Codex + Feishu',
+    href: '/guides/claude-code-feishu',
+    icon: VscComment,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "feishu"],
+    prev: { href: '/guides/claude-code-notion', title: 'Claude Code or Codex + Notion' },
+    next: { href: '/guides/codex-mcp-from-terminal', title: 'Codex MCP servers from the terminal' }
+  },
+  {
+    title: 'Codex MCP servers from the terminal',
+    href: '/guides/codex-mcp-from-terminal',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ["codex", "mcp", "servers", "terminal"],
+    prev: { href: '/guides/claude-code-feishu', title: 'Claude Code or Codex + Feishu' },
     next: { href: '/guides/cli-for-ai-agents', title: 'Is a CLI fit for an agent?' }
   },
   {
@@ -224,7 +314,7 @@ export const navigation = [
     icon: HiOutlineCheckCircle,
     section: 'Guides',
     keywords: ['co audit', 'agent-friendly cli', 'help pages'],
-    prev: { href: '/guides/claude-code-synology', title: 'Claude Code or Codex + Synology NAS' },
+    prev: { href: '/guides/codex-mcp-from-terminal', title: 'Codex MCP servers from the terminal' },
     next: { href: '/cli', title: 'All co commands' }
   },
   // ─── CLI: Start Here ─────────────────────────────────────────────

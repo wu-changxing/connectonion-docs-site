@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { IconType } from 'react-icons'
-import { SiClaude, SiDiscord, SiGmail, SiGooglecalendar, SiGooglechrome, SiGoogledrive, SiGooglemeet, SiOpenai, SiTelegram, SiWhatsapp, SiYoutube } from 'react-icons/si'
-import { LuAtSign, LuBookOpen, LuBrain, LuClock, LuGlobe, LuHardDrive, LuKeyRound, LuMail, LuMessageCircle, LuPackage, LuServer, LuWorkflow } from 'react-icons/lu'
+import { SiClaude, SiDiscord, SiGmail, SiGooglecalendar, SiGooglechrome, SiGoogledrive, SiGooglemeet, SiNotion, SiOpenai, SiTelegram, SiWechat, SiWhatsapp, SiYoutube } from 'react-icons/si'
+import { LuAtSign, LuBookOpen, LuBrain, LuClock, LuGlobe, LuHardDrive, LuKeyRound, LuMail, LuMessageCircle, LuPackage, LuServer, LuTerminal, LuWorkflow } from 'react-icons/lu'
 import { PiMicrosoftOutlookLogoFill } from 'react-icons/pi'
 import { FaSlack } from 'react-icons/fa'
 
@@ -28,7 +28,7 @@ const GROUPS: { label: string; items: Connection[] }[] = [
     items: [
       { name: 'Gmail', command: 'co gmail', href: '/guides/claude-code-gmail', icon: SiGmail, color: '#EA4335' },
       { name: 'Outlook', command: 'co outlook', href: '/guides/claude-code-outlook', icon: PiMicrosoftOutlookLogoFill, color: '#0078D4' },
-      { name: 'Google Calendar', command: 'co gcalendar', href: '/cli/gcalendar', icon: SiGooglecalendar, color: '#4285F4' },
+      { name: 'Google Calendar', command: 'co gcalendar', href: '/guides/claude-code-google-calendar', icon: SiGooglecalendar, color: '#4285F4' },
       { name: 'Google Meet', command: 'co gcalendar meet', href: '/cli/gcalendar', icon: SiGooglemeet, color: '#00897B' },
     ],
   },
@@ -39,7 +39,8 @@ const GROUPS: { label: string; items: Connection[] }[] = [
       { name: 'Telegram', command: 'co telegram', href: '/guides/claude-code-telegram', icon: SiTelegram, color: '#0088CC' },
       { name: 'Discord', command: 'co discord', href: '/guides/claude-code-discord', icon: SiDiscord, color: '#5865F2' },
       { name: 'Slack', command: 'co slack', href: '/guides/claude-code-slack', icon: FaSlack, color: '#4A154B' },
-      { name: 'Feishu / Lark', command: 'co feishu', href: '/cli/feishu', icon: LuMessageCircle, color: '#3370FF' },
+      { name: 'Feishu / Lark', command: 'co feishu', href: '/guides/claude-code-feishu', icon: LuMessageCircle, color: '#3370FF' },
+      { name: 'WeChat', command: 'co wechat', href: '/guides/claude-code-wechat', icon: SiWechat, color: '#07883D' },
       { name: 'SMS', command: 'co sms', href: '/cli/sms', icon: LuMail, color: '#15803d' },
     ],
   },
@@ -48,15 +49,18 @@ const GROUPS: { label: string; items: Connection[] }[] = [
     items: [
       { name: 'Your Chrome', command: 'co browser', href: '/guides/ai-agent-browser', icon: SiGooglechrome, color: '#4285F4' },
       { name: 'Google Drive', command: 'co gdrive', href: '/guides/claude-code-google-drive', icon: SiGoogledrive, color: '#188038' },
-      { name: 'YouTube', command: 'co youtube', href: '/cli/youtube', icon: SiYoutube, color: '#FF0000' },
+      { name: 'YouTube', command: 'co youtube', href: '/guides/claude-code-youtube', icon: SiYoutube, color: '#FF0000' },
+      { name: 'Notion', command: 'co notion', href: '/guides/claude-code-notion', icon: SiNotion, color: '#0C1A11' },
       { name: 'Synology NAS', command: 'co syno', href: '/guides/claude-code-synology', icon: LuHardDrive, color: '#0086D1' },
     ],
   },
   {
     label: 'coding agents & skills',
     items: [
-      { name: 'Claude Code', command: 'co claude', href: '/cli', icon: SiClaude, color: '#C15F3C' },
-      { name: 'Codex', command: 'co skills link', href: '/cli/skills', icon: SiOpenai, color: '#0C1A11' },
+      { name: 'Claude Code', command: 'co claude', href: '/guides/connect-claude-code-to-apps', icon: SiClaude, color: '#C15F3C' },
+      { name: 'Codex', command: 'co skills link', href: '/guides/connect-codex-to-apps', icon: SiOpenai, color: '#0C1A11' },
+      { name: 'OpenCode', command: 'opencode run', href: '/guides/connect-opencode-to-apps', icon: LuTerminal, color: '#0C1A11' },
+      { name: 'Hermes Agent', command: 'hermes chat', href: '/guides/connect-hermes-agent-to-apps', icon: LuTerminal, color: '#0C1A11' },
       { name: 'Your skills', command: 'co skills', href: '/cli/skills', icon: LuBookOpen, color: '#15803d' },
       { name: 'Shared skills', command: 'co sub', href: '/cli/sub', icon: LuPackage, color: '#15803d' },
     ],
