@@ -124,6 +124,19 @@ const START: { href: string; text: Record<Locale, [string, string]> }[] = [
     },
   },
   {
+    href: '/guides/cli-vs-mcp',
+    text: {
+      en: ['CLI vs MCP', 'When to use the co CLI, MCP, or both.'],
+      zh: ['CLI 与 MCP', '何时用 co CLI、MCP，或两者一起用。'],
+      ja: ['CLI と MCP', 'co CLI、MCP、または両方を使う場面。'],
+      ko: ['CLI와 MCP', 'co CLI, MCP, 또는 둘 다를 쓸 때.'],
+      es: ['CLI vs MCP', 'Cuándo usar la CLI co, MCP o ambos.'],
+      fr: ['CLI vs MCP', 'Quand utiliser la CLI co, MCP, ou les deux.'],
+      de: ['CLI vs MCP', 'Wann die co-CLI, MCP oder beides.'],
+      'pt-br': ['CLI vs MCP', 'Quando usar a CLI co, o MCP ou os dois.'],
+    },
+  },
+  {
     href: '/rem',
     text: {
       en: ['co rem', 'The open-source Grok bot.'],
