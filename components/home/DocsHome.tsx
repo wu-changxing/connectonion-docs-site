@@ -112,6 +112,7 @@ const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Re
   },
   {
     href: '/guides',
+    hrefFor: { zh: '/zh/guides' },
     text: {
       en: ['Guides', 'Gmail, WhatsApp, the browser, Claude Code.'],
       zh: ['指南', 'Gmail、WhatsApp、浏览器、Claude Code。'],
