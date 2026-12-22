@@ -515,8 +515,8 @@
     "path": "/guides/what-is-an-agent-cli-harness"
   },
   "/guides/claude-code-gmail": {
-    "title": "Connect Gmail to Claude Code or Codex in three steps | ConnectOnion",
-    "description": "Install ConnectOnion, authorize Google and link the Gmail skill. Check your inbox from Claude Code or Codex and learn where credentials are stored.",
+    "title": "Connect Gmail to Claude Code or Codex in four commands | ConnectOnion",
+    "description": "Install ConnectOnion, sign in, authorize Google and link the Gmail skill. Read one message yourself first, then let Claude Code or Codex use your inbox.",
     "path": "/guides/claude-code-gmail"
   },
   "/guides/ai-agent-gmail": {
