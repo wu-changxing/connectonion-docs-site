@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import type { IconType } from 'react-icons'
-import { SiClaude, SiDiscord, SiGmail, SiGooglecalendar, SiGooglechrome, SiGoogledrive, SiGooglemeet, SiNotion, SiOpenai, SiTelegram, SiWechat, SiWhatsapp, SiYoutube } from 'react-icons/si'
-import { LuAtSign, LuBookOpen, LuBrain, LuClock, LuGlobe, LuHardDrive, LuKeyRound, LuMail, LuMessageCircle, LuPackage, LuServer, LuTerminal, LuWorkflow } from 'react-icons/lu'
-import { PiMicrosoftOutlookLogoFill } from 'react-icons/pi'
+import { SiAsana, SiClaude, SiDiscord, SiGmail, SiGooglecalendar, SiGooglechrome, SiGoogledrive, SiGooglemeet, SiGooglesheets, SiJira, SiLinear, SiNotion, SiObsidian, SiOpenai, SiTelegram, SiTiktok, SiWechat, SiWhatsapp, SiYoutube } from 'react-icons/si'
+import { LuAtSign, LuBookOpen, LuBrain, LuClock, LuCloud, LuGlobe, LuHardDrive, LuKeyRound, LuMail, LuMessageCircle, LuMessageSquareHeart, LuMic, LuNotebook, LuPackage, LuServer, LuTerminal, LuWorkflow } from 'react-icons/lu'
+import { PiMicrosoftOutlookLogoFill, PiMicrosoftTeamsLogoFill } from 'react-icons/pi'
 import { FaSlack } from 'react-icons/fa'
 
 type Connection = {
@@ -41,6 +41,7 @@ const GROUPS: { label: string; items: Connection[] }[] = [
       { name: 'Slack', command: 'co slack', href: '/guides/claude-code-slack', icon: FaSlack, color: '#4A154B' },
       { name: 'Feishu / Lark', command: 'co feishu', href: '/guides/claude-code-feishu', icon: LuMessageCircle, color: '#3370FF' },
       { name: 'WeChat', command: 'co wechat', href: '/guides/claude-code-wechat', icon: SiWechat, color: '#07883D' },
+      { name: 'Microsoft Teams', command: 'co teams', href: '/guides/claude-code-microsoft-teams', icon: PiMicrosoftTeamsLogoFill, color: '#4B53BC' },
       { name: 'SMS', command: 'co sms', href: '/cli/sms', icon: LuMail, color: '#15803d' },
     ],
   },
@@ -49,9 +50,24 @@ const GROUPS: { label: string; items: Connection[] }[] = [
     items: [
       { name: 'Your Chrome', command: 'co browser', href: '/guides/ai-agent-browser', icon: SiGooglechrome, color: '#4285F4' },
       { name: 'Google Drive', command: 'co gdrive', href: '/guides/claude-code-google-drive', icon: SiGoogledrive, color: '#188038' },
+      { name: 'Google Sheets', command: 'co gsheet', href: '/guides/claude-code-google-sheets', icon: SiGooglesheets, color: '#188038' },
+      { name: 'OneDrive', command: 'co onedrive', href: '/guides/claude-code-onedrive', icon: LuCloud, color: '#0364B8' },
       { name: 'YouTube', command: 'co youtube', href: '/guides/claude-code-youtube', icon: SiYoutube, color: '#FF0000' },
-      { name: 'Notion', command: 'co notion', href: '/guides/claude-code-notion', icon: SiNotion, color: '#0C1A11' },
+      { name: 'TikTok', command: 'co tiktok', href: '/guides/claude-code-tiktok', icon: SiTiktok, color: '#0C1A11' },
       { name: 'Synology NAS', command: 'co syno', href: '/guides/claude-code-synology', icon: LuHardDrive, color: '#0086D1' },
+    ],
+  },
+  {
+    label: 'notes & tasks',
+    items: [
+      { name: 'Notion', command: 'co notion', href: '/guides/claude-code-notion', icon: SiNotion, color: '#0C1A11' },
+      { name: 'Obsidian', command: 'co obsidian', href: '/guides/claude-code-obsidian', icon: SiObsidian, color: '#7C3AED' },
+      { name: 'OneNote', command: 'co onenote', href: '/guides/claude-code-onenote', icon: LuNotebook, color: '#7719AA' },
+      { name: 'Granola', command: 'co granola', href: '/guides/claude-code-granola', icon: LuMic, color: '#15803d' },
+      { name: 'Linear', command: 'co linear', href: '/guides/claude-code-linear', icon: SiLinear, color: '#5E6AD2' },
+      { name: 'Jira', command: 'co jira', href: '/guides/claude-code-jira', icon: SiJira, color: '#0052CC' },
+      { name: 'Asana', command: 'co asana', href: '/guides/claude-code-asana', icon: SiAsana, color: '#C2413B' },
+      { name: 'Canny', command: 'co canny', href: '/guides/claude-code-canny', icon: LuMessageSquareHeart, color: '#525DF9' },
     ],
   },
   {

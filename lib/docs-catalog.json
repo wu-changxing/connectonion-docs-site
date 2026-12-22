@@ -763,5 +763,170 @@
     "title": "Canny CLI: feedback, votes and changelog (co canny) | ConnectOnion",
     "description": "A Canny CLI to find top-voted requests, read comments, change a status, reply and write changelog entries. Writes preview first.",
     "path": "/cli/canny"
+  },
+  "/guides/claude-code-obsidian": {
+    "title": "Connect Claude Code or Codex to Obsidian | ConnectOnion",
+    "description": "Let Claude Code or Codex search, read and add to your Obsidian notes from the command line. No plugin, works offline, and only in the folders you name.",
+    "path": "/guides/claude-code-obsidian"
+  },
+  "/guides/claude-code-linear": {
+    "title": "Connect Claude Code or Codex to Linear | ConnectOnion",
+    "description": "Give Claude Code or Codex your Linear issues with one API key. List, search, create, update and comment from the terminal, with a preview before each change.",
+    "path": "/guides/claude-code-linear"
+  },
+  "/guides/claude-code-jira": {
+    "title": "Connect Claude Code or Codex to Jira | ConnectOnion",
+    "description": "Let Claude Code or Codex read Jira Cloud issues, comments and recent changes from the terminal. Read-only, with an API token you create yourself.",
+    "path": "/guides/claude-code-jira"
+  },
+  "/guides/claude-code-asana": {
+    "title": "Connect Claude Code or Codex to Asana | ConnectOnion",
+    "description": "Let Claude Code or Codex list Asana projects and tasks, read comments, change due days and mark work done. Every change shows a preview first.",
+    "path": "/guides/claude-code-asana"
+  },
+  "/guides/claude-code-google-sheets": {
+    "title": "Connect Claude Code or Codex to Google Sheets | ConnectOnion",
+    "description": "Let Claude Code or Codex read rows from a Google Sheet, add a row or change one cell from the terminal, without downloading and re-uploading the file.",
+    "path": "/guides/claude-code-google-sheets"
+  },
+  "/guides/claude-code-microsoft-teams": {
+    "title": "Connect Claude Code or Codex to Microsoft Teams | ConnectOnion",
+    "description": "Let Claude Code or Codex read your Teams chats and draft replies from the terminal. Work or school accounts only; channel messages are not included.",
+    "path": "/guides/claude-code-microsoft-teams"
+  },
+  "/guides/claude-code-onedrive": {
+    "title": "Connect Claude Code or Codex to OneDrive or SharePoint | ConnectOnion",
+    "description": "Give Claude Code or Codex a OneDrive or SharePoint sharing link. It can list the folder, download a file and upload the result from the terminal.",
+    "path": "/guides/claude-code-onedrive"
+  },
+  "/guides/claude-code-onenote": {
+    "title": "Connect Claude Code or Codex to OneNote | ConnectOnion",
+    "description": "Let Claude Code or Codex list your OneNote notebooks, read pages as plain text and create new ones from the terminal. Existing pages are never changed.",
+    "path": "/guides/claude-code-onenote"
+  },
+  "/guides/claude-code-granola": {
+    "title": "Connect Claude Code or Codex to Granola notes | ConnectOnion",
+    "description": "Let Claude Code or Codex read your Granola meeting summaries from the terminal. Read-only, personal folders only, no transcripts or attendee emails.",
+    "path": "/guides/claude-code-granola"
+  },
+  "/guides/claude-code-canny": {
+    "title": "Connect Claude Code or Codex to Canny feedback | ConnectOnion",
+    "description": "Let Claude Code or Codex read your most-voted Canny requests, find duplicates, reply and update a status from the terminal, with a preview first.",
+    "path": "/guides/claude-code-canny"
+  },
+  "/guides/claude-code-tiktok": {
+    "title": "TikTok CLI for Claude Code and Codex: what works | ConnectOnion",
+    "description": "co tiktok checks a video file and caption and prints a post plan. It does not upload or publish yet. See what works today and how to post safely.",
+    "path": "/guides/claude-code-tiktok"
+  },
+  "/guides/daily-email-summary-claude-code": {
+    "title": "Daily email summary with Claude Code or Codex | ConnectOnion",
+    "description": "Pipe your inbox into claude -p or codex exec and get a short list of emails that need a reply. The AI gets no tools, so it cannot send anything.",
+    "path": "/guides/daily-email-summary-claude-code"
+  },
+  "/guides/meeting-notes-to-linear-issues": {
+    "title": "Turn meeting notes into Linear issues with AI | ConnectOnion",
+    "description": "Read a meeting note from Obsidian or Granola, let Claude Code draft the issues, check the previews, then create them in Linear. Commands included.",
+    "path": "/guides/meeting-notes-to-linear-issues"
+  },
+  "/zh/guides/connect-claude-code-to-apps": {
+    "title": "Claude Code 连接 Gmail、Slack、Notion（命令行）| ConnectOnion",
+    "description": "不用配置 MCP，让 Claude Code 通过 co 命令使用 Gmail、Slack、Notion、YouTube 等应用，并且只放行你信任的命令。",
+    "path": "/zh/guides/connect-claude-code-to-apps"
+  },
+  "/zh/guides/connect-codex-to-apps": {
+    "title": "Codex 连接 Gmail、Slack、Notion：解决沙箱网络错误 | ConnectOnion",
+    "description": "Codex 可以通过 co 命令使用 Gmail、Slack、Notion 和 YouTube，但沙箱会拦住网络。加一条规则就能解决，附实测步骤。",
+    "path": "/zh/guides/connect-codex-to-apps"
+  },
+  "/zh/guides/connect-opencode-to-apps": {
+    "title": "OpenCode 连接 Gmail、Slack、Notion（免插件）| ConnectOnion",
+    "description": "OpenCode 会自动找到 co 的技能，不用插件或 MCP 就能使用 Gmail、Slack、Notion 和 YouTube。已用免费模型实测。",
+    "path": "/zh/guides/connect-opencode-to-apps"
+  },
+  "/zh/guides/connect-hermes-agent-to-apps": {
+    "title": "Hermes Agent 连接 Gmail、Slack、Notion | ConnectOnion",
+    "description": "在 Hermes Agent 里加一项设置，让它读到 co 的技能，用命令行操作 Gmail、Slack、Notion 等应用。附定时任务的注意事项。",
+    "path": "/zh/guides/connect-hermes-agent-to-apps"
+  },
+  "/zh/guides/claude-code-gmail": {
+    "title": "把 Gmail 接入 Claude Code 或 Codex（命令行）| ConnectOnion",
+    "description": "四条命令让 Claude Code 或 Codex 读取、搜索和起草 Gmail。不用创建 Google Cloud 项目，凭据只存在你的电脑上。",
+    "path": "/zh/guides/claude-code-gmail"
+  },
+  "/zh/guides/claude-code-outlook": {
+    "title": "把 Outlook 接入 Claude Code 或 Codex（命令行）| ConnectOnion",
+    "description": "登录一次微软账号，让 Claude Code 或 Codex 读取、搜索、起草和定时发送 Outlook 邮件，也能查看日历。不用注册 Azure 应用。",
+    "path": "/zh/guides/claude-code-outlook"
+  },
+  "/zh/guides/ai-agent-whatsapp": {
+    "title": "把 WhatsApp 接入 Claude Code、Codex 等 AI 智能体 | ConnectOnion",
+    "description": "扫码关联一个 WhatsApp 号码，让 Claude Code、Codex 或你自己的智能体用命令行收消息、回消息。",
+    "path": "/zh/guides/ai-agent-whatsapp"
+  },
+  "/zh/guides/claude-code-telegram": {
+    "title": "把 Telegram 接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "用 BotFather 创建机器人，让 Claude Code 或 Codex 完成任务后发 Telegram 通知，或者替你回复消息。不需要服务器。",
+    "path": "/zh/guides/claude-code-telegram"
+  },
+  "/zh/guides/claude-code-slack": {
+    "title": "把 Slack 接入 Claude Code 或 Codex（不用 MCP）| ConnectOnion",
+    "description": "创建你自己的 Slack 应用，让 Claude Code 或 Codex 读频道历史、搜索消息、在话题里回复。不需要公网地址。",
+    "path": "/zh/guides/claude-code-slack"
+  },
+  "/zh/guides/claude-code-discord": {
+    "title": "把 Discord 接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "配置一个 Discord 机器人，让 Claude Code 或 Codex 读频道、发消息、管理服务器。改动服务器前先预览。",
+    "path": "/zh/guides/claude-code-discord"
+  },
+  "/zh/guides/claude-code-google-drive": {
+    "title": "把 Google Drive 接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "让 Claude Code 或 Codex 查找、下载和上传 Google Drive 文件。Google 文档会转成 Markdown，表格会转成 CSV。",
+    "path": "/zh/guides/claude-code-google-drive"
+  },
+  "/zh/guides/claude-code-google-sheets": {
+    "title": "把 Google Sheets 接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "让 Claude Code 或 Codex 按行读取 Google 表格、追加一行或修改某一格，不用下载再上传整个文件。",
+    "path": "/zh/guides/claude-code-google-sheets"
+  },
+  "/zh/guides/claude-code-google-calendar": {
+    "title": "把 Google 日历接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "让 Claude Code 或 Codex 查看 Google 日历、创建日程和 Meet 会议。每次改动都先预览，并提醒你注意时区。",
+    "path": "/zh/guides/claude-code-google-calendar"
+  },
+  "/zh/guides/claude-code-youtube": {
+    "title": "用 Claude Code 或 Codex 上传 YouTube 视频（命令行）| ConnectOnion",
+    "description": "用 co youtube 在命令行上传视频、修改标题和简介、查看频道数据。上传前必须先预览并填确认码，不会误发。",
+    "path": "/zh/guides/claude-code-youtube"
+  },
+  "/zh/guides/claude-code-tiktok": {
+    "title": "TikTok 命令行：Claude Code、Codex 目前能做什么 | ConnectOnion",
+    "description": "co tiktok 可以检查视频和文案，生成发布计划，但还不能上传或发布。这一页说明现在能做什么，以及怎样稳妥地发。",
+    "path": "/zh/guides/claude-code-tiktok"
+  },
+  "/zh/guides/claude-code-notion": {
+    "title": "把 Notion 接入 Claude Code 或 Codex（不用 MCP）| ConnectOnion",
+    "description": "自己选择 AI 能看到哪些 Notion 页面，再让 Claude Code 或 Codex 搜索、阅读页面和查询数据库。不需要 MCP 服务器。",
+    "path": "/zh/guides/claude-code-notion"
+  },
+  "/zh/guides/claude-code-obsidian": {
+    "title": "把 Obsidian 接入 Claude Code 或 Codex（免插件）| ConnectOnion",
+    "description": "不装插件，让 Claude Code 或 Codex 搜索、阅读和补充你的 Obsidian 笔记。离线可用，只访问你指定的文件夹。",
+    "path": "/zh/guides/claude-code-obsidian"
+  },
+  "/zh/guides/claude-code-synology": {
+    "title": "把群晖 NAS 接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "通过 HTTPS 或 QuickConnect 登录群晖，让 Claude Code 或 Codex 查找、下载、上传和分享 NAS 文件。不用开 SSH。",
+    "path": "/zh/guides/claude-code-synology"
+  },
+  "/zh/guides/codex-mcp-from-terminal": {
+    "title": "在终端里调用 Codex 的 MCP 服务器（MCP 命令行）| ConnectOnion",
+    "description": "用 co mcp 在任何终端、脚本或智能体里调用 Codex 已配置好的 MCP 服务器和连接器。不用再登录，也不调用模型。",
+    "path": "/zh/guides/codex-mcp-from-terminal"
+  },
+  "/zh/guides/daily-email-summary-claude-code": {
+    "title": "用 Claude Code 或 Codex 每天自动总结邮件 | ConnectOnion",
+    "description": "把收件箱直接交给 claude -p 或 codex exec，每天得到一份需要回复的邮件清单。AI 没有任何工具，所以发不了邮件。",
+    "path": "/zh/guides/daily-email-summary-claude-code"
   }
 }

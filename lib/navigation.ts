@@ -306,6 +306,123 @@ export const navigation = [
     section: 'Guides',
     keywords: ["codex", "mcp", "servers", "terminal"],
     prev: { href: '/guides/claude-code-feishu', title: 'Claude Code or Codex + Feishu' },
+    next: { href: '/guides/claude-code-obsidian', title: 'Claude Code or Codex + Obsidian' }
+  },
+  {
+    title: 'Claude Code or Codex + Obsidian',
+    href: '/guides/claude-code-obsidian',
+    icon: HiOutlineDocumentText,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "obsidian"],
+    prev: { href: '/guides/codex-mcp-from-terminal', title: 'Codex MCP servers from the terminal' },
+    next: { href: '/guides/claude-code-linear', title: 'Claude Code or Codex + Linear' }
+  },
+  {
+    title: 'Claude Code or Codex + Linear',
+    href: '/guides/claude-code-linear',
+    icon: HiOutlineCheckCircle,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "linear"],
+    prev: { href: '/guides/claude-code-obsidian', title: 'Claude Code or Codex + Obsidian' },
+    next: { href: '/guides/claude-code-jira', title: 'Claude Code or Codex + Jira' }
+  },
+  {
+    title: 'Claude Code or Codex + Jira',
+    href: '/guides/claude-code-jira',
+    icon: HiOutlineCheckCircle,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "jira"],
+    prev: { href: '/guides/claude-code-linear', title: 'Claude Code or Codex + Linear' },
+    next: { href: '/guides/claude-code-asana', title: 'Claude Code or Codex + Asana' }
+  },
+  {
+    title: 'Claude Code or Codex + Asana',
+    href: '/guides/claude-code-asana',
+    icon: HiOutlineCheckCircle,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "asana"],
+    prev: { href: '/guides/claude-code-jira', title: 'Claude Code or Codex + Jira' },
+    next: { href: '/guides/claude-code-google-sheets', title: 'Claude Code or Codex + Google Sheets' }
+  },
+  {
+    title: 'Claude Code or Codex + Google Sheets',
+    href: '/guides/claude-code-google-sheets',
+    icon: HiOutlineChartBar,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "google", "sheets"],
+    prev: { href: '/guides/claude-code-asana', title: 'Claude Code or Codex + Asana' },
+    next: { href: '/guides/claude-code-microsoft-teams', title: 'Claude Code or Codex + Microsoft Teams' }
+  },
+  {
+    title: 'Claude Code or Codex + Microsoft Teams',
+    href: '/guides/claude-code-microsoft-teams',
+    icon: VscComment,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "microsoft", "teams"],
+    prev: { href: '/guides/claude-code-google-sheets', title: 'Claude Code or Codex + Google Sheets' },
+    next: { href: '/guides/claude-code-onedrive', title: 'Claude Code or Codex + OneDrive' }
+  },
+  {
+    title: 'Claude Code or Codex + OneDrive',
+    href: '/guides/claude-code-onedrive',
+    icon: HiOutlineFolderOpen,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "onedrive"],
+    prev: { href: '/guides/claude-code-microsoft-teams', title: 'Claude Code or Codex + Microsoft Teams' },
+    next: { href: '/guides/claude-code-onenote', title: 'Claude Code or Codex + OneNote' }
+  },
+  {
+    title: 'Claude Code or Codex + OneNote',
+    href: '/guides/claude-code-onenote',
+    icon: HiOutlineDocumentText,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "onenote"],
+    prev: { href: '/guides/claude-code-onedrive', title: 'Claude Code or Codex + OneDrive' },
+    next: { href: '/guides/claude-code-granola', title: 'Claude Code or Codex + Granola' }
+  },
+  {
+    title: 'Claude Code or Codex + Granola',
+    href: '/guides/claude-code-granola',
+    icon: HiOutlineMicrophone,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "granola"],
+    prev: { href: '/guides/claude-code-onenote', title: 'Claude Code or Codex + OneNote' },
+    next: { href: '/guides/claude-code-canny', title: 'Claude Code or Codex + Canny' }
+  },
+  {
+    title: 'Claude Code or Codex + Canny',
+    href: '/guides/claude-code-canny',
+    icon: HiOutlineInbox,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "canny"],
+    prev: { href: '/guides/claude-code-granola', title: 'Claude Code or Codex + Granola' },
+    next: { href: '/guides/claude-code-tiktok', title: 'Claude Code or Codex + TikTok' }
+  },
+  {
+    title: 'Claude Code or Codex + TikTok',
+    href: '/guides/claude-code-tiktok',
+    icon: HiOutlineArrowUpTray,
+    section: 'Guides',
+    keywords: ["claude", "code", "codex", "tiktok"],
+    prev: { href: '/guides/claude-code-canny', title: 'Claude Code or Codex + Canny' },
+    next: { href: '/guides/daily-email-summary-claude-code', title: 'Daily email summary' }
+  },
+  {
+    title: 'Daily email summary',
+    href: '/guides/daily-email-summary-claude-code',
+    icon: HiOutlineEnvelope,
+    section: 'Guides',
+    keywords: ["email", "summary", "cron", "daily"],
+    prev: { href: '/guides/claude-code-tiktok', title: 'Claude Code or Codex + TikTok' },
+    next: { href: '/guides/meeting-notes-to-linear-issues', title: 'Meeting notes to Linear issues' }
+  },
+  {
+    title: 'Meeting notes to Linear issues',
+    href: '/guides/meeting-notes-to-linear-issues',
+    icon: HiOutlineArrowsRightLeft,
+    section: 'Guides',
+    keywords: ["meeting", "notes", "linear"],
+    prev: { href: '/guides/daily-email-summary-claude-code', title: 'Daily email summary' },
     next: { href: '/guides/cli-for-ai-agents', title: 'Is a CLI fit for an agent?' }
   },
   {
@@ -314,7 +431,7 @@ export const navigation = [
     icon: HiOutlineCheckCircle,
     section: 'Guides',
     keywords: ['co audit', 'agent-friendly cli', 'help pages'],
-    prev: { href: '/guides/codex-mcp-from-terminal', title: 'Codex MCP servers from the terminal' },
+    prev: { href: '/guides/meeting-notes-to-linear-issues', title: 'Meeting notes to Linear issues' },
     next: { href: '/cli', title: 'All co commands' }
   },
   // ─── CLI: Start Here ─────────────────────────────────────────────

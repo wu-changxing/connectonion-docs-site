@@ -261,7 +261,7 @@ export const APP_GUIDES: Guide[] = [
       ['What format do Google files arrive in?', 'Docs become Markdown, Sheets become CSV (first sheet only), and Slides and Drawings become PDF. Other files download unchanged. Folders and Forms cannot be downloaded.'],
       ['Can ChatGPT use this too?', 'Codex can, because it runs commands on your computer. ChatGPT in a browser cannot run `co`; use its own Google Drive connection there.'],
       ['Can the agent delete my files?', '`co gdrive rm` moves a file to the Drive trash at once, and Drive deletes it after 30 days. Keep command approval on if you don\'t want that to run without you.'],
-      ['Can it edit a cell in a Google Sheet?', 'Not with `co gdrive`, which works with whole files. [co gsheet](/cli/gsheet), in the 1.9.9 preview, reads and writes rows.'],
+      ['Can it edit a cell in a Google Sheet?', 'Not with `co gdrive`, which works with whole files. [co gsheet](/guides/claude-code-google-sheets), in the 1.9.9 preview, reads and writes rows.'],
     ],
     related: [
       ['co gdrive reference', '/cli/gdrive'],

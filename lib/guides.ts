@@ -13,6 +13,7 @@
 
 import { AGENT_GUIDES } from './guides-agents'
 import { APP_GUIDES } from './guides-apps'
+import { WORK_GUIDES } from './guides-work'
 
 /** `image.src` is a path under public/. */
 export type GuideStep = { name: string; text: string; code?: string; lang?: string; image?: { src: string; alt: string } }
@@ -402,8 +403,8 @@ export const GUIDES: Guide[] = [
       ['Do I need a Google Cloud project or OAuth client?', 'No. The consent runs through OpenOnion\'s Google app, so there is no cloud project, consent screen or verification review on your side.'],
     ],
     related: [
+      ['Get a daily email summary', '/guides/daily-email-summary-claude-code'],
       ['co gmail reference', '/cli/gmail'],
-      ['co skills reference', '/cli/skills'],
       ['Give any AI agent Gmail and Outlook', '/guides/ai-agent-gmail'],
     ],
     keywords: ['Claude Code Gmail', 'Codex Gmail', 'give Claude Code access to Gmail', 'Claude Code email', 'Gmail CLI for AI agents'],
@@ -559,6 +560,7 @@ export const GUIDES: Guide[] = [
   },
   ...APP_GUIDES,
   ...AGENT_GUIDES,
+  ...WORK_GUIDES,
   {
     slug: 'cli-for-ai-agents',
     title: 'How to tell if a CLI works for an AI agent',
@@ -690,17 +692,19 @@ export function getGuide(slug: string): Guide {
   return g
 }
 
+// On Python 3.10 pip falls back to ConnectOnion 1.9.2, whose `co` crashes on start.
 const MARKDOWN_HEADINGS = {
-  en: { faq: 'FAQ', related: 'Related' },
-  zh: { faq: '常见问题', related: '相关页面' },
-  ja: { faq: 'FAQ', related: '関連ページ' },
-  ko: { faq: 'FAQ', related: '관련 페이지' },
+  en: { faq: 'FAQ', related: 'Related', python: 'You need Python 3.11 or newer; `python3 --version` shows yours.' },
+  zh: { faq: '常见问题', related: '相关页面', python: '需要 Python 3.11 或更新的版本，用 `python3 --version` 查看。' },
+  ja: { faq: 'FAQ', related: '関連ページ', python: 'Python 3.11 以降が必要です。`python3 --version` で確認できます。' },
+  ko: { faq: 'FAQ', related: '관련 페이지', python: 'Python 3.11 이상이 필요합니다. `python3 --version`으로 확인하세요.' },
 } as const
 
 /** The same guide as Markdown, for the Copy button and anyone who wants it. */
 export function guideMarkdown(g: Guide, lang: keyof typeof MARKDOWN_HEADINGS = 'en'): string {
   const headings = MARKDOWN_HEADINGS[lang]
   const out = [`# ${g.title}`, '', g.answer, '']
+  if (g.steps.some((s) => s.code?.includes('pip install'))) out.push(headings.python, '')
   g.steps.forEach((s, i) => {
     out.push(`## ${i + 1}. ${s.name}`, '', s.text, '')
     if (s.code) out.push('```' + (s.lang || 'bash'), s.code, '```', '')

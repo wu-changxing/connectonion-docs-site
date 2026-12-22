@@ -37,6 +37,7 @@ export function GuideArticle({
   const url = `${BASE}${path ?? `/guides/${g.slug}`}`
   const t = COPY[lang]
   const englishPath = `/guides/${g.slug}`
+  const guidesPath = lang === 'zh' ? '/zh/guides' : '/guides'
   const languages = docLanguages(englishPath) && [
     { href: englishPath, label: 'English' },
     ...translatedPathsFor(englishPath).map((doc) => ({ href: doc.path, label: LANGUAGE_NAMES[doc.locale] ?? doc.locale })),
@@ -82,7 +83,7 @@ export function GuideArticle({
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: t.docs, item: lang === 'en' ? BASE : `${BASE}/${lang === 'zh' ? 'zh' : lang}` },
-          { '@type': 'ListItem', position: 2, name: t.guides, item: `${BASE}/guides` },
+          { '@type': 'ListItem', position: 2, name: t.guides, item: BASE + guidesPath },
           { '@type': 'ListItem', position: 3, name: g.title, item: url },
         ],
       },
@@ -99,6 +100,7 @@ export function GuideArticle({
           docsLabel={t.docs}
           guidesLabel={t.guides}
           homeHref={lang === 'en' ? '/' : `/${lang}`}
+          guidesHref={guidesPath}
         />
         {languages && (
           <p className="mb-8 text-sm text-gray-600">

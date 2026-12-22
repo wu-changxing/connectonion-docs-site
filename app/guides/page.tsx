@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CommandLogoWall } from '../../components/CommandLogoWall'
 import { GUIDES } from '../../lib/guides'
+import { docLanguages } from '../../lib/translated-docs'
 
 export const metadata: Metadata = {
   title: { absolute: 'Connect Claude Code, Codex or any AI agent to your apps | ConnectOnion' },
   description:
-    'Step-by-step guides to connect an AI agent to Gmail, Outlook, WhatsApp, Slack, Telegram, Discord, Google Drive, a Synology NAS or a logged-in browser.',
-  alternates: { canonical: 'https://docs.connectonion.com/guides' },
+    'Step-by-step guides to connect an AI agent to Gmail, Outlook, WhatsApp, Slack, Teams, Notion, Obsidian, Linear, Google Sheets and more.',
+  alternates: { canonical: 'https://docs.connectonion.com/guides', languages: docLanguages('/guides')! },
 }
 
 const FEATURED = 'cli-vs-mcp'
@@ -21,7 +22,7 @@ export default function GuidesPage() {
       <div className="max-w-4xl mx-auto min-w-0">
         <h1 className="heading-1 mb-4">Connect your AI agent to your apps</h1>
         <p className="text-lg text-gray-600">
-          Each guide takes Claude Code, Codex or your own agent from install to a first working command.
+          Each guide takes Claude Code, Codex or your own agent from install to a first working command. <Link href="/zh/guides" className="underline">中文教程</Link>
         </p>
         <div className="mb-12">
           <CommandLogoWall />

@@ -11,6 +11,7 @@ export function GuideHeader({
   docsLabel = 'Docs',
   guidesLabel = 'Guides',
   homeHref = '/',
+  guidesHref = '/guides',
 }: {
   title: string
   description: string
@@ -18,10 +19,11 @@ export function GuideHeader({
   docsLabel?: string
   guidesLabel?: string
   homeHref?: string
+  guidesHref?: string
 }) {
   return (
     <PageHeader
-      breadcrumbs={[{ label: docsLabel, href: homeHref }, { label: guidesLabel, href: '/guides' }, { label: title }]}
+      breadcrumbs={[{ label: docsLabel, href: homeHref }, { label: guidesLabel, href: guidesHref }, { label: title }]}
       icon={HiOutlineQuestionMarkCircle}
       iconColor="icon-ui"
       title={title}

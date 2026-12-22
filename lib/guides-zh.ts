@@ -1,11 +1,13 @@
 import type { Guide } from './guides'
+import { GUIDES_ZH_APPS } from './guides-zh-apps'
 
 /** Simplified Chinese guides. Keep the facts in step with lib/guides-agents.ts. */
 
 const UPDATED = '2026-12-22'
 const INSTALL = 'pip install connectonion\nco init\nco skills link'
 
-export const GUIDES_ZH: Record<'claude-code-wechat' | 'claude-code-feishu', Guide> = {
+export const GUIDES_ZH: Record<string, Guide> = {
+  ...GUIDES_ZH_APPS,
   'claude-code-wechat': {
     slug: 'claude-code-wechat',
     title: '让 Claude Code、Codex 读取和总结微信聊天记录',

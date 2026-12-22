@@ -28,5 +28,131 @@
     "path": "/zh/guides/claude-code-feishu",
     "englishPath": "/guides/claude-code-feishu",
     "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides",
+    "englishPath": "/guides",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/connect-claude-code-to-apps",
+    "englishPath": "/guides/connect-claude-code-to-apps",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/connect-codex-to-apps",
+    "englishPath": "/guides/connect-codex-to-apps",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/connect-opencode-to-apps",
+    "englishPath": "/guides/connect-opencode-to-apps",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/connect-hermes-agent-to-apps",
+    "englishPath": "/guides/connect-hermes-agent-to-apps",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-gmail",
+    "englishPath": "/guides/claude-code-gmail",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-outlook",
+    "englishPath": "/guides/claude-code-outlook",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/ai-agent-whatsapp",
+    "englishPath": "/guides/ai-agent-whatsapp",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-telegram",
+    "englishPath": "/guides/claude-code-telegram",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-slack",
+    "englishPath": "/guides/claude-code-slack",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-discord",
+    "englishPath": "/guides/claude-code-discord",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-google-drive",
+    "englishPath": "/guides/claude-code-google-drive",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-google-sheets",
+    "englishPath": "/guides/claude-code-google-sheets",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-google-calendar",
+    "englishPath": "/guides/claude-code-google-calendar",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-youtube",
+    "englishPath": "/guides/claude-code-youtube",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-tiktok",
+    "englishPath": "/guides/claude-code-tiktok",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-notion",
+    "englishPath": "/guides/claude-code-notion",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-obsidian",
+    "englishPath": "/guides/claude-code-obsidian",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-synology",
+    "englishPath": "/guides/claude-code-synology",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-mcp-from-terminal",
+    "englishPath": "/guides/codex-mcp-from-terminal",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/daily-email-summary-claude-code",
+    "englishPath": "/guides/daily-email-summary-claude-code",
+    "hreflang": "zh-CN"
   }
 ]
