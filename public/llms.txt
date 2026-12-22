@@ -78,6 +78,13 @@
 - [co whatsapp](https://docs.connectonion.com/cli/whatsapp): WhatsApp as an inbox of files
 - [co telegram](https://docs.connectonion.com/cli/telegram): A Telegram bot: send, plus experimental listen, receive and reply
 - [co discord](https://docs.connectonion.com/cli/discord): Search local DMs, preview a history import and manage servers with a bot. Discord may terminate automated personal accounts.
+- [co linear](https://docs.connectonion.com/cli/linear): A Linear CLI for the terminal and AI agents. Search, read, create, update and comment on issues. Writes show a preview until you add --yes.
+- [co asana](https://docs.connectonion.com/cli/asana): An Asana CLI to read projects and tasks, change a due date, complete a task or comment. Writes show a preview until you confirm.
+- [co obsidian](https://docs.connectonion.com/cli/obsidian): An Obsidian CLI that works offline. List vaults, read and search notes, and create or append with a preview. Good for Claude Code and Codex.
+- [co teams](https://docs.connectonion.com/cli/teams): A Microsoft Teams CLI for work and school accounts. Read chats, list teams and channels, and send a message after a preview.
+- [co wechat](https://docs.connectonion.com/cli/wechat): A read-only WeChat CLI for Mac. List recent chats, read one, search your messages and find contacts from the terminal. It cannot send.
+- [co granola](https://docs.connectonion.com/cli/granola): A read-only Granola CLI. List your personal folders and notes, and read a meeting summary as Markdown or JSON from the terminal.
+- [co canny](https://docs.connectonion.com/cli/canny): A Canny CLI to find top-voted requests, read comments, change a status, reply and write changelog entries. Writes preview first.
 - [co slack](https://docs.connectonion.com/cli/slack): A Slack workspace as an inbox via Socket Mode
 - [co feishu](https://docs.connectonion.com/cli/feishu): A Feishu or Lark bot as an inbox
 - [co sms](https://docs.connectonion.com/cli/sms): An encrypted SMS inbox from a paired Android phone
