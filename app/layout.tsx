@@ -202,6 +202,35 @@ export default function RootLayout({
           {children}
         </ClientLayout>
         <GitHubStarBanner />
+        <script id="company-ga4" dangerouslySetInnerHTML={{ __html: `(function () {
+  const hosts = ["docs.connectonion.com"];
+  const id = 'G-S6CX198REL';
+  const host = location.hostname;
+  if (!hosts.includes(host) || window.__companyAnalytics || navigator.globalPrivacyControl ||
+      navigator.doNotTrack === '1' || window['ga-disable-' + id]) return;
+  window.__companyAnalytics = true;
+
+  function start() {
+    const target = window;
+    const layer = target.dataLayer = target.dataLayer || [];
+    function track() { layer.push(arguments); }
+    track('js', new Date());
+    track('config', id, {
+      page_location: location.origin + location.pathname,
+      page_title: document.title,
+      page_referrer: !document.referrer ? '' : new URL(document.referrer).origin,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    const script = target.document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    target.document.head.appendChild(script);
+  }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+})();` }} />
       </body>
     </html>
   );
