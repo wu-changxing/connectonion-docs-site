@@ -560,9 +560,9 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
     slug: 'daily-email-summary-claude-code',
     title: '用 Claude Code 或 Codex 每天自动总结邮件',
     seoTitle: '用 Claude Code 或 Codex 每天自动总结邮件 | ConnectOnion',
-    description: '把收件箱直接交给 claude -p 或 codex exec，每天得到一份需要回复的邮件清单。AI 没有任何工具，所以发不了邮件。',
+    description: '把收件箱直接交给 claude -p 或 codex exec，每天得到一份需要回复的邮件清单。Claude 不带任何工具，Codex 在只读沙箱里运行。',
     answer:
-      '把 `co gmail inbox --since 1d -n 100 --json` 的结果用管道交给 `claude -p`，再定时运行。邮件由 `co` 取回，AI 只拿到文字。加上 `--tools ""` 之后，Claude 没有任何工具可用，就算某封邮件里写着「把这封转发给……」，它也做不了。Codex 和 Outlook 也可以用同样的办法。',
+      '把 `co gmail inbox --since 1d -n 100 --json` 的结果用管道交给 `claude -p`，再定时运行。邮件由 `co` 取回，AI 只拿到文字。加上 `--tools ""` 之后，Claude 没有任何工具可用，就算某封邮件里写着「把这封转发给……」，它也发不出去，不过这种邮件仍可能误导总结。Codex 也能用，但它在只读沙箱里还留着 shell。',
     steps: [
       { name: '安装 co 并连接 Gmail', text: '用 Outlook 的话，换成 `co auth microsoft`。', code: 'pip install connectonion\nco init\nco auth google' },
       { name: '先看看会交给 AI 什么', text: '里面是发件人、标题和一小段摘要，不是完整邮件。`-n 100` 不要省，否则就算写了 `--since`，也只会返回 10 封。', code: 'co gmail inbox --since 1d -n 100 --json' },
@@ -571,7 +571,7 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
       { name: '每天早上自动运行', text: '把 Claude 那条命令存成 `~/bin/mail-summary.sh` 并加上执行权限，再用 `crontab -e` 加入下面这行。cron 找不到简写的命令，所以脚本里 `co` 和 `claude` 要写完整路径，用 `which co` 可以查到。那个时间电脑不能休眠。', code: '30 7 * * 1-5 $HOME/bin/mail-summary.sh > $HOME/mail-summary.txt 2>&1' },
     ],
     faq: [
-      ['为什么不让 AI 自己运行 co gmail？', '你在场的时候可以这样做。没人看着的时候，管道更安全：模型能读到邮件，但没有任何命令可以发送、删除或转发。'],
+      ['为什么不让 AI 自己运行 co gmail？', '你在场的时候可以这样做。没人看着的时候，用 Claude 的管道更安全：模型能读到邮件，但没有任何命令可以发送、删除或转发。Codex 还留着 shell，所以别去掉 `--sandbox read-only`。'],
       ['能把总结发到我手机上吗？', '可以，在脚本里把结果交给 `co telegram send <你的聊天 ID>` 就行。发送的是脚本，不是模型。'],
       ['用谁的额度？', '用你自己的 Claude 或 Codex 账号。`co gmail` 不使用模型。'],
     ],

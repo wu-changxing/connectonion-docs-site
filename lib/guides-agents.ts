@@ -145,7 +145,7 @@ export const AGENT_GUIDES: Guide[] = [
     title: 'How to connect Hermes Agent to Gmail, Slack, Notion and other apps',
     seoTitle: 'Connect Hermes Agent to your apps from the CLI | ConnectOnion',
     description:
-      'Point Hermes Agent at the co skills with one setting, so it can use Gmail, Slack, Notion and more from its shell. Includes the safe setting for cron jobs.',
+      'Point Hermes Agent at the co skills with one setting, so it can use Gmail, Slack, Notion and more from its shell. Includes what to know before running cron jobs.',
     answer:
       'Hermes Agent keeps its skills in `~/.hermes/skills` and does not look in the Claude Code folder. Install ConnectOnion, run `co skills link`, then add `~/.claude/skills` to `skills.external_dirs` in `~/.hermes/config.yaml`. Hermes then lists the `co` skills and can run `co` for your apps from its terminal tool.',
     steps: [

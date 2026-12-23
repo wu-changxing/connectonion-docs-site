@@ -160,5 +160,359 @@
     "path": "/zh/guides/daily-email-summary-claude-code",
     "englishPath": "/guides/daily-email-summary-claude-code",
     "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/what-is-an-agent-cli-harness",
+    "englishPath": "/guides/what-is-an-agent-cli-harness",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/ai-agent-gmail",
+    "englishPath": "/guides/ai-agent-gmail",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/ai-agent-email-address",
+    "englishPath": "/guides/ai-agent-email-address",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/ai-agent-browser",
+    "englishPath": "/guides/ai-agent-browser",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/ai-agent-chat-apps",
+    "englishPath": "/guides/ai-agent-chat-apps",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-jira",
+    "englishPath": "/guides/claude-code-jira",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-asana",
+    "englishPath": "/guides/claude-code-asana",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-onedrive",
+    "englishPath": "/guides/claude-code-onedrive",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-granola",
+    "englishPath": "/guides/claude-code-granola",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-canny",
+    "englishPath": "/guides/claude-code-canny",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/meeting-notes-to-linear-issues",
+    "englishPath": "/guides/meeting-notes-to-linear-issues",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/cli-for-ai-agents",
+    "englishPath": "/guides/cli-for-ai-agents",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/connectonion-vs-langchain",
+    "englishPath": "/guides/connectonion-vs-langchain",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/connectonion-vs-crewai",
+    "englishPath": "/guides/connectonion-vs-crewai",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/connectonion-vs-pydantic-ai",
+    "englishPath": "/guides/connectonion-vs-pydantic-ai",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/connectonion-vs-openai-agents-sdk",
+    "englishPath": "/guides/connectonion-vs-openai-agents-sdk",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides",
+    "englishPath": "/guides",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/what-is-an-agent-cli-harness",
+    "englishPath": "/guides/what-is-an-agent-cli-harness",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-gmail",
+    "englishPath": "/guides/claude-code-gmail",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/ai-agent-gmail",
+    "englishPath": "/guides/ai-agent-gmail",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/ai-agent-email-address",
+    "englishPath": "/guides/ai-agent-email-address",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/ai-agent-browser",
+    "englishPath": "/guides/ai-agent-browser",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/ai-agent-whatsapp",
+    "englishPath": "/guides/ai-agent-whatsapp",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/ai-agent-chat-apps",
+    "englishPath": "/guides/ai-agent-chat-apps",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-outlook",
+    "englishPath": "/guides/claude-code-outlook",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-slack",
+    "englishPath": "/guides/claude-code-slack",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-telegram",
+    "englishPath": "/guides/claude-code-telegram",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-discord",
+    "englishPath": "/guides/claude-code-discord",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-google-drive",
+    "englishPath": "/guides/claude-code-google-drive",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-synology",
+    "englishPath": "/guides/claude-code-synology",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/connect-claude-code-to-apps",
+    "englishPath": "/guides/connect-claude-code-to-apps",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/connect-codex-to-apps",
+    "englishPath": "/guides/connect-codex-to-apps",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/connect-opencode-to-apps",
+    "englishPath": "/guides/connect-opencode-to-apps",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/connect-hermes-agent-to-apps",
+    "englishPath": "/guides/connect-hermes-agent-to-apps",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/wechat-ai-agent",
+    "englishPath": "/guides/wechat-ai-agent",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-wechat",
+    "englishPath": "/guides/claude-code-wechat",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-google-calendar",
+    "englishPath": "/guides/claude-code-google-calendar",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-youtube",
+    "englishPath": "/guides/claude-code-youtube",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-notion",
+    "englishPath": "/guides/claude-code-notion",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-feishu",
+    "englishPath": "/guides/claude-code-feishu",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-mcp-from-terminal",
+    "englishPath": "/guides/codex-mcp-from-terminal",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-obsidian",
+    "englishPath": "/guides/claude-code-obsidian",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-linear",
+    "englishPath": "/guides/claude-code-linear",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-jira",
+    "englishPath": "/guides/claude-code-jira",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-asana",
+    "englishPath": "/guides/claude-code-asana",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-google-sheets",
+    "englishPath": "/guides/claude-code-google-sheets",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-microsoft-teams",
+    "englishPath": "/guides/claude-code-microsoft-teams",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-onedrive",
+    "englishPath": "/guides/claude-code-onedrive",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-onenote",
+    "englishPath": "/guides/claude-code-onenote",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-granola",
+    "englishPath": "/guides/claude-code-granola",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-canny",
+    "englishPath": "/guides/claude-code-canny",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/claude-code-tiktok",
+    "englishPath": "/guides/claude-code-tiktok",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/daily-email-summary-claude-code",
+    "englishPath": "/guides/daily-email-summary-claude-code",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/meeting-notes-to-linear-issues",
+    "englishPath": "/guides/meeting-notes-to-linear-issues",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/cli-for-ai-agents",
+    "englishPath": "/guides/cli-for-ai-agents",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/connectonion-vs-langchain",
+    "englishPath": "/guides/connectonion-vs-langchain",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/connectonion-vs-crewai",
+    "englishPath": "/guides/connectonion-vs-crewai",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/connectonion-vs-pydantic-ai",
+    "englishPath": "/guides/connectonion-vs-pydantic-ai",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/connectonion-vs-openai-agents-sdk",
+    "englishPath": "/guides/connectonion-vs-openai-agents-sdk",
+    "hreflang": "ja"
   }
 ]

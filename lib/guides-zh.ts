@@ -1,5 +1,6 @@
 import type { Guide } from './guides'
 import { GUIDES_ZH_APPS } from './guides-zh-apps'
+import { GUIDES_ZH_MORE } from './guides-zh-more'
 
 /** Simplified Chinese guides. Keep the facts in step with lib/guides-agents.ts. */
 
@@ -7,6 +8,7 @@ const INSTALL = 'pip install connectonion\nco init\nco skills link'
 
 export const GUIDES_ZH: Record<string, Guide> = {
   ...GUIDES_ZH_APPS,
+  ...GUIDES_ZH_MORE,
   'wechat-ai-agent': {
     slug: 'wechat-ai-agent',
     title: '微信怎么接入 Codex、Claude Code、Hermes 和 OpenClaw',

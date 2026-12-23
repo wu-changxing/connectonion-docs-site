@@ -37,7 +37,7 @@ export function GuideArticle({
   const url = `${BASE}${path ?? `/guides/${g.slug}`}`
   const t = COPY[lang]
   const englishPath = `/guides/${g.slug}`
-  const guidesPath = lang === 'zh' ? '/zh/guides' : '/guides'
+  const guidesPath = lang === 'zh' || lang === 'ja' ? `/${lang}/guides` : '/guides'
   const languages = docLanguages(englishPath) && [
     { href: englishPath, label: 'English' },
     ...translatedPathsFor(englishPath).map((doc) => ({ href: doc.path, label: LANGUAGE_NAMES[doc.locale] ?? doc.locale })),

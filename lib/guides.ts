@@ -130,7 +130,7 @@ const COMPARISONS: Guide[] = [
       },
       {
         name: 'When ConnectOnion does use more than one agent',
-        text: 'Three mechanisms are in these docs, and none of them is a CrewAI crew. The [subagents](/useful-plugins/subagents) plugin lets a parent call `task(prompt, agent_type)` and get a result back from an agent with its own tools, model, and system prompt. [connect()](/connect) makes a proxy to a remote agent. [host()](/host) with [trust](/features/trust) (`open`, `careful`, or `strict`) decides who may call the agent you published. `co call` runs one command on a remote agent.',
+        text: 'These docs describe four mechanisms, and none of them is a CrewAI crew. The [subagents](/useful-plugins/subagents) plugin lets a parent call `task(prompt, agent_type)` and get a result back from an agent with its own tools, model, and system prompt. [connect()](/connect) makes a proxy to a remote agent. [host()](/host) with [trust](/features/trust) (`open`, `careful`, or `strict`) decides who may call the agent you published. `co call` runs one command on a remote agent.',
       },
       {
         name: 'Choose by the thing you want to maintain',
@@ -612,7 +612,7 @@ export const GUIDES: Guide[] = [
         'Which help formats does it understand?',
         'Typer and Rich panels, `Commands:`-style sections (uv, click, kubectl), `CORE COMMANDS` rows (gh), and argparse\'s `{build,serve}`.',
       ],
-      ['Is it in the stable release?', 'Not yet. co audit ships in the 1.8.9 preview; install it with `pip install --pre connectonion`.'],
+      ['Is it in the stable release?', 'Yes, since 1.8.9. Install or upgrade with `pip install --upgrade connectonion`.'],
     ],
     related: [
       ['co audit reference', '/cli/audit'],
