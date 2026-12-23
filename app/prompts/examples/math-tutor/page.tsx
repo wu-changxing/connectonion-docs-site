@@ -1,5 +1,6 @@
 'use client'
 
+import { InstallConnectOnion } from '../../../../components/InstallConnectOnion'
 import React, { useState } from 'react'
 import { HiOutlineClipboard, HiOutlineCheck, HiOutlineCodeBracket, HiOutlineArrowRight, HiOutlineArrowLeft, HiOutlineArrowDownTray, HiOutlineLightBulb, HiOutlineChatBubbleOvalLeft, HiOutlineBookOpen, HiOutlineViewfinderCircle } from 'react-icons/hi2'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
@@ -322,6 +323,7 @@ ${expectedOutput}
         </div>
       </div>
 
+      <InstallConnectOnion />
       {/* Navigation */}
       <nav className="flex justify-between items-center pt-12 mt-12 border-t border-gray-200">
         <div className="text-center">

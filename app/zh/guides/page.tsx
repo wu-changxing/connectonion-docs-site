@@ -1,3 +1,4 @@
+import { InstallConnectOnion } from '../../../components/InstallConnectOnion'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CLI_VS_MCP_I18N } from '../../../lib/guides-cli-vs-mcp-i18n'
@@ -29,6 +30,7 @@ export default function GuidesZhPage() {
             </Link>
           ))}
         </div>
+        <InstallConnectOnion lang="zh" />
       </div>
     </main>
   )

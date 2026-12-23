@@ -1,5 +1,6 @@
 'use client'
 
+import { trackInstallCopy } from '../lib/companyAnalytics'
 import type { MouseEvent } from 'react'
 
 /** Keep the reviewed Markdown as the source while exposing its copy controls. */
@@ -14,7 +15,9 @@ export function CliGuideBody({ html }: { html: string }) {
     const button = event.target.closest<HTMLButtonElement>('button[data-copy-code]')
     const code = button?.closest('pre')?.querySelector('code')
     if (!button || !code) return
-    await navigator.clipboard.writeText(code.textContent || '')
+    const text = code.textContent || ''
+    await navigator.clipboard.writeText(text)
+    trackInstallCopy(text, 'cli_guide')
     button.textContent = 'Copied'
     button.setAttribute('aria-label', 'Code copied')
     setTimeout(() => {

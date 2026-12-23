@@ -18,6 +18,7 @@
  */
 'use client'
 
+import { trackCompanyEvent } from '../lib/companyAnalytics'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { FaStar, FaTimes } from 'react-icons/fa'
@@ -72,6 +73,7 @@ export default function GitHubStarBanner() {
   }
 
   const handleStarClick = () => {
+    trackCompanyEvent('github_click', { location: 'star_banner' })
     window.open('https://github.com/openonion/connectonion', '_blank')
     handleDismiss()
   }

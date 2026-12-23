@@ -1,3 +1,4 @@
+import { InstallConnectOnion } from './InstallConnectOnion'
 import fs from 'node:fs'
 import path from 'node:path'
 import Link from 'next/link'
@@ -42,6 +43,7 @@ export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl }: { n
             verbatim from the CLI, so anything the site adds goes here, not into it. */}
         {intro}
         {copyable ? <CliGuideBody html={renderBlogMarkdown(siteMarkdown)} /> : <div className="blog-prose break-words [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:leading-tight [&_h1]:mb-8" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(siteMarkdown) }} />}
+        <InstallConnectOnion />
       </article>
     </div>
   )

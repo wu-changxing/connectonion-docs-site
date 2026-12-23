@@ -10,6 +10,7 @@
 
 'use client'
 
+import { InstallConnectOnion } from '../../../../components/InstallConnectOnion'
 import React, { useState } from 'react'
 import { HiOutlineClipboard, HiOutlineCheck, HiOutlineCodeBracket, HiOutlineArrowDownTray, HiOutlineLightBulb, HiOutlineChatBubbleOvalLeft, HiOutlineViewfinderCircle, HiOutlineCheckCircle } from 'react-icons/hi2'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
@@ -157,7 +158,6 @@ ${expectedOutput}
 
   return (
     <div className="max-w-4xl mx-auto px-4 md:px-8 py-16 md:py-24">
-      {/* Navigation */}
 
       {/* Header */}
       <div className="flex items-start justify-between mb-12">
@@ -371,6 +371,7 @@ ${expectedOutput}
         </div>
       </div>
 
+      <InstallConnectOnion />
     </div>
   )
 }

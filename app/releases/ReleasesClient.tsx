@@ -1,5 +1,6 @@
 'use client'
 
+import { trackInstallCopy } from '../../lib/companyAnalytics'
 import { useState } from 'react'
 import Link from 'next/link'
 import {
@@ -27,7 +28,11 @@ export function InstallCommand({ command }: { command: string }) {
       <code className="min-w-0 w-full overflow-x-auto whitespace-pre-wrap break-normal font-mono text-sm leading-6 sm:flex-1">{command}</code>
       <button
         type="button"
-        onClick={() => { void navigator.clipboard.writeText(command); setCopied(true) }}
+        onClick={async () => {
+          await navigator.clipboard.writeText(command)
+          trackInstallCopy(command, 'releases')
+          setCopied(true)
+        }}
         aria-label={copied ? 'Install command copied' : 'Copy install command'}
         className="inline-flex min-h-11 shrink-0 self-end items-center gap-1 rounded-md px-2 text-xs font-semibold text-gray-200 hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 sm:self-auto"
       >

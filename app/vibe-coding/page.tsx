@@ -1,5 +1,6 @@
 'use client'
 
+import { trackInstallCopy } from '../../lib/companyAnalytics'
 import { useState } from 'react'
 import { HiOutlineDocumentText, HiOutlineClipboard, HiOutlineCheck, HiOutlineSparkles, HiOutlineArrowRight, HiOutlineBolt, HiOutlineBookOpen, HiOutlineCursorArrowRays, HiOutlineRocketLaunch, HiOutlineCodeBracket, HiOutlineCommandLine, HiOutlineArrowDownTray, HiOutlineChevronRight, HiOutlineViewfinderCircle } from 'react-icons/hi2'
 import { FaBullseye, FaRocket, FaEnvelope, FaLightbulb, FaGift } from 'react-icons/fa'
@@ -68,8 +69,9 @@ The same vibe-coding approach works with Cursor, Copilot, or any AI coding assis
     }
   `
 
-  const handleCopyCode = (code: string, id: string) => {
-    navigator.clipboard.writeText(code)
+  const handleCopyCode = async (code: string, id: string) => {
+    await navigator.clipboard.writeText(code)
+    trackInstallCopy(code)
     setCopiedCode(id)
     setTimeout(() => setCopiedCode(null), 2000)
   }
