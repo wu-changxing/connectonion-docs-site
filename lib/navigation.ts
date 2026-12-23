@@ -72,6 +72,15 @@ export const navigation = [
     section: 'Guides',
     keywords: ['agent cli harness', 'what is', 'cli for agents'],
     prev: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' },
+    next: { href: '/guides/headless-agents', title: 'Headless agents' }
+  },
+  {
+    title: 'Headless agents',
+    href: '/guides/headless-agents',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['headless software', 'enterprise', 'FDE', 'Sage ERP'],
+    prev: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' },
     next: { href: '/guides/connectonion-vs-langchain', title: 'ConnectOnion vs LangChain' }
   },
   {
@@ -80,7 +89,7 @@ export const navigation = [
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
     keywords: ['langchain', 'langgraph', 'comparison', 'alternative', 'framework'],
-    prev: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' },
+    prev: { href: '/guides/headless-agents', title: 'Headless agents' },
     next: { href: '/guides/connectonion-vs-crewai', title: 'ConnectOnion vs CrewAI' }
   },
   {
