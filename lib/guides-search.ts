@@ -1,3 +1,4 @@
+import { MUSE_GUIDES } from './guides-muse'
 import type { Guide } from './guides'
 
 /**
@@ -18,6 +19,7 @@ const WECHAT_LIMIT =
   '`co wechat` reads your own WeChat for Mac chats from the terminal: list, read, search and contacts. It is read-only. It cannot send, reply or delete, and it works only on macOS.'
 
 export const SEARCH_GUIDES: Guide[] = [
+  ...MUSE_GUIDES,
   {
     slug: 'grok-bot-vs-muse',
     title: 'Grok Bot vs Muse: what each agent is for',
@@ -68,6 +70,8 @@ export const SEARCH_GUIDES: Guide[] = [
       ],
     ],
     related: [
+      ['Muse integrations', '/guides/muse-integrations'],
+      ['Muse and WhatsApp', '/guides/muse-whatsapp'],
       ['Grok Bot and WeChat', '/guides/grok-bot-wechat'],
       ['Muse and WeChat', '/guides/muse-wechat'],
       ['Grok Bot and Google Drive', '/guides/grok-bot-google-drive'],
@@ -169,6 +173,8 @@ export const SEARCH_GUIDES: Guide[] = [
       ['Does this work without a Mac?', 'No. `co wechat` works only on macOS.'],
     ],
     related: [
+      ['Muse integrations', '/guides/muse-integrations'],
+      ['Muse and WhatsApp', '/guides/muse-whatsapp'],
       ['Grok Bot vs Muse', '/guides/grok-bot-vs-muse'],
       ['Grok Bot and WeChat', '/guides/grok-bot-wechat'],
       ['Read WeChat with Claude Code or Codex', '/guides/claude-code-wechat'],

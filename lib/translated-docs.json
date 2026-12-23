@@ -238,5 +238,41 @@
     "path": "/zh/guides/claude-code-onenote",
     "englishPath": "/guides/claude-code-onenote",
     "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/muse-integrations",
+    "englishPath": "/guides/muse-integrations",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/muse-whatsapp",
+    "englishPath": "/guides/muse-whatsapp",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/muse-integrations",
+    "englishPath": "/guides/muse-integrations",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/muse-whatsapp",
+    "englishPath": "/guides/muse-whatsapp",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/muse-wechat",
+    "englishPath": "/guides/muse-wechat",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides",
+    "englishPath": "/guides",
+    "hreflang": "ja"
   }
 ]

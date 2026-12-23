@@ -99,6 +99,8 @@
 - [How to tell if a CLI works for an AI agent](https://docs.connectonion.com/guides/cli-for-ai-agents): co audit runs any CLI's --help pages and scores them for an agent.
 - [Grok Bot vs Muse](https://docs.connectonion.com/guides/grok-bot-vs-muse): Public positioning of Grok Bot and Muse. Neither is ConnectOnion. An agent that can run a command can use the same CLI.
 - [Can Grok Bot connect to WeChat?](https://docs.connectonion.com/guides/grok-bot-wechat): No native WeChat connector in Grok Bot's public docs. co wechat reads WeChat for Mac chats. Read-only, macOS only.
+- [Muse integrations](https://docs.connectonion.com/guides/muse-integrations): App commands and shell requirements.
+- [Muse and WhatsApp](https://docs.connectonion.com/guides/muse-whatsapp): Companion device setup, dedicated number and policy risks.
 - [Can Muse connect to WeChat?](https://docs.connectonion.com/guides/muse-wechat): Meta's Muse pages name WhatsApp, not WeChat. co wechat is read-only and macOS only.
 - [Can Claude Duet connect to WeChat?](https://docs.connectonion.com/guides/claude-duet-wechat): Claude Duet's public pages do not list WeChat. co wechat is read-only and macOS only.
 - [Grok Bot and Google Drive with co gdrive](https://docs.connectonion.com/guides/grok-bot-google-drive): Download Drive files to disk so the transfer does not have to fit in the model context. No chunked upload retry claimed.
@@ -109,6 +111,12 @@
 - [Use OpenRouter models with ConnectOnion](https://docs.connectonion.com/guides/openrouter-models): Model provider, not an app CLI. OPENROUTER_API_KEY and model="openrouter/...".
 - [Grok Bot vs Muse（中文）](https://docs.connectonion.com/zh/guides/grok-bot-vs-muse): 按公开文档比较两者定位。能运行命令时可用同一套 CLI。
 - [Grok Bot 如何接入微信](https://docs.connectonion.com/zh/guides/grok-bot-wechat): 公开文档没有微信连接器。co wechat 只读，仅 macOS。
+- [Muse 应用接入指南](https://docs.connectonion.com/zh/guides/muse-integrations): 按应用查找 CLI 命令和授权条件。
+- [Muse 和 WhatsApp](https://docs.connectonion.com/zh/guides/muse-whatsapp): 专用号码、关联设备和封号风险。
+- [Muse の連携一覧](https://docs.connectonion.com/ja/guides/muse-integrations): アプリ別のコマンドと実行条件。
+- [Muse と WhatsApp](https://docs.connectonion.com/ja/guides/muse-whatsapp): 専用番号と端末のリンク、利用停止のリスク。
+- [Muse と WeChat](https://docs.connectonion.com/ja/guides/muse-wechat): macOS で自分の履歴を読む。読み取り専用。
+- [日本語ガイド](https://docs.connectonion.com/ja/guides): Muse と CLI のガイド一覧。
 - [Muse 如何接入微信](https://docs.connectonion.com/zh/guides/muse-wechat): Muse 页面写的是 WhatsApp。co wechat 只读，仅 macOS。
 - [Claude Duet 如何接入微信](https://docs.connectonion.com/zh/guides/claude-duet-wechat): 公开页面没有微信。co wechat 只读，仅 macOS。
 - [Grok Bot 和 Google Drive](https://docs.connectonion.com/zh/guides/grok-bot-google-drive): 用 co gdrive 把文件下载到磁盘。不声称分片上传重试。
