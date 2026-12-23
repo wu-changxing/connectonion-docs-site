@@ -509,6 +509,11 @@
     "description": "Answers to the questions people ask about giving an AI agent real access: Gmail, Outlook, an email address, a browser, WhatsApp, Telegram, Discord, Feishu and SMS.",
     "path": "/guides"
   },
+  "/guides/headless-agents": {
+    "title": "Headless agents and headless software | ConnectOnion",
+    "description": "See how a forward deployed engineer can turn a Sage ERP invoice lookup into a read-only CLI command and give a ConnectOnion agent access to it.",
+    "path": "/guides/headless-agents"
+  },
   "/guides/what-is-an-agent-cli-harness": {
     "title": "What is an agent CLI harness? | ConnectOnion",
     "description": "An agent CLI harness is a set of command-line tools an AI agent runs to reach email, chat apps, a browser, files and servers. How it works, and what ConnectOnion includes.",

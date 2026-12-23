@@ -16,6 +16,7 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/pt-br', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/quickstart', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/guides', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/guides/headless-agents', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/what-is-an-agent-cli-harness', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-gmail', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/ai-agent-gmail', priority: 0.9, changeFrequency: 'monthly' },
