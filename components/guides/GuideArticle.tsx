@@ -1,3 +1,4 @@
+import { withSkillAnswers } from '../../lib/guide-skills'
 import { GuideHeader } from './GuideHeader'
 import { ContentNavigation } from '../ContentNavigation'
 import { renderBlogMarkdown } from '../../lib/blog-content.mjs'
@@ -30,7 +31,7 @@ export function GuideArticle({
   lang?: ArticleLang
   path?: string
 }) {
-  const g = guide ?? getGuide(slug)
+  const g = withSkillAnswers(guide ?? getGuide(slug), lang)
   const md = guideMarkdown(g, lang)
   const updated = g.updated ?? GUIDES_UPDATED
   const checked = g.checked ?? 'Commands checked against ConnectOnion 1.8.8.'
