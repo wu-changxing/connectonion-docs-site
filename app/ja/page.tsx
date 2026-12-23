@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { DocsHome } from '../../components/home/DocsHome'
 import { localeHomeMetadata } from '../../lib/i18n'
 
-const TITLE = 'ConnectOnion ドキュメント：CLI だけでいい'
+const TITLE = 'ConnectOnion CLI の使い方｜メールとチャットの連携'
 const DESCRIPTION =
-  'ConnectOnion はエージェントのための CLI ツールキットです。co コマンドひとつで、エージェントが Gmail、Outlook、WhatsApp、ブラウザ、ファイル、そして Claude Code や Codex とつながります。オープンソース、Apache-2.0。'
+  'Gmail の未読確認から WhatsApp の受信まで、Claude Code や Codex で使える co コマンドを紹介します。日本語ガイドでアプリ別の連携条件や CLI と MCP の違いを確認できます。'
 
 export const metadata: Metadata = localeHomeMetadata('ja', TITLE, DESCRIPTION)
 

@@ -23,7 +23,7 @@
 - [Introduction](https://docs.connectonion.com/): The agent CLI harness, and every co command
 - [中文首页](https://docs.connectonion.com/zh): ConnectOnion 文档中文首页。
 - [CLI vs MCP（简体中文）](https://docs.connectonion.com/zh/guides/cli-vs-mcp): 英文规范比较页的中文译本。CLI 与 MCP 如何发现工具、上下文成本和 `co mcp`。
-- [CLI vs MCP（日本語）](https://docs.connectonion.com/ja/guides/cli-vs-mcp): Japanese translation of the canonical comparison.
+- [CLI vs MCP（日本語）](https://docs.connectonion.com/ja/guides/cli-vs-mcp): Gmail 連携を例に CLI と MCP の使い分けを解説。
 - [CLI vs MCP（한국어）](https://docs.connectonion.com/ko/guides/cli-vs-mcp): Korean translation of the canonical comparison.
 - [Quick Start](https://docs.connectonion.com/quickstart): CLI only: install, co init, then connect email, Gmail, a browser, chat apps and Claude Code
 - [Vibe Coding Guide](https://docs.connectonion.com/vibe-coding): Use AI tools like Cursor to build agents
@@ -113,7 +113,7 @@
 - [Grok Bot 如何接入微信](https://docs.connectonion.com/zh/guides/grok-bot-wechat): 公开文档没有微信连接器。co wechat 只读，仅 macOS。
 - [Muse 应用接入指南](https://docs.connectonion.com/zh/guides/muse-integrations): 按应用查找 CLI 命令和授权条件。
 - [Muse 和 WhatsApp](https://docs.connectonion.com/zh/guides/muse-whatsapp): 专用号码、关联设备和封号风险。
-- [Muse の連携一覧](https://docs.connectonion.com/ja/guides/muse-integrations): アプリ別のコマンドと実行条件。
+- [Muse の連携条件](https://docs.connectonion.com/ja/guides/muse-integrations): アプリ別のコマンドと実行条件。
 - [Muse と WhatsApp](https://docs.connectonion.com/ja/guides/muse-whatsapp): 専用番号と端末のリンク、利用停止のリスク。
 - [Muse と WeChat](https://docs.connectonion.com/ja/guides/muse-wechat): macOS で自分の履歴を読む。読み取り専用。
 - [日本語ガイド](https://docs.connectonion.com/ja/guides): Muse と CLI のガイド一覧。

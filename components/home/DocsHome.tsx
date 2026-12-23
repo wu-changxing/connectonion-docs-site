@@ -6,8 +6,8 @@
  *   "CLI is all you need." under the category "the agent CLI harness".
  *   Every command here appears in public/quickstart/quickstart.md or
  *   public/rem.md. The version is STABLE_VERSION (AGENTS.md: the homepage
- *   advertises stable only). Every translated home links into the English
- *   docs; the docs themselves are not translated.
+ *   advertises stable only). Use localized guides when available and
+ *   English for reference pages without a translation.
  */
 import Link from 'next/link'
 import type { IconType } from 'react-icons'
@@ -28,14 +28,14 @@ const COMMANDS: { cmd: string; href: string; icon: IconType; color: string; labe
   {
     cmd: 'co init', href: '/cli/init', icon: LuAtSign, color: BUILT_IN,
     label: {
-      en: 'Give your agent an address', zh: '给智能体一个地址和邮箱', ja: 'エージェントにアドレスを付ける', ko: '에이전트에 주소와 메일함 주기',
+      en: 'Give your agent an address', zh: '给智能体一个地址和邮箱', ja: 'エージェントの初期設定をする', ko: '에이전트에 주소와 메일함 주기',
       es: 'Dale una dirección a tu agente', fr: 'Donnez une adresse à votre agent', de: 'Gib deinem Agenten eine Adresse', 'pt-br': 'Dê um endereço ao seu agente',
     },
   },
   {
     cmd: 'co auth google', href: '/cli/auth', icon: SiGoogle, color: '#4285F4',
     label: {
-      en: 'Connect Google once', zh: '连接一次 Google 账号', ja: 'Google を一度だけ連携', ko: 'Google 한 번만 연결하기',
+      en: 'Connect Google once', zh: '连接一次 Google 账号', ja: 'Google アカウントを連携する', ko: 'Google 한 번만 연결하기',
       es: 'Conecta Google una sola vez', fr: 'Connectez Google une fois pour toutes', de: 'Verbinde Google einmalig', 'pt-br': 'Conecte o Google uma única vez',
     },
   },
@@ -63,21 +63,21 @@ const COMMANDS: { cmd: string; href: string; icon: IconType; color: string; labe
   {
     cmd: 'co whatsapp listen', href: '/cli/whatsapp', icon: SiWhatsapp, color: '#128C7E',
     label: {
-      en: 'Receive WhatsApp messages', zh: '接收 WhatsApp 消息', ja: 'WhatsApp のメッセージを受け取る', ko: 'WhatsApp 메시지 받기',
+      en: 'Receive WhatsApp messages', zh: '接收 WhatsApp 消息', ja: '専用番号で WhatsApp のメッセージを受信する', ko: 'WhatsApp 메시지 받기',
       es: 'Recibe mensajes de WhatsApp', fr: 'Recevez vos messages WhatsApp', de: 'Empfange WhatsApp-Nachrichten', 'pt-br': 'Receba mensagens do WhatsApp',
     },
   },
   {
     cmd: 'co skills link', href: '/cli/skills', icon: SiClaude, color: '#C15F3C',
     label: {
-      en: 'Teach Claude Code and Codex', zh: '让 Claude Code 和 Codex 会用 co', ja: 'Claude Code と Codex に co を教える', ko: 'Claude Code와 Codex에 co 가르치기',
+      en: 'Teach Claude Code and Codex', zh: '让 Claude Code 和 Codex 会用 co', ja: 'Claude Code と Codex にスキルを追加する', ko: 'Claude Code와 Codex에 co 가르치기',
       es: 'Enséñale co a Claude Code y Codex', fr: 'Apprenez co à Claude Code et Codex', de: 'Bring Claude Code und Codex co bei', 'pt-br': 'Ensine o co ao Claude Code e ao Codex',
     },
   },
   {
     cmd: 'co rem init', href: '/rem', icon: LuBrain, color: BUILT_IN,
     label: {
-      en: 'Build your personal context', zh: '建立你的个人上下文', ja: '自分専用のコンテキストを作る', ko: '나만의 컨텍스트 만들기',
+      en: 'Build your personal context', zh: '建立你的个人上下文', ja: 'メールや会話からノートを作る', ko: '나만의 컨텍스트 만들기',
       es: 'Construye tu contexto personal', fr: 'Construisez votre contexte personnel', de: 'Bau deinen persönlichen Kontext auf', 'pt-br': 'Monte seu contexto pessoal',
     },
   },
@@ -102,7 +102,7 @@ const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Re
     text: {
       en: ['All co commands', 'Every command and its flags.'],
       zh: ['全部 co 命令', '每条命令和它的参数。'],
-      ja: ['co コマンド一覧', 'すべてのコマンドとオプション。'],
+      ja: ['co コマンド一覧', 'コマンドとオプションを英語で調べる。'],
       ko: ['전체 co 명령어', '모든 명령어와 플래그.'],
       es: ['Todos los comandos co', 'Cada comando con sus opciones.'],
       fr: ['Toutes les commandes co', 'Chaque commande et ses options.'],
@@ -112,11 +112,11 @@ const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Re
   },
   {
     href: '/guides',
-    hrefFor: { zh: '/zh/guides' },
+    hrefFor: { zh: '/zh/guides', ja: '/ja/guides' },
     text: {
       en: ['Guides', 'Gmail, WhatsApp, the browser, Claude Code.'],
       zh: ['指南', 'Gmail、WhatsApp、浏览器、Claude Code。'],
-      ja: ['ガイド', 'Gmail、WhatsApp、ブラウザ、Claude Code。'],
+      ja: ['アプリ連携ガイド', 'Muse と WhatsApp、WeChat の連携条件を確認する。'],
       ko: ['가이드', 'Gmail, WhatsApp, 브라우저, Claude Code.'],
       es: ['Guías', 'Gmail, WhatsApp, el navegador, Claude Code.'],
       fr: ['Guides', 'Gmail, WhatsApp, le navigateur, Claude Code.'],
@@ -130,7 +130,7 @@ const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Re
     text: {
       en: ['CLI vs MCP', 'When to use the co CLI, MCP, or both.'],
       zh: ['CLI 与 MCP', '何时用 co CLI、MCP，或两者一起用。'],
-      ja: ['CLI と MCP', 'co CLI、MCP、または両方を使う場面。'],
+      ja: ['CLI と MCP', 'Gmail の未読確認を例に使い分けを学ぶ。'],
       ko: ['CLI와 MCP', 'co CLI, MCP, 또는 둘 다를 쓸 때.'],
       es: ['CLI vs MCP', 'Cuándo usar la CLI co, MCP o ambos.'],
       fr: ['CLI vs MCP', 'Quand utiliser la CLI co, MCP, ou les deux.'],
@@ -143,7 +143,7 @@ const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Re
     text: {
       en: ['co rem', 'The open-source Grok bot.'],
       zh: ['co rem', '开源版的 Grok bot。'],
-      ja: ['co rem', 'オープンソース版の Grok bot。'],
+      ja: ['co rem', 'メールや会話をノートにまとめる。'],
       ko: ['co rem', '오픈소스 Grok bot.'],
       es: ['co rem', 'El Grok bot de código abierto.'],
       fr: ['co rem', 'Le Grok bot open source.'],
@@ -223,15 +223,15 @@ const T: Record<Locale, Strings> = {
   ja: {
     eyebrow: 'ConnectOnion · エージェントのための CLI ツールキット',
     stable: `安定版 ${STABLE_VERSION}`,
-    h1: 'CLI だけでいい。',
-    lead: 'co のドキュメントです。コマンドひとつで、エージェントがメール、チャット、ブラウザ、ファイルにつながります。',
-    quickstart: 'クイックスタートを始める',
+    h1: 'CLI の使い方',
+    lead: '月末に請求書を探すなら、まずは Gmail の未読メールを確認しましょう。手元で試した co コマンドを、シェルが使える Claude Code や Codex でも実行できます。',
+    quickstart: '日本語ガイドを読む',
     commands: 'コマンド一覧',
     pinNote: '安定版がインストールされます。プレビュー版には --pre かバージョンの指定が必要です。',
     startTitle: 'まずはここから',
-    cmdTitle: '主なコマンド',
+    cmdTitle: '主なコマンドと英語リファレンス',
     cmdMore: 'すべてのコマンドを見る',
-    communityTitle: '質問・不具合報告・コントリビュート',
+    communityTitle: '質問・不具合の報告・開発への参加',
   },
   ko: {
     eyebrow: 'ConnectOnion · 에이전트를 위한 CLI 툴킷',
@@ -320,7 +320,7 @@ export function DocsHome({ lang }: { lang: Locale }) {
           <div className="mt-8 flex flex-col items-start gap-4">
             <CopyCommand cmd="pip install connectonion" size="lg" lang={lang} className="w-full sm:w-auto" />
             <div className="flex flex-wrap gap-3">
-              <Link href="/quickstart" className="oo-btn oo-btn-accent">
+              <Link href={lang === 'ja' ? '/ja/guides' : '/quickstart'} className="oo-btn oo-btn-accent">
                 {t.quickstart}
                 <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
