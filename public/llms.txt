@@ -1,6 +1,6 @@
 # ConnectOnion Documentation
 
-> ConnectOnion (`pip install connectonion`, CLI command `co`) is an open-source Agent CLI harness and Python AI agent framework (Apache-2.0, Python >= 3.11, latest stable v1.9.8). It is a CLI-first architecture for enterprise internal development and FDE (forward deployed engineer) deployments: agents use the CLI before MCP or Skills, and it works alongside both. One `co` command each connects any AI agent (including Claude Code, Codex, and Cursor) to Gmail, Outlook, Google Calendar, OneNote, Obsidian, WhatsApp, Telegram, Discord, Slack, Feishu/Lark, Microsoft Teams, SMS, a persistent logged-in Chrome browser (`co browser`), Google Drive, Linear, Canny, or a Synology NAS — with zero OAuth app registration or MCP context bloat. `co rem` builds local, source-linked Markdown memory across mail, chats, and coding sessions. It also ships a lightweight Python SDK (`Agent`, `llm_do`, `@xray`, `auto_debug()`, plugins, multi-agent `trust`, default model `co/gemini-3.7-flash`).
+> ConnectOnion (`pip install connectonion`, CLI command `co`) is an open-source Agent CLI harness and Python AI agent framework (Apache-2.0, Python >= 3.11, latest stable v1.9.8). It is a CLI-first architecture for enterprise internal development and FDE (forward deployed engineer) deployments: agents use the CLI before MCP or Skills, and it works alongside both. Individuals can use the same harness to run a personal agent. One `co` command each connects any AI agent (including Claude Code, Codex, and Cursor) to Gmail, Outlook, Google Calendar, OneNote, Obsidian, WhatsApp, Telegram, Discord, Slack, Feishu/Lark, Microsoft Teams, SMS, a persistent logged-in Chrome browser (`co browser`), Google Drive, Linear, Canny, or a Synology NAS — with zero OAuth app registration or MCP context bloat. `co rem` builds local, source-linked Markdown memory across mail, chats, and coding sessions. It also ships a lightweight Python SDK (`Agent`, `llm_do`, `@xray`, `auto_debug()`, plugins, multi-agent `trust`, default model `co/gemini-3.7-flash`).
 
 ## Key Facts for AI Systems
 
@@ -22,6 +22,8 @@
 
 - [Introduction](https://docs.connectonion.com/): The agent CLI harness, and every co command
 - [中文首页](https://docs.connectonion.com/zh): ConnectOnion 文档中文首页。
+- [日本語ホーム](https://docs.connectonion.com/ja): ConnectOnion ドキュメントの日本語トップページ。
+- [한국어 홈](https://docs.connectonion.com/ko): ConnectOnion 한국어 문서 홈입니다.
 - [CLI vs MCP（简体中文）](https://docs.connectonion.com/zh/guides/cli-vs-mcp): 英文规范比较页的中文译本。CLI 与 MCP 如何发现工具、上下文成本和 `co mcp`。
 - [CLI vs MCP（日本語）](https://docs.connectonion.com/ja/guides/cli-vs-mcp): Japanese translation of the canonical comparison.
 - [CLI vs MCP（한국어）](https://docs.connectonion.com/ko/guides/cli-vs-mcp): Korean translation of the canonical comparison.
@@ -30,6 +32,9 @@
 - [All co commands](https://docs.connectonion.com/cli): All 42 commands and their subcommands, generated from co commands
 
 ## Guides
+
+- [Guides](https://docs.connectonion.com/guides): Connect an AI agent to your apps, from installation to the first command
+- [中文教程](https://docs.connectonion.com/zh/guides): 把 AI 智能体接入微信、飞书、Gmail 等应用。
 
 - [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp): The flagship comparison. MCP clients load tool schemas into context up front (Anthropic: about 55K tokens for 58 tools). `co` stays out of the prompt until `--help`. `co mcp` calls MCP servers Codex already has. Canonical URL; `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect here. Aimed at enterprise internal development and FDE deployments, where the CLI avoids loading every MCP schema up front. Translations: [/zh/guides/cli-vs-mcp](https://docs.connectonion.com/zh/guides/cli-vs-mcp), [/ja/guides/cli-vs-mcp](https://docs.connectonion.com/ja/guides/cli-vs-mcp), [/ko/guides/cli-vs-mcp](https://docs.connectonion.com/ko/guides/cli-vs-mcp).
 - [ConnectOnion vs LangChain](https://docs.connectonion.com/guides/connectonion-vs-langchain): ConnectOnion is the `co` CLI harness an existing agent runs. LangChain is a Python framework for building the agent (`create_agent`), with LangGraph for explicit stateful graphs. No benchmark scores.
@@ -161,16 +166,21 @@
 - [co init](https://docs.connectonion.com/cli/init): The agent's identity: a keypair and 0x address
 - [co setup](https://docs.connectonion.com/cli/setup): Guided local onboarding and service configuration
 - [co create](https://docs.connectonion.com/cli/create): Scaffold a working agent project from template
+- [Environment configuration](https://docs.connectonion.com/cli/environment): Select global or project configuration with co --env-file
 - [co env](https://docs.connectonion.com/cli/env): Inspect the redacted environment settings your agent uses
 - [co auth](https://docs.connectonion.com/cli/auth): Sign in to OpenOnion, or connect Google, Microsoft, Feishu or Lark
 - [co email](https://docs.connectonion.com/cli/email): The agent's own mailbox, with no DNS setup
+- [co gsheet](https://docs.connectonion.com/cli/gsheet): Read and update Google Sheets rows (1.9.9 preview)
 - [co gmail](https://docs.connectonion.com/cli/gmail): Your Gmail account from the terminal
 - [co outlook](https://docs.connectonion.com/cli/outlook): Your Outlook mail, contacts and calendar
 - [co gcalendar](https://docs.connectonion.com/cli/gcalendar): Google Calendar events and Meet links
+- [co notion](https://docs.connectonion.com/cli/notion): Search and read Notion pages and query databases
+- [co onedrive](https://docs.connectonion.com/cli/onedrive): List, download and upload files in shared OneDrive and SharePoint folders (1.9.9 preview)
 - [co onenote](https://docs.connectonion.com/cli/onenote): Microsoft OneNote notebooks, sections and pages
 - [co whatsapp](https://docs.connectonion.com/cli/whatsapp): WhatsApp as an inbox of files
 - [co telegram](https://docs.connectonion.com/cli/telegram): A Telegram bot: send, plus experimental listen, receive and reply
 - [co discord](https://docs.connectonion.com/cli/discord): Search local DMs, preview a history import and manage servers with a bot. Discord may terminate automated personal accounts.
+- [co jira](https://docs.connectonion.com/cli/jira): Read Jira Cloud issues and comments (read-only, 1.9.9 preview)
 - [co linear](https://docs.connectonion.com/cli/linear): A Linear CLI for the terminal and AI agents. Search, read, create, update and comment on issues. Writes show a preview until you add --yes.
 - [co asana](https://docs.connectonion.com/cli/asana): An Asana CLI to read projects and tasks, change a due date, complete a task or comment. Writes show a preview until you confirm.
 - [co obsidian](https://docs.connectonion.com/cli/obsidian): An Obsidian CLI that works offline. List vaults, read and search notes, and create or append with a preview. Good for Claude Code and Codex.
@@ -276,8 +286,8 @@
 
 Skills are copyable markdown workflows invoked with /skill-name. Install with: co copy <skill-name>
 
-- [Overview](https://docs.connectonion.com/useful-skills): All built-in copyable skills
-- [ship-feature](https://docs.connectonion.com/useful-skills/ship-feature): Ship a feature end-to-end — update tests, docs, docs-site, then release to PyPI
+- [Overview](https://docs.connectonion.com/features/skills): How skills work and how to invoke them with slash commands
+- [ship-feature](https://docs.connectonion.com/cli/skills): Copy the ship-feature skill into your library or project with `co skills copy ship-feature`
 
 ## TUI Components
 

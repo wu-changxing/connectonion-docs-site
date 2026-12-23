@@ -16,7 +16,9 @@ const kept = new Set(translatedDocs().map((doc) => doc.path))
 for (const path of Object.keys(localeHomes())) {
   if (path === '/') continue
   for (const doc of kept) {
-    if (doc.startsWith(path + '/')) redirects.push([doc, doc, '200'])
+    if (doc.startsWith(path + '/')) {
+      redirects.push([doc, doc, '200'], [doc + '.md', doc + '.md', '200'])
+    }
   }
   redirects.push([path + '/*', '/:splat'])
 }

@@ -16,7 +16,8 @@ function localeDocRedirects() {
   return LOCALE_PREFIXES.map((prefix) => {
     const kept = translatedDocs
       .filter((doc) => doc.path.startsWith(prefix + '/'))
-      .map((doc) => doc.path.slice(prefix.length + 1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .flatMap(({ path }) => [path, path + '.md'])
+      .map((path) => path.slice(prefix.length + 1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
     if (kept.length === 0) {
       return { source: `${prefix}/:path+`, destination: '/:path+', permanent: true as const }
     }
