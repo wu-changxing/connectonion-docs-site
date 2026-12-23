@@ -97,6 +97,29 @@
 - [在终端里直接调用 Codex 的 MCP 服务器](https://docs.connectonion.com/zh/guides/codex-mcp-from-terminal): 用 co mcp 在任何终端、脚本或智能体里调用 Codex 已配置好的 MCP 服务器和连接器。不用再登录，也不调用模型。
 - [用 Claude Code 或 Codex 每天自动总结邮件](https://docs.connectonion.com/zh/guides/daily-email-summary-claude-code): 把收件箱直接交给 claude -p 或 codex exec，每天得到一份需要回复的邮件清单。AI 没有任何工具，所以发不了邮件。
 - [How to tell if a CLI works for an AI agent](https://docs.connectonion.com/guides/cli-for-ai-agents): co audit runs any CLI's --help pages and scores them for an agent.
+- [Grok Bot vs Muse](https://docs.connectonion.com/guides/grok-bot-vs-muse): Public positioning of Grok Bot and Muse. Neither is ConnectOnion. An agent that can run a command can use the same CLI.
+- [Can Grok Bot connect to WeChat?](https://docs.connectonion.com/guides/grok-bot-wechat): No native WeChat connector in Grok Bot's public docs. co wechat reads WeChat for Mac chats. Read-only, macOS only.
+- [Can Muse connect to WeChat?](https://docs.connectonion.com/guides/muse-wechat): Meta's Muse pages name WhatsApp, not WeChat. co wechat is read-only and macOS only.
+- [Can Claude Duet connect to WeChat?](https://docs.connectonion.com/guides/claude-duet-wechat): Claude Duet's public pages do not list WeChat. co wechat is read-only and macOS only.
+- [Grok Bot and Google Drive with co gdrive](https://docs.connectonion.com/guides/grok-bot-google-drive): Download Drive files to disk so the transfer does not have to fit in the model context. No chunked upload retry claimed.
+- [Connect Grok Bot to Gmail](https://docs.connectonion.com/guides/grok-bot-gmail): Grok Bot has its own Gmail app. co gmail lists, reads, searches and drafts after co auth google.
+- [Grok Bot and Feishu or Lark](https://docs.connectonion.com/guides/grok-bot-feishu): No Feishu app found in Grok Bot's public docs. co feishu and co lark run a bot listener on the machine that holds the connection.
+- [Send Outlook email from the CLI](https://docs.connectonion.com/guides/send-outlook-email-cli): co outlook send, draft, schedule and reply. Prefer --draft before sending.
+- [Use Mistral models with ConnectOnion](https://docs.connectonion.com/guides/mistral-models): Model provider, not an app CLI. MISTRAL_API_KEY and model="mistral/...".
+- [Use OpenRouter models with ConnectOnion](https://docs.connectonion.com/guides/openrouter-models): Model provider, not an app CLI. OPENROUTER_API_KEY and model="openrouter/...".
+- [Grok Bot vs Muse（中文）](https://docs.connectonion.com/zh/guides/grok-bot-vs-muse): 按公开文档比较两者定位。能运行命令时可用同一套 CLI。
+- [Grok Bot 如何接入微信](https://docs.connectonion.com/zh/guides/grok-bot-wechat): 公开文档没有微信连接器。co wechat 只读，仅 macOS。
+- [Muse 如何接入微信](https://docs.connectonion.com/zh/guides/muse-wechat): Muse 页面写的是 WhatsApp。co wechat 只读，仅 macOS。
+- [Claude Duet 如何接入微信](https://docs.connectonion.com/zh/guides/claude-duet-wechat): 公开页面没有微信。co wechat 只读，仅 macOS。
+- [Grok Bot 和 Google Drive](https://docs.connectonion.com/zh/guides/grok-bot-google-drive): 用 co gdrive 把文件下载到磁盘。不声称分片上传重试。
+- [Grok Bot 接入 Gmail](https://docs.connectonion.com/zh/guides/grok-bot-gmail): Grok Bot 有自己的 Gmail 应用。co gmail 可列出、阅读、搜索和起草。
+- [Grok Bot 接入飞书和 Lark](https://docs.connectonion.com/zh/guides/grok-bot-feishu): 用 co feishu 和 co lark 收发机器人消息。
+- [命令行发送 Outlook 邮件](https://docs.connectonion.com/zh/guides/send-outlook-email-cli): co outlook send、草稿、定时发送和回复。
+- [使用 Mistral 模型](https://docs.connectonion.com/zh/guides/mistral-models): 模型提供方，不是应用命令。MISTRAL_API_KEY 与 mistral/ 前缀。
+- [使用 OpenRouter 模型](https://docs.connectonion.com/zh/guides/openrouter-models): 模型提供方，不是应用命令。OPENROUTER_API_KEY 与 openrouter/ 前缀。
+- [把 Linear 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-linear): 用 API 密钥列出、搜索、创建、更新 Linear 问题。改动先预览。
+- [把 Microsoft Teams 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-microsoft-teams): 阅读 Teams 聊天并在预览后回复。仅工作或学校账号。
+- [把 OneNote 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-onenote): 列出笔记本、阅读页面并创建新页面。不修改已有页面。
 
 ## CLI: connect your agent
 

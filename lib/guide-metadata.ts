@@ -1,17 +1,21 @@
 import type { Metadata } from 'next'
-import { getGuide } from './guides'
+import { getGuide, type Guide } from './guides'
 import { twitterMeta } from './social'
 import { docLanguages } from './translated-docs'
 
 export function guideMetadata(slug: string): Metadata {
-  const g = getGuide(slug)
-  const url = `https://docs.connectonion.com/guides/${slug}`
+  return guideMetadataFor(getGuide(slug))
+}
+
+/** Same metadata as `guideMetadata`, for a guide that lives outside `GUIDES`. */
+export function guideMetadataFor(g: Guide): Metadata {
+  const url = `https://docs.connectonion.com/guides/${g.slug}`
   const image = 'https://docs.connectonion.com/og-image.png'
   return {
     title: { absolute: g.seoTitle },
     description: g.description,
     keywords: g.keywords,
-    alternates: { canonical: url, languages: docLanguages(`/guides/${slug}`) ?? undefined },
+    alternates: { canonical: url, languages: docLanguages(`/guides/${g.slug}`) ?? undefined },
     openGraph: {
       title: g.seoTitle,
       description: g.description,
