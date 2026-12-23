@@ -143,7 +143,7 @@
 - [co skills](https://docs.connectonion.com/cli/skills): Link ConnectOnion's skills into Claude Code and Codex
 - [co mcp](https://docs.connectonion.com/cli/mcp): Bridge MCP servers into progressive-disclosure CLI commands
 - [REM installation and privacy](https://rem.openonion.ai/)
-- [co rem](https://docs.connectonion.com/rem): Build a personal AI notebook with source-linked Markdown from mail, chats, and coding sessions
+- [co rem](https://docs.connectonion.com/rem): Local, source-linked Markdown memory, knowledge graph, and live reader across mail, chats, and coding sessions
 - [co rem CLI reference](https://docs.connectonion.com/cli/rem): Full command reference for co rem mapping, investigation, search, and live reader
 - [co benchmark](https://docs.connectonion.com/cli/benchmark): Benchmark a skill, then co eval it on the real agent
 - [co audit](https://docs.connectonion.com/cli/audit): Is a CLI fit for an agent harness? Scores its help pages
