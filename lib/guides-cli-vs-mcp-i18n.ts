@@ -1,6 +1,6 @@
 import type { Guide } from './guides'
 
-const UPDATED = '2026-12-18'
+const UPDATED = '2026-12-23'
 
 export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
   zh: {
@@ -24,7 +24,7 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
       },
       {
         name: '认证、会话，以及你在本地能看到什么',
-        text: '`co auth google` 和 `co auth microsoft` 把凭证保存在你的电脑上。[Gmail 指南](/guides/claude-code-gmail)写明，这次授权不需要创建云项目，token 留在 CLI 选定的 env 文件里。`co browser` 在命令之间保持同一个真实 Chrome 配置，所以你手动完成的登录（包括 2FA）对下一条命令仍然有效。出问题时，你自己运行这条命令，阅读 stdout 和 stderr。`co audit` 按智能体的方式给程序的 `--help` 打分。Python 智能体还会写入 `.co/logs/`。本站记录为预览的写操作，包括非只读的 [`co mcp`](/cli/mcp) 调用和 `co youtube` 上传，会先打印将要执行的动作，并等待 `--yes`（YouTube 则等待该预览的 digest）。',
+        text: '`co auth google` 和 `co auth microsoft` 把凭证保存在你的电脑上。[Gmail 指南](/zh/guides/claude-code-gmail)写明，这次授权不需要创建云项目，token 留在 CLI 选定的 env 文件里。`co browser` 在命令之间保持同一个真实 Chrome 配置，所以你手动完成的登录（包括 2FA）对下一条命令仍然有效。出问题时，你自己运行这条命令，阅读 stdout 和 stderr。`co audit` 按智能体的方式给程序的 `--help` 打分。Python 智能体还会写入 `.co/logs/`。本站记录为预览的写操作，包括非只读的 [`co mcp`](/cli/mcp) 调用和 `co youtube` 上传，会先打印将要执行的动作，并等待 `--yes`（YouTube 则等待该预览的 digest）。',
       },
       {
         name: 'ConnectOnion 可以调用 MCP，MCP 也可以调用 co',
@@ -35,8 +35,17 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
         name: '何时用哪一种',
         text: '按你已经拥有的东西选对应的行。这不是质量排名。\n\n| 你已经有 | 使用 |\n| --- | --- |\n| Claude Code、Codex、Cursor 或脚本，并且希望访问 Gmail、浏览器或聊天，而不加载全部 schema | `co` |\n| 工具列表来自 MCP 的客户端，并且你要的 server 已经接在那里 | 在该客户端里用 MCP |\n| Codex 里已经启用的 connector，并且你想从终端调用一个工具、不消耗模型轮次 | `co mcp` |\n| 既有 shell 也有 MCP server | 从 shell 运行 `co`，把 MCP server 留给讲 MCP 的客户端 |\n\n其他框架页面（[LangChain](/guides/connectonion-vs-langchain)、[CrewAI](/guides/connectonion-vs-crewai)、[PydanticAI](/guides/connectonion-vs-pydantic-ai)、[OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk)）比较的是嵌入 Python 程序的库。它们不能替代本页。',
       },
+      {
+        name: 'CLI和GUI的区别：查发票邮件，用命令行还是桌面端？',
+        text: '月底报销，同事在飞书群里问发票到齐了没有。如果发票发到了 Gmail，可以先让智能体按[邮件主题](https://support.google.com/mail/answer/7190?hl=zh-Hans)找出候选邮件。打开附件核对抬头和金额，还是用图形界面（GUI）看得清楚。\n\n查邮件这一步适合用命令行（CLI）。[授权 Gmail](/zh/guides/claude-code-gmail) 后，智能体看一眼 `--help` 就知道怎么查。把下面的查询写进脚本，下个月还能用。搜索结果只列出匹配的邮件，主题里没写“发票”的可能会漏掉。\n\n如果让智能体[看截图操作电脑](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)，找搜索框、看结果可能要反复截图，每张图都会消耗输入 token。用命令先筛选，只把简短的结果交给模型，通常更省 token。',
+        code: 'co gmail search --help\nco gmail search "subject:发票"',
+      },
     ],
     faq: [
+      [
+        'CLI和GUI在AI应用中哪个更常用？',
+        '两者可以同时用。比如你在桌面端核对发票，智能体在后台跑命令查邮件。选工具时，先看这一步需要人看版式，还是需要程序反复查数据。',
+      ],
       [
         '我应该卸载 MCP 吗？',
         '不需要。当面前的客户端加载 MCP server，并且那就是该产品暴露工具的方式时，继续用 MCP。当智能体有 shell、并且你不想让每个 schema 都进入 prompt 时，用 `co`。`co mcp` 的存在，是为了让 ConnectOnion 命令调用 Codex 已经登录的 MCP server。',
@@ -55,7 +64,7 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
       ],
       [
         '哪一页是规范页面？',
-        '英文规范页是 https://docs.connectonion.com/guides/cli-vs-mcp。本页是它的简体中文译本：https://docs.connectonion.com/zh/guides/cli-vs-mcp。路径 /guides/connectonion-vs-mcp 和 /vs/mcp 会跳转到英文规范页。',
+        '[简体中文版](/zh/guides/cli-vs-mcp)和[英文版](/guides/cli-vs-mcp)各有自己的规范网址。路径 /guides/connectonion-vs-mcp 和 /vs/mcp 会跳转到英文规范页。',
       ],
     ],
     related: [
@@ -102,8 +111,17 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
         name: 'どちらを使うか',
         text: 'すでに持っているものに合う行を使います。品質の順位ではありません。\n\n| 持っているもの | 使うもの |\n| --- | --- |\n| Claude Code、Codex、Cursor、またはスクリプトがあり、スキーマを全部載せずに Gmail、ブラウザ、チャットを使いたい | `co` |\n| ツール一覧が MCP のクライアントで、欲しいサーバーがすでにそこにつながっている | そのクライアント内の MCP |\n| Codex で有効な connector があり、端末からモデルターンなしで 1 ツールを呼びたい | `co mcp` |\n| シェルと MCP サーバーの両方がある | シェルから `co` を実行し、MCP を話すクライアントには MCP サーバーを残す |\n\nほかのフレームワークページ（[LangChain](/guides/connectonion-vs-langchain)、[CrewAI](/guides/connectonion-vs-crewai)、[PydanticAI](/guides/connectonion-vs-pydantic-ai)、[OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk)）は Python プログラムに埋め込むライブラリの比較です。このページの代わりにはなりません。',
       },
+      {
+        name: 'CLIとGUIの違いは？ 月末の請求書チェックで使い分ける',
+        text: '月末に経理へ回す請求書の宛名や印影を確かめるなら、PDF を画面に表示して目で確認するのが便利です。こうした作業には、マウスで拡大やページ送りができる GUI が向いています。\n\n一方、毎月 Gmail で請求書を探す手順は、コマンドライン（CLI）でスクリプトに残せます。Gmail の認証を済ませたら、エージェントは `--help` で書き方を確認し、[件名](https://support.google.com/mail/answer/7190?hl=ja)に「請求書」を含むメールだけを検索できます。取引先が「ご請求のお知らせ」という件名で送ってくる場合は、検索語を変えてください。\n\n[画像を見ながら操作する方式](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)では、検索欄を探すときも、検索後の画面を確認するときも、画像の処理に入力トークンを使います。CLI で結果を短い一覧に絞れば、その分のトークンを節約できます。',
+        code: 'co gmail search --help\nco gmail search "subject:請求書"',
+      },
     ],
     faq: [
+      [
+        'デスクトップアプリを使うと、毎回スクリーンショットがモデルに送られますか？',
+        'アプリ上でコマンドの実行結果を読むだけなら、画面を送る必要はありません。たとえば、請求書を自分で開いて確認するなら、エージェントにはメールの検索までを任せれば十分です。',
+      ],
       [
         'MCP をアンインストールすべきですか？',
         'いいえ。目の前のクライアントが MCP サーバーを読み込み、それがその製品のツール公開方法なら MCP を使います。エージェントにシェルがあり、すべてのスキーマをプロンプトに入れたくないなら `co` を使います。`co mcp` は、ConnectOnion コマンドが Codex のログイン済み MCP サーバーを呼べるようにあります。',
@@ -169,8 +187,17 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
         name: '언제 무엇을 쓸지',
         text: '이미 가진 것에 맞는 행을 고르세요. 품질 순위가 아닙니다.\n\n| 이미 가진 것 | 사용 |\n| --- | --- |\n| Claude Code, Codex, Cursor 또는 스크립트가 있고, 스키마를 전부 올리지 않고 Gmail, 브라우저, 채팅을 쓰고 싶다 | `co` |\n| 도구 목록이 MCP인 클라이언트이고, 원하는 서버가 이미 거기에 연결되어 있다 | 그 클라이언트 안의 MCP |\n| Codex에 이미 켜 둔 connector가 있고, 터미널에서 모델 턴 없이 도구 하나를 호출하고 싶다 | `co mcp` |\n| 셸과 MCP 서버가 둘 다 있다 | 셸에서 `co`를 실행하고, MCP를 말하는 클라이언트에는 MCP 서버를 남겨 둔다 |\n\n다른 프레임워크 페이지([LangChain](/guides/connectonion-vs-langchain), [CrewAI](/guides/connectonion-vs-crewai), [PydanticAI](/guides/connectonion-vs-pydantic-ai), [OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk))는 Python 프로그램에 넣는 라이브러리를 비교합니다. 이 페이지를 대신하지 않습니다.',
       },
+      {
+        name: 'CLI와 GUI의 차이, 반품 요청을 찾을 때는 어느 쪽이 편할까요?',
+        text: '쇼핑몰 운영자가 카카오톡으로 받은 반품 사진을 확대해 상품 상태를 확인할 때는 그래픽 사용자 인터페이스(GUI)가 편합니다. 그런데 매일 아침 Gmail로 들어온 반품 요청을 추리는 일까지 에이전트가 화면을 보며 따라 할 필요가 있을까요?\n\n[화면을 캡처해 조작하는 방식](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)은 검색창을 찾고 결과를 확인할 때마다 새 이미지를 모델에 보낼 수 있습니다. 이미지마다 입력 토큰이 듭니다. 명령줄 인터페이스(CLI)에서 먼저 검색하면 모델에 짧은 결과 목록만 넘겨 토큰을 아낄 수 있습니다.\n\nGmail 인증을 마치면 에이전트가 `--help`로 사용법을 확인한 뒤 [메일 제목](https://support.google.com/mail/answer/7190?hl=ko)에 ‘반품’이 들어간 메일을 찾을 수 있습니다. 검색 명령을 스크립트에 저장하면 다음 날에도 그대로 쓸 수 있습니다.',
+        code: 'co gmail search --help\nco gmail search "subject:반품"',
+      },
     ],
     faq: [
+      [
+        '카카오톡 연동도 필요한가요?',
+        '아니요. 위 명령은 Gmail만 검색합니다. 카카오톡으로만 접수한 요청은 따로 확인하세요.',
+      ],
       [
         'MCP를 제거해야 하나요?',
         '아닙니다. 앞의 클라이언트가 MCP 서버를 불러오고 그것이 그 제품의 도구 공개 방식이라면 MCP를 쓰세요. 에이전트에 셸이 있고 모든 스키마를 프롬프트에 넣고 싶지 않다면 `co`를 쓰세요. `co mcp`는 ConnectOnion 명령이 Codex가 이미 로그인한 MCP 서버를 호출하게 하려고 있습니다.',

@@ -1,0 +1,1938 @@
+OpenAI Codex v0.180.0
+--------
+workdir: /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a18f-84d5-7851-8ef5-58a79cae2a23
+--------
+user
+You are session S6 (CLI vs GUI and harness sections). You are working in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness on branch `codex/cli-gui-harness-sections`, created from origin/main.
+
+Implement GitHub issue https://github.com/wu-changxing/connectonion-docs-site/issues/389 (full text in /home/onion/projects/seo-codex/codex-batch/issues/docs-389.md): add a CLI vs GUI / desktop app section to /guides/cli-vs-mcp (and the same section rewritten for Chinese searches on /zh/guides/cli-vs-mcp, plus JA/KO if practical), and add a "What is harness engineering?" section plus "Harness vs MCP" / "Harness vs skills" FAQ to /guides/what-is-an-agent-cli-harness. Do not change titles or URLs in a way that loses existing rankings. Link /guides/skydive-vs-cli only if it exists on your branch (it does not; it is being written in a parallel session); mention the link as a follow-up.
+
+## Localization rules (issue #385, full text in /home/onion/projects/seo-codex/codex-batch/issues/docs-385.md)
+Aaron (2026-12-23): localized pages must NOT be direct translations. Each one must be adjusted for the local audience, explain the local situation and problems, be verified carefully, and be rewritten for local conditions.
+1. Start from local demand, not the English text. Collect the phrases people in that language actually search (Google autocomplete for that language/region, Baidu suggestions for Simplified Chinese) and use them in title, H1, headings and FAQ. Record where each phrase came from. If you cannot reach autocomplete, use the phrases already recorded in the issues and say so.
+2. Rewrite, don't translate. Keep the same facts and commands, but restructure the explanation for that audience: which apps people there use, which accounts/platforms are common, which local constraints apply.
+3. Local examples, sample data and scenarios, keeping commands exactly as the CLI accepts them.
+4. Facts identical across languages: commands, flags, versions, platform support, limitations. Do not add capabilities. No invented numbers.
+5. Natural native-sounding technical writing; no translationese.
+6. Localized metadata and links: title, description, FAQ, internal links within the same locale, correct html lang, canonical and hreflang.
+Local legal/compliance context where relevant, without inventing legal claims: e.g. WeChat/QQ platform rules on automation and account risk for Chinese readers, WhatsApp Business Messaging Policy, privacy rules that apply locally (for example Japan's APPI / 個人情報保護法 for Japanese readers handling mail or contacts) stated carefully and generally.
+
+## Required per-page checklist in the PR body
+For EVERY localized page you add or rewrite, include this checklist (a compact table is fine for many pages, but every page must be covered):
+- [ ] Target phrases listed, with the source they came from.
+- [ ] Compared against the English source: every command, flag and limitation matches.
+- [ ] Commands checked against the stable release or --help.
+- [ ] Read back as a native reader: no literal-translation phrasing, local context present.
+- [ ] Not a sentence-by-sentence mirror of the English page; structure and examples adapted.
+- [ ] Metadata, internal links, hreflang and sitemap checked.
+- [ ] Build, typecheck, lint and node scripts/check-seo.mjs --all pass.
+
+The PR targets main and references issue #389 and #385. Include the #385 checklist for each localized section you add.
+
+## Verification (required)
+Run, each through the shared lock: `npm run lint`, `npx tsc --noEmit`, `npm run build -- --webpack`, `node scripts/check-seo.mjs --all`. Fix failures you caused. Serve the build locally on a free high port if useful to inspect rendered pages, and stop the server afterwards.
+
+## Environment
+- Work ONLY inside this worktree: /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness (branch `codex/cli-gui-harness-sections`). Do not touch any other directory under /home/onion/projects/seo-codex (especially connectonion-docs-site, docs-matrix and llms-fix/*), and do not touch other branches. Read AGENTS.md first.
+- TMPDIR=$PWD/.cache/tmp and npm_config_cache=$PWD/.cache/npm are exported; keep them. Never write to /tmp (small tmpfs). node_modules is already installed. Put any scratch files under .cache/.
+- `co` is at /home/onion/.local/bin/co (a preview build, 1.9.8a26+rempages.1). The stable version is STABLE_VERSION in lib/version.ts. Base command claims on the stable docs / stable help; label preview-only behaviour as preview. Never invent commands (there is no co qq, no co douyin publish, no co line).
+- Issue texts are saved in /home/onion/projects/seo-codex/codex-batch/issues/ (you may also use `gh issue view`).
+- The machine has 4 cores shared by several parallel Codex sessions. Before EVERY heavy step (npm run lint, npx tsc --noEmit, any build, node scripts/check-seo.mjs), run it through the shared lock:
+  `flock /home/onion/projects/seo-codex/codex-batch/.build.lock nice -n 10 <command>`
+  If a build fails with a Turbopack "binding to a port" error, use `npm run build -- --webpack`. If the Next.js build cannot fetch Google Fonts, use the same offline workaround earlier runs used, and restore any config you changed before committing.
+- Known unrelated CI failures: docs `seo-gate` fails with PaidModelRequiredError and Vercel fails with "Account is blocked"; both also fail on main. Ignore them.
+
+## Hard rules
+- NEVER merge any PR. Never push to main. Never push to, force-push, or rewrite existing PR branches (codex/muse-integrations = PR #383, codex/agent-app-matrix = PR #390, cursor/grok-muse-wechat-guides-e2ea = PR #378, and others).
+- Do not publish anything externally, do not request indexing in Search Console, do not post comments.
+- Do NOT push and do NOT open a PR yourself. Commit on your branch. After you finish, the runner outside your session pushes the branch and opens the PR. Write the PR title to `.cache/pr-title.txt` and the full PR body to `.cache/pr-body.md` (both inside .cache/, which must not be committed). The PR body must start with: "For Aaron's review only. Do not merge."
+- If you cannot commit (for example a read-only git index), leave the changes in the working tree and say so in your final message.
+
+## Positioning and accuracy
+- The CLI is the gold standard. Four CLI pillars: atomic, ultra token-efficient, `--help` is the prompt, the CLI itself is executable code.
+- Never invent token counts, percentages, dollar figures, timings, user counts, prices or search volumes. Cite a source for every third-party fact.
+- Honest limits: `co wechat` is macOS-only and read-only (list, read, search, contacts; cannot send, reply or delete). There is no `co qq`; QQ may appear only as a search phrase. `co whatsapp` links a companion device; keep the dedicated-number recommendation and the WhatsApp Business Messaging Policy warning.
+
+## Finish
+Commit with a clear message. End with a short report: what changed, pages added or rewritten, verification commands and results, and anything left undone.
+
+codex
+I’ll read the repository guidance and both issues first, then check how the guides and their localized versions are generated.
+exec
+/usr/bin/zsh -lc "cat AGENTS.md; cat ../issues/docs-{389,385}.md; git status -sb; cat lib/version.ts; rg --files | grep -E 'cli-vs-mcp|what-is-an-agent-cli-harness|skydive-vs-cli'; echo "'$TMPDIR $npm_config_cache; ls -l ../.build.lock; ls .cache' in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ succeeded in 136ms:
+# Repository Guidelines
+
+## Project Structure & Modules
+- `app/`: App Router pages and routes (e.g., `app/quickstart/page.tsx`).
+- `components/`: Reusable React components (PascalCase, e.g., `DocsSidebar.tsx`).
+- `public/`: Static assets served at `/`.
+- `utils/`: Small helpers (e.g., `utils/copyAllDocs.ts`).
+- Config: `next.config.ts`, `tsconfig.json`, `postcss.config.mjs`, Tailwind 4.
+
+## Build, Test, and Development
+- `npm run dev`: Start local dev server with Turbopack.
+- `npm run build`: Production build (`.next/`).
+- `npm start`: Run the built app.
+- `npm run lint`: ESLint via Next.js rules.
+
+Examples:
+```
+# develop
+npm run dev
+# validate before PR
+npm run lint && npm run build
+```
+
+## Coding Style & Naming
+- TypeScript, strict mode enabled; prefer explicit types for public APIs.
+- React components: PascalCase files and exports (`Navigation.tsx`).
+- Route segments: kebab-case folders with `page.tsx` (`app/blog/trust-keyword/page.tsx`).
+- Indentation: 2 spaces; avoid trailing whitespace.
+- Styling: Tailwind CSS v4; prefer utility classes over ad-hoc CSS.
+- Linting: fix issues surfaced by `npm run lint` before committing.
+
+## Testing Guidelines
+- No unit test framework configured yet. Use:
+  - Type checks: `tsc --noEmit` (implicit via Next build).
+  - Lint/build as acceptance gates: `npm run lint && npm run build`.
+- If adding tests, follow React Testing Library + Vitest/Jest patterns and mirror `app/` or `components/` structure (e.g., `components/Navigation.test.tsx`).
+
+## Commit & Pull Requests
+- Commits: prefer Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`). Keep messages imperative and scoped (e.g., `feat(docs): add quickstart examples`).
+- PRs must include:
+  - Clear description, motivation, and screenshots/GIFs for UI changes.
+  - Linked issue (if applicable) and checklist: `lint` + `build` passing.
+  - Scope small and focused; avoid unrelated refactors.
+
+## Security & Configuration
+- Secrets: never commit them. Use `.env.local` (gitignored). Example: `DISCORD_WEBHOOK_URL=...`.
+- Validate external links and untrusted content. Do not expose internal env values to client components.
+- Static assets go in `public/`; avoid importing large binaries into the bundle.
+
+## Adding Content
+- New docs page: create a route under `app/<section>/page.tsx` and reuse shared components (e.g., `CommandBlock`, `DocsSidebar`). Keep titles concise and URLs kebab-case.
+
+## Release Documentation
+
+- `app/releases/page.tsx` and `public/releases.md` explain the stable,
+  alpha, beta, RC, and LTS channels. Keep them aligned with the package
+  repository's `docs/releases.md` and `VERSIONING.md`; refresh current-channel
+  wording on every publication.
+- `lib/version.ts` keeps `STABLE_VERSION` and `PREVIEW_VERSION` separate. When
+  an older feature train is stabilizing beside a newer preview, record its
+  exact pin in `STABILIZING_VERSION`; do not roll `PREVIEW_VERSION` backward.
+  Homepage and structured-data consumers use stable only. An alpha, beta, or
+  RC updates the preview field without changing stable; a final release updates
+  stable and clears an obsolete preview. Deploy only after the matching PyPI
+  package and GitHub Release are public.
+- Preview versions use canonical Python spelling such as `1.7.0a1`,
+  `1.7.0b1`, and `1.7.0rc1`. Do not describe `1.6.x` patches as progress toward
+  1.7, and do not describe 1.7.1 as a new-feature release before 1.7.0 is stable.
+- Normal `pip install connectonion` examples always mean stable. Preview
+  instructions must require `--pre` or an exact candidate pin and must not
+  imply that an unpublished candidate already exists.
+
+## Design Journal Publications
+
+- A meaningful feature-train launch, first beta, first RC, stable release, or
+  material architecture/workflow decision must add or substantially update a
+  dated Markdown post under `public/blog/`. The content pipeline generates its
+  route, index entry, sitemap record, RSS item, AI catalog entry, metadata, and
+  social card. Keep existing handcrafted routes when editing an established
+  public URL; they take precedence over generated pages.
+- Record the problem, alternatives, decision, tradeoffs, evidence, current
+  limitations, and the condition that would make us revisit the decision.
+  Release notes say what changed; the journal explains why.
+- Run `npm run test:blog`, the normal production build, and
+  `npm run test:blog:build`. These checks reject duplicate/unsafe slugs and
+  verify unique metadata, canonical URLs, BlogPosting structured data, social
+  cards, the sitemap, RSS, and AI-readable discovery output.
+- Draft before publication, but do not claim that a package or preview is
+  available until its PyPI artifact and GitHub Release are public. Maintenance
+  patches need only release notes unless they contain a reusable design lesson.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+## Goal
+
+Add comparison sections that match searches people already make, to two existing docs guides. Aaron approved this as a priority on 2026-12-23. Open a PR for Aaron's review. **Do not merge.**
+
+Related: #380, #382 (cli-vs-mcp upgrade: MCP token / context bloat and security sections), #385.
+
+## 1. `/guides/cli-vs-mcp`: add a CLI vs GUI section
+
+Search phrases seen on 2026-12-23: `claude code gui vs cli`, `claude code gui vs terminal`, `claude code desktop vs cli`, `codex gui vs cli`, `codex app vs cli`, `codex cli vs codex app`; Baidu: `CLI和GUI的区别`, `CLI和GUI在AI应用中哪个更常用`.
+
+- Add a section "CLI vs GUI / desktop app for AI agents": what each is good at, and why a CLI is easier for an agent to call, script and repeat.
+- Argue from token cost: a GUI or computer-use agent works from screenshots or a live screen feed, while a CLI returns only the output requested. Explain the mechanism. **Do not publish token counts unless measured and reproducible.**
+- Link to the Skydive vs CLI guide once it exists.
+- Add the same section to `/zh/guides/cli-vs-mcp`, rewritten for Chinese searches such as `CLI和GUI的区别` per #385. JA and KO versions of cli-vs-mcp exist; localize them the same way if practical, otherwise list them as follow-ups in the PR.
+
+## 2. `/guides/what-is-an-agent-cli-harness`: add harness definitions and comparisons
+
+Search phrases: `harness vs mcp`, `harness vs skills`, `harness vs agent`, `harness engineering`. Google Trends for `harness engineering` is falling (about 10.7 to 4.9, previous vs latest 14 days), but its rising related queries are papers and courses.
+
+- Add a short "What is harness engineering?" definition section.
+- Add FAQ entries `Harness vs MCP` and `Harness vs skills`, presenting the CLI harness as a new architecture that replaces MCP and skills for connecting agents to tools, consistent with #380.
+- Keep existing content and URLs unchanged apart from these additions.
+
+## Requirements
+
+- Do not change titles or URLs in a way that loses existing rankings; `/guides/cli-vs-mcp` had about 90 impressions for `cli vs mcp` in the last 90 days.
+- Update `updated` dates if the guide data has them.
+- Keep `llms.txt` and sitemap entries valid.
+
+## Verification
+
+`npm run lint`, `npx tsc --noEmit`, production build, and `node scripts/check-seo.mjs --all` must pass.
+
+## Delivery
+
+Open a PR for Aaron's review. **Do not merge.**
+
+## Goal
+
+When we add or update localized pages in batches, **do not translate directly**. Each localized page must be rewritten for its local audience: local search phrases, local apps, local problems and local context. Each page must be checked carefully, spending enough tokens to verify it, before it is proposed.
+
+Aaron's instruction (2026-12-23): "在翻译时要注意，不能直接进行翻译。每一个都要根据当地的内容进行微调和优化，说明当地的情况和问题。每一个都要仔细地花 token 去验证，按照当地的情况进行重写，而不是直接翻译。"
+
+Related: #376 (language switch and EN/ZH/JA parity), #379 (blog tags and blog localization), #380 (MCP & skills vs CLI wording), #384 (agent × app combination pages). This issue sets the quality rules for the localized content those issues produce.
+
+## Why
+
+Google's spam policies list automated transformations such as translation among patterns that can count as scaled content abuse when the result adds little value. Direct translations also miss how local developers actually search. Examples: Chinese developers say `接入微信` / `接入飞书`; Japanese developers say `LINE 連携`; Korean developers say `카카오톡 연동`. A literal translation of an English title will not match those searches.
+
+## Current state (sitemap, 2026-12-23)
+
+- ZH: 26 URLs (25 guides)
+- JA: 2 URLs (1 guide, `cli-vs-mcp`)
+- KO: 2 URLs (1 guide)
+- DE, ES, FR, PT-BR: 1 URL each
+
+Language order: Chinese first, then Japanese, then Korean and the other languages.
+
+## Rules for every localized page
+
+1. **Start from local demand, not from the English text.** Before writing, collect the phrases people in that language actually search (Google autocomplete for that language, Baidu suggestions for Simplified Chinese, Search Console queries where available). Use those phrases in the title, H1, headings and FAQ.
+2. **Rewrite, don't translate.** Keep the same facts and commands, but restructure the explanation for that audience. Explain the local situation: which apps people there use, which platforms or accounts are common, and what local constraints apply (for example WeChat and Feishu for Chinese readers, LINE for Japanese readers, KakaoTalk for Korean readers; macOS-only limits where relevant).
+3. **Local examples.** Use examples, sample data and scenarios that make sense locally, while keeping commands exactly as the CLI accepts them.
+4. **Keep facts identical across languages.** Commands, flags, versions, platform support and limitations must match the English source and the stable release. Do not add capabilities in one language that the product does not have. Do not invent numbers.
+5. **Natural language.** Native-sounding technical writing, no translationese, no mixed-language leftovers except product names and commands. Keep product names as written (`ConnectOnion`, `Codex`, `Claude Code`).
+6. **Localized metadata and links.** Localized title, description, FAQ, internal links within the same locale, correct `<html lang>`, canonical and `hreflang`.
+
+## Verification for every page (spend the tokens)
+
+For each localized page, record a short checklist in the PR:
+
+- [ ] Target phrases listed, with the source they came from.
+- [ ] Compared against the English source: every command, flag and limitation matches.
+- [ ] Commands checked against the stable release or `--help`.
+- [ ] Read back as a native reader: no literal-translation phrasing, local context present.
+- [ ] Not a sentence-by-sentence mirror of the English page; structure and examples adapted.
+- [ ] Metadata, internal links, `hreflang` and sitemap checked.
+- [ ] Build, typecheck, lint and `node scripts/check-seo.mjs --all` pass.
+
+Also audit existing localized pages (current ZH guides and the JA/KO `cli-vs-mcp` pages) against the same checklist and fix pages that read as direct translations.
+
+## Delivery
+
+Open a PR for Aaron's review. **Do not merge.**
+
+## codex/cli-gui-harness-sections...origin/main
+?? codex.log
+/**
+ * The public package channels this site advertises.
+ *
+ * These are copies in a different repository from the package that ships, so
+ * connectonion's test_the_version_agrees_with_itself.py checks the matching
+ * channel during a release. Preview publication must never replace the stable
+ * version shown on the homepage or in structured metadata.
+ */
+export const STABLE_VERSION = '1.9.8'
+export const PREVIEW_VERSION: string | null = '1.9.9a2'
+// There is no separate stabilizing channel.
+export const STABILIZING_VERSION: string | null = null
+
+// Product pages advertise the stable channel. Preview releases remain opt-in.
+export const VERSION = STABLE_VERSION
+lib/guides-cli-vs-mcp-i18n.ts
+app/zh/guides/cli-vs-mcp/page.tsx
+app/ko/guides/cli-vs-mcp/page.tsx
+app/ja/guides/cli-vs-mcp/page.tsx
+app/guides/what-is-an-agent-cli-harness/page.tsx
+app/guides/cli-vs-mcp/page.tsx
+/home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness/.cache/tmp /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness/.cache/npm
+ls: cannot access '../.build.lock': No such file or directory
+npm
+tmp
+
+exec
+/usr/bin/zsh -lc "flock /home/onion/projects/seo-codex/codex-batch/.build.lock nice -n 10 true; co commands | grep -E '"'^co (search|fetch)'"' ; co fetch --help | head -30; cat app/guides/{cli-vs-mcp,what-is-an-agent-cli-harness}/page.tsx app/zh/guides/cli-vs-mcp/page.tsx; rg -n 'cli-vs-mcp|what-is-an-agent-cli-harness' lib/ | head -45; head -45 node_modules/next/dist/docs/01-app/01-getting-started/*metadata*md" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ succeeded in 4733ms:
+flock: cannot open lock file /home/onion/projects/seo-codex/codex-batch/.build.lock: Read-only file system
+co search                     Search the web.
+co fetch                      Fetch a web page as Markdown.
+                                                                                
+ Usage: co fetch [OPTIONS] {url}                                                
+                                                                                
+ Fetch a web page as Markdown. Pages that need JavaScript: co browser.          
+                                                                                
+ Read-only; --prompt also Charges one small-model call to your credits.         
+ Exit 0 with the page (or the redirect it points to); 1 when it could not be    
+ fetched.                                                                       
+                                                                                
+╭─ Arguments ──────────────────────────────────────────────────────────────────╮
+│ *    url      <str>  A public http(s) page; private and local addresses are  │
+│                      refused                                                 │
+│                      [required]                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --prompt     -p      <str>  Question about the page; a small model answers   │
+│                             from it                                          │
+│ --max-chars          <int>  Longest page text printed without --prompt       │
+│                             [default: 20000]                                 │
+│ --json                      url, status, content_type, title, markdown,      │
+│                             redirect                                         │
+│ --help                      Show this message and exit.                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+ Example:  co fetch https://docs.python.org/3/library/json.html  |  co fetch    
+ <url> --prompt "What does indent do?"                                          
+                                                                                
+ Back: co --help                                                                
+                                                                                
+
+import type { Metadata } from 'next'
+import { GuideArticle } from '../../../components/guides/GuideArticle'
+import { guideMetadata } from '../../../lib/guide-metadata'
+
+export const metadata: Metadata = guideMetadata('cli-vs-mcp')
+
+export default function Page() {
+  return <GuideArticle slug="cli-vs-mcp" />
+}
+import type { Metadata } from 'next'
+import { GuideArticle } from '../../../components/guides/GuideArticle'
+import { guideMetadata } from '../../../lib/guide-metadata'
+
+export const metadata: Metadata = guideMetadata('what-is-an-agent-cli-harness')
+
+export default function Page() {
+  return <GuideArticle slug="what-is-an-agent-cli-harness" />
+}
+import type { Metadata } from 'next'
+import { GuideArticle } from '../../../../components/guides/GuideArticle'
+import { CLI_VS_MCP_I18N } from '../../../../lib/guides-cli-vs-mcp-i18n'
+import { translatedDocFromPath, translatedGuideMetadata } from '../../../../lib/translated-docs'
+
+const doc = translatedDocFromPath('/zh/guides/cli-vs-mcp')!
+const guide = CLI_VS_MCP_I18N.zh
+
+export const metadata: Metadata = translatedGuideMetadata(doc, guide.seoTitle, guide.description)
+
+export default function Page() {
+  return <GuideArticle slug="cli-vs-mcp" guide={guide} lang="zh" path={doc.path} />
+}
+lib/translated-docs.json:4:    "path": "/zh/guides/cli-vs-mcp",
+lib/translated-docs.json:5:    "englishPath": "/guides/cli-vs-mcp",
+lib/translated-docs.json:10:    "path": "/ja/guides/cli-vs-mcp",
+lib/translated-docs.json:11:    "englishPath": "/guides/cli-vs-mcp",
+lib/translated-docs.json:16:    "path": "/ko/guides/cli-vs-mcp",
+lib/translated-docs.json:17:    "englishPath": "/guides/cli-vs-mcp",
+lib/guides-zh.ts:101:      ['CLI 与 MCP 对比', '/zh/guides/cli-vs-mcp'],
+lib/guides-zh.ts:132:      ['CLI 与 MCP 对比', '/zh/guides/cli-vs-mcp'],
+lib/guides-zh-apps.ts:30:      ['需要 MCP 服务器吗？', '不需要。Claude Code 本来就能运行命令，`co` 就是它能运行的一个程序。已有的 MCP 可以继续用，区别见 [CLI 与 MCP 对比](/zh/guides/cli-vs-mcp)。'],
+lib/guides-zh-apps.ts:268:      ['CLI 与 MCP 对比', '/zh/guides/cli-vs-mcp'],
+lib/guides-zh-apps.ts:463:      ['CLI 与 MCP 对比', '/zh/guides/cli-vs-mcp'],
+lib/guides-zh-apps.ts:549:      ['CLI 与 MCP 对比', '/zh/guides/cli-vs-mcp'],
+lib/guides-work.ts:82:      ['How is this different from Linear\'s MCP server?', 'An MCP server is set up in each client. `co linear` is one command that Claude Code, Codex, a script or a scheduled job can all run. See [CLI vs MCP](/guides/cli-vs-mcp).'],
+lib/docs-catalog.json:512:  "/guides/what-is-an-agent-cli-harness": {
+lib/docs-catalog.json:515:    "path": "/guides/what-is-an-agent-cli-harness"
+lib/docs-catalog.json:642:  "/guides/cli-vs-mcp": {
+lib/docs-catalog.json:645:    "path": "/guides/cli-vs-mcp"
+lib/docs-catalog.json:647:  "/zh/guides/cli-vs-mcp": {
+lib/docs-catalog.json:650:    "path": "/zh/guides/cli-vs-mcp"
+lib/docs-catalog.json:667:  "/ja/guides/cli-vs-mcp": {
+lib/docs-catalog.json:670:    "path": "/ja/guides/cli-vs-mcp"
+lib/docs-catalog.json:672:  "/ko/guides/cli-vs-mcp": {
+lib/docs-catalog.json:675:    "path": "/ko/guides/cli-vs-mcp"
+lib/i18n.ts:48: *  /zh is Chinese. /zh/guides/cli-vs-mcp is the Chinese comparison.
+lib/guides-agents.ts:44:      ['Do I need an MCP server?', 'No. Claude Code already has a shell, and `co` is a program it can run. Your existing MCP servers can stay; see [CLI vs MCP](/guides/cli-vs-mcp).'],
+lib/guides-agents.ts:179:      ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
+lib/guides-agents.ts:229:      ['Is there a WeChat MCP server in ConnectOnion?', 'No. `co wechat` is a command, so an agent with a shell can use it with no server to set up. See [CLI vs MCP](/guides/cli-vs-mcp).'],
+lib/guides-agents.ts:372:      ['How is this different from Notion\'s MCP server?', 'An MCP server is set up in each client. `co notion` is one command that any agent with a shell can run. See [CLI vs MCP](/guides/cli-vs-mcp).'],
+lib/guides-agents.ts:376:      ['CLI vs MCP', '/guides/cli-vs-mcp'],
+lib/guides-agents.ts:440:      ['CLI vs MCP', '/guides/cli-vs-mcp'],
+lib/guides-apps.ts:120:      ['CLI vs MCP', '/guides/cli-vs-mcp'],
+lib/guides.ts:76:        text: 'These are not exclusive. An agent written with LangChain can call `co gmail inbox` from a shell tool. ConnectOnion also has `co mcp` for MCP servers you already configured, and `co skills link` drops ConnectOnion skills into Claude Code and Codex. The flagship comparison is [ConnectOnion vs MCP](/guides/cli-vs-mcp). This page is only about which library layer you are choosing.',
+lib/guides.ts:98:      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
+lib/guides.ts:99:      ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
+lib/guides.ts:159:      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
+lib/guides.ts:220:      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
+lib/guides.ts:279:      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
+lib/guides.ts:292:    slug: 'what-is-an-agent-cli-harness',
+lib/guides.ts:342:      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
+lib/guides.ts:618:      ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
+lib/guides.ts:624:    slug: 'cli-vs-mcp',
+lib/guides.ts:638:        text: 'A `co` command prints text. The [harness guide](/guides/what-is-an-agent-cli-harness) describes that output as something you can read, pipe, and log, and that you can run the same command the agent ran. Claude Code, Codex, and Cursor already have a shell tool, so they do not need an MCP server entry to reach Gmail or the browser. `co skills link` only adds a shortcut for Claude Code and Codex. It is not required. A script can pipe the same output: `co gmail inbox --unread` is an ordinary command.',
+lib/guides.ts:674:        'This one: https://docs.connectonion.com/guides/cli-vs-mcp. The paths /guides/connectonion-vs-mcp and /vs/mcp redirect here.',
+lib/guides.ts:679:      ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
+lib/navigation.ts:57:    next: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' }
+---
+title: Metadata and OG images
+description: Learn how to add metadata to your pages and create dynamic OG images.
+related:
+  title: API Reference
+  description: Learn more about the Metadata APIs mentioned in this page.
+  links:
+    - app/api-reference/functions/generate-metadata
+    - app/api-reference/functions/generate-viewport
+    - app/api-reference/functions/image-response
+    - app/api-reference/file-conventions/metadata
+    - app/api-reference/file-conventions/metadata/app-icons
+    - app/api-reference/file-conventions/metadata/opengraph-image
+    - app/api-reference/file-conventions/metadata/robots
+    - app/api-reference/file-conventions/metadata/sitemap
+    - app/api-reference/config/next-config-js/htmlLimitedBots
+---
+
+The Metadata APIs can be used to define your application metadata for improved SEO and web shareability and include:
+
+1. [The static `metadata` object](#static-metadata)
+2. [The dynamic `generateMetadata` function](#generated-metadata)
+3. Special [file conventions](/docs/app/api-reference/file-conventions/metadata) that can be used to add static or dynamically generated [favicons](#favicons) and [OG images](#static-open-graph-images).
+
+With all the options above, Next.js will automatically generate the relevant `<head>` tags for your page, which can be inspected in the browser's developer tools.
+
+The `metadata` object and `generateMetadata` function exports are only supported in Server Components.
+
+## Default fields
+
+There are two default `meta` tags that are always added even if a route doesn't define metadata:
+
+- The [meta charset tag](https://developer.mozilla.org/docs/Web/HTML/Element/meta#attr-charset) sets the character encoding for the website.
+- The [meta viewport tag](https://developer.mozilla.org/docs/Web/HTML/Viewport_meta_tag) sets the viewport width and scale for the website to adjust for different devices.
+
+```html
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+```
+
+The other metadata fields can be defined with the `Metadata` object (for [static metadata](#static-metadata)) or the `generateMetadata` function (for [generated metadata](#generated-metadata)).
+
+## Static metadata
+
+To define static metadata, export a [`Metadata` object](/docs/app/api-reference/functions/generate-metadata#metadata-object) from a static [`layout.js`](/docs/app/api-reference/file-conventions/layout) or [`page.js`](/docs/app/api-reference/file-conventions/page) file. For example, to add a title and description to the blog route:
+
+exec
+/usr/bin/zsh -lc "sed -n '292,346p;624,685p' lib/guides.ts; cat lib/guides-cli-vs-mcp-i18n.ts; git rev-parse --git-dir; ls -ld ../.build.lock; rg 'skydive-vs-cli' lib || true" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ succeeded in 6ms:
+    slug: 'what-is-an-agent-cli-harness',
+    title: 'What is an agent CLI harness?',
+    seoTitle: 'What is an agent CLI harness? | ConnectOnion',
+    description:
+      'An agent CLI harness is a set of command-line tools an AI agent runs to reach email, chat apps, a browser, files and servers. How it works, and what ConnectOnion includes.',
+    answer:
+      'An agent CLI harness is a set of command-line tools that an AI agent runs to reach real services: email, chat apps, a browser, files and servers. Each capability is an ordinary shell command, so any agent that can run a shell can use it, including Claude Code, Codex and agents you build yourself. A person can run the same command to see exactly what the agent sees. ConnectOnion is an open-source agent CLI harness, and its commands all start with `co`.',
+    steps: [
+      {
+        name: 'Install the harness',
+        text: 'ConnectOnion stable 1.9.8 is a Python package (3.11 or newer) that installs the `co` command.',
+        code: 'pip install connectonion',
+      },
+      {
+        name: 'Give the agent an identity',
+        text: '`co init` creates a keypair and a 0x address, signs in to OpenOnion with $5 of model credit, and gives the agent a mailbox.',
+        code: 'co init',
+      },
+      {
+        name: 'Connect the services it needs',
+        text: 'Each service is one command: `co auth google` for Gmail, Calendar and Drive, `co auth microsoft` for Outlook, `co whatsapp listen` for WhatsApp, `co browser` for a real browser.',
+        code: 'co auth google\nco gmail inbox\nco browser go_to https://example.com',
+      },
+      {
+        name: 'Hand it to your coding agent',
+        text: '`co skills link` links ConnectOnion\'s bundled skills into Claude Code and Codex, so they know which `co` command to run.',
+        code: 'co skills link',
+      },
+      {
+        name: 'See everything it can do',
+        text: '`co commands` prints every command and subcommand with a one-line summary. There are 42 top-level commands.',
+        code: 'co commands',
+      },
+    ],
+    faq: [
+      [
+        'Why commands instead of an SDK?',
+        'A command works with any agent that has a shell, not only agents written in one language. Its output is text you can read, pipe and log, and you can run it yourself to check what the agent did. ConnectOnion also ships a Python SDK for building your own agent, and the SDK exposes the same capabilities as tools.',
+      ],
+      [
+        'Which agents can use an agent CLI harness?',
+        'Any agent that can run shell commands: Claude Code, Codex, Cursor and similar coding agents, ConnectOnion\'s own `co ai`, or a script. `co skills link` adds ConnectOnion\'s skills to Claude Code and Codex.',
+      ],
+      [
+        'What does the ConnectOnion harness connect to?',
+        'Gmail, Google Calendar, Meet, Drive and YouTube; Outlook mail, contacts, calendar and Teams meetings; WhatsApp, Telegram, Discord, Feishu, Lark and SMS; a real logged-in browser; a Synology NAS; remote agents; and servers you own. It also gives the agent its own address, mailbox and memory.',
+      ],
+      ['Is ConnectOnion open source?', 'Yes. It is Apache-2.0 licensed. The source is at github.com/openonion/connectonion and the package is on PyPI as connectonion.'],
+    ],
+    related: [
+      ['ConnectOnion vs MCP', '/guides/cli-vs-mcp'],
+      ['All co commands', '/cli'],
+      ['Quick Start', '/quickstart'],
+      ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
+      ['Connect Claude Code or Codex to Outlook', '/guides/claude-code-outlook'],
+    slug: 'cli-vs-mcp',
+    title: 'ConnectOnion vs MCP',
+    seoTitle: 'CLI vs MCP for AI agents | Tool discovery and context cost | ConnectOnion',
+    description: 'Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.',
+    answer:
+      'Choose a CLI when your agent can run a shell command and you want a workflow you can repeat in a terminal. Choose MCP when a client needs to discover tools from a server through a shared protocol. You can combine them with `co mcp`. The context cost depends on which tool definitions the client loads before a task and which it fetches on demand.',
+    steps: [
+      {
+        name: 'Context: schemas up front, or --help when needed',
+        text: 'An MCP client that loads every tool definition pays for those schemas on every turn, whether the agent uses them or not. Anthropic\'s [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) (Nov 2025) says most clients "load all tool definitions upfront directly into context", and [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) records about 55K tokens for 58 tools before the conversation started. ConnectOnion\'s discovery is the shell. The agent runs `co`, then `co gmail --help`, then the one subcommand it needs. The help text is not in the prompt until that process prints it. A skill is optional: it helps only after someone has installed it into that agent\'s own folder.',
+        code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
+      },
+      {
+        name: 'Composing with a shell, not a tool list',
+        text: 'A `co` command prints text. The [harness guide](/guides/what-is-an-agent-cli-harness) describes that output as something you can read, pipe, and log, and that you can run the same command the agent ran. Claude Code, Codex, and Cursor already have a shell tool, so they do not need an MCP server entry to reach Gmail or the browser. `co skills link` only adds a shortcut for Claude Code and Codex. It is not required. A script can pipe the same output: `co gmail inbox --unread` is an ordinary command.',
+        code: 'pip install connectonion\nco init\nco skills link',
+      },
+      {
+        name: 'Auth, sessions, and what you can see locally',
+        text: '`co auth google` and `co auth microsoft` save credentials on your computer. The [Gmail guide](/guides/claude-code-gmail) documents that you do not create a cloud project for that consent, and the token stays in the env file the CLI selected. `co browser` keeps one real Chrome profile between commands, so a login you finish by hand, including 2FA, is still there for the next command. When something looks wrong, you run the command yourself and read stdout and stderr. `co audit` scores a program\'s `--help` the way an agent would. The Python agent also writes `.co/logs/`. Write actions that this site documents as previews, including [`co mcp`](/cli/mcp) calls that are not read-only and `co youtube` uploads, print what they would do and wait for `--yes` (or, for YouTube, the digest of that preview).',
+      },
+      {
+        name: 'ConnectOnion can call MCP, and MCP can call co',
+        text: '[`co mcp`](/cli/mcp) is the bridge the other way. It is experimental and uses Codex\'s app-server. `co mcp ls` lists the servers Codex already has, `co mcp tools` lists one server\'s tools, and `co mcp call` runs one tool. Codex holds the credential. co does not log in a second time and does not spend a model turn on the call. A read-only tool runs and prints JSON. Anything else prints the action and runs only with `--yes`. On the machine recorded in that page (2026-10-11), `codex_apps` listed 537 tools. An MCP client that already has a shell tool can run `co` beside its servers. The two are not exclusive.',
+        code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
+      },
+      {
+        name: 'When to use which',
+        text: 'Use the row that matches the thing you already have. This is not a quality ranking.\n\n| You have | Use |\n| --- | --- |\n| Claude Code, Codex, Cursor, or a script, and you want Gmail, a browser, or chat without loading every schema | `co` |\n| A client whose tool list is MCP, and the server you want is already connected there | MCP, inside that client |\n| Connectors already enabled in Codex, and you want one tool from the terminal with no model turn | `co mcp` |\n| Both a shell and MCP servers | Run `co` from the shell, and keep the MCP servers for the client that speaks MCP |\n\nThe other framework pages ([LangChain](/guides/connectonion-vs-langchain), [CrewAI](/guides/connectonion-vs-crewai), [PydanticAI](/guides/connectonion-vs-pydantic-ai), [OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk)) compare libraries you embed in a Python program. They are not substitutes for this page.',
+      },
+    ],
+    faq: [
+      [
+        'Should I uninstall MCP?',
+        'No. Use MCP when the client in front of you loads MCP servers and that is how that product exposes the tool. Use `co` when the agent has a shell and you do not want every schema in the prompt. `co mcp` exists so a ConnectOnion command can call an MCP server Codex already logged into.',
+      ],
+      [
+        'Where do the token numbers come from?',
+        'The 55K-token and 150,000-to-2,000 figures are Anthropic\'s measurements of MCP clients, linked above, not a ConnectOnion benchmark. The "about 5 KB" for bare `co` and "about a thousand tokens" for one `--help` are this site\'s description of the ConnectOnion CLI. This page does not publish a head-to-head of answer quality.',
+      ],
+      [
+        'Does co mcp replace the MCP client inside Claude Code?',
+        'No. The co mcp page says Claude\'s own connectors are reached through a Claude turn, and `co mcp` does not call them. It calls MCP servers Codex exposes through `codex app-server`.',
+      ],
+      [
+        'Can I pipe a co command?',
+        'Yes. The output is text on stdout, the same text the agent sees. Read-only `co mcp call` prints the tool\'s JSON unchanged, which is what a pipe would read.',
+      ],
+      [
+        'Which page is canonical?',
+        'This one: https://docs.connectonion.com/guides/cli-vs-mcp. The paths /guides/connectonion-vs-mcp and /vs/mcp redirect here.',
+      ],
+    ],
+    related: [
+      ['co mcp', '/cli/mcp'],
+      ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
+      ['All co commands', '/cli'],
+      ['ConnectOnion vs LangChain', '/guides/connectonion-vs-langchain'],
+    ],
+    keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP context window', 'MCP token cost', 'co mcp', 'progressive disclosure', 'Claude Code MCP'],
+    updated: COMPARED,
+    checked: COMPARED_NOTE,
+import type { Guide } from './guides'
+
+const UPDATED = '2026-12-18'
+
+export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
+  zh: {
+    slug: 'cli-vs-mcp',
+    title: 'ConnectOnion 与 MCP',
+    seoTitle: 'CLI vs MCP：智能体如何发现工具 | ConnectOnion',
+    description:
+      '比较 AI 智能体使用 shell 命令和 MCP 工具的差别。看工具发现如何影响上下文窗口，以及何时从 CLI 调用已有的 MCP server。',
+    answer:
+      '如果智能体能跑 shell 命令，并且你希望同一套流程可以在终端里重复，就选 CLI。如果客户端必须通过共享协议从 server 发现工具，就选 MCP。两者可以用 `co mcp` 组合。上下文成本取决于客户端在任务开始前加载了哪些工具定义，以及哪些是按需获取的。',
+    steps: [
+      {
+        name: '上下文：预先加载 schema，还是需要时再看 --help',
+        text: '如果 MCP 客户端加载每一个工具定义，那么每一轮都要为这些 schema 付出代价，无论智能体用不用它们。Anthropic 的 [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025 年 11 月）写道，多数客户端会 "load all tool definitions upfront directly into context"；[Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) 记录了 58 个工具在对话开始前约占 55K token。ConnectOnion 的发现方式是 shell。智能体先运行 `co`，再运行 `co gmail --help`，然后只运行它需要的那一条子命令。帮助文本在进程打印之前不会进入 prompt。Skill 是可选的：只有安装进该智能体自己的目录之后才有帮助。',
+        code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
+      },
+      {
+        name: '用 shell 组合，而不是一份工具清单',
+        text: '`co` 命令打印文本。[harness 指南](/guides/what-is-an-agent-cli-harness)把这种输出描述为可以阅读、管道传递和记录的内容，并且你可以运行智能体刚跑过的同一条命令。Claude Code、Codex 和 Cursor 已经有 shell 工具，所以它们不需要一条 MCP server 配置就能访问 Gmail 或浏览器。`co skills link` 只是给 Claude Code 和 Codex 加一个快捷方式，并不是必需的。脚本也可以管道同一份输出：`co gmail inbox --unread` 就是一条普通命令。',
+        code: 'pip install connectonion\nco init\nco skills link',
+      },
+      {
+        name: '认证、会话，以及你在本地能看到什么',
+        text: '`co auth google` 和 `co auth microsoft` 把凭证保存在你的电脑上。[Gmail 指南](/guides/claude-code-gmail)写明，这次授权不需要创建云项目，token 留在 CLI 选定的 env 文件里。`co browser` 在命令之间保持同一个真实 Chrome 配置，所以你手动完成的登录（包括 2FA）对下一条命令仍然有效。出问题时，你自己运行这条命令，阅读 stdout 和 stderr。`co audit` 按智能体的方式给程序的 `--help` 打分。Python 智能体还会写入 `.co/logs/`。本站记录为预览的写操作，包括非只读的 [`co mcp`](/cli/mcp) 调用和 `co youtube` 上传，会先打印将要执行的动作，并等待 `--yes`（YouTube 则等待该预览的 digest）。',
+      },
+      {
+        name: 'ConnectOnion 可以调用 MCP，MCP 也可以调用 co',
+        text: '[`co mcp`](/cli/mcp) 是另一方向的桥。它是实验性的，使用 Codex 的 app-server。`co mcp ls` 列出 Codex 已有的 server，`co mcp tools` 列出某个 server 的工具，`co mcp call` 运行其中一个工具。凭证由 Codex 持有。co 不会再登录一次，也不会为这次调用消耗一轮模型。只读工具会运行并打印 JSON。其他调用会先打印动作，只有加上 `--yes` 才执行。该页面记录的机器上（2026-10-11），`codex_apps` 列出了 537 个工具。已经有 shell 工具的 MCP 客户端可以在其 server 旁边运行 `co`。两者并不互斥。',
+        code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
+      },
+      {
+        name: '何时用哪一种',
+        text: '按你已经拥有的东西选对应的行。这不是质量排名。\n\n| 你已经有 | 使用 |\n| --- | --- |\n| Claude Code、Codex、Cursor 或脚本，并且希望访问 Gmail、浏览器或聊天，而不加载全部 schema | `co` |\n| 工具列表来自 MCP 的客户端，并且你要的 server 已经接在那里 | 在该客户端里用 MCP |\n| Codex 里已经启用的 connector，并且你想从终端调用一个工具、不消耗模型轮次 | `co mcp` |\n| 既有 shell 也有 MCP server | 从 shell 运行 `co`，把 MCP server 留给讲 MCP 的客户端 |\n\n其他框架页面（[LangChain](/guides/connectonion-vs-langchain)、[CrewAI](/guides/connectonion-vs-crewai)、[PydanticAI](/guides/connectonion-vs-pydantic-ai)、[OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk)）比较的是嵌入 Python 程序的库。它们不能替代本页。',
+      },
+    ],
+    faq: [
+      [
+        '我应该卸载 MCP 吗？',
+        '不需要。当面前的客户端加载 MCP server，并且那就是该产品暴露工具的方式时，继续用 MCP。当智能体有 shell、并且你不想让每个 schema 都进入 prompt 时，用 `co`。`co mcp` 的存在，是为了让 ConnectOnion 命令调用 Codex 已经登录的 MCP server。',
+      ],
+      [
+        '这些 token 数字从哪里来？',
+        '55K token 以及 150,000 到 2,000 的数字是 Anthropic 对 MCP 客户端的测量，上文有链接，不是 ConnectOnion 的基准测试。裸 `co` “大约 5 KB”、一次 `--help` “大约一千 token” 是本站对 ConnectOnion CLI 的描述。本页不发布回答质量的对照结果。',
+      ],
+      [
+        'co mcp 会取代 Claude Code 里的 MCP 客户端吗？',
+        '不会。co mcp 页面写明，Claude 自己的 connector 要通过一轮 Claude 对话才能访问，`co mcp` 不会调用它们。它调用的是 Codex 通过 `codex app-server` 暴露的 MCP server。',
+      ],
+      [
+        '我可以对 co 命令做管道吗？',
+        '可以。输出是 stdout 上的文本，与智能体看到的相同。只读的 `co mcp call` 会原样打印工具的 JSON，管道读到的就是这份内容。',
+      ],
+      [
+        '哪一页是规范页面？',
+        '英文规范页是 https://docs.connectonion.com/guides/cli-vs-mcp。本页是它的简体中文译本：https://docs.connectonion.com/zh/guides/cli-vs-mcp。路径 /guides/connectonion-vs-mcp 和 /vs/mcp 会跳转到英文规范页。',
+      ],
+    ],
+    related: [
+      ['co mcp', '/cli/mcp'],
+      ['什么是 agent CLI harness？', '/guides/what-is-an-agent-cli-harness'],
+      ['全部 co 命令', '/cli'],
+      ['ConnectOnion 与 LangChain', '/guides/connectonion-vs-langchain'],
+      ['English: CLI vs MCP', '/guides/cli-vs-mcp'],
+    ],
+    keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP 上下文窗口', 'MCP token', 'co mcp', 'Claude Code MCP'],
+    updated: UPDATED,
+    checked:
+      'ConnectOnion 的说法对照本站 1.9.8 文档核对。另一方根据其公开文档描述，并在本页给出链接。本页不比较准确率、延迟或成本。',
+  },
+  ja: {
+    slug: 'cli-vs-mcp',
+    title: 'ConnectOnion と MCP',
+    seoTitle: 'CLI vs MCP：エージェントのツール発見 | ConnectOnion',
+    description:
+      'AI エージェントがシェルコマンドと MCP ツールを使う違いを比較します。発見方法がコンテキストウィンドウに与える影響と、CLI から既存の MCP サーバーを呼ぶ場面を示します。',
+    answer:
+      'エージェントがシェルコマンドを実行でき、同じ手順を端末で繰り返したいなら CLI を選びます。クライアントが共有プロトコルでサーバーからツールを発見する必要があるなら MCP を選びます。`co mcp` で組み合わせることもできます。コンテキストコストは、クライアントがタスク前に読み込むツール定義と、必要になってから取得する定義のどちらが多いかで決まります。',
+    steps: [
+      {
+        name: 'コンテキスト：スキーマを先に載せるか、必要なとき --help を見るか',
+        text: 'すべてのツール定義を読み込む MCP クライアントは、エージェントが使うかどうかに関係なく、毎ターンそのスキーマのコストを払います。Anthropic の [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025年11月）は、多くのクライアントが "load all tool definitions upfront directly into context" すると書いており、[Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) は会話開始前に 58 ツールで約 55K トークンだったと記録しています。ConnectOnion の発見方法はシェルです。エージェントは `co`、次に `co gmail --help`、そして必要なサブコマンドだけを実行します。ヘルプ文は、そのプロセスが出力するまでプロンプトに入りません。Skill は任意です。そのエージェント自身のフォルダに入れたあとでだけ役立ちます。',
+        code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
+      },
+      {
+        name: 'ツール一覧ではなく、シェルで組み合わせる',
+        text: '`co` コマンドはテキストを出力します。[harness ガイド](/guides/what-is-an-agent-cli-harness)は、その出力を読み、パイプし、記録でき、エージェントが実行したのと同じコマンドを自分でも実行できるものだと説明しています。Claude Code、Codex、Cursor にはすでにシェルツールがあるので、Gmail やブラウザに届くために MCP サーバー項目は不要です。`co skills link` は Claude Code と Codex 向けの近道を足すだけで、必須ではありません。スクリプトも同じ出力をパイプできます。`co gmail inbox --unread` は普通のコマンドです。',
+        code: 'pip install connectonion\nco init\nco skills link',
+      },
+      {
+        name: '認証、セッション、手元で見えるもの',
+        text: '`co auth google` と `co auth microsoft` は資格情報を自分のコンピュータに保存します。[Gmail ガイド](/guides/claude-code-gmail)は、その同意のためにクラウドプロジェクトを作らないこと、トークンは CLI が選んだ env ファイルに残ることを書いています。`co browser` はコマンドのあいだ同じ実 Chrome プロファイルを保つので、手で終えたログイン（2FA を含む）は次のコマンドでも残ります。おかしいときは自分でコマンドを実行し、stdout と stderr を読みます。`co audit` はプログラムの `--help` をエージェントと同じ見方で採点します。Python エージェントは `.co/logs/` にも書きます。このサイトがプレビューとして説明している書き込み、たとえば読み取り専用ではない [`co mcp`](/cli/mcp) 呼び出しや `co youtube` のアップロードは、実行内容を表示し、`--yes`（YouTube ではそのプレビューの digest）を待ちます。',
+      },
+      {
+        name: 'ConnectOnion は MCP を呼べ、MCP は co を呼べる',
+        text: '[`co mcp`](/cli/mcp) は逆方向の橋です。実験的で、Codex の app-server を使います。`co mcp ls` は Codex がすでに持っているサーバーを列挙し、`co mcp tools` は 1 サーバーのツールを列挙し、`co mcp call` は 1 つのツールを実行します。資格情報は Codex が持ちます。co は再ログインせず、その呼び出しでモデルのターンも使いません。読み取り専用ツールは実行して JSON を出します。それ以外は動作を表示し、`--yes` があるときだけ実行します。そのページに記録されたマシン（2026-10-11）では、`codex_apps` が 537 ツールを列挙しました。シェルツールをすでに持つ MCP クライアントは、サーバーの横で `co` を実行できます。二者択一ではありません。',
+        code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
+      },
+      {
+        name: 'どちらを使うか',
+        text: 'すでに持っているものに合う行を使います。品質の順位ではありません。\n\n| 持っているもの | 使うもの |\n| --- | --- |\n| Claude Code、Codex、Cursor、またはスクリプトがあり、スキーマを全部載せずに Gmail、ブラウザ、チャットを使いたい | `co` |\n| ツール一覧が MCP のクライアントで、欲しいサーバーがすでにそこにつながっている | そのクライアント内の MCP |\n| Codex で有効な connector があり、端末からモデルターンなしで 1 ツールを呼びたい | `co mcp` |\n| シェルと MCP サーバーの両方がある | シェルから `co` を実行し、MCP を話すクライアントには MCP サーバーを残す |\n\nほかのフレームワークページ（[LangChain](/guides/connectonion-vs-langchain)、[CrewAI](/guides/connectonion-vs-crewai)、[PydanticAI](/guides/connectonion-vs-pydantic-ai)、[OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk)）は Python プログラムに埋め込むライブラリの比較です。このページの代わりにはなりません。',
+      },
+    ],
+    faq: [
+      [
+        'MCP をアンインストールすべきですか？',
+        'いいえ。目の前のクライアントが MCP サーバーを読み込み、それがその製品のツール公開方法なら MCP を使います。エージェントにシェルがあり、すべてのスキーマをプロンプトに入れたくないなら `co` を使います。`co mcp` は、ConnectOnion コマンドが Codex のログイン済み MCP サーバーを呼べるようにあります。',
+      ],
+      [
+        'トークン数の出典は？',
+        '55K トークンと 150,000 から 2,000 への数字は、上でリンクした Anthropic による MCP クライアントの測定であり、ConnectOnion のベンチマークではありません。素の `co` が「約 5 KB」、1 回の `--help` が「約一千トークン」というのは、このサイトによる ConnectOnion CLI の説明です。このページは回答品質の対決結果を出しません。',
+      ],
+      [
+        'co mcp は Claude Code 内の MCP クライアントを置き換えますか？',
+        'いいえ。co mcp のページは、Claude 自身の connector は Claude のターン経由で届き、`co mcp` はそれらを呼ばないと書いています。呼ぶのは Codex が `codex app-server` で公開する MCP サーバーです。',
+      ],
+      [
+        'co コマンドをパイプできますか？',
+        'はい。出力は stdout のテキストで、エージェントが見るものと同じです。読み取り専用の `co mcp call` はツールの JSON をそのまま出すので、パイプが読むのもその内容です。',
+      ],
+      [
+        '正規ページはどれですか？',
+        '英語の正規ページは https://docs.connectonion.com/guides/cli-vs-mcp です。このページはその日本語訳で、https://docs.connectonion.com/ja/guides/cli-vs-mcp です。/guides/connectonion-vs-mcp と /vs/mcp は英語の正規ページへ転送されます。',
+      ],
+    ],
+    related: [
+      ['co mcp', '/cli/mcp'],
+      ['agent CLI harness とは？', '/guides/what-is-an-agent-cli-harness'],
+      ['すべての co コマンド', '/cli'],
+      ['ConnectOnion と LangChain', '/guides/connectonion-vs-langchain'],
+      ['English: CLI vs MCP', '/guides/cli-vs-mcp'],
+    ],
+    keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP コンテキスト', 'co mcp', 'Claude Code MCP'],
+    updated: UPDATED,
+    checked:
+      'ConnectOnion の記述はこのサイトの 1.9.8 ドキュメントと照合しています。相手側は公開ドキュメントに基づき、このページからリンクしています。正確さ、遅延、コストは比較していません。',
+  },
+  ko: {
+    slug: 'cli-vs-mcp',
+    title: 'ConnectOnion와 MCP',
+    seoTitle: 'CLI vs MCP: 에이전트 도구 탐색 | ConnectOnion',
+    description:
+      'AI 에이전트가 셸 명령과 MCP 도구를 쓰는 차이를 비교합니다. 도구 탐색이 컨텍스트 창에 미치는 영향과, CLI에서 기존 MCP 서버를 호출할 때를 설명합니다.',
+    answer:
+      '에이전트가 셸 명령을 실행할 수 있고 같은 절차를 터미널에서 반복하고 싶다면 CLI를 고르세요. 클라이언트가 공유 프로토콜로 서버에서 도구를 찾아야 한다면 MCP를 고르세요. `co mcp`로 둘을 함께 쓸 수도 있습니다. 컨텍스트 비용은 클라이언트가 작업 전에 불러오는 도구 정의와, 필요할 때 가져오는 정의에 따라 달라집니다.',
+    steps: [
+      {
+        name: '컨텍스트: 스키마를 미리 올릴지, 필요할 때 --help를 볼지',
+        text: '모든 도구 정의를 불러오는 MCP 클라이언트는 에이전트가 쓰든 안 쓰든 매 턴 그 스키마 비용을 냅니다. Anthropic의 [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)(2025년 11월)는 대부분의 클라이언트가 "load all tool definitions upfront directly into context" 한다고 적었고, [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)는 대화가 시작되기 전에 도구 58개가 약 55K 토큰을 썼다고 기록합니다. ConnectOnion의 탐색 방식은 셸입니다. 에이전트는 `co`를 실행한 뒤 `co gmail --help`를 실행하고, 필요한 하위 명령 하나만 실행합니다. 도움말은 그 프로세스가 출력하기 전에는 프롬프트에 들어가지 않습니다. Skill은 선택 사항입니다. 해당 에이전트 폴더에 설치한 뒤에만 도움이 됩니다.',
+        code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
+      },
+      {
+        name: '도구 목록이 아니라 셸로 조합하기',
+        text: '`co` 명령은 텍스트를 출력합니다. [harness 가이드](/guides/what-is-an-agent-cli-harness)는 그 출력을 읽고, 파이프하고, 기록할 수 있으며, 에이전트가 실행한 것과 같은 명령을 직접 실행할 수 있다고 설명합니다. Claude Code, Codex, Cursor에는 이미 셸 도구가 있으므로 Gmail이나 브라우저에 닿기 위해 MCP 서버 항목이 필요하지 않습니다. `co skills link`는 Claude Code와 Codex에 바로가기를 더할 뿐이며 필수는 아닙니다. 스크립트도 같은 출력을 파이프할 수 있습니다. `co gmail inbox --unread`는 평범한 명령입니다.',
+        code: 'pip install connectonion\nco init\nco skills link',
+      },
+      {
+        name: '인증, 세션, 로컬에서 보이는 것',
+        text: '`co auth google`와 `co auth microsoft`는 자격 증명을 사용자 컴퓨터에 저장합니다. [Gmail 가이드](/guides/claude-code-gmail)는 그 동의에 클라우드 프로젝트를 만들 필요가 없고, 토큰은 CLI가 고른 env 파일에 남는다고 적습니다. `co browser`는 명령 사이에 실제 Chrome 프로필 하나를 유지하므로, 손으로 끝낸 로그인(2FA 포함)이 다음 명령에도 남습니다. 이상하면 직접 명령을 실행하고 stdout과 stderr를 읽습니다. `co audit`는 프로그램의 `--help`를 에이전트와 같은 방식으로 채점합니다. Python 에이전트는 `.co/logs/`에도 기록합니다. 이 사이트가 프리뷰로 설명하는 쓰기 작업, 예를 들어 읽기 전용이 아닌 [`co mcp`](/cli/mcp) 호출과 `co youtube` 업로드는 실행할 내용을 보여 주고 `--yes`(YouTube는 그 프리뷰의 digest)를 기다립니다.',
+      },
+      {
+        name: 'ConnectOnion은 MCP를 호출할 수 있고, MCP도 co를 호출할 수 있습니다',
+        text: '[`co mcp`](/cli/mcp)는 반대 방향의 다리입니다. 실험 기능이며 Codex의 app-server를 사용합니다. `co mcp ls`는 Codex가 이미 가진 서버를 나열하고, `co mcp tools`는 한 서버의 도구를 나열하며, `co mcp call`은 도구 하나를 실행합니다. 자격 증명은 Codex가 보관합니다. co는 다시 로그인하지 않고, 그 호출에 모델 턴도 쓰지 않습니다. 읽기 전용 도구는 실행되고 JSON을 출력합니다. 그 외에는 동작을 보여 주고 `--yes`가 있을 때만 실행합니다. 해당 페이지에 기록된 머신(2026-10-11)에서 `codex_apps`는 도구 537개를 나열했습니다. 셸 도구가 이미 있는 MCP 클라이언트는 서버 옆에서 `co`를 실행할 수 있습니다. 둘은 배타적이지 않습니다.',
+        code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
+      },
+      {
+        name: '언제 무엇을 쓸지',
+        text: '이미 가진 것에 맞는 행을 고르세요. 품질 순위가 아닙니다.\n\n| 이미 가진 것 | 사용 |\n| --- | --- |\n| Claude Code, Codex, Cursor 또는 스크립트가 있고, 스키마를 전부 올리지 않고 Gmail, 브라우저, 채팅을 쓰고 싶다 | `co` |\n| 도구 목록이 MCP인 클라이언트이고, 원하는 서버가 이미 거기에 연결되어 있다 | 그 클라이언트 안의 MCP |\n| Codex에 이미 켜 둔 connector가 있고, 터미널에서 모델 턴 없이 도구 하나를 호출하고 싶다 | `co mcp` |\n| 셸과 MCP 서버가 둘 다 있다 | 셸에서 `co`를 실행하고, MCP를 말하는 클라이언트에는 MCP 서버를 남겨 둔다 |\n\n다른 프레임워크 페이지([LangChain](/guides/connectonion-vs-langchain), [CrewAI](/guides/connectonion-vs-crewai), [PydanticAI](/guides/connectonion-vs-pydantic-ai), [OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk))는 Python 프로그램에 넣는 라이브러리를 비교합니다. 이 페이지를 대신하지 않습니다.',
+      },
+    ],
+    faq: [
+      [
+        'MCP를 제거해야 하나요?',
+        '아닙니다. 앞의 클라이언트가 MCP 서버를 불러오고 그것이 그 제품의 도구 공개 방식이라면 MCP를 쓰세요. 에이전트에 셸이 있고 모든 스키마를 프롬프트에 넣고 싶지 않다면 `co`를 쓰세요. `co mcp`는 ConnectOnion 명령이 Codex가 이미 로그인한 MCP 서버를 호출하게 하려고 있습니다.',
+      ],
+      [
+        '토큰 숫자는 어디에서 왔나요?',
+        '55K 토큰과 150,000에서 2,000으로의 수치는 위에 링크한 Anthropic의 MCP 클라이언트 측정이며 ConnectOnion 벤치마크가 아닙니다. 맨 `co`가 "약 5 KB", `--help` 한 번이 "약 천 토큰"이라는 말은 이 사이트가 ConnectOnion CLI를 설명한 것입니다. 이 페이지는 답변 품질의 맞대결 결과를 내지 않습니다.',
+      ],
+      [
+        'co mcp가 Claude Code 안의 MCP 클라이언트를 대체하나요?',
+        '아닙니다. co mcp 페이지는 Claude 자체 connector는 Claude 턴을 통해 도달하며 `co mcp`는 그것들을 호출하지 않는다고 적습니다. 호출하는 대상은 Codex가 `codex app-server`로 노출하는 MCP 서버입니다.',
+      ],
+      [
+        'co 명령을 파이프할 수 있나요?',
+        '네. 출력은 stdout의 텍스트이며 에이전트가 보는 것과 같습니다. 읽기 전용 `co mcp call`은 도구의 JSON을 그대로 출력하므로 파이프가 읽는 내용도 그것입니다.',
+      ],
+      [
+        '정규 페이지는 어디인가요?',
+        '영어 정규 페이지는 https://docs.connectonion.com/guides/cli-vs-mcp 입니다. 이 페이지는 한국어 번역이며 https://docs.connectonion.com/ko/guides/cli-vs-mcp 입니다. /guides/connectonion-vs-mcp 와 /vs/mcp 는 영어 정규 페이지로 이동합니다.',
+      ],
+    ],
+    related: [
+      ['co mcp', '/cli/mcp'],
+      ['agent CLI harness란?', '/guides/what-is-an-agent-cli-harness'],
+      ['모든 co 명령', '/cli'],
+      ['ConnectOnion와 LangChain', '/guides/connectonion-vs-langchain'],
+      ['English: CLI vs MCP', '/guides/cli-vs-mcp'],
+    ],
+    keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP 컨텍스트', 'co mcp', 'Claude Code MCP'],
+    updated: UPDATED,
+    checked:
+      'ConnectOnion 설명은 이 사이트의 1.9.8 문서와 대조했습니다. 상대 쪽은 공개 문서를 바탕으로 하며 이 페이지에서 링크합니다. 정확도, 지연, 비용은 비교하지 않습니다.',
+  },
+}
+/home/onion/projects/seo-codex/connectonion-docs-site/.git/worktrees/s6-cli-gui-harness
+ls: cannot access '../.build.lock': No such file or directory
+
+exec
+/usr/bin/zsh -lc "for url in 'https://suggestion.baidu.com/su?wd=CLI%E5%92%8CGUI' 'https://suggestqueries.google.com/complete/search?client=firefox&hl=ja&gl=jp&q=cli%20gui' 'https://suggestqueries.google.com/complete/search?client=firefox&hl=ko&gl=kr&q=cli%20gui'; do curl --max-time 6 -sS \""'$url"; done; sed -n '"'345,352p' lib/guides.ts; rg -n 'steps|faq|h2|h3|href' components/guides/GuideArticle.tsx; rg 'co gmail inbox --unread|co gmail inbox --help' public lib | head -10 | cut -c1-180; co gmail inbox --help | head -25; ls ../.build.lock" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ exited 2 in 1182ms:
+curl: (6) Could not resolve host: suggestion.baidu.com
+curl: (6) Could not resolve host: suggestqueries.google.com
+curl: (6) Could not resolve host: suggestqueries.google.com
+      ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
+      ['Connect Claude Code or Codex to Outlook', '/guides/claude-code-outlook'],
+    ],
+    keywords: ['agent CLI harness', 'AI agent CLI', 'CLI for AI agents', 'CLI is all you need', 'agent tools command line'],
+  },
+  {
+    slug: 'claude-code-gmail',
+    title: 'How to connect Claude Code or Codex to Gmail',
+10:  en: { docs: 'Docs', guides: 'Guides', faq: 'FAQ', related: 'Related', updated: 'Updated', also: 'Also available in' },
+11:  zh: { docs: '文档', guides: '指南', faq: '常见问题', related: '相关页面', updated: '更新于', also: '其他语言' },
+12:  ja: { docs: 'ドキュメント', guides: 'ガイド', faq: 'FAQ', related: '関連ページ', updated: '更新日', also: '他の言語' },
+13:  ko: { docs: '문서', guides: '가이드', faq: 'FAQ', related: '관련 페이지', updated: '업데이트', also: '다른 언어' },
+20:/** One guide: the answer first, then numbered steps, FAQ and related pages,
+42:    { href: englishPath, label: 'English' },
+43:    ...translatedPathsFor(englishPath).map((doc) => ({ href: doc.path, label: LANGUAGE_NAMES[doc.locale] ?? doc.locale })),
+69:        step: g.steps.map((s, i) => ({
+79:        '@id': `${url}#faq`,
+80:        mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })),
+109:              <span key={l.href}>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></span>
+lib/guides.ts:        code: 'co gmail inbox --unread\n# Listing: 4f2a9c0e8b7d4e61a3c5b2d9e0f1a7c3 (expires in 15 minutes; use --listing 4f2a9c0e8b7d4e61a3c5b2d9e0f1a7c3 with a row 
+lib/guides.ts:        code: 'co gmail inbox --unread\nco gmail read <message-id>',
+lib/guides.ts:        code: 'co gmail inbox --unread\nco gmail search "from:billing@example.com newer_than:7d"\nco gmail read 2 --listing <listing-id>\nco outlook inbox\nco outlook
+lib/guides.ts:        text: 'A `co` command prints text. The [harness guide](/guides/what-is-an-agent-cli-harness) describes that output as something you can read, pipe, and log, a
+lib/guides-zh-apps.ts:      { name: '列出未读邮件', text: '列表上方有一行 `Listing:`，后面是这次列表的 ID。行号要和它一起用，15 分钟内有效。',
+lib/guides-cli-vs-mcp-i18n.ts:        text: '`co` 命令打印文本。[harness 指南](/guides/what-is-an-agent-cli-harness)把这种输出描述为可以阅读、管道传递和�
+lib/guides-cli-vs-mcp-i18n.ts:        text: '`co` コマンドはテキストを出力します。[harness ガイド](/guides/what-is-an-agent-cli-harness)は、その出力を読�
+lib/guides-cli-vs-mcp-i18n.ts:        text: '`co` 명령은 텍스트를 출력합니다. [harness 가이드](/guides/what-is-an-agent-cli-harness)는 그 출력을 읽고, 파이�
+                                                                                
+ Usage: co gmail inbox [OPTIONS]                                                
+                                                                                
+ List recent inbox emails, numbered for read/reply. Read-only.                  
+                                                                                
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --last    -n      <int range> [1<=x<=500]  How many emails to show           │
+│                                            [default: 10]                     │
+│ --unread  -u                               Only unread emails                │
+│ --json                                     Print JSON with full IDs and the  │
+│                                            account used                      │
+│ --cursor          <str>                    Continuation from the same        │
+│                                            account, query and limit (15      │
+│                                            minute expiry)                    │
+│ --since           30d|2026-06-01           Everything in a window instead of │
+│                                            the last -n. Nd/Nw/Nm/Ny or a     │
+│                                            date.                             │
+│ --until           <str>                    End of the window; defaults to    │
+│                                            now                               │
+│ --help                                     Show this message and exit.       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+ Example:  co gmail inbox --unread -n 20  |  co gmail inbox --since 7d          
+                                                                                
+ Back: co gmail --help                                                          
+ls: cannot access '../.build.lock': No such file or directory
+
+web search: 
+web search: site:platform.claude.com computer use screenshot tokens computer use tool ...
+web search: 
+web search: site:platform.claude.com computer use screenshot tokens computer use tool
+web search: 
+web search: https://suggestqueries.google.com/complete/search?client=firefox&hl=ja&gl=jp&q=cli%20gui
+web search: 
+web search: https://modelcontextprotocol.io/specification/latest/server/tools
+web search: 
+web search: https://agentskills.io/what-are-skills
+web search: 
+web search: https://openai.com/index/harness-engineering/
+codex
+The shared lock file is missing, and the sandbox won’t let `flock` create it. I’ll retry it for each required check. Autocomplete is also unreachable, so I’ll use the issue’s recorded phrases and check Japanese and Korean usage against local sources.
+web search: 
+web search: "CLIとGUIの違い" コマンド
+web search: 
+web search: "CLI와 GUI의 차이" 명령어
+exec
+/usr/bin/zsh -lc "head -45 lib/guides.ts; cat components/guides/GuideArticle.tsx | tail -65; cat lib/translated-docs.json | grep gmail; rg 'co gmail search' lib/guides.ts | head -5; ls -l ../.build.lock; git check-ignore .cache/pr-title.txt; cat package.json | head -38" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ succeeded in 19ms:
+/**
+ * Question-shaped guides: one page per thing people ask Google, Gemini or
+ * ChatGPT about giving an agent real access. Each page answers in its first
+ * paragraph, then shows the commands.
+ *
+ * One source per guide. The page, its JSON-LD (TechArticle + HowTo + FAQPage)
+ * and its Copy-as-Markdown text all render from the object below, so Google's
+ * rule that structured data must match visible content holds by construction.
+ *
+ * Every command and behaviour here is from the 1.8.8 CLI help or docs/cli in
+ * the framework repo. Check `co <command> --help` before adding a claim.
+ */
+
+import { AGENT_GUIDES } from './guides-agents'
+import { APP_GUIDES } from './guides-apps'
+import { WORK_GUIDES } from './guides-work'
+
+/** `image.src` is a path under public/. */
+export type GuideStep = { name: string; text: string; code?: string; lang?: string; image?: { src: string; alt: string } }
+export type Guide = {
+  slug: string
+  /** The question, as people type it. The page H1. */
+  title: string
+  /** <title> and og:title. Keyword-first, under ~60 characters. */
+  seoTitle: string
+  description: string
+  /** The direct answer. First paragraph on the page; quoted by assistants. */
+  answer: string
+  steps: GuideStep[]
+  faq: [string, string][]
+  related: [string, string][]
+  keywords: string[]
+  /** ISO date for this guide. Defaults to GUIDES_UPDATED. */
+  updated?: string
+  /** Sentence after the date in the footer. */
+  checked?: string
+}
+
+export const GUIDES_UPDATED = '2026-09-26'
+
+const COMPARED = '2026-12-18'
+const COMPARED_NOTE =
+  'ConnectOnion claims checked against the 1.9.8 docs on this site. The other framework is described from its public documentation, linked on this page. This page does not compare accuracy, latency, or cost.'
+
+/** Framework comparisons. ConnectOnion facts come from this site; the other side is its public docs. */
+        abstract: plain(g.answer),
+        url,
+        dateModified: updated,
+        inLanguage: lang === 'zh' ? 'zh-CN' : lang,
+        keywords: g.keywords.join(', '),
+        about: { '@type': 'SoftwareApplication', name: 'ConnectOnion', url: 'https://www.connectonion.com' },
+        publisher: { '@type': 'Organization', name: 'OpenOnion', url: 'https://openonion.ai' },
+      },
+      {
+        '@type': 'HowTo',
+        '@id': `${url}#howto`,
+        name: g.title,
+        description: plain(g.answer),
+        tool: [{ '@type': 'HowToTool', name: 'ConnectOnion (pip install connectonion)' }],
+        step: g.steps.map((s, i) => ({
+          '@type': 'HowToStep',
+          position: i + 1,
+          name: s.name,
+          ...(s.image ? { image: BASE + s.image.src } : {}),
+          text: plain(s.text) + (s.code ? ' ' + s.code.split('\n').filter((l) => !l.startsWith('#')).join('; ') : ''),
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t.docs, item: lang === 'en' ? BASE : `${BASE}/${lang === 'zh' ? 'zh' : lang}` },
+          { '@type': 'ListItem', position: 2, name: t.guides, item: BASE + guidesPath },
+          { '@type': 'ListItem', position: 3, name: g.title, item: url },
+        ],
+      },
+    ],
+  }
+  return (
+    <div className="px-4 md:px-8 py-16 md:py-24" lang={lang === 'zh' ? 'zh-CN' : lang}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
+      <div className="max-w-4xl mx-auto min-w-0">
+        <GuideHeader
+          title={g.title}
+          description={g.description}
+          markdown={md}
+          docsLabel={t.docs}
+          guidesLabel={t.guides}
+          homeHref={lang === 'en' ? '/' : `/${lang}`}
+          guidesHref={guidesPath}
+        />
+        {languages && (
+          <p className="mb-8 text-sm text-gray-600">
+            {t.also}:{' '}
+            {languages.map((l, i) => (
+              <span key={l.href}>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></span>
+            ))}
+          </p>
+        )}
+        <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(md.replace(/^# .*\n/, '').replaceAll(`](${BASE}/guides-img/`, '](/guides-img/')) }} />
+        <p className="mt-10 text-sm text-gray-500">{t.updated} {updated}. {checked}</p>
+        <ContentNavigation />
+      </div>
+    </div>
+  )
+}
+    "path": "/zh/guides/claude-code-gmail",
+    "englishPath": "/guides/claude-code-gmail",
+        code: 'co gmail inbox --unread\nco gmail search "from:billing@example.com newer_than:7d"\nco gmail read 2 --listing <listing-id>\nco outlook inbox\nco outlook search "invoice"',
+ls: cannot access '../.build.lock': No such file or directory
+{
+  "name": "docs-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/build.mjs",
+    "start": "next start",
+    "lint": "eslint .",
+    "test:blog": "node scripts/check-blog.mjs",
+    "test:blog:build": "node scripts/check-blog-build.mjs",
+    "build:pages": "CF_PAGES=1 node scripts/build.mjs --webpack && node scripts/pages-output.mjs"
+  },
+  "dependencies": {
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "framer-motion": "^12.35.2",
+    "marked": "^15.0.12",
+    "next": "^16.4.6",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-icons": "^5.5.0",
+    "react-intersection-observer": "^9.16.0",
+    "react-syntax-highlighter": "^16.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.1",
+    "@types/node": "^20",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.9.3"
+  }
+}
+
+web search: 
+web search: intitle:"CLIとGUIの違い"
+exec
+/usr/bin/zsh -lc "co gmail search --help | head -23; rg -n 'co gmail search' app/cli lib/guides-zh-apps.ts | head -6 | cut -c1-230; cat lib/translated-docs.ts | head -105; rg -n 'lang=|lang\\b' app/layout.tsx proxy.ts; head -42 components/guides/GuideArticle.tsx; node -v; rg -n 'translated|GUIDES' app/sitemap.ts app/llms.txt/route.ts" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ exited 2 in 1034ms:
+                                                                                
+ Usage: co gmail search [OPTIONS] {query}                                       
+                                                                                
+ Search your mail with Gmail query syntax. Read-only.                           
+                                                                                
+╭─ Arguments ──────────────────────────────────────────────────────────────────╮
+│ *    query      <str>  Gmail search query, e.g. 'from:alice@example.com'     │
+│                        [required]                                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --last    -n      <int range> [1<=x<=500]  How many matches to show          │
+│                                            [default: 10]                     │
+│ --json                                     Print JSON with full IDs and the  │
+│                                            account used                      │
+│ --cursor          <str>                    Continuation from the same        │
+│                                            account, query and limit (15      │
+│                                            minute expiry)                    │
+│ --help                                     Show this message and exit.       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+ Example:  co gmail search "from:alice@example.com is:unread" -n 20             
+                                                                                
+ Back: co gmail --help                                                          
+lib/guides-zh-apps.ts:26:      { name: '放行读取，保留发送前的确认', text: '在 `.claude/settings.json` 里只写读取类命令。其他操作（例如发邮件）仍然会先问你。', lang: 'json', code: '{\n  "pe
+lib/guides-zh-apps.ts:141:      { name: '搜索', text: '语法和 Gmail 搜索框一样。', code: 'co gmail search "from:billing@example.com newer_than:7d"' },
+/**
+ * Locale-prefixed docs that are real pages. Every other /<locale>/<doc>
+ * still redirects to the English doc (next.config.ts and Pages _redirects).
+ */
+import type { Metadata } from 'next'
+import { twitterMeta } from './social'
+import translatedDocs from './translated-docs.json'
+
+const BASE_URL = 'https://docs.connectonion.com'
+const LOCALE_OG = { zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', 'pt-br': 'pt_BR' } as const
+type DocLocale = keyof typeof LOCALE_OG
+
+export type TranslatedDoc = {
+  locale: DocLocale
+  path: string
+  englishPath: string
+  hreflang: string
+}
+
+export const TRANSLATED_DOCS = translatedDocs as TranslatedDoc[]
+
+const BY_PATH = new Map(TRANSLATED_DOCS.map((doc) => [doc.path, doc]))
+
+export function translatedDocFromPath(pathname: string | null | undefined): TranslatedDoc | undefined {
+  const path = (pathname || '/').split('?')[0].replace(/\/+$/, '') || '/'
+  return BY_PATH.get(path)
+}
+
+export function translatedPathsFor(englishPath: string): TranslatedDoc[] {
+  return TRANSLATED_DOCS.filter((doc) => doc.englishPath === englishPath)
+}
+
+/** hreflang set for an English doc and its translations; null when it has none. */
+export function docLanguages(englishPath: string): Record<string, string> | null {
+  const translations = translatedPathsFor(englishPath)
+  if (translations.length === 0) return null
+  const english = `${BASE_URL}${englishPath}`
+  return {
+    en: english,
+    ...Object.fromEntries(translations.map((doc) => [doc.hreflang, `${BASE_URL}${doc.path}`])),
+    'x-default': english,
+  }
+}
+
+export function translatedGuideMetadata(doc: TranslatedDoc, title: string, description: string): Metadata {
+  const url = `${BASE_URL}${doc.path}`
+  const image = `${BASE_URL}/og-image.png`
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url, languages: docLanguages(doc.englishPath)! },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: 'ConnectOnion Docs',
+      locale: LOCALE_OG[doc.locale],
+      type: 'article',
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
+    },
+    twitter: twitterMeta({ title, description, images: [image] }),
+  }
+}
+rg: proxy.ts: No such file or directory (os error 2)
+app/layout.tsx:37:   translated docs in lib/translated-docs.json get that locale's lang.
+app/layout.tsx:39:   The prerendered attribute is rewritten by scripts/stamp-html-lang.mjs,
+app/layout.tsx:43:  ...Object.fromEntries(LOCALES.filter((l) => l !== 'en').map((l) => [LOCALE_INFO[l].path, LOCALE_INFO[l].hreflang])),
+app/layout.tsx:44:  ...Object.fromEntries(TRANSLATED_DOCS.map((doc) => [doc.path, doc.hreflang])),
+app/layout.tsx:46:const THEME_SCRIPT = `(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)');var r=document.documentElement;var L=${HOME_LANGS};var p=location.pathname.replace(/\\/+$/,'')||'/';r.setAttribute('lang',Object.prototype.hasOwnProperty.call(L,p)?L[p]:'en');var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){r.setAttribute('data-theme',q)}var s=function(){if(m.matches){r.setAttribute('data-system-dark','')}else{r.removeAttribute('data-system-dark')}};s();m.addEventListener('change',s)}catch(e){}})();`;
+app/layout.tsx:178:    <html lang="en" data-scroll-behavior="smooth" className={`scroll-smooth ${bricolage.variable} ${jakarta.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+import { GuideHeader } from './GuideHeader'
+import { ContentNavigation } from '../ContentNavigation'
+import { renderBlogMarkdown } from '../../lib/blog-content.mjs'
+import { getGuide, guideMarkdown, GUIDES_UPDATED, type Guide } from '../../lib/guides'
+import { docLanguages, translatedPathsFor } from '../../lib/translated-docs'
+
+const BASE = 'https://docs.connectonion.com'
+
+const COPY = {
+  en: { docs: 'Docs', guides: 'Guides', faq: 'FAQ', related: 'Related', updated: 'Updated', also: 'Also available in' },
+  zh: { docs: '文档', guides: '指南', faq: '常见问题', related: '相关页面', updated: '更新于', also: '其他语言' },
+  ja: { docs: 'ドキュメント', guides: 'ガイド', faq: 'FAQ', related: '関連ページ', updated: '更新日', also: '他の言語' },
+  ko: { docs: '문서', guides: '가이드', faq: 'FAQ', related: '관련 페이지', updated: '업데이트', also: '다른 언어' },
+} as const
+
+const LANGUAGE_NAMES: Record<string, string> = { zh: '中文', ja: '日本語', ko: '한국어' }
+
+type ArticleLang = keyof typeof COPY
+
+/** One guide: the answer first, then numbered steps, FAQ and related pages,
+ *  with JSON-LD built from the same object as the visible text. */
+export function GuideArticle({
+  slug,
+  guide,
+  lang = 'en',
+  path,
+}: {
+  slug: string
+  guide?: Guide
+  lang?: ArticleLang
+  path?: string
+}) {
+  const g = guide ?? getGuide(slug)
+  const md = guideMarkdown(g, lang)
+  const updated = g.updated ?? GUIDES_UPDATED
+  const checked = g.checked ?? 'Commands checked against ConnectOnion 1.8.8.'
+  const url = `${BASE}${path ?? `/guides/${g.slug}`}`
+  const t = COPY[lang]
+  const englishPath = `/guides/${g.slug}`
+  const guidesPath = lang === 'zh' ? '/zh/guides' : '/guides'
+  const languages = docLanguages(englishPath) && [
+    { href: englishPath, label: 'English' },
+v22.20.0
+rg: app/llms.txt/route.ts: No such file or directory (os error 2)
+app/sitemap.ts:6:import { docLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
+
+web search: 
+web search: 'subject:' in https://support.google.com/mail/answer/7190?hl=en
+web search: 
+web search: "CLIとGUIの違い" site:qiita.com
+exec
+/usr/bin/zsh -lc "rg -n 'guideMarkdown|steps.forEach' lib/guides.ts; rg -n 'TRANSLATED|guides' app/sitemap.ts; ls public/llms*; rg 'cli-vs-mcp|what-is-an-agent-cli-harness' public/llms.txt | cut -c1-145; ls ../.build.lock; git status --short" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ succeeded in 0ms:
+705:export function guideMarkdown(g: Guide, lang: keyof typeof MARKDOWN_HEADINGS = 'en'): string {
+709:  g.steps.forEach((s, i) => {
+6:import { docLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
+18:  { path: '/guides', priority: 0.9, changeFrequency: 'weekly' },
+19:  { path: '/guides/what-is-an-agent-cli-harness', priority: 0.9, changeFrequency: 'monthly' },
+20:  { path: '/guides/claude-code-gmail', priority: 0.9, changeFrequency: 'monthly' },
+21:  { path: '/guides/ai-agent-gmail', priority: 0.9, changeFrequency: 'monthly' },
+22:  { path: '/guides/ai-agent-email-address', priority: 0.9, changeFrequency: 'monthly' },
+23:  { path: '/guides/ai-agent-browser', priority: 0.9, changeFrequency: 'monthly' },
+24:  { path: '/guides/ai-agent-whatsapp', priority: 0.9, changeFrequency: 'monthly' },
+25:  { path: '/guides/ai-agent-chat-apps', priority: 0.9, changeFrequency: 'monthly' },
+26:  { path: '/guides/claude-code-outlook', priority: 0.9, changeFrequency: 'monthly' },
+27:  { path: '/guides/claude-code-slack', priority: 0.9, changeFrequency: 'monthly' },
+28:  { path: '/guides/claude-code-telegram', priority: 0.9, changeFrequency: 'monthly' },
+29:  { path: '/guides/claude-code-discord', priority: 0.9, changeFrequency: 'monthly' },
+30:  { path: '/guides/claude-code-google-drive', priority: 0.9, changeFrequency: 'monthly' },
+31:  { path: '/guides/claude-code-synology', priority: 0.9, changeFrequency: 'monthly' },
+32:  { path: '/guides/connect-claude-code-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+33:  { path: '/guides/connect-codex-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+34:  { path: '/guides/connect-opencode-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+35:  { path: '/guides/connect-hermes-agent-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+36:  { path: '/guides/wechat-ai-agent', priority: 0.9, changeFrequency: 'monthly' },
+37:  { path: '/guides/claude-code-wechat', priority: 0.9, changeFrequency: 'monthly' },
+38:  { path: '/guides/claude-code-google-calendar', priority: 0.9, changeFrequency: 'monthly' },
+39:  { path: '/guides/claude-code-youtube', priority: 0.9, changeFrequency: 'monthly' },
+40:  { path: '/guides/claude-code-notion', priority: 0.9, changeFrequency: 'monthly' },
+41:  { path: '/guides/claude-code-feishu', priority: 0.9, changeFrequency: 'monthly' },
+42:  { path: '/guides/codex-mcp-from-terminal', priority: 0.9, changeFrequency: 'monthly' },
+43:  { path: '/guides/claude-code-obsidian', priority: 0.9, changeFrequency: 'monthly' },
+44:  { path: '/guides/claude-code-linear', priority: 0.9, changeFrequency: 'monthly' },
+45:  { path: '/guides/claude-code-jira', priority: 0.9, changeFrequency: 'monthly' },
+46:  { path: '/guides/claude-code-asana', priority: 0.9, changeFrequency: 'monthly' },
+47:  { path: '/guides/claude-code-google-sheets', priority: 0.9, changeFrequency: 'monthly' },
+48:  { path: '/guides/claude-code-microsoft-teams', priority: 0.9, changeFrequency: 'monthly' },
+49:  { path: '/guides/claude-code-onedrive', priority: 0.9, changeFrequency: 'monthly' },
+50:  { path: '/guides/claude-code-onenote', priority: 0.9, changeFrequency: 'monthly' },
+51:  { path: '/guides/claude-code-granola', priority: 0.9, changeFrequency: 'monthly' },
+52:  { path: '/guides/claude-code-canny', priority: 0.9, changeFrequency: 'monthly' },
+53:  { path: '/guides/claude-code-tiktok', priority: 0.9, changeFrequency: 'monthly' },
+54:  { path: '/guides/daily-email-summary-claude-code', priority: 0.9, changeFrequency: 'monthly' },
+55:  { path: '/guides/meeting-notes-to-linear-issues', priority: 0.9, changeFrequency: 'monthly' },
+56:  { path: '/guides/cli-for-ai-agents', priority: 0.9, changeFrequency: 'monthly' },
+57:  { path: '/guides/cli-vs-mcp', priority: 0.95, changeFrequency: 'weekly' },
+58:  { path: '/zh/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
+59:  { path: '/zh/guides/wechat-ai-agent', priority: 0.9, changeFrequency: 'monthly' },
+60:  { path: '/zh/guides/claude-code-wechat', priority: 0.9, changeFrequency: 'monthly' },
+61:  { path: '/zh/guides', priority: 0.9, changeFrequency: 'monthly' },
+62:  { path: '/zh/guides/claude-code-feishu', priority: 0.9, changeFrequency: 'monthly' },
+63:  { path: '/zh/guides/connect-claude-code-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+64:  { path: '/zh/guides/connect-codex-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+65:  { path: '/zh/guides/connect-opencode-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+66:  { path: '/zh/guides/connect-hermes-agent-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+67:  { path: '/zh/guides/claude-code-gmail', priority: 0.9, changeFrequency: 'monthly' },
+68:  { path: '/zh/guides/claude-code-outlook', priority: 0.9, changeFrequency: 'monthly' },
+69:  { path: '/zh/guides/ai-agent-whatsapp', priority: 0.9, changeFrequency: 'monthly' },
+70:  { path: '/zh/guides/claude-code-telegram', priority: 0.9, changeFrequency: 'monthly' },
+71:  { path: '/zh/guides/claude-code-slack', priority: 0.9, changeFrequency: 'monthly' },
+72:  { path: '/zh/guides/claude-code-discord', priority: 0.9, changeFrequency: 'monthly' },
+73:  { path: '/zh/guides/claude-code-google-drive', priority: 0.9, changeFrequency: 'monthly' },
+74:  { path: '/zh/guides/claude-code-google-sheets', priority: 0.9, changeFrequency: 'monthly' },
+75:  { path: '/zh/guides/claude-code-google-calendar', priority: 0.9, changeFrequency: 'monthly' },
+76:  { path: '/zh/guides/claude-code-youtube', priority: 0.9, changeFrequency: 'monthly' },
+77:  { path: '/zh/guides/claude-code-tiktok', priority: 0.9, changeFrequency: 'monthly' },
+78:  { path: '/zh/guides/claude-code-notion', priority: 0.9, changeFrequency: 'monthly' },
+79:  { path: '/zh/guides/claude-code-obsidian', priority: 0.9, changeFrequency: 'monthly' },
+80:  { path: '/zh/guides/claude-code-synology', priority: 0.9, changeFrequency: 'monthly' },
+81:  { path: '/zh/guides/codex-mcp-from-terminal', priority: 0.9, changeFrequency: 'monthly' },
+82:  { path: '/zh/guides/daily-email-summary-claude-code', priority: 0.9, changeFrequency: 'monthly' },
+83:  { path: '/ja/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
+84:  { path: '/ko/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
+85:  { path: '/guides/connectonion-vs-langchain', priority: 0.9, changeFrequency: 'monthly' },
+86:  { path: '/guides/connectonion-vs-crewai', priority: 0.9, changeFrequency: 'monthly' },
+87:  { path: '/guides/connectonion-vs-pydantic-ai', priority: 0.9, changeFrequency: 'monthly' },
+88:  { path: '/guides/connectonion-vs-openai-agents-sdk', priority: 0.9, changeFrequency: 'monthly' },
+266:  const englishPathOf = new Map(TRANSLATED_DOCS.flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]))
+public/llms-full.txt
+public/llms.txt
+- [CLI vs MCP（简体中文）](https://docs.connectonion.com/zh/guides/cli-vs-mcp): 英文规范比较页的中文译本。CLI 与 MCP 如何�
+- [CLI vs MCP（日本語）](https://docs.connectonion.com/ja/guides/cli-vs-mcp): Japanese translation of the canonical comparison.
+- [CLI vs MCP（한국어）](https://docs.connectonion.com/ko/guides/cli-vs-mcp): Korean translation of the canonical comparison.
+- [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp): The flagship comparison. MCP clients load tool schemas into context up 
+- [What is an agent CLI harness?](https://docs.connectonion.com/guides/what-is-an-agent-cli-harness): An agent CLI harness is a set of command-li
+ls: cannot access '../.build.lock': No such file or directory
+?? codex.log
+
+web search: 
+web search: "CLIとGUIの違い" CLI GUI 比較
+exec
+/usr/bin/zsh -lc "sed -n '700,730p' lib/guides.ts; cat lib/translated-docs.json | head -20; ls -l ../.build.lock" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ exited 2 in 0ms:
+  ja: { faq: 'FAQ', related: '関連ページ', python: 'Python 3.11 以降が必要です。`python3 --version` で確認できます。' },
+  ko: { faq: 'FAQ', related: '관련 페이지', python: 'Python 3.11 이상이 필요합니다. `python3 --version`으로 확인하세요.' },
+} as const
+
+/** The same guide as Markdown, for the Copy button and anyone who wants it. */
+export function guideMarkdown(g: Guide, lang: keyof typeof MARKDOWN_HEADINGS = 'en'): string {
+  const headings = MARKDOWN_HEADINGS[lang]
+  const out = [`# ${g.title}`, '', g.answer, '']
+  if (g.steps.some((s) => s.code?.includes('pip install'))) out.push(headings.python, '')
+  g.steps.forEach((s, i) => {
+    out.push(`## ${i + 1}. ${s.name}`, '', s.text, '')
+    if (s.code) out.push('```' + (s.lang || 'bash'), s.code, '```', '')
+    if (s.image) out.push(`![${s.image.alt}](https://docs.connectonion.com${s.image.src})`, '')
+  })
+  out.push(`## ${headings.faq}`, '')
+  for (const [q, a] of g.faq) out.push(`### ${q}`, '', a, '')
+  out.push(`## ${headings.related}`, '')
+  for (const [t, h] of g.related) out.push(`- [${t}](https://docs.connectonion.com${h})`)
+  return out.join('\n') + '\n'
+}
+[
+  {
+    "locale": "zh",
+    "path": "/zh/guides/cli-vs-mcp",
+    "englishPath": "/guides/cli-vs-mcp",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/cli-vs-mcp",
+    "englishPath": "/guides/cli-vs-mcp",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ko",
+    "path": "/ko/guides/cli-vs-mcp",
+    "englishPath": "/guides/cli-vs-mcp",
+    "hreflang": "ko"
+  },
+  {
+ls: cannot access '../.build.lock': No such file or directory
+
+exec
+/usr/bin/zsh -lc "cat > .cache/edit.py <<'PY'
+from pathlib import Path
+p=Path('lib/guides.ts')
+s=p.read_text()
+def add(start,heading,body,faq,query=None):
+    global s
+    i=s.index('    ],\\n    faq: [\\n',s.index(start))
+    end=i+len('    ],\\n    faq: [\\n')
+    step=\"      {\\n        name: '\"+heading+\"',\\n        text: '\"+body.replace('\\n','\\\\n')+\"',\\n\"
+    if query:
+        step+=\"        code: 'co gmail search --help\\\\nco gmail search \\\"subject:\"+query+\"\\\"',\\n\"
+    s=s[:i]+step+'      },\\n'+s[i:end]+''.join(\"      [\\n        '\"+q+\"',\\n        '\"+a+\"',\\n      ],\\n\" for q,a in faq)+s[end:]
+add(\"slug: 'what-is-an-agent-cli-harness'\",'What is harness engineering?',
+'Harness engineering is the work of designing the environment an agent uses to act and check its results. The agent decides what to do next. The harness gives it tools, sets limits and returns feedback. [OpenAI describes this approach](https://openai.com/index/harness-engineering/) for coding agents.\\n\\nFor an inbox summary, give the agent a read-only command such as "'`co gmail inbox --unread`, keep sending outside its permissions and test that it can tell an empty inbox from a failed login.'"',
+[('Harness vs MCP', '[MCP](https://modelcontextprotocol.io/specification/latest/server/tools) lets a client discover and call tools on a server. A CLI harness replaces that connection with an executable command for each operation. With Gmail connected and shell access, the agent can run "'`co gmail inbox --unread` directly. You can rerun it in a terminal or put it in a script. See [CLI vs MCP](/guides/cli-vs-mcp).'"'),
+('Harness vs skills','[Agent skills](https://agentskills.io/home) package instructions and optional scripts for a task. A CLI harness can replace a skill whose only job is to explain how to call a tool. The prompt is built in ("'`co gmail inbox --help`), and the command itself runs the operation. A skill can still describe team decisions, such as which messages deserve a place in the morning summary.'"')])
+add(\"slug: 'cli-vs-mcp'\", 'CLI vs GUI / desktop app for AI agents',
+'Use a graphical user interface (GUI) to review an invoice layout or check a chart by eye. For a daily search, a command-line interface (CLI) is the gold standard. Once [Gmail is connected](/guides/claude-code-gmail), the agent can look up one operation with "'`--help` and run it directly. The same command works in a script even if a button moves.'"\\n\\nWhere do the tokens go? With [screenshot-based computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool), the model processes an image to find the search box and may need another to read the results. Each image costs input tokens. A CLI can filter by [subject](https://support.google.com/mail/answer/7190?hl=en) before the model sees anything. Only the matching list and command output enter context. Keeping that output short saves tokens. A large dump can erase the advantage.',
+[('Claude Code GUI vs terminal, or Codex app vs CLI — what affects token use?', 'Separate where you review the work from how the agent does it. A desktop app can display the result of a shell command. In that case the agent gets text, just as it would in a terminal. Screenshots add to the input only when the agent actually receives them.')],'invoice')
+s=s.replace(\"    keywords: ['agent CLI harness',\",\"    updated: '2026-12-23',\\n    checked: 'Commands checked against the ConnectOnion 1.9.8 docs.',\\n    keywords: ['agent CLI harness',\")
+i=s.index('    updated: COMPARED,',s.index(\"slug: 'cli-vs-mcp'\"))
+s=s[:i]+s[i:].replace('updated: COMPARED,',\"updated: '2026-12-23',\",1)
+p.write_text(s)
+p=Path('lib/guides-cli-vs-mcp-i18n.ts')
+s=p.read_text().replace('2026-12-18','2026-12-23').replace('](/guides/claude-code-gmail)','](/zh/guides/claude-code-gmail)',1)
+add('  zh: {','CLI和GUI的区别：查发票邮件，用命令行还是桌面端？',
+'月底报销，同事在飞书群里问发票到齐了没有。如果发票发到了 Gmail，可以先让智能体按[邮件主题](https://support.google.com/mail/answer/7190?hl=zh-Hans)找出候选邮件。打开附件核对抬头和金额，还是用图形界面（GUI）看得清楚。\\n\\n查邮件这一步适合用命令行（CLI）。[授权 Gmail](/zh/guides/claude-code-gmail) 后，智能体看一眼 "'`--help` 就知道怎么查。把下面的查询写进脚本，下个月还能用。搜索结果只列出匹配的邮件，主题里没写“发票”的可能会漏掉。'"',
+[('CLI和GUI在AI应用中哪个更常用？','看你问的是谁在操作。人可以在桌面端看结果，智能体同时在后台跑命令。如果让智能体[看截图操作电脑](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)，找搜索框、看结果可能要反复截图，每张图都会消耗输入 token。用命令先筛选，只把简短的结果交给模型，通常更省 token。')],'发票')
+add('  ja: {','CLIとGUIの違いは？ 月末の請求書チェックで使い分ける',
+'経理担当者が請求書の宛名や印影を確かめるなら、PDF を画面に表示して目で確認するのが便利です。こうした作業には、マウスで拡大やページ送りができる GUI が向いています。\\n\\n一方、毎月 Gmail で請求書を探す手順は、コマンドライン（CLI）でスクリプトに残せます。Gmail の認証を済ませたら、エージェントは "'`--help` で書き方を確認し、[件名](https://support.google.com/mail/answer/7190?hl=ja)に「請求書」を含むメールだけを検索できます。取引先が「ご請求のお知らせ」という件名で送ってくる場合は、検索語を変えてください。'"',
+[('デスクトップアプリを使うと、毎回画面の画像がモデルに送られますか？','アプリ上でコマンドの実行結果を読むだけなら、画面を送る必要はありません。[画像を見ながら操作する方式](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)では、検索欄を探すときも、検索後の画面を確認するときも、画像の処理に入力トークンを使います。CLI で結果を短い一覧に絞れば、その分のトークンを節約できます。')],'請求書')
+add('  ko: {','CLI와 GUI의 차이, 반품 요청을 찾을 때는 어느 쪽이 편할까요?',
+'쇼핑몰 운영자가 카카오톡으로 받은 반품 사진을 확대해 상품 상태를 확인할 때는 그래픽 사용자 인터페이스(GUI)가 편합니다. 그런데 매일 아침 Gmail로 들어온 반품 요청을 추리는 일까지 에이전트가 화면을 보며 따라 할 필요가 있을까요?\\n\\n[화면을 캡처해 조작하는 방식](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)은 검색창을 찾고 결과를 확인할 때마다 새 이미지를 모델에 보낼 수 있습니다. 이미지마다 입력 토큰이 듭니다. 명령줄 인터페이스(CLI)에서 먼저 검색하면 모델에 짧은 결과 목록만 넘겨 토큰을 아낄 수 있습니다.',
+[('카카오톡 연동도 필요한가요?', '아래 명령은 Gmail만 검색합니다. Gmail 인증을 마치면 에이전트가 "'`--help`로 사용법을 확인한 뒤 [메일 제목](https://support.google.com/mail/answer/7190?hl=ko)에 ‘반품’이 들어간 메일을 찾을 수 있습니다. 검색 명령을 스크립트에 저장하면 다음 날에도 그대로 쓸 수 있습니다. 카카오톡으로만 접수한 요청은 따로 확인하세요.'"')],'반품')
+s=s.replace('아래 명령은 Gmail만','위 검색 명령은 Gmail만')
+p.write_text(s)
+PY
+python3 .cache/edit.py
+git diff --stat; git diff --check; ls -l ../.build.lock" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ exited 2 in 2ms:
+ lib/guides-cli-vs-mcp-i18n.ts | 31 +++++++++++++++++++++++++++++--
+ lib/guides.ts                 | 25 ++++++++++++++++++++++++-
+ 2 files changed, 53 insertions(+), 3 deletions(-)
+ls: cannot access '../.build.lock': No such file or directory
+
+codex
+The five guides now have draft additions. I used different scenarios for each locale and kept the same read-only Gmail search syntax. I’ll check the rendered Markdown, links, and metadata, then retry the required checks through the shared lock.
+exec
+/usr/bin/zsh -lc "git diff -U0 | cut -c1-230; head -26 lib/blog-content.mjs; head -35 lib/guide-metadata.ts; cat lib/social.ts | head -20; rg '"'^(import|export .*from)'"' lib/guides*.ts | head -35; ls -l ../.build.lock; git status -sb" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ succeeded in 0ms:
+diff --git a/lib/guides-cli-vs-mcp-i18n.ts b/lib/guides-cli-vs-mcp-i18n.ts
+index 164a70e..124b799 100644
+--- a/lib/guides-cli-vs-mcp-i18n.ts
++++ b/lib/guides-cli-vs-mcp-i18n.ts
+@@ -3 +3 @@ import type { Guide } from './guides'
+-const UPDATED = '2026-12-18'
++const UPDATED = '2026-12-23'
+@@ -27 +27 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
+-        text: '`co auth google` 和 `co auth microsoft` 把凭证保存在你的电脑上。[Gmail 指南](/guides/claude-code-gmail)写明，这次授权不需要创建云项目，token 留在 CLI 选定的 env 文件里。`co b
++        text: '`co auth google` 和 `co auth microsoft` 把凭证保存在你的电脑上。[Gmail 指南](/zh/guides/claude-code-gmail)写明，这次授权不需要创建云项目，token 留在 CLI 选定的 env 文件里。`c
+@@ -37,0 +38,5 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
++      {
++        name: 'CLI和GUI的区别：查发票邮件，用命令行还是桌面端？',
++        text: '月底报销，同事在飞书群里问发票到齐了没有。如果发票发到了 Gmail，可以先让智能体按[邮件主题](https://support.google.com/mail/answer/7190?hl=zh-Hans)找出候选邮件。打开
++        code: 'co gmail search --help\nco gmail search "subject:发票"',
++      },
+@@ -39,0 +45,4 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
++      [
++        'CLI和GUI在AI应用中哪个更常用？',
++        '看你问的是谁在操作。人可以在桌面端看结果，智能体同时在后台跑命令。如果让智能体[看截图操作电脑](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
++      ],
+@@ -104,0 +114,5 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
++      {
++        name: 'CLIとGUIの違いは？ 月末の請求書チェックで使い分ける',
++        text: '経理担当者が請求書の宛名や印影を確かめるなら、PDF を画面に表示して目で確認するのが便利です。こうした作業には、マウスで拡大やページ送りができる GU
++        code: 'co gmail search --help\nco gmail search "subject:請求書"',
++      },
+@@ -106,0 +121,4 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
++      [
++        'デスクトップアプリを使うと、毎回画面の画像がモデルに送られますか？',
++        'アプリ上でコマンドの実行結果を読むだけなら、画面を送る必要はありません。[画像を見ながら操作する方式](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer
++      ],
+@@ -171,0 +190,5 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
++      {
++        name: 'CLI와 GUI의 차이, 반품 요청을 찾을 때는 어느 쪽이 편할까요?',
++        text: '쇼핑몰 운영자가 카카오톡으로 받은 반품 사진을 확대해 상품 상태를 확인할 때는 그래픽 사용자 인터페이스(GUI)가 편합니다. 그런데 매일 아침 Gmail로 들어온 반
++        code: 'co gmail search --help\nco gmail search "subject:반품"',
++      },
+@@ -173,0 +197,4 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
++      [
++        '카카오톡 연동도 필요한가요?',
++        '위 검색 명령은 Gmail만 검색합니다. Gmail 인증을 마치면 에이전트가 `--help`로 사용법을 확인한 뒤 [메일 제목](https://support.google.com/mail/answer/7190?hl=ko)에 ‘반품’이 들어
++      ],
+diff --git a/lib/guides.ts b/lib/guides.ts
+index d510534..1b05799 100644
+--- a/lib/guides.ts
++++ b/lib/guides.ts
+@@ -324,0 +325,4 @@ export const GUIDES: Guide[] = [
++      {
++        name: 'What is harness engineering?',
++        text: 'Harness engineering is the work of designing the environment an agent uses to act and check its results. The agent decides what to do next. The harness gives it tools, sets limits and returns feedback. [OpenAI desc
++      },
+@@ -326,0 +331,8 @@ export const GUIDES: Guide[] = [
++      [
++        'Harness vs MCP',
++        '[MCP](https://modelcontextprotocol.io/specification/latest/server/tools) lets a client discover and call tools on a server. A CLI harness replaces that connection with an executable command for each operation. With Gmail
++      ],
++      [
++        'Harness vs skills',
++        '[Agent skills](https://agentskills.io/home) package instructions and optional scripts for a task. A CLI harness can replace a skill whose only job is to explain how to call a tool. The prompt is built in (`co gmail inbox
++      ],
+@@ -347,0 +360,2 @@ export const GUIDES: Guide[] = [
++    updated: '2026-12-23',
++    checked: 'Commands checked against the ConnectOnion 1.9.8 docs.',
+@@ -653,0 +668,5 @@ export const GUIDES: Guide[] = [
++      {
++        name: 'CLI vs GUI / desktop app for AI agents',
++        text: 'Use a graphical user interface (GUI) to review an invoice layout or check a chart by eye. For a daily search, a command-line interface (CLI) is the gold standard. Once [Gmail is connected](/guides/claude-code-gmail
++        code: 'co gmail search --help\nco gmail search "subject:invoice"',
++      },
+@@ -655,0 +675,4 @@ export const GUIDES: Guide[] = [
++      [
++        'Claude Code GUI vs terminal, or Codex app vs CLI — what affects token use?',
++        'Separate where you review the work from how the agent does it. A desktop app can display the result of a shell command. In that case the agent gets text, just as it would in a terminal. Screenshots add to the input only 
++      ],
+@@ -684 +707 @@ export const GUIDES: Guide[] = [
+-    updated: COMPARED,
++    updated: '2026-12-23',
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { Marked, Renderer } from 'marked'
+
+export const BLOG_BASE_URL = 'https://docs.connectonion.com'
+export const BLOG_CONTENT_DIRECTORY = join(process.cwd(), 'public', 'blog')
+const BLOG_SEO = JSON.parse(readFileSync(join(process.cwd(), 'lib', 'blog-seo.json'), 'utf8'))
+
+const CANONICAL_SLUG_OVERRIDES = {
+  'one-mailbox-two-limits': 'a-page-should-not-become-a-wall',
+}
+
+export const HANDCRAFTED_POSTS = [
+  ['connectonion-1-7', '2026-08-25', 'co ai Delegates to Codex and Claude Code — and You Watch It Work', 'ConnectOnion 1.7.0 introduced a live, resumable Work Room, three clear permission modes, and intent-led tool activity.', ['Release', 'Work Rooms']],
+  ['what-makes-an-agent-10x', '2026-08-23', 'What Makes an Agent 10x', 'Five capabilities that make an AI agent safe to stop watching: verifiable work, durable time, learned experience, bounded delegation, and real-world reach.', ['Vision', 'Reliability']],
+  ['headless-does-not-mean-unconfigured', '2026-08-25', 'Headless Does Not Mean Unconfigured', 'How unattended Auto honors deliberate command grants without turning a broad legacy wildcard into unlimited authority.', ['Permissions', 'Automation']],
+  ['an-image-prefix-is-not-an-image', '2026-08-25', 'An Image Prefix Is Not an Image', 'Why strict completeness checks keep truncated data URLs and base64-looking text out of the image upload path.', ['Reliability', 'Testing']],
+  ['a-patch-must-move-forward', '2026-08-25', 'A Patch Must Move Forward', 'Why stable patches require tracked forward-ports into every active higher release line.', ['Release', 'CI']],
+  ['connectonion-1-6-12', '2026-08-19', 'Your Servers, Your Regions, Your Shared Mailboxes', 'ConnectOnion 1.6.12 added server regions, shared mailboxes, safer Outlook downloads, and steadier scheduled runs.', ['Release', 'Email']],
+  ['workroom-is-a-view', '2026-08-17', 'The Work Room Is a Client, Not a Status Panel', 'Why native Codex and Claude Code Work Rooms keep conversation, input, lifecycle, and provider controls in one remote-client shell.', ['Work Rooms', 'OIP']],
+  ['a-work-room-is-a-summary-not-a-transcript', '2026-08-16', 'A Work Room Is a Summary, Not a Transcript', 'Why long native coding work needs a finite OIP summary, verified decisions, and honest evidence.', ['Work Rooms', 'OIP']],
+  ['an-approval-is-not-execution-time', '2026-08-16', 'An Approval Is Not Execution Time', 'Why a manual Codex approval pauses the active-work budget instead of becoming a provider timeout.', ['Permissions', 'Codex']],
+  ['a-tool-transaction-is-not-a-work-room', '2026-08-16', 'A Tool Transaction Is Not a Work Room', 'Why OIP streams native coding activity and approvals live while keeping raw terminal detail out of the default chat surface.', ['Work Rooms', 'OIP']],
+  ['the-owner-needs-a-door', '2026-08-15', 'The Owner Needs a Door', 'Why secure first-owner onboarding needs a private recovery path that stays out of logs.', ['Security', 'Onboarding']],
+  ['a-page-should-not-become-a-wall', '2026-08-15', 'A Page Should Not Become a Wall', 'Why finite mailbox pages must make every remaining page reachable instead of silently hiding data.', ['Email', 'API Design']],
+  ['gemini-37-default', '2026-08-15', 'Changing the Default Model Is a Backend Decision First', 'Why a default model change must be supported by the backend before any client requests it.', ['Models', 'Release']],
+import type { Metadata } from 'next'
+import { getGuide } from './guides'
+import { twitterMeta } from './social'
+import { docLanguages } from './translated-docs'
+
+export function guideMetadata(slug: string): Metadata {
+  const g = getGuide(slug)
+  const url = `https://docs.connectonion.com/guides/${slug}`
+  const image = 'https://docs.connectonion.com/og-image.png'
+  return {
+    title: { absolute: g.seoTitle },
+    description: g.description,
+    keywords: g.keywords,
+    alternates: { canonical: url, languages: docLanguages(`/guides/${slug}`) ?? undefined },
+    openGraph: {
+      title: g.seoTitle,
+      description: g.description,
+      url,
+      siteName: 'ConnectOnion Docs',
+      locale: 'en_US',
+      type: 'article',
+      images: [{ url: image, width: 1200, height: 630, alt: g.title }],
+    },
+    twitter: twitterMeta({
+      title: g.seoTitle,
+      description: g.description,
+      images: [image],
+    }),
+  }
+}
+/** Official X account. One place so cards, JSON-LD, and footer links stay the same. */
+export const X_HANDLE = '@Aaron_OpenOnion'
+export const X_URL = 'https://x.com/Aaron_OpenOnion'
+
+export const OFFICIAL_SAME_AS = [
+  'https://github.com/openonion/connectonion',
+  'https://www.connectonion.com',
+  'https://pypi.org/project/connectonion/',
+  'https://www.linkedin.com/company/openonion',
+  X_URL,
+  'https://discord.gg/4xfD9k8AUF',
+  'https://www.youtube.com/@openonionai',
+  'https://github.com/openonion',
+]
+
+export function twitterMeta(fields: { title: string; description: string; images?: string[] }) {
+  return {
+    card: 'summary_large_image' as const,
+    site: X_HANDLE,
+    creator: X_HANDLE,
+lib/guides-cli-vs-mcp-i18n.ts:import type { Guide } from './guides'
+lib/guides-work.ts:import type { Guide } from './guides'
+lib/guides.ts:import { AGENT_GUIDES } from './guides-agents'
+lib/guides.ts:import { APP_GUIDES } from './guides-apps'
+lib/guides.ts:import { WORK_GUIDES } from './guides-work'
+lib/guides-zh.ts:import type { Guide } from './guides'
+lib/guides-zh.ts:import { GUIDES_ZH_APPS } from './guides-zh-apps'
+lib/guides-zh-apps.ts:import type { Guide } from './guides'
+lib/guides-apps.ts:import type { Guide } from './guides'
+lib/guides-agents.ts:import type { Guide } from './guides'
+ls: cannot access '../.build.lock': No such file or directory
+## codex/cli-gui-harness-sections...origin/main
+ M lib/guides-cli-vs-mcp-i18n.ts
+ M lib/guides.ts
+?? .cache/
+?? codex.log
+
+exec
+/usr/bin/zsh -lc "cat > .cache/refine.py <<'PY'
+from pathlib import Path
+p=Path('lib/guides-cli-vs-mcp-i18n.ts')
+s=p.read_text()
+def move(start,end,faq):
+    global s
+    a=s.index(start)
+    b=s.index(end,a)+len(end)
+    text=s[a:b]
+    s=s[:a]+faq+s[b:]
+    i=s.rindex(\"',\\n        code:\",0,a)
+    s=s[:i]+'\\\\n\\\\n'+text+s[i:]
+s=s.replace('看你问的是谁在操作。人可以在桌面端看结果，智能体同时在后台跑命令。','')
+move('如果让智能体','通常更省 token。','两者可以同时用。比如你在桌面端核对发票，智能体在后台跑命令查邮件。选工具时，先看这一步需要人看版式，还是需要程序反复查数据。')
+s=s.replace('経理担当者が請求書の宛名や印影を確かめるなら','月末に経理へ回す請求書の宛名や印影を確かめるなら')
+s=s.replace('デスクトップアプリを使うと、毎回画面の画像がモデルに送られますか？','デスクトップアプリを使うと、毎回スクリーンショットがモデルに送られますか？')
+move('[画像を見ながら操作する方式]', '節約できます。','たとえば、検索結果から請求書を開いて自分で確認する作業と、エージェントに画面を見せて操作を任せる作業は別です。')
+s=s.replace('たとえば、検索結果から請求書を開いて自分で確認する作業と、エージェントに画面を見せて操作を任せる作業は別です。','たとえば、請求書を自分で開いて確認するなら、エージェントにはメールの検索までを任せれば十分です。')
+s=s.replace('위 검색 명령은 Gmail만 검색합니다。','').replace('위 검색 명령은 Gmail만 검색합니다. ','')
+move('Gmail 인증을 마치면','그대로 쓸 수 있습니다.','아니요. 위 명령은 Gmail만 검색합니다.')
+p.write_text(s)
+p=Path('lib/guides.ts')
+s=p.read_text().replace('Only the matching list and command output enter context. Keeping that output short saves tokens. A large dump can erase the advantage.', 'The model gets a short list of matches as text, saving the image tokens. Printing entire email threads can erase that advantage.').replace('The prompt is built in ("'`co gmail inbox --help`), and the command itself runs the operation.'"', 'The help text serves as the prompt. Run "'`co gmail inbox --help` to see the options, then run the command to fetch the mail.'"')
+p.write_text(s)
+PY
+python3 .cache/refine.py
+for step in 'npm run lint' 'npx tsc --noEmit' 'npm run build -- --webpack' 'node scripts/check-seo.mjs --all'; do echo \""'$step"; flock /home/onion/projects/seo-codex/codex-batch/.build.lock nice -n 10 ${=step}; echo "exit $?"; done
+head -10 app/sitemap.ts; head -24 scripts/stamp-html-lang.mjs; ls -ld .git; git diff --check' in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ succeeded in 11ms:
+npm run lint
+flock: cannot open lock file /home/onion/projects/seo-codex/codex-batch/.build.lock: Read-only file system
+exit 73
+npx tsc --noEmit
+flock: cannot open lock file /home/onion/projects/seo-codex/codex-batch/.build.lock: Read-only file system
+exit 73
+npm run build -- --webpack
+flock: cannot open lock file /home/onion/projects/seo-codex/codex-batch/.build.lock: Read-only file system
+exit 73
+node scripts/check-seo.mjs --all
+flock: cannot open lock file /home/onion/projects/seo-codex/codex-batch/.build.lock: Read-only file system
+exit 73
+import { MetadataRoute } from 'next'
+import { getAllBlogPosts } from '../lib/blog-content.mjs'
+import { existsSync, readdirSync } from 'node:fs'
+import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i18n'
+import { isPrerelease } from '../lib/prerelease'
+import { docLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
+
+const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
+  { path: '/', priority: 1.0, changeFrequency: 'daily' },
+  { path: '/zh', priority: 0.8, changeFrequency: 'weekly' },
+// The docs share one root layout, so Next prerenders every page as
+// <html lang="en">. Translated homes are only /zh, /ja, /ko, /es, /fr,
+// /de and /pt-br. Rewrite those static files so crawlers that read the
+// HTML (and the React flight data used for hydration) see the locale.
+// headers() in the root layout would make the site dynamic and drop the
+// .html files the SEO gate requires.
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { localeHomes } from './locale-homes.mjs'
+import { translatedLangs } from './translated-docs.mjs'
+
+const X_HANDLE = '@Aaron_OpenOnion'
+
+// Where next build leaves the prerendered pages. Vercel's build applies its own
+// next.config changes ("Applying modifyConfig from Vercel"), and since #356 every
+// Vercel deploy failed with "Missing prerendered HTML for /zh": the pages were
+// not under .next/server/app there. Look for them under any build directory, and
+// on Vercel skip the stamp with a warning rather than fail the whole deploy.
+function findRoot() {
+  const candidates = ['.next/server/app']
+  for (const name of readdirSync('.', { withFileTypes: true })) {
+    if (!name.isDirectory() || name.name === 'node_modules' || name.name === '.git') continue
+    candidates.push(join(name.name, 'server', 'app'))
+  }
+-rw-rw-r-- 1 onion onion 96 Dec 23 17:16 .git
+
+exec
+/usr/bin/zsh -lc "cat scripts/translated-docs.mjs | head -42; tail -45 app/sitemap.ts; sed -n '38,49p;114,125p;190,201p' lib/guides-cli-vs-mcp-i18n.ts; cat components/guides/GuideArticle.tsx | head -7; git diff --numstat" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ succeeded in 0ms:
+import { readFileSync } from 'node:fs'
+
+export function translatedDocs() {
+  return JSON.parse(readFileSync(new URL('../lib/translated-docs.json', import.meta.url), 'utf8'))
+}
+
+export function translatedLangs() {
+  const langs = {}
+  for (const doc of translatedDocs()) langs[doc.path] = doc.hreflang
+  return langs
+}
+      alternates: { languages: homeLanguages() },
+    })
+  }
+  const englishPathOf = new Map(TRANSLATED_DOCS.flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]))
+  for (const [path, englishPath] of englishPathOf) {
+    const pageFile = `app${path}/page.tsx`
+    if (!existsSync(pageFile)) {
+      throw new Error(`hreflang target has no page: ${path} (${pageFile})`)
+    }
+    const entry = entries.get(path)
+    entries.set(path, {
+      ...entry,
+      url: `${BASE_URL}${path}`,
+      alternates: { languages: docLanguages(englishPath)! },
+    })
+  }
+  for (const file of readdirSync('public/releases')) {
+    if (!/^\d+\.\d+\.\d+(?:a\d+|b\d+|rc\d+)?\.md$/.test(file)) continue
+    if (isPrerelease(file.slice(0, -3))) continue
+    const path = `/releases/${file.slice(0, -3)}`
+    entries.set(path, { url: `${BASE_URL}${path}`, changeFrequency: 'monthly', priority: 0.5 })
+  }
+  entries.set('/releases/archive', {
+    url: `${BASE_URL}/releases/archive`,
+    changeFrequency: 'weekly',
+    priority: 0.6,
+  })
+  for (const post of getAllBlogPosts()) {
+    entries.set(post.href, {
+      url: `${BASE_URL}${post.href}`,
+      lastModified: post.date,
+      changeFrequency: 'monthly',
+      priority: post.date >= '2026-08-01' ? 0.7 : 0.5,
+    })
+  }
+  entries.set('/blog', {
+    url: `${BASE_URL}/blog`,
+    lastModified: getAllBlogPosts()[0]?.date || '2026-09-03',
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  })
+  return [...entries.values()]
+}
+
+export const dynamic = 'force-static'
+      {
+        name: 'CLI和GUI的区别：查发票邮件，用命令行还是桌面端？',
+        text: '月底报销，同事在飞书群里问发票到齐了没有。如果发票发到了 Gmail，可以先让智能体按[邮件主题](https://support.google.com/mail/answer/7190?hl=zh-Hans)找出候选邮件。打开附件核对抬头和金额，还是用图形界面（GUI）看得清楚。\n\n查邮件这一步适合用命令行（CLI）。[授权 Gmail](/zh/guides/claude-code-gmail) 后，智能体看一眼 `--help` 就知道怎么查。把下面的查询写进脚本，下个月还能用。搜索结果只列出匹配的邮件，主题里没写“发票”的可能会漏掉。\n\n如果让智能体[看截图操作电脑](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)，找搜索框、看结果可能要反复截图，每张图都会消耗输入 token。用命令先筛选，只把简短的结果交给模型，通常更省 token。',
+        code: 'co gmail search --help\nco gmail search "subject:发票"',
+      },
+    ],
+    faq: [
+      [
+        'CLI和GUI在AI应用中哪个更常用？',
+        '两者可以同时用。比如你在桌面端核对发票，智能体在后台跑命令查邮件。选工具时，先看这一步需要人看版式，还是需要程序反复查数据。',
+      ],
+      [
+      {
+        name: 'CLIとGUIの違いは？ 月末の請求書チェックで使い分ける',
+        text: '月末に経理へ回す請求書の宛名や印影を確かめるなら、PDF を画面に表示して目で確認するのが便利です。こうした作業には、マウスで拡大やページ送りができる GUI が向いています。\n\n一方、毎月 Gmail で請求書を探す手順は、コマンドライン（CLI）でスクリプトに残せます。Gmail の認証を済ませたら、エージェントは `--help` で書き方を確認し、[件名](https://support.google.com/mail/answer/7190?hl=ja)に「請求書」を含むメールだけを検索できます。取引先が「ご請求のお知らせ」という件名で送ってくる場合は、検索語を変えてください。\n\n[画像を見ながら操作する方式](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)では、検索欄を探すときも、検索後の画面を確認するときも、画像の処理に入力トークンを使います。CLI で結果を短い一覧に絞れば、その分のトークンを節約できます。',
+        code: 'co gmail search --help\nco gmail search "subject:請求書"',
+      },
+    ],
+    faq: [
+      [
+        'デスクトップアプリを使うと、毎回スクリーンショットがモデルに送られますか？',
+        'アプリ上でコマンドの実行結果を読むだけなら、画面を送る必要はありません。たとえば、請求書を自分で開いて確認するなら、エージェントにはメールの検索までを任せれば十分です。',
+      ],
+      [
+      {
+        name: 'CLI와 GUI의 차이, 반품 요청을 찾을 때는 어느 쪽이 편할까요?',
+        text: '쇼핑몰 운영자가 카카오톡으로 받은 반품 사진을 확대해 상품 상태를 확인할 때는 그래픽 사용자 인터페이스(GUI)가 편합니다. 그런데 매일 아침 Gmail로 들어온 반품 요청을 추리는 일까지 에이전트가 화면을 보며 따라 할 필요가 있을까요?\n\n[화면을 캡처해 조작하는 방식](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)은 검색창을 찾고 결과를 확인할 때마다 새 이미지를 모델에 보낼 수 있습니다. 이미지마다 입력 토큰이 듭니다. 명령줄 인터페이스(CLI)에서 먼저 검색하면 모델에 짧은 결과 목록만 넘겨 토큰을 아낄 수 있습니다.\n\nGmail 인증을 마치면 에이전트가 `--help`로 사용법을 확인한 뒤 [메일 제목](https://support.google.com/mail/answer/7190?hl=ko)에 ‘반품’이 들어간 메일을 찾을 수 있습니다. 검색 명령을 스크립트에 저장하면 다음 날에도 그대로 쓸 수 있습니다.',
+        code: 'co gmail search --help\nco gmail search "subject:반품"',
+      },
+    ],
+    faq: [
+      [
+        '카카오톡 연동도 필요한가요?',
+        '아니요. 위 명령은 Gmail만 검색합니다. 카카오톡으로만 접수한 요청은 따로 확인하세요.',
+      ],
+      [
+import { GuideHeader } from './GuideHeader'
+import { ContentNavigation } from '../ContentNavigation'
+import { renderBlogMarkdown } from '../../lib/blog-content.mjs'
+import { getGuide, guideMarkdown, GUIDES_UPDATED, type Guide } from '../../lib/guides'
+import { docLanguages, translatedPathsFor } from '../../lib/translated-docs'
+
+const BASE = 'https://docs.connectonion.com'
+29	2	lib/guides-cli-vs-mcp-i18n.ts
+24	1	lib/guides.ts
+
+exec
+/usr/bin/zsh -lc "cat > .cache/check.cjs <<'JS'
+const ts=require('typescript'),fs=require('node:fs'),assert=require('node:assert/strict')
+require.extensions['.tsx']=require.extensions['.ts']=(mod,file)=>{
+ if (/\\/(GuideHeader|ContentNavigation).tsx"'$/.test(file)) {mod.exports={GuideHeader:()=>null,ContentNavigation:()=>null};return}
+ const r=ts.transpileModule(fs.readFileSync(file,'"'utf8'),{fileName:file,compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022,esModuleInterop:true},reportDiagnostics:true})
+ assert.deepEqual(r.diagnostics,[])
+ mod._compile(r.outputText,file)
+}
+const sitemap=require('../app/sitemap').default(),langs=require('../scripts/translated-docs.mjs').translatedLangs()
+const {renderToStaticMarkup}=require('react-dom/server')
+const llms=fs.readFileSync('public/llms.txt','utf8')
+for(const prefix of ['', '/zh','/ja','/ko','harness']){
+ const path=prefix==='harness'?'/guides/what-is-an-agent-cli-harness':prefix+'/guides/cli-vs-mcp'
+ const {metadata,default:Page}=require('../app'+path+'/page')
+ const url='https://docs.connectonion.com'+path
+ assert.equal(metadata.alternates.canonical,url)
+ const entries=sitemap.filter(e=>e.url===url)
+ assert.equal(entries.length,1)
+ assert(llms.includes('('+url+')'))
+ const html=renderToStaticMarkup(Page())
+ const graph=JSON.parse(html.match(/<script type=\"application\\/ld\\+json\">(.+?)<\\/script>/)[1])['@graph']
+ const step=graph[1].step.at(-1)
+ assert.equal(graph[0].dateModified,'2026-12-23')
+ assert(html.includes(step.name))
+ assert(html.includes('lang=\"'+(langs[path]||'en')+'\"'))
+ assert(html.includes(graph[2].mainEntity[0].name))
+ if(prefix"'!=='"'harness'){
+   assert.deepEqual(metadata.alternates.languages,entries[0].alternates.languages)
+   assert.equal(metadata.alternates.languages[langs[path]||'en'],url)
+   assert.equal(Object.keys(metadata.alternates.languages).length,5)
+   assert(step.text.includes('co gmail search --help'))
+   assert(html.includes('subject:'))
+   assert(html.includes('href=\"https://platform.claude.com/'))
+ }else assert(html.includes('Harness vs skills'))
+ for(const [,route] of html.matchAll(/href=\"(?:https:\\/\\/docs.connectonion.com)?(\\/["'^"]+)"/g))assert(fs.existsSync('"'app'+route+'/page.tsx'),route)
+ console.log('PASS',path,step.name)
+}
+JS
+node .cache/check.cjs; git add -- lib/guides.ts lib/guides-cli-vs-mcp-i18n.ts && git commit -m \"docs(guides): compare CLI and GUI workflows and explain harness engineering\"" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ exited 128 in 339ms:
+/home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness/app/sitemap.ts:266
+    const englishPathOf = new Map(translated_docs_1.TRANSLATED_DOCS.flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]));
+                                                                    ^
+
+TypeError: Cannot read properties of undefined (reading 'flatMap')
+    at Object.sitemap [as default] (/home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness/app/sitemap.ts:266:69)
+    at Object.<anonymous> (/home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness/.cache/check.cjs:8:48)
+    at Module._compile (node:internal/modules/cjs/loader:1706:14)
+    at Object..js (node:internal/modules/cjs/loader:1839:10)
+    at Module.load (node:internal/modules/cjs/loader:1441:32)
+    at Function._load (node:internal/modules/cjs/loader:1263:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.20.0
+fatal: Unable to create '/home/onion/projects/seo-codex/connectonion-docs-site/.git/worktrees/s6-cli-gui-harness/index.lock': Read-only file system
+
+exec
+/usr/bin/zsh -lc "sed -i \"s/mod._compile(r.outputText,file)/mod._compile(r.outputText.replaceAll('translated-docs\\\"','translated-docs.ts\\\"'),file)/\" .cache/check.cjs
+node .cache/check.cjs; ls -l ../.build.lock" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ exited 2 in 614ms:
+PASS /guides/cli-vs-mcp CLI vs GUI / desktop app for AI agents
+node:internal/assert/utils:273
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: /guides/cli-vs-mcp%E3%80%82%E6%9C%AC%E9%A1%B5%E6%98%AF%E5%AE%83%E7%9A%84%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E8%AF%91%E6%9C%AC%EF%BC%9Ahttps://docs.connectonion.com/zh/guides/cli-vs-mcp%E3%80%82%E8%B7%AF%E5%BE%84
+    at Object.<anonymous> (/home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness/.cache/check.cjs:34:95)
+    at Module._compile (node:internal/modules/cjs/loader:1706:14)
+    at Object..js (node:internal/modules/cjs/loader:1839:10)
+    at Module.load (node:internal/modules/cjs/loader:1441:32)
+    at Function._load (node:internal/modules/cjs/loader:1263:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.20.0
+ls: cannot access '../.build.lock': No such file or directory
+
+exec
+/usr/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+p=Path('lib/guides-cli-vs-mcp-i18n.ts')
+s=p.read_text()
+for lang in ['zh','ja','ko']:
+    for prefix in ['', '/'+lang]:
+        url='https://docs.connectonion.com'+prefix+'/guides/cli-vs-mcp'
+        i=s.index(url,s.index('  '+lang+': {'))
+        s=s[:i]+'<'+url+'>'+s[i+len(url):]
+p.write_text(s)
+PY
+node .cache/check.cjs; rg -n 'function plain' components/guides/GuideArticle.tsx -A4" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ exited 1 in 644ms:
+PASS /guides/cli-vs-mcp CLI vs GUI / desktop app for AI agents
+PASS /zh/guides/cli-vs-mcp CLI和GUI的区别：查发票邮件，用命令行还是桌面端？
+PASS /ja/guides/cli-vs-mcp CLIとGUIの違いは？ 月末の請求書チェックで使い分ける
+PASS /ko/guides/cli-vs-mcp CLI와 GUI의 차이, 반품 요청을 찾을 때는 어느 쪽이 편할까요?
+PASS /guides/what-is-an-agent-cli-harness What is harness engineering?
+
+exec
+/usr/bin/zsh -lc "rg 'plain =' components/guides/GuideArticle.tsx; rg '上.*<https|<https' lib/guides-cli-vs-mcp-i18n.ts; ls -l ../.build.lock; git status --short" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ succeeded in 0ms:
+  const plain = (s: string) => s.replace(/`/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)')
+        '英文规范页是 <https://docs.connectonion.com/guides/cli-vs-mcp>。本页是它的简体中文译本：<https://docs.connectonion.com/zh/guides/cli-vs-mcp>。路径 /guides/connectonion-vs-mcp 和 /vs/mcp 会跳转到英文规范页。',
+        '英語の正規ページは <https://docs.connectonion.com/guides/cli-vs-mcp> です。このページはその日本語訳で、<https://docs.connectonion.com/ja/guides/cli-vs-mcp> です。/guides/connectonion-vs-mcp と /vs/mcp は英語の正規ページへ転送されます。',
+        '영어 정규 페이지는 <https://docs.connectonion.com/guides/cli-vs-mcp> 입니다. 이 페이지는 한국어 번역이며 <https://docs.connectonion.com/ko/guides/cli-vs-mcp> 입니다. /guides/connectonion-vs-mcp 와 /vs/mcp 는 영어 정규 페이지로 이동합니다.',
+ls: cannot access '../.build.lock': No such file or directory
+ M lib/guides-cli-vs-mcp-i18n.ts
+ M lib/guides.ts
+?? .cache/
+?? codex.log
+
+codex
+The isolated render check caught a broken Chinese FAQ link. The Markdown parser had included the surrounding punctuation and text in the URL. I fixed it and verified all five article bodies. The shared lock still blocks all four required checks, and Git can’t create the index lock to stage the changes.
+exec
+/usr/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+p=Path('lib/guides-cli-vs-mcp-i18n.ts')
+s=p.read_text()
+a=s.index('英文规范页是')
+b=s.index('路径 /guides/',a)
+s=s[:a]+'[简体中文版](/zh/guides/cli-vs-mcp)和[英文版](/guides/cli-vs-mcp)各有自己的规范网址。'+s[b:]
+s=s.replace('<https://docs.connectonion.com','https://docs.connectonion.com').replace('cli-vs-mcp>','cli-vs-mcp')
+p.write_text(s)
+PY
+node .cache/check.cjs && git diff --check
+flock /home/onion/projects/seo-codex/codex-batch/.build.lock nice -n 10 npm run lint
+flock /home/onion/projects/seo-codex/codex-batch/.build.lock nice -n 10 npx tsc --noEmit
+flock /home/onion/projects/seo-codex/codex-batch/.build.lock nice -n 10 npm run build -- --webpack
+flock /home/onion/projects/seo-codex/codex-batch/.build.lock nice -n 10 node scripts/check-seo.mjs --all
+git add -- lib/guides.ts lib/guides-cli-vs-mcp-i18n.ts && git commit -m \"docs(guides): compare CLI and GUI workflows and explain harness engineering\"" in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ exited 128 in 776ms:
+PASS /guides/cli-vs-mcp CLI vs GUI / desktop app for AI agents
+PASS /zh/guides/cli-vs-mcp CLI和GUI的区别：查发票邮件，用命令行还是桌面端？
+PASS /ja/guides/cli-vs-mcp CLIとGUIの違いは？ 月末の請求書チェックで使い分ける
+PASS /ko/guides/cli-vs-mcp CLI와 GUI의 차이, 반품 요청을 찾을 때는 어느 쪽이 편할까요?
+PASS /guides/what-is-an-agent-cli-harness What is harness engineering?
+flock: cannot open lock file /home/onion/projects/seo-codex/codex-batch/.build.lock: Read-only file system
+flock: cannot open lock file /home/onion/projects/seo-codex/codex-batch/.build.lock: Read-only file system
+flock: cannot open lock file /home/onion/projects/seo-codex/codex-batch/.build.lock: Read-only file system
+flock: cannot open lock file /home/onion/projects/seo-codex/codex-batch/.build.lock: Read-only file system
+fatal: Unable to create '/home/onion/projects/seo-codex/connectonion-docs-site/.git/worktrees/s6-cli-gui-harness/index.lock': Read-only file system
+
+exec
+/usr/bin/zsh -lc "cat > .cache/pr-title.txt <<'EOF'
+docs(guides): compare CLI and GUI workflows and explain harness engineering
+EOF
+cat > .cache/pr-body.md <<'EOF'
+For Aaron's review only. Do not merge.
+
+Targets "'`main`. Addresses #389 and follows #385.
+
+## Changes
+
+- Added a CLI vs GUI / desktop app section and FAQ to the English, Simplified Chinese, Japanese and Korean CLI vs MCP guides. The comparison separates the interface a person uses from the screenshots or filtered text an agent receives. It includes no new token counts.
+- Added “What is harness engineering?”, “Harness vs MCP” and “Harness vs skills” to the English harness guide. The examples show how an executable command and its help replace a separate tool connection or instructions for calling it.
+- Preserved titles, H1s and routes. Updated all five dates. Fixed the Chinese Gmail link and an existing FAQ link that absorbed Chinese punctuation and surrounding text when rendered.
+
+## Search terms and local examples
+
+Baidu and Google autocomplete were inaccessible. English terms come from #389, including `claude code gui vs terminal`, `codex app vs cli`, `harness engineering`, `harness vs mcp` and `harness vs skills`. Local terms appear in section headings and FAQs to preserve existing titles. Japanese and Korean references document usage, not search volume.
+
+- **/zh/guides/cli-vs-mcp** — `CLI和GUI的区别` and `CLI和GUI在AI应用中哪个更常用` from the Baidu suggestions recorded in #389. A Feishu reimbursement question leads to a Gmail search for 发票 and a visual check of the invoice.
+- **/ja/guides/cli-vs-mcp** — `CLIとGUIの違い` from [Japanese IT training material](https://ada-itschool.com/repository/theory/cli-gui-difference-beginner/). Month-end invoice review covers 印影 and the difference between 請求書 and ご請求のお知らせ in subject lines.
+- **/ko/guides/cli-vs-mcp** — `CLI와 GUI의 차이` from [WikiDocs](https://wikidocs.net/299664) and `카카오톡 연동` from #385. A shop reviews return photos in KakaoTalk separately from Gmail searches for 반품. The command only searches Gmail.
+
+## Localization checklist for #385
+
+Checks cover the added sections and FAQs. The command examples share the same syntax and read-only scope. Only the subject search term varies. Checked against the 1.9.8 site guides, `co gmail search --help` and `co gmail inbox --help` on the installed preview, and [Gmail search operators](https://support.google.com/mail/answer/7190?hl=en). No live mailbox access.
+
+| Check | /zh/guides/cli-vs-mcp | /ja/guides/cli-vs-mcp | /ko/guides/cli-vs-mcp |
+| --- | --- | --- | --- |
+| Target phrases and sources listed | [x] | [x] | [x] |
+| Commands, flags and limitations compared against English | [x] | [x] | [x] |
+| Commands checked against stable docs or help | [x] | [x] | [x] |
+| Read back for natural phrasing and local context | [x] | [x] | [x] |
+| Structure and examples adapted independently | [x] | [x] | [x] |
+| Metadata, internal links, hreflang and sitemap checked in isolation | [x] | [x] | [x] |
+| Build, typecheck, lint and full SEO check pass | [ ] | [ ] | [ ] |
+
+## Verification
+
+- [x] `git diff --check`
+- [x] Isolated React rendering of all five guide bodies with header and navigation stubbed. Checked the headings, FAQ and structured data, internal destinations, canonical URLs, language mapping, sitemap alternates and existing llms.txt entries. Production HTML language stamping remains unverified.
+- [ ] `npm run lint`
+- [ ] `npx tsc --noEmit`
+- [ ] `npm run build -- --webpack`
+- [ ] `node scripts/check-seo.mjs --all`
+
+All four required commands were attempted through the shared lock. Each stopped before starting because the lock file was absent and its parent directory was read-only in the sandbox (flock exit 73).
+
+## Follow-up
+
+Link to `/guides/skydive-vs-cli` once that guide exists on the target branch. It was absent from this worktree.
+EOF
+git diff --stat; git status --short; head -1 .cache/pr-body.md; wc -l .cache/pr-title.txt' in /home/onion/projects/seo-codex/codex-batch/s6-cli-gui-harness
+ succeeded in 0ms:
+ lib/guides-cli-vs-mcp-i18n.ts | 33 ++++++++++++++++++++++++++++++---
+ lib/guides.ts                 | 25 ++++++++++++++++++++++++-
+ 2 files changed, 54 insertions(+), 4 deletions(-)
+ M lib/guides-cli-vs-mcp-i18n.ts
+ M lib/guides.ts
+?? .cache/
+?? codex.log
+For Aaron's review only. Do not merge.
+1 .cache/pr-title.txt
+
+codex
+Implemented #389 across five existing pages, preserving their titles and URLs.
+
+- Added CLI vs GUI comparisons and localized FAQs in English, Chinese, Japanese and Korean.
+- Added harness engineering, Harness vs MCP and Harness vs skills sections.
+- Prepared `.cache/pr-title.txt` and `.cache/pr-body.md` with the #385 checklists.
+
+**Verification:** `git diff --check` and isolated rendering checks passed for all five pages. Lint, typecheck, build and SEO checks were blocked because the shared lock could not be created on the read-only filesystem.
+
+**Commit blocked:** Git could not create `index.lock`. Changes remain in the working tree. Nothing was pushed or published.
+
+The Skydive link remains a follow-up because its guide does not exist on this branch.
+tokens used
+62,006
+Implemented #389 across five existing pages, preserving their titles and URLs.
+
+- Added CLI vs GUI comparisons and localized FAQs in English, Chinese, Japanese and Korean.
+- Added harness engineering, Harness vs MCP and Harness vs skills sections.
+- Prepared `.cache/pr-title.txt` and `.cache/pr-body.md` with the #385 checklists.
+
+**Verification:** `git diff --check` and isolated rendering checks passed for all five pages. Lint, typecheck, build and SEO checks were blocked because the shared lock could not be created on the read-only filesystem.
+
+**Commit blocked:** Git could not create `index.lock`. Changes remain in the working tree. Nothing was pushed or published.
+
+The Skydive link remains a follow-up because its guide does not exist on this branch.

@@ -322,8 +322,20 @@ export const GUIDES: Guide[] = [
         text: '`co commands` prints every command and subcommand with a one-line summary. There are 42 top-level commands.',
         code: 'co commands',
       },
+      {
+        name: 'What is harness engineering?',
+        text: 'Harness engineering is the work of designing the environment an agent uses to act and check its results. The agent decides what to do next. The harness gives it tools, sets limits and returns feedback. [OpenAI describes this approach](https://openai.com/index/harness-engineering/) for coding agents.\n\nFor an inbox summary, give the agent a read-only command such as `co gmail inbox --unread`, keep sending outside its permissions and test that it can tell an empty inbox from a failed login.',
+      },
     ],
     faq: [
+      [
+        'Harness vs MCP',
+        '[MCP](https://modelcontextprotocol.io/specification/latest/server/tools) lets a client discover and call tools on a server. A CLI harness replaces that connection with an executable command for each operation. With Gmail connected and shell access, the agent can run `co gmail inbox --unread` directly. You can rerun it in a terminal or put it in a script. See [CLI vs MCP](/guides/cli-vs-mcp).',
+      ],
+      [
+        'Harness vs skills',
+        '[Agent skills](https://agentskills.io/home) package instructions and optional scripts for a task. A CLI harness can replace a skill whose only job is to explain how to call a tool. The help text serves as the prompt. Run `co gmail inbox --help` to see the options, then run the command to fetch the mail. A skill can still describe team decisions, such as which messages deserve a place in the morning summary.',
+      ],
       [
         'Why commands instead of an SDK?',
         'A command works with any agent that has a shell, not only agents written in one language. Its output is text you can read, pipe and log, and you can run it yourself to check what the agent did. ConnectOnion also ships a Python SDK for building your own agent, and the SDK exposes the same capabilities as tools.',
@@ -345,6 +357,8 @@ export const GUIDES: Guide[] = [
       ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
       ['Connect Claude Code or Codex to Outlook', '/guides/claude-code-outlook'],
     ],
+    updated: '2026-12-23',
+    checked: 'Commands checked against the ConnectOnion 1.9.8 docs.',
     keywords: ['agent CLI harness', 'AI agent CLI', 'CLI for AI agents', 'CLI is all you need', 'agent tools command line'],
   },
   {
@@ -651,8 +665,17 @@ export const GUIDES: Guide[] = [
         name: 'When to use which',
         text: 'Use the row that matches the thing you already have. This is not a quality ranking.\n\n| You have | Use |\n| --- | --- |\n| Claude Code, Codex, Cursor, or a script, and you want Gmail, a browser, or chat without loading every schema | `co` |\n| A client whose tool list is MCP, and the server you want is already connected there | MCP, inside that client |\n| Connectors already enabled in Codex, and you want one tool from the terminal with no model turn | `co mcp` |\n| Both a shell and MCP servers | Run `co` from the shell, and keep the MCP servers for the client that speaks MCP |\n\nThe other framework pages ([LangChain](/guides/connectonion-vs-langchain), [CrewAI](/guides/connectonion-vs-crewai), [PydanticAI](/guides/connectonion-vs-pydantic-ai), [OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk)) compare libraries you embed in a Python program. They are not substitutes for this page.',
       },
+      {
+        name: 'CLI vs GUI / desktop app for AI agents',
+        text: 'Use a graphical user interface (GUI) to review an invoice layout or check a chart by eye. For a daily search, a command-line interface (CLI) is the gold standard. Once [Gmail is connected](/guides/claude-code-gmail), the agent can look up one operation with `--help` and run it directly. The same command works in a script even if a button moves.\n\nWhere do the tokens go? With [screenshot-based computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool), the model processes an image to find the search box and may need another to read the results. Each image costs input tokens. A CLI can filter by [subject](https://support.google.com/mail/answer/7190?hl=en) before the model sees anything. The model gets a short list of matches as text, saving the image tokens. Printing entire email threads can erase that advantage.',
+        code: 'co gmail search --help\nco gmail search "subject:invoice"',
+      },
     ],
     faq: [
+      [
+        'Claude Code GUI vs terminal, or Codex app vs CLI — what affects token use?',
+        'Separate where you review the work from how the agent does it. A desktop app can display the result of a shell command. In that case the agent gets text, just as it would in a terminal. Screenshots add to the input only when the agent actually receives them.',
+      ],
       [
         'Should I uninstall MCP?',
         'No. Use MCP when the client in front of you loads MCP servers and that is how that product exposes the tool. Use `co` when the agent has a shell and you do not want every schema in the prompt. `co mcp` exists so a ConnectOnion command can call an MCP server Codex already logged into.',
@@ -681,7 +704,7 @@ export const GUIDES: Guide[] = [
       ['ConnectOnion vs LangChain', '/guides/connectonion-vs-langchain'],
     ],
     keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP context window', 'MCP token cost', 'co mcp', 'progressive disclosure', 'Claude Code MCP'],
-    updated: COMPARED,
+    updated: '2026-12-23',
     checked: COMPARED_NOTE,
   },
   ...COMPARISONS,
