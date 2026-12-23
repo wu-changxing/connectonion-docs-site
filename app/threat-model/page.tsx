@@ -161,7 +161,7 @@ export default function ThreatModelPage() {
     if (typeof window !== 'undefined' && window.innerWidth < 768 && matching.length > 0) {
       setTimeout(() => {
         const el = document.getElementById(matching[0])
-        el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        el?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' })
       }, 100)
     }
   }, [filter])
@@ -174,7 +174,7 @@ export default function ThreatModelPage() {
   }, [])
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
   }
 
   const threats = [
