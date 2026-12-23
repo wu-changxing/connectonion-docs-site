@@ -1117,6 +1117,12 @@
   },
   {
     "locale": "zh",
+    "path": "/zh/guides/case-studies",
+    "englishPath": "/guides/case-studies",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
     "path": "/zh/guides/workbuddy-wechat",
     "englishPath": "/guides/workbuddy-wechat",
     "hreflang": "zh-CN"

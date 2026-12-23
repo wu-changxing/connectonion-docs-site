@@ -19,6 +19,20 @@ export interface PageContent {
 // Page content database - comprehensive full-text search index
 export const pageContentIndex: PageContent[] = [
   {
+    title: 'ConnectOnion Case Studies',
+    href: '/guides/case-studies',
+    section: 'Guides',
+    keywords: ['ConnectOnion case studies', 'Sage ERP', 'co wechat', 'co handoff', 'Claude Code', 'Codex'],
+    content: 'See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.'
+  },
+  {
+    title: 'ConnectOnion 实战案例',
+    href: '/zh/guides/case-studies',
+    section: '指南',
+    keywords: ['ConnectOnion 实战案例', 'Sage ERP', '微信群摘要', 'co wechat', '会话交接', 'co handoff', 'Claude Code', 'Codex'],
+    content: '用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。'
+  },
+  {
     title: 'WorkBuddy 怎么接入微信、怎么读微信聊天记录：两种用法分清',
     href: '/zh/guides/workbuddy-wechat',
     section: '指南',

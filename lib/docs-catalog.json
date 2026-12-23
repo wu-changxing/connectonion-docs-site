@@ -509,6 +509,11 @@
     "description": "Answers to the questions people ask about giving an AI agent real access: Gmail, Outlook, an email address, a browser, WhatsApp, Telegram, Discord, Feishu and SMS.",
     "path": "/guides"
   },
+  "/guides/case-studies": {
+    "title": "ConnectOnion Case Studies | Sage ERP, WeChat and Handoff",
+    "description": "See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.",
+    "path": "/guides/case-studies"
+  },
   "/guides/headless-agents": {
     "title": "Headless agents and headless software | ConnectOnion",
     "description": "See how a forward deployed engineer can turn a Sage ERP invoice lookup into a read-only CLI command and give a ConnectOnion agent access to it.",
@@ -653,6 +658,11 @@
     "title": "CLI vs MCP for AI agents | Tool discovery and context cost | ConnectOnion",
     "description": "Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.",
     "path": "/guides/cli-vs-mcp"
+  },
+  "/zh/guides/case-studies": {
+    "title": "ConnectOnion 实战案例｜Sage ERP 查账、微信群摘要与编程会话交接",
+    "description": "用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。",
+    "path": "/zh/guides/case-studies"
   },
   "/zh/guides/cli-vs-mcp": {
     "title": "CLI vs MCP：智能体如何发现工具 | ConnectOnion",
