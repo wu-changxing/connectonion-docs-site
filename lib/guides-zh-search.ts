@@ -1,3 +1,4 @@
+import { MUSE_GUIDES_ZH } from './guides-muse'
 import type { Guide } from './guides'
 
 /**
@@ -14,6 +15,7 @@ const WECHAT =
   '`co wechat` 从终端读取你自己的微信 Mac 版聊天：列出、阅读、搜索、查联系人。它只读，不能发送、回复或删除，而且只支持 macOS。'
 
 export const GUIDES_ZH_SEARCH: Record<string, Guide> = {
+  ...MUSE_GUIDES_ZH,
   'grok-bot-vs-muse': {
     slug: 'grok-bot-vs-muse',
     title: 'Grok Bot 和 Muse 有什么不同',
@@ -35,6 +37,8 @@ export const GUIDES_ZH_SEARCH: Record<string, Guide> = {
       ['有价格或跑分吗？', '没有。价格以厂商页面为准。'],
     ],
     related: [
+      ['Muse 应用接入指南', '/zh/guides/muse-integrations'],
+      ['Muse 和 WhatsApp', '/zh/guides/muse-whatsapp'],
       ['English version', '/guides/grok-bot-vs-muse'],
       ['Grok Bot 如何接入微信', '/zh/guides/grok-bot-wechat'],
       ['Muse 如何接入微信', '/zh/guides/muse-wechat'],
@@ -99,6 +103,8 @@ export const GUIDES_ZH_SEARCH: Record<string, Guide> = {
       ['没有 Mac 能用吗？', '不能。只支持 macOS。'],
     ],
     related: [
+      ['Muse 应用接入指南', '/zh/guides/muse-integrations'],
+      ['Muse 和 WhatsApp', '/zh/guides/muse-whatsapp'],
       ['English version', '/guides/muse-wechat'],
       ['Grok Bot vs Muse', '/zh/guides/grok-bot-vs-muse'],
       ['Grok Bot 如何接入微信', '/zh/guides/grok-bot-wechat'],
