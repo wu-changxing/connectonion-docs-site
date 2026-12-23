@@ -12,7 +12,7 @@
  */
 import type { Metadata } from 'next'
 import { twitterMeta } from './social'
-import { translatedDocFromPath } from './translated-docs'
+import { TRANSLATED_DOCS, translatedDocFromPath } from './translated-docs'
 
 export const BASE_URL = 'https://docs.connectonion.com'
 
@@ -54,6 +54,18 @@ export function localeFromPath(pathname: string | null | undefined): Locale {
     if (locale !== 'en' && path === LOCALE_INFO[locale].path) return locale
   }
   return translatedDocFromPath(path)?.locale ?? 'en'
+}
+
+/** Where the language menu goes from this page: the same page in that language,
+ *  else that language's index of the section, else its home. */
+export function pathInLocale(pathname: string | null | undefined, locale: Locale): string {
+  const path = (pathname || '/').split('?')[0].replace(/\/+$/, '') || '/'
+  if (isLocaleHome(path)) return LOCALE_INFO[locale].path
+  const english = translatedDocFromPath(path)?.englishPath ?? path
+  if (locale === 'en') return english
+  const inLocale = (englishPath: string) =>
+    TRANSLATED_DOCS.find((doc) => doc.locale === locale && doc.englishPath === englishPath)?.path
+  return inLocale(english) ?? inLocale(`/${english.split('/')[1]}`) ?? LOCALE_INFO[locale].path
 }
 
 /** True on one of the eight home pages. */
