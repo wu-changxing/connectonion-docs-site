@@ -509,6 +509,11 @@
     "description": "Answers to the questions people ask about giving an AI agent real access: Gmail, Outlook, an email address, a browser, WhatsApp, Telegram, Discord, Feishu and SMS.",
     "path": "/guides"
   },
+  "/guides/skydive-vs-cli": {
+    "title": "OpenAI Skydive vs CLI: token costs for app automation",
+    "description": "Compare live desktop video with a filtered command result. Try a Gmail example and decide when to steer Skydive on screen or save a script for your team.",
+    "path": "/guides/skydive-vs-cli"
+  },
   "/guides/what-is-an-agent-cli-harness": {
     "title": "What is an agent CLI harness? | ConnectOnion",
     "description": "An agent CLI harness is a set of command-line tools an AI agent runs to reach email, chat apps, a browser, files and servers. How it works, and what ConnectOnion includes.",

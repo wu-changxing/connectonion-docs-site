@@ -684,6 +684,65 @@ export const GUIDES: Guide[] = [
     updated: COMPARED,
     checked: COMPARED_NOTE,
   },
+  {
+    slug: 'skydive-vs-cli',
+    title: 'Skydive vs CLI: what does the model need to see?',
+    seoTitle: 'OpenAI Skydive vs CLI: token costs for app automation',
+    description: 'Compare live desktop video with a filtered command result. Try a Gmail example and decide when to steer Skydive on screen or save a script for your team.',
+    answer: 'Suppose you need to check the latest unread email. A command can limit the result to one inbox entry before the model sees it. For repeat tasks, that control over the prompt makes the CLI our first choice for saving tokens. If you need to see a layout and adjust it as you go, the screen itself is useful context.',
+    steps: [
+      {
+        name: 'Skydive vs command line: where the tokens go',
+        text: '[OpenAI describes](https://openai.com/index/meet-skydive/) how Skydive streams live video of the whole desktop to the model, even as it clicks and types. Voice adds a stream of audio tokens. On Pro and Business Premium, Skydive draws on the allowance shared with ChatGPT Work and Codex. [Background listening counts even during silence](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows). That allowance tells you when you might hit a limit. It does not tell you how many tokens an inbox lookup costs.\n\nWith a shell, the model writes a short command. The computer can search, sort and discard rows locally before the model sees the result. Try this in a Unix shell with [ConnectOnion installed](/quickstart). It searches the command list without opening your inbox. The only line returned to the agent should read `co gmail inbox                List recent inbox emails, numbered for read/reply.`',
+        code: "co commands | grep '^co gmail inbox '",
+      },
+      {
+        name: 'Give a coding agent access to the apps it needs',
+        text: 'A shell alone cannot read your inbox. Once you [connect Gmail](/guides/claude-code-gmail), the same agent can request a single unread listing with `co gmail inbox --unread -n 1`. Expect at most one message entry plus listing information. If the entry looks relevant, use the [Gmail CLI](/cli/gmail) to read that message by ID. Otherwise the body stays out of the prompt.\n\nChoose the narrowest command your account permits.\n\n| Task | Command and access |\n| --- | --- |\n| Find a file or check the day’s meetings | [`co gdrive search invoice`](/guides/claude-code-google-drive) searches filenames. [`co gcalendar today`](/guides/claude-code-google-calendar) lists today’s events. |\n| Check a bot inbox | [`co feishu`](/guides/claude-code-feishu) and `co lark` use the [official bot SDK](https://github.com/larksuite/oapi-sdk-python). They work through the configured bot. |\n| Read local chats | [`co wechat`](/guides/claude-code-wechat) is macOS-only and read-only. You can list chats, read, search and look up contacts. You cannot send, reply or delete. |\n| Link a WhatsApp inbox | [`co whatsapp`](/guides/ai-agent-whatsapp) links a companion device. Use a dedicated number. Review the [WhatsApp Business Messaging Policy](https://business.whatsapp.com/policy) before automating messages. Violations can cost you access. |',
+      },
+      {
+        name: 'Build the recurring workflow at the command line',
+        text: 'A forward deployed engineer (FDE) at a distributor might start by watching a clerk reconcile emailed orders against an internal ERP. If the ERP has no API or CLI, try Skydive with the clerk supervising. They can point out which order is a correction and interrupt before a change.\n\nFor the daily run, build a read-only order lookup against an approved internal data source. Give it an order ID and return the status. This is where the CLI earns its place as the engineering standard.\n\n- **Atomic.** Test the order lookup separately from the inbox search.\n- **Ultra token-efficient.** Compare the records locally and show the model only discrepancies.\n- **`--help` is the prompt.** The agent can ask for the arguments and examples at the moment it needs them.\n- **The CLI itself is executable code.** Save the tested commands in a script. Review the diff, version it, rerun it against a known order and schedule it.\n\nA sequence of clicks in a live session leaves the next engineer without a runnable procedure. A checked-in script lets them reproduce the exception and change the matching rule in one place.',
+      },
+    ],
+    faq: [
+      [
+        'What is OpenAI Skydive?',
+        'It is a [ChatGPT desktop interface for Mac and Windows](https://learn.chatgpt.com/docs/features/skydive). You can speak or type while it navigates apps, and steer it as you watch.',
+      ],
+      [
+        'How to use Skydive with someone supervising',
+        'Update ChatGPT, select Skydive beside your profile and follow the permission prompts. Try asking it to point out the export control before you ask it to click. Select Stop to end the task. See [OpenAI’s setup instructions](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) for account and system requirements.',
+      ],
+      [
+        'What are the Skydive alternatives for app automation?',
+        'For an open-source alternative when the task is data access, [ConnectOnion](https://github.com/openonion/connectonion) gives agents shell commands. It covers the inbox lookup above. For a visual decision like choosing where a chart fits on a slide, keep a person watching the screen.',
+      ],
+      [
+        'Skydive vs Codex or Skydive vs Claude for inbox work?',
+        'For a recurring digest, give [Codex](/guides/connect-codex-to-apps) or [Claude Code](/guides/connect-claude-code-to-apps) a tested command that returns the relevant mail. Choose Skydive when you want to guide a one-off change to the inbox layout.',
+      ],
+      [
+        'Skydive vs Muse or Skydive vs Duet for a team workflow?',
+        'Try the same handoff test with each tool. After you finish, can a teammate rerun the order check with a new ID and inspect exactly what went into the model? If that matters, keep the lookup in a script whichever assistant you use.',
+      ],
+      [
+        'How do Skydive pricing and usage limits work?',
+        'Check [OpenAI’s access guide](https://learn.chatgpt.com/docs/features/skydive) for plan eligibility and [the Help Center](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) for shared usage and credits. A task can continue using available credits after included usage runs out.',
+      ],
+      [
+        'Is the command line cheaper in tokens than computer use?',
+        'It can be. Filtering locally keeps irrelevant data out of the prompt. Dumping the whole mailbox into context can erase that advantage. We have no measured token comparison for this task.',
+      ],
+    ],
+    related: [
+      ['CLI vs MCP', '/guides/cli-vs-mcp'],
+      ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
+    ],
+    keywords: ['OpenAI Skydive vs CLI', 'Skydive vs command line', 'Skydive alternatives', 'Skydive usage limits', 'computer use token cost'],
+    updated: '2026-12-23',
+    checked: 'Commands checked against ConnectOnion 1.9.8. The command list example runs without a connected account.',
+  },
   ...COMPARISONS,
 ]
 

@@ -54,6 +54,7 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/daily-email-summary-claude-code', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/meeting-notes-to-linear-issues', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/cli-for-ai-agents', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/skydive-vs-cli', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/cli-vs-mcp', priority: 0.95, changeFrequency: 'weekly' },
   { path: '/zh/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/zh/guides/wechat-ai-agent', priority: 0.9, changeFrequency: 'monthly' },
