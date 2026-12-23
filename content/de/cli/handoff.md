@@ -3,13 +3,13 @@ title: "Codex- oder Claude-Code-Sitzung übergeben mit co handoff | ConnectOnion
 description: "Sieh dir eine Sitzung als Vorschau an, prüf die Schwärzungen und schick jemandem im Team den Kontext, um in Codex oder Claude Code weiterzumachen. Verfolge die Abholung oder zieh eine offene Übergabe zurück."
 heading: "co handoff"
 lead: "Übergib deine Sitzung aus Codex oder Claude Code an den Agenten einer anderen Person im Team: jede Nachricht von dir, die Antworten der KI und wo der Code liegt. Erst geschwärzt, auf deinem Computer verschlüsselt und nur mit deinem Ja gesendet."
-source: "861f6d80ade3"
+source: "3b599e1ae7bd"
 anchors: ["quick-start","what-bob-gets","what-leaves-your-machine","encrypted-on-your-machine","commands","sending","receiving","questions","which-agents-work","what-if-bob-is-offline","can-i-send-one-session-to-several-people"]
 ---
 
-Sag deinem Agenten: „Übergib das an Bob.“ Bob fügt eine Zeile in sein eigenes Codex oder Claude Code ein, und es geht dort weiter, wo du aufgehört hast.
-
-[Eine Sitzungsübergabe ansehen](https://handoff.openonion.ai/#how) oder [nachlesen, was geteilt wird](https://handoff.openonion.ai/#privacy).
+- Sag deinem Agenten: „Übergib das an Bob.“ Bob fügt eine Zeile in sein eigenes Codex oder Claude Code ein, und es geht dort weiter, wo du aufgehört hast.
+- [Eine Sitzungsübergabe ansehen](https://handoff.openonion.ai/#how) oder [nachlesen, was geteilt wird](https://handoff.openonion.ai/#privacy).
+- [Mit einer Sitzung zwischen Claude Code und Codex wechseln](/guides/claude-code-codex-handoff) · [中文指南](/zh/guides/claude-code-codex-handoff)
 
 ## Schnellstart
 

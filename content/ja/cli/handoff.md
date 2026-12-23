@@ -3,13 +3,13 @@ title: "Codex・Claude Code のセッション引き継ぎ（co handoff）| Conn
 description: "セッションをプレビューし、伏せ字を確認して、Codex や Claude Code で続きを進めるためのコンテキストをチームメイトに送ります。受け取り状況の確認や、受け取り前の取り下げもできます。"
 heading: "co handoff"
 lead: "Codex や Claude Code のセッションを、チームメイトのエージェントに引き継ぎます。渡るのは、あなたが書いたすべてのメッセージ、AI の返答、コードの場所です。先に伏せ字にし、手元のマシンで暗号化し、あなたが承認したときだけ送ります。"
-source: "861f6d80ade3"
+source: "3b599e1ae7bd"
 anchors: ["quick-start","what-bob-gets","what-leaves-your-machine","encrypted-on-your-machine","commands","sending","receiving","questions","which-agents-work","what-if-bob-is-offline","can-i-send-one-session-to-several-people"]
 ---
 
-エージェントに「これを Bob に引き継いで」と伝えます。Bob が自分の Codex や Claude Code に 1 行貼り付けると、あなたが止めたところから続きが始まります。
-
-[セッションの引き継ぎの様子を見る](https://handoff.openonion.ai/#how)か、[共有される内容を確認](https://handoff.openonion.ai/#privacy)してください。
+- エージェントに「これを Bob に引き継いで」と伝えます。Bob が自分の Codex や Claude Code に 1 行貼り付けると、あなたが止めたところから続きが始まります。
+- [セッションの引き継ぎの様子を見る](https://handoff.openonion.ai/#how)か、[共有される内容を確認](https://handoff.openonion.ai/#privacy)してください。
+- [Claude Code と Codex の間でセッションを移す](/guides/claude-code-codex-handoff) · [中文指南](/zh/guides/claude-code-codex-handoff)
 
 ## クイックスタート
 

@@ -3,8 +3,8 @@ title: "Connecter Claude Code ou Codex à OneDrive ou SharePoint | ConnectOnion"
 description: "Donnez à Claude Code ou Codex un lien de partage OneDrive ou SharePoint. Il liste le dossier, télécharge un fichier et envoie le résultat depuis le terminal."
 heading: "Comment connecter Claude Code ou Codex à OneDrive et SharePoint"
 lead: "Donnez à Claude Code ou Codex un lien de partage OneDrive ou SharePoint. Il liste le dossier, télécharge un fichier et envoie le résultat depuis le terminal."
-source: "77533ad2f6ae"
-anchors: ["install-the-preview-and-sign-in","copy-a-sharing-link","list-and-download","upload-a-file","ask-your-agent","faq","does-a-personal-microsoft-account-work","why-do-i-get-a-404-or-403-error","can-it-delete-files","can-it-search-my-whole-onedrive","related"]
+source: "5acaa7428b84"
+anchors: ["install-the-preview-and-sign-in","copy-a-sharing-link","list-and-download","upload-a-file","ask-your-agent","faq","does-a-personal-microsoft-account-work","why-do-i-get-a-404-or-403-error","can-it-delete-files","can-it-search-my-whole-onedrive","do-i-need-a-onedrive-mcp-server","is-there-a-skill-for-onedrive","related"]
 ---
 
 Lancez `co auth microsoft`, puis passez un lien de partage à `co onedrive`. Claude Code ou Codex peut lister le contenu du dossier, télécharger un fichier et en envoyer un nouveau. Tout part d’un lien : l’agent n’atteint que le dossier partagé et ne parcourt pas un drive entier. `co onedrive` fait partie de la préversion 1.9.9, pas encore de la version stable.
@@ -66,6 +66,14 @@ Non. Pour annuler un envoi, supprimez le fichier dans OneDrive ou SharePoint.
 ### Peut-il chercher dans tout mon OneDrive ?
 
 Non. Il travaille avec le dossier ou le fichier auquel mène un lien.
+
+### Me faut-il un serveur MCP OneDrive ?
+
+Non. `co onedrive` est une commande ordinaire. `co onedrive --help` l’explique, et tout agent doté d’un shell peut la lancer. Si vous utilisez déjà un serveur MCP, vous pouvez le garder. Voir [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe-t-il un skill pour OneDrive ?
+
+Pas encore. Demandez à votre agent de lire `co onedrive --help`, qui explique toutes les options.
 
 ## À lire aussi
 

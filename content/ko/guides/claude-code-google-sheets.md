@@ -3,8 +3,8 @@ title: "Claude Code·Codex Google Sheets 연동 방법 | ConnectOnion"
 description: "Claude Code나 Codex가 터미널에서 Google Sheets(구글 시트)의 행을 읽고, 행을 추가하고, 셀 하나를 바꾸게 하세요. 파일을 내려받아 다시 올릴 필요가 없습니다."
 heading: "Claude Code나 Codex를 Google Sheets에 연결하는 방법"
 lead: "Claude Code나 Codex가 터미널에서 Google 시트의 행을 읽고, 행을 추가하고, 셀 하나를 바꾸게 하세요. 파일을 내려받아 다시 올릴 필요가 없습니다."
-source: "96e7e9c5196d"
-anchors: ["install-the-preview-and-connect-google","find-the-sheet-and-read-it","filter-the-rows","add-a-row-or-change-a-cell","ask-your-agent-and-keep-approval-on-for-writes","faq","can-i-undo-a-change","are-formulas-kept","can-it-create-a-new-sheet","the-stable-release-does-not-have-it-what-can-i-use","related"]
+source: "da1013a7ee54"
+anchors: ["install-the-preview-and-connect-google","find-the-sheet-and-read-it","filter-the-rows","add-a-row-or-change-a-cell","ask-your-agent-and-keep-approval-on-for-writes","faq","can-i-undo-a-change","are-formulas-kept","can-it-create-a-new-sheet","the-stable-release-does-not-have-it-what-can-i-use","do-i-need-a-google-sheets-mcp-server","is-there-a-skill-for-google-sheets","related"]
 ---
 
 `co auth google`을 실행한 다음 `co gsheet`를 쓰세요. 첫 행을 열 이름으로 삼아 시트를 행마다 JSON 객체 하나로 읽으므로 에이전트가 쉽게 걸러낼 수 있습니다. 다른 사람이 편집하는 중에도 행을 추가하거나 지정한 셀을 바꿀 수 있습니다. 추가와 변경은 미리보기 없이 바로 적용됩니다. `co gsheet`는 1.9.9 프리뷰에 있으며 아직 안정 버전에는 없습니다.
@@ -79,6 +79,14 @@ Google Sheets에서 파일 → 버전 기록을 쓰세요. `co gsheet`에는 실
 ### 안정 버전에는 없는데 무엇을 쓸 수 있나요?
 
 [co gdrive](/guides/claude-code-google-drive)는 시트의 첫 번째 탭을 CSV로 다운로드합니다. 읽기만 한다면 충분합니다.
+
+### Google Sheets MCP 서버가 필요한가요?
+
+아니요. `co gsheet`는 평범한 명령어입니다. 사용법은 `co gsheet --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Google Sheets용 스킬이 있나요?
+
+아직 없습니다. 에이전트에게 `co gsheet --help`를 읽으라고 하세요. 모든 옵션이 설명되어 있습니다.
 
 ## 관련 문서
 

@@ -3,7 +3,7 @@ title: "Convertir notas de reuniones en issues de Linear con IA | ConnectOnion"
 description: "Lee una nota de reunión de Obsidian o Granola, deja que Claude Code redacte los issues, revisa las vistas previas y créalos en Linear. Con todos los comandos."
 heading: "Cómo convertir notas de reuniones en issues de Linear con Claude Code"
 lead: "Lee una nota de reunión de Obsidian o Granola, deja que Claude Code redacte los issues, revisa las vistas previas y créalos en Linear. Con todos los comandos."
-source: "da11dba484b4"
+source: "2d078386fb07"
 anchors: ["install-co-and-connect-linear","read-the-note","let-the-agent-draft-without-creating","check-the-list-then-create","faq","can-this-run-without-me","does-it-work-with-notion-or-google-docs-notes","can-i-use-jira-or-asana","how-do-i-avoid-duplicates-next-week","related"]
 ---
 
@@ -75,7 +75,7 @@ Pídele al agente que añada los nombres de los issues nuevos al final de la not
 
 ## Relacionado
 
-- [Conectar Claude Code o Codex con Linear](/guides/claude-code-linear)
+- [Conectar Claude Code o Codex con Linear sin servidor MCP](/guides/claude-code-linear)
 - [Conectar Claude Code o Codex con Granola](/guides/claude-code-granola)
 - [Conectar Claude Code o Codex con Obsidian](/guides/claude-code-obsidian)
 

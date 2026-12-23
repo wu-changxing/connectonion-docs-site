@@ -3,11 +3,11 @@ title: "CLI TikTok pour Claude Code et Codex : ce qui marche | ConnectOnion"
 description: "co tiktok vérifie un fichier vidéo et sa légende, puis affiche un plan de publication. Il ne met rien en ligne pour l’instant. Voyez ce qui marche et comment publier sans risque."
 heading: "Claude Code ou Codex peuvent-ils publier sur TikTok ? Ce que fait la CLI aujourd’hui"
 lead: "co tiktok vérifie un fichier vidéo et sa légende, puis affiche un plan de publication. Il ne met rien en ligne et ne publie pas encore. Voyez ce qui marche aujourd’hui et comment publier sans risque."
-source: "c02ebf4df14b"
-anchors: ["install-co","check-the-file-and-caption","ask-your-agent-for-captions","upload-it-yourself","faq","why-doesn39t-it-upload","can-it-read-views-or-comments","which-video-site-can-it-upload-to","is-there-an-official-tiktok-api","related"]
+source: "f42f1fd0957a"
+anchors: ["install-co","check-the-file-and-caption","ask-your-agent-for-captions","upload-it-yourself","faq","why-doesn39t-it-upload","can-it-read-views-or-comments","which-video-site-can-it-upload-to","is-there-an-official-tiktok-api","do-i-need-a-tiktok-mcp-server","is-there-a-skill-for-tiktok","related"]
 ---
 
-Pas encore avec `co tiktok`. Aujourd’hui, la commande vérifie un fichier vidéo, une légende et un nom de compte, puis affiche un plan de publication. Elle ne met pas de vidéo en ligne, n’enregistre pas de brouillon et ne publie pas. Claude Code ou Codex peut écrire la légende et vérifier le plan ; vous mettez la vidéo en ligne vous-même dans TikTok Studio. `co tiktok` est expérimental.
+Pas encore avec `co tiktok`. Aujourd’hui, la commande vérifie un fichier vidéo et une légende, puis affiche un plan de publication. Elle ne met pas de vidéo en ligne, n’enregistre pas de brouillon et ne publie pas. Claude Code ou Codex peut écrire la légende et vérifier le plan ; vous mettez la vidéo en ligne vous-même dans TikTok Studio. `co tiktok` est expérimental.
 
 Il vous faut Python 3.11 ou une version plus récente ; `python3 --version` affiche la vôtre.
 
@@ -61,6 +61,14 @@ YouTube. [co youtube](/guides/claude-code-youtube) met en ligne après un aperç
 ### Existe-t-il une API TikTok officielle ?
 
 TikTok propose une Content Posting API, et les applications doivent passer sa validation avant de pouvoir publier publiquement. `co tiktok` ne l’utilise pas.
+
+### Me faut-il un serveur MCP TikTok ?
+
+Non. `co tiktok` est une commande ordinaire. `co tiktok --help` l’explique, et tout agent doté d’un shell peut la lancer. Si vous utilisez déjà un serveur MCP, vous pouvez le garder. Voir [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe-t-il un skill pour TikTok ?
+
+Oui, `co-tiktok`. Lancez `co skills link` pour l’ajouter à Claude Code et Codex : ils sauront ainsi quand utiliser `co tiktok`. Il est facultatif : un agent peut aussi lancer la commande quand vous le lui demandez.
 
 ## À lire aussi
 

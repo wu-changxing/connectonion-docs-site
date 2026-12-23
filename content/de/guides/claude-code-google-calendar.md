@@ -3,8 +3,8 @@ title: "Claude Code oder Codex mit Google Calendar verbinden | ConnectOnion"
 description: "Lass Claude Code oder Codex deinen Google Kalender lesen, freie Zeiten finden und Termine oder Meet-Links erstellen. Jede Änderung zeigt eine Vorschau, bis du sie bestätigst."
 heading: "So verbindest du Claude Code oder Codex mit Google Calendar"
 lead: "Lass Claude Code oder Codex deinen Google Kalender lesen, freie Zeiten finden und Termine oder Meet-Links erstellen. Jede Änderung zeigt eine Vorschau, bis du sie bestätigst."
-source: "368b723dbcb6"
-anchors: ["install-co-and-connect-google","read-your-calendar","preview-an-event","create-it","ask-your-agent","faq","why-does-free-time-look-wrong","can-it-see-other-people39s-calendars","can-it-delete-events","does-it-support-outlook-calendars","related"]
+source: "781012be1678"
+anchors: ["install-co-and-connect-google","read-your-calendar","preview-an-event","create-it","ask-your-agent","faq","why-does-free-time-look-wrong","can-it-see-other-people39s-calendars","can-it-delete-events","does-it-support-outlook-calendars","how-is-this-different-from-google-calendar39s-mcp-server","is-there-a-skill-for-google-calendar","related"]
 ---
 
 Führ einmal `co auth google` aus. Danach können Claude Code oder Codex mit `co gcalendar` die Termine von heute lesen, freie Zeiten finden und Termine mit Google-Meet-Link erstellen. Erstellen, Ändern und Löschen zeigen nur eine Vorschau, bis der Befehl `--yes` enthält. So kannst du erst Datum und Zeitzone prüfen.
@@ -71,9 +71,17 @@ Ja, mit `co gcalendar delete` und `--yes`. Ohne `--yes` siehst du eine Vorschau.
 
 Nimm `co outlook calendar`, siehe die [Outlook-Anleitung](/guides/claude-code-outlook).
 
+### Was ist der Unterschied zum MCP-Server von Google Calendar?
+
+Ein MCP-Server wird in jedem Client einzeln eingerichtet. `co gcalendar` ist ein Befehl, den jeder Agent mit einer Shell ausführen kann. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Gibt es einen Skill für Google Calendar?
+
+Ja, `co-google`. Führ `co skills link` aus, um ihn zu Claude Code und Codex hinzuzufügen. Dann wissen beide, wann sie `co gcalendar` nutzen sollen. Der Skill ist optional: Ein Agent kann den Befehl auch ausführen, wenn du ihn darum bittest.
+
 ## Verwandte Seiten
 
-- [Referenz zu co gcalendar](/cli/gcalendar)
+- [Google-Calendar-CLI](/cli/gcalendar)
 - [Claude Code oder Codex mit Gmail verbinden](/guides/claude-code-gmail)
 - [Claude Code oder Codex mit Outlook verbinden](/guides/claude-code-outlook)
 

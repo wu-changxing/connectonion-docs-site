@@ -3,8 +3,8 @@ title: "Claude Code·Codex Outlook 연동 방법 | ConnectOnion"
 description: "co auth microsoft로 로그인한 뒤, Claude Code나 Codex가 명령줄에서 아웃룩(Outlook) 메일을 읽고, 검색하고, 초안을 쓰고, 보내고, 캘린더를 확인하게 하세요."
 heading: "Claude Code나 Codex를 Outlook에 연결하는 방법"
 lead: "co auth microsoft로 로그인한 뒤, Claude Code나 Codex가 명령줄에서 Outlook 메일을 읽고, 검색하고, 초안을 쓰고, 보내고, 캘린더를 확인하게 하세요."
-source: "daa1cc1fc0c7"
-anchors: ["install-connectonion-and-sign-in","connect-your-microsoft-account","read-one-message-yourself","link-the-skills-then-ask-your-agent","let-it-draft-and-send-it-yourself","schedule-a-message-or-cancel-it","use-the-calendar","faq","does-it-work-with-a-personal-outlookcom-account","my-company-blocks-new-apps-what-happens","can-i-stop-the-agent-from-sending-mail","where-is-the-sign-in-stored","related"]
+source: "9becb00c3a7b"
+anchors: ["install-connectonion-and-sign-in","connect-your-microsoft-account","read-one-message-yourself","link-the-skills-then-ask-your-agent","let-it-draft-and-send-it-yourself","schedule-a-message-or-cancel-it","use-the-calendar","faq","does-it-work-with-a-personal-outlookcom-account","my-company-blocks-new-apps-what-happens","can-i-stop-the-agent-from-sending-mail","where-is-the-sign-in-stored","how-is-this-different-from-outlook39s-mcp-server","is-there-a-skill-for-outlook","related"]
 ---
 
 `co auth microsoft`를 한 번 실행하고 브라우저에서 Microsoft 계정에 로그인하세요. 그러면 Claude Code나 Codex가 `co outlook`을 실행해 메일을 읽고 검색하고, 내가 마무리할 초안을 저장하고, 메시지를 보내거나 예약하고, 캘린더를 다룰 수 있습니다. Azure에 앱을 등록할 필요가 없습니다. 초안부터 시작하세요. `co outlook send --draft`는 메시지를 Outlook에 저장할 뿐 아무것도 보내지 않습니다.
@@ -91,9 +91,17 @@ co outlook calendar teams "Design review" 2027-01-12T00:00:00Z 2027-01-12T01:00:
 
 내 컴퓨터의 env 파일에 저장됩니다. `--env-file`로 다른 파일을 고르지 않으면 `~/.co/keys.env`입니다.
 
+### Outlook의 MCP 서버와 무엇이 다른가요?
+
+MCP 서버는 클라이언트마다 설정합니다. `co outlook`은 셸이 있는 에이전트라면 무엇이든 실행할 수 있는 명령어 하나입니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Outlook용 스킬이 있나요?
+
+네, `co-mail-and-drive`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co outlook`을 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
-- [co outlook 레퍼런스](/cli/outlook)
+- [Outlook CLI](/cli/outlook)
 - [Claude Code·Codex Gmail 연동](/guides/claude-code-gmail)
 - [co auth 레퍼런스](/cli/auth)
 

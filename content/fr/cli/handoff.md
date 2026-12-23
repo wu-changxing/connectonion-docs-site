@@ -3,13 +3,13 @@ title: "Partager une session Codex ou Claude Code : co handoff | ConnectOnion"
 description: "Prévisualisez une session, vérifiez ce qui est masqué et envoyez à un collègue le contexte pour continuer dans Codex ou Claude Code. Suivez la prise en charge ou retirez un handoff en attente."
 heading: "co handoff"
 lead: "Transmettez votre session Codex ou Claude Code à l’agent d’un collègue : tous les messages que vous avez écrits, les réponses de l’IA et l’emplacement du code. D’abord expurgée, puis chiffrée sur votre machine, elle n’est envoyée qu’avec votre accord."
-source: "861f6d80ade3"
+source: "3b599e1ae7bd"
 anchors: ["quick-start","what-bob-gets","what-leaves-your-machine","encrypted-on-your-machine","commands","sending","receiving","questions","which-agents-work","what-if-bob-is-offline","can-i-send-one-session-to-several-people"]
 ---
 
-Dites à votre agent : « Transmets ça à Bob. » Bob colle une ligne dans son propre Codex ou Claude Code, qui reprend là où vous vous êtes arrêté.
-
-[Voir un handoff de session](https://handoff.openonion.ai/#how) ou [vérifier ce qui est partagé](https://handoff.openonion.ai/#privacy).
+- Dites à votre agent : « Transmets ça à Bob. » Bob colle une ligne dans son propre Codex ou Claude Code, qui reprend là où vous vous êtes arrêté.
+- [Voir un handoff de session](https://handoff.openonion.ai/#how) ou [vérifier ce qui est partagé](https://handoff.openonion.ai/#privacy).
+- [Passer une session de Claude Code à Codex, et inversement](/guides/claude-code-codex-handoff) · [中文指南](/zh/guides/claude-code-codex-handoff)
 
 ## Démarrage rapide
 

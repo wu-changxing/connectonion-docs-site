@@ -3,7 +3,7 @@ title: "내 CLI는 AI 에이전트에 맞을까? co audit로 점검 | ConnectOni
 description: "AI 에이전트가 아는 것은 CLI가 출력하는 내용뿐입니다. co audit는 모든 하위 명령어를 포함해 --help 페이지를 실행하고 채점합니다. 출력 여부, 멈춤 없음, 파일 생성 없음, 사용법, 예제, 문서화된 플래그를 봅니다."
 heading: "CLI가 AI 에이전트에 맞는지 확인하는 방법"
 lead: "AI 에이전트가 아는 것은 CLI가 출력하는 내용뿐입니다. co audit는 모든 하위 명령어를 포함해 --help 페이지를 실행하고 채점합니다. 출력 여부, 멈춤 없음, 파일 생성 없음, 사용법, 예제, 문서화된 플래그를 봅니다."
-source: "ae4f9157eae9"
+source: "2def17ec9ba3"
 anchors: ["install-connectonion","audit-a-cli","read-the-result","ask-a-model-to-review-the-pages-optional","check-only-what-changed","faq","what-makes-a-cli-usable-by-an-ai-agent","does-co-audit-read-the-source-code","what-does-it-run-on-my-machine","which-help-formats-does-it-understand","is-it-in-the-stable-release","related"]
 ---
 
@@ -80,7 +80,7 @@ Typer와 Rich 패널, `Commands:` 형식의 섹션(uv, click, kubectl), `CORE CO
 
 ### 안정 버전에 있나요?
 
-아직 아닙니다. co audit는 1.8.9 프리뷰에 포함되어 있습니다. `pip install --pre connectonion`으로 설치하세요.
+네, 1.8.9부터 포함되어 있습니다. `pip install --upgrade connectonion`으로 설치하거나 업그레이드하세요.
 
 ## 관련 문서
 

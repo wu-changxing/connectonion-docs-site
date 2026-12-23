@@ -3,7 +3,7 @@ title: "ConnectOnion vs CrewAI | ConnectOnion"
 description: "O CrewAI modela o trabalho como uma equipe de agentes com papéis e tarefas. O ConnectOnion é o kit de CLI co, mais um Agent em Python cujas ferramentas são funções comuns. Quando escolher cada um."
 heading: "ConnectOnion vs CrewAI"
 lead: "O CrewAI modela o trabalho como uma equipe de agentes com papéis e tarefas. O ConnectOnion é o kit de CLI co, mais um Agent em Python cujas ferramentas são funções comuns. Quando escolher cada um."
-source: "e9412d42299d"
+source: "ed4b173b6e1f"
 anchors: ["what-crewai-asks-you-to-write","what-connectonion-asks-you-to-run","a-connectonion-agent-is-not-a-crew","when-connectonion-does-use-more-than-one-agent","choose-by-the-thing-you-want-to-maintain","faq","is-a-connectonion-sub-agent-the-same-as-a-crewai-agent","does-connectonion-assign-tasks-sequentially-or-hierarchically","which-one-should-a-coding-agent-use-to-reach-gmail","are-there-benchmark-numbers-on-this-page","related"]
 ---
 
@@ -41,7 +41,7 @@ agent = Agent("helper", tools=[search])
 
 ## 4. Quando o ConnectOnion usa mais de um agente
 
-Esta documentação descreve três mecanismos, e nenhum deles é uma equipe do CrewAI. O plugin [subagents](/useful-plugins/subagents) permite que um agente pai chame `task(prompt, agent_type)` e receba o resultado de um agente com ferramentas, modelo e prompt de sistema próprios. O [connect()](/connect) cria um proxy para um agente remoto. O [host()](/host), com [confiança](/features/trust) (`open`, `careful` ou `strict`), decide quem pode chamar o agente que você publicou. `co call` executa um comando em um agente remoto.
+Esta documentação descreve quatro mecanismos, e nenhum deles é uma equipe do CrewAI. O plugin [subagents](/useful-plugins/subagents) permite que um agente pai chame `task(prompt, agent_type)` e receba o resultado de um agente com ferramentas, modelo e prompt de sistema próprios. O [connect()](/connect) cria um proxy para um agente remoto. O [host()](/host), com [confiança](/features/trust) (`open`, `careful` ou `strict`), decide quem pode chamar o agente que você publicou. `co call` executa um comando em um agente remoto.
 
 ## 5. Escolha pelo que você quer manter
 

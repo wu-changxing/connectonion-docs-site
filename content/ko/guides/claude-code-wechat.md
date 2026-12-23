@@ -1,13 +1,13 @@
 ---
 title: "Codex·Claude Code용 WeChat CLI: Mac에서 채팅 읽기"
-description: "Claude Code, Codex, OpenCode, Hermes로 Mac용 위챗(WeChat)의 내 채팅 기록을 검색하고 요약하세요. 읽기 전용이고 로컬에서 동작하며, 위험성도 분명히 설명합니다."
+description: "Claude Code, Codex, OpenCode, Hermes로 Mac용 위챗(WeChat)의 내 채팅 기록을 읽고 요약하세요. Mac에서 읽기 전용으로 동작합니다. 메시지를 보내거나 답장할 수 없고, WeChat 봇으로 쓸 수도 없습니다."
 heading: "Mac에서 Claude Code나 Codex가 WeChat 채팅을 읽게 하는 방법"
-lead: "Claude Code, Codex, OpenCode, Hermes로 Mac용 WeChat의 내 채팅 기록을 검색하고 요약하세요. 읽기 전용이고 로컬에서 동작하며, 위험성도 분명히 설명합니다."
-source: "aecc4860add7"
-anchors: ["install-co","give-your-terminal-access","capture-the-database-keys","read-and-search-yourself-first","ask-your-agent","faq","can-i-control-codex-or-claude-code-from-wechat-with-this","can-my-account-be-banned-for-this","does-it-work-on-windows-iphone-or-android","why-are-some-messages-missing","do-my-chats-go-to-openonion","related"]
+lead: "Claude Code, Codex, OpenCode, Hermes로 Mac용 WeChat의 내 채팅 기록을 읽고 요약하세요. Mac에서 읽기 전용으로 동작합니다. 메시지를 보내거나 답장할 수 없고, WeChat 봇으로 쓸 수도 없습니다."
+source: "a181b58f3e34"
+anchors: ["install-co","give-your-terminal-access","capture-the-database-keys","read-and-search-yourself-first","ask-your-agent","summarise-a-group-chat","faq","can-i-control-codex-or-claude-code-from-wechat-with-this","can-my-account-be-banned-for-this","does-it-work-on-windows-iphone-or-android","why-are-some-messages-missing","do-my-chats-go-to-openonion","do-i-need-a-wechat-mcp-server","is-there-a-skill-for-wechat","related"]
 ---
 
-Mac에서 `co wechat`은 WeChat이 컴퓨터에 보관하는 파일에서 내 WeChat 기록을 읽습니다. 그러면 Claude Code, Codex 등의 에이전트가 기록을 검색하고, 채팅을 읽고, 요약할 수 있습니다. 읽기 전용이므로 메시지를 보내거나 대신 답할 수 없습니다. 설정하려면 전체 디스크 접근 권한과 키 추출 한 번이 필요합니다. 키 추출은 다시 서명한 WeChat 사본을 실행하므로, 시작하기 전에 그 단계를 읽어 보세요.
+Mac에서 `co wechat`은 WeChat이 컴퓨터에 보관하는 파일에서 내 WeChat 채팅 기록을 읽습니다. 그러면 Claude Code, Codex 등의 에이전트가 기록을 검색하고, 채팅을 읽고, 요약할 수 있습니다. 읽기 전용이므로 메시지를 보내거나 자동으로 답장할 수 없고, WeChat에서 Claude Code를 제어할 수도 없습니다. 설정하려면 전체 디스크 접근 권한과 키 추출 한 번이 필요합니다. 키 추출은 다시 서명한 WeChat 사본을 실행하므로, 시작하기 전에 그 단계를 읽어 보세요.
 
 Python 3.11 이상이 필요합니다. 설치된 버전은 `python3 --version`으로 확인하세요.
 
@@ -53,6 +53,10 @@ co wechat search invoice
 
 예를 들면 이렇게 말하세요. "co wechat으로 Project Lantern이라는 그룹의 최근 메시지 100개를 읽고 남은 할 일을 나열해 줘." 에이전트가 읽은 내용은 사용 중인 AI 모델로 전송되므로, 공유해도 되는 채팅만 고르세요.
 
+## 6. 그룹 채팅 요약하기
+
+이름을 지정해 채팅 하나를 요약해 달라고 하세요. 예를 들면 "Project Lantern의 오늘 메시지를 요약하고 아직 답이 없는 질문을 나열해 줘"라고 하면 됩니다. 에이전트가 `co wechat`으로 그 기록을 읽고 요약을 씁니다. 그래도 요약을 WeChat에 다시 올릴 수는 없습니다.
+
 ## 자주 묻는 질문
 
 ### 이걸로 WeChat에서 Codex나 Claude Code를 제어할 수 있나요?
@@ -75,11 +79,21 @@ co wechat search invoice
 
 파일은 Mac에서 읽습니다. 에이전트가 읽은 텍스트는 그 에이전트의 AI 모델로 전송되며, `co/` 모델을 쓸 때만 그 모델이 OpenOnion의 서비스입니다.
 
+### WeChat MCP 서버가 필요한가요?
+
+아니요. `co wechat`은 평범한 명령어입니다. 사용법은 `co wechat --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### WeChat용 스킬이 있나요?
+
+아직 없습니다. 에이전트에게 `co wechat --help`를 읽으라고 하세요. 모든 옵션이 설명되어 있습니다.
+
 ## 관련 문서
 
 - [中文版：让 Codex、Claude Code 读取微信聊天记录](/zh/guides/claude-code-wechat)
+- [Claude Code·Codex 세션 핸드오프](/guides/claude-code-codex-handoff)
+- [WorkBuddy와 WeChat 채팅 기록](/guides/workbuddy-wechat)
 - [WeChat을 Codex, Claude Code, Hermes, OpenClaw에 연결하기](/guides/wechat-ai-agent)
 - [AI 에이전트 WhatsApp 연동](/guides/ai-agent-whatsapp)
-- [Codex에 앱 연결하기](/guides/connect-codex-to-apps)
+- [WeChat CLI](/cli/wechat)
 
 2026-12-22 업데이트. 명령어와 동작은 ConnectOnion 1.9.8과 1.9.9a5의 도움말과 대조해 확인했습니다. 이 페이지를 위해 키 추출을 다시 해 보지는 않았습니다.

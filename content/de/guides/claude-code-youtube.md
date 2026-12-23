@@ -3,8 +3,8 @@ title: "Mit Claude Code oder Codex auf YouTube hochladen | ConnectOnion"
 description: "Lade mit co youtube Videos hoch, ändere Titel und lies Kanalzahlen im Terminal. Jeder Upload braucht einen Code aus der Vorschau, damit nichts aus Versehen rausgeht."
 heading: "So lädst du mit Claude Code oder Codex auf YouTube hoch"
 lead: "Lade mit co youtube Videos hoch, ändere Titel und lies Kanalzahlen im Terminal. Jeder Upload braucht einen Code aus der Vorschau, damit nichts aus Versehen rausgeht."
-source: "7af59b53ad23"
-anchors: ["install-co-and-connect-google","find-your-channel-id","preview-the-upload","upload-it","ask-your-agent","faq","can-it-publish-a-video-as-public","can-it-upload-shorts","can-it-upload-to-tiktok-as-well","can-it-read-another-channel","related"]
+source: "e5315cad9f0b"
+anchors: ["install-co-and-connect-google","find-your-channel-id","preview-the-upload","upload-it","ask-your-agent","faq","can-it-publish-a-video-as-public","can-it-upload-shorts","can-it-upload-to-tiktok-as-well","can-it-read-another-channel","do-i-need-a-youtube-mcp-server","is-there-a-skill-for-youtube","related"]
 ---
 
 Führ `co auth google` aus und bitte dann Claude Code oder Codex, mit `co youtube put --dry-run` einen Upload vorzubereiten. Der Befehl gibt den genauen Plan und einen Bestätigungscode aus. Hochgeladen wird erst, wenn der Befehl mit diesem Code wiederholt wird, und neue Videos sind standardmäßig privat. Derselbe Befehl liest Kanaldaten und ändert Titel und Beschreibungen.
@@ -65,6 +65,14 @@ Nein. [co tiktok](/cli/tiktok) kann einen Postplan prüfen, lädt aber nicht hoc
 ### Kann der Befehl einen anderen Kanal lesen?
 
 Ja, öffentliche Angaben und die letzten Uploads: `co youtube list @YouTube`.
+
+### Brauche ich einen MCP-Server für YouTube?
+
+Nein. `co youtube` ist ein gewöhnlicher Befehl. `co youtube --help` erklärt ihn, und jeder Agent mit einer Shell kann ihn ausführen. Wenn du schon einen MCP-Server nutzt, kannst du ihn behalten. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Gibt es einen Skill für YouTube?
+
+Ja, `co-google`. Führ `co skills link` aus, um ihn zu Claude Code und Codex hinzuzufügen. Dann wissen beide, wann sie `co youtube` nutzen sollen. Der Skill ist optional: Ein Agent kann den Befehl auch ausführen, wenn du ihn darum bittest.
 
 ## Verwandte Seiten
 

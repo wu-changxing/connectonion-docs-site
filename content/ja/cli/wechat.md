@@ -2,13 +2,13 @@
 title: "Mac 版 WeChat CLI：履歴の閲覧と検索（co wechat）| ConnectOnion"
 description: "Mac 版 WeChat の読み取り専用 CLI です。ターミナルから最近のチャットを一覧にし、履歴を読み、メッセージを検索し、連絡先を探せます。送信はできません。"
 heading: "WeChat CLI（`co wechat`）"
-source: "fddcd90ce007"
+source: "c4084c054d56"
 anchors: ["quick-start","commands","before-you-capture-keys","privacy","missing-messages"]
 ---
 
 ターミナルから、Mac 版 WeChat の自分のチャットを読めます。最近のチャットの一覧、1 つのチャットの閲覧、全体の検索、連絡先の検索ができます。読み取り専用で、送信、返信、削除はできません。動くのは macOS だけです。
 
-Claude Code や Codex で初めて使うときの手順は、[Claude Code や Codex で WeChat を読む](/guides/claude-code-wechat)（[中文](/zh/guides/claude-code-wechat)）をご覧ください。
+Claude Code や Codex で初めて使うときの手順は、[Claude Code や Codex で WeChat の履歴を読んで要約する](/guides/claude-code-wechat)（[中文](/zh/guides/claude-code-wechat)）をご覧ください。
 
 ## クイックスタート
 

@@ -3,7 +3,7 @@ title: "ConnectOnion과 CrewAI 비교 | ConnectOnion"
 description: "CrewAI는 작업을 역할 기반 에이전트와 태스크로 이루어진 크루로 모델링합니다. ConnectOnion은 co CLI 하네스이며, 일반 함수를 도구로 쓰는 Python Agent도 제공합니다. 각각 언제 고르면 좋은지 설명합니다."
 heading: "ConnectOnion과 CrewAI 비교"
 lead: "CrewAI는 작업을 역할 기반 에이전트와 태스크로 이루어진 크루로 모델링합니다. ConnectOnion은 co CLI 하네스이며, 일반 함수를 도구로 쓰는 Python Agent도 제공합니다. 각각 언제 고르면 좋은지 설명합니다."
-source: "e9412d42299d"
+source: "ed4b173b6e1f"
 anchors: ["what-crewai-asks-you-to-write","what-connectonion-asks-you-to-run","a-connectonion-agent-is-not-a-crew","when-connectonion-does-use-more-than-one-agent","choose-by-the-thing-you-want-to-maintain","faq","is-a-connectonion-sub-agent-the-same-as-a-crewai-agent","does-connectonion-assign-tasks-sequentially-or-hierarchically","which-one-should-a-coding-agent-use-to-reach-gmail","are-there-benchmark-numbers-on-this-page","related"]
 ---
 
@@ -41,7 +41,7 @@ agent = Agent("helper", tools=[search])
 
 ## 4. ConnectOnion이 에이전트를 둘 이상 쓸 때
 
-이 문서에는 세 가지 방식이 있고, 어느 것도 CrewAI의 크루가 아닙니다. [subagents](/useful-plugins/subagents) 플러그인을 쓰면 부모가 `task(prompt, agent_type)`을 호출해 자기만의 도구, 모델, 시스템 프롬프트를 가진 에이전트로부터 결과를 받습니다. [connect()](/connect)는 원격 에이전트에 대한 프록시를 만듭니다. [host()](/host)는 [trust](/features/trust)(`open`, `careful`, `strict`)와 함께 내가 게시한 에이전트를 누가 호출할 수 있는지 정합니다. `co call`은 원격 에이전트에서 명령 하나를 실행합니다.
+이 문서에서 설명하는 방식은 네 가지이며, 어느 것도 CrewAI의 크루가 아닙니다. [subagents](/useful-plugins/subagents) 플러그인을 쓰면 부모가 `task(prompt, agent_type)`을 호출해 자기만의 도구, 모델, 시스템 프롬프트를 가진 에이전트로부터 결과를 받습니다. [connect()](/connect)는 원격 에이전트에 대한 프록시를 만듭니다. [host()](/host)는 [trust](/features/trust)(`open`, `careful`, `strict`)와 함께 내가 게시한 에이전트를 누가 호출할 수 있는지 정합니다. `co call`은 원격 에이전트에서 명령 하나를 실행합니다.
 
 ## 5. 유지 관리하고 싶은 대상을 기준으로 고르기
 

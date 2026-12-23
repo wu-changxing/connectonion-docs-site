@@ -3,7 +3,7 @@ title: "Votre CLI convient-elle à un agent IA ? Testez avec co audit | Connect
 description: "Un agent IA ne dispose que de ce qu’une CLI affiche. co audit exécute les pages --help d’une commande, sous-commandes comprises, et les note : affichage, pas de blocage, aucun fichier écrit, usage, exemples, options documentées."
 heading: "Comment savoir si une CLI convient à un agent IA"
 lead: "Un agent IA ne dispose que de ce qu’une CLI affiche. co audit exécute les pages --help d’une commande, sous-commandes comprises, et les note : affichage, pas de blocage, aucun fichier écrit, usage, exemples, options documentées."
-source: "ae4f9157eae9"
+source: "2def17ec9ba3"
 anchors: ["install-connectonion","audit-a-cli","read-the-result","ask-a-model-to-review-the-pages-optional","check-only-what-changed","faq","what-makes-a-cli-usable-by-an-ai-agent","does-co-audit-read-the-source-code","what-does-it-run-on-my-machine","which-help-formats-does-it-understand","is-it-in-the-stable-release","related"]
 ---
 
@@ -80,7 +80,7 @@ Les panneaux Typer et Rich, les sections de type `Commands:` (uv, click, kubectl
 
 ### Est-il dans la version stable ?
 
-Pas encore. co audit est livré dans la préversion 1.8.9 ; installez-la avec `pip install --pre connectonion`.
+Oui, depuis la 1.8.9. Installez ou mettez à jour avec `pip install --upgrade connectonion`.
 
 ## À lire aussi
 

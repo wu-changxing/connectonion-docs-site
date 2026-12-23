@@ -1,13 +1,13 @@
 ---
-title: "Connecter Claude Code ou Codex à un NAS Synology | ConnectOnion"
-description: "Connectez-vous à votre NAS Synology en HTTPS ou via QuickConnect, puis laissez Claude Code ou Codex chercher, télécharger, envoyer et partager des fichiers avec co syno."
-heading: "Comment connecter Claude Code ou Codex à un NAS Synology"
-lead: "Connectez-vous à votre NAS Synology en HTTPS ou via QuickConnect, puis laissez Claude Code ou Codex chercher, télécharger, envoyer et partager des fichiers avec co syno."
-source: "24a169d77ec7"
-anchors: ["install-connectonion-with-the-synology-extra","make-a-dsm-user-for-the-agent","sign-in","list-and-search","copy-files-in-both-directions","ask-your-agent","create-a-share-link-that-expires","faq","does-it-work-away-from-home","my-nas-uses-its-own-certificate-can-i-skip-the-check","can-the-agent-see-disk-health-and-storage","do-my-files-pass-through-openonion","related"]
+title: "Accéder aux fichiers d’un NAS Synology avec Claude Code ou Codex | ConnectOnion"
+description: "Laissez Claude Code ou Codex chercher, télécharger et envoyer des fichiers sur un NAS Synology en HTTPS ou via QuickConnect avec co syno. L’accès se fait depuis votre ordinateur : il ne s’agit pas d’installer Claude Code sur le NAS."
+heading: "Laisser Claude Code ou Codex chercher, télécharger et envoyer des fichiers sur un NAS Synology"
+lead: "Laissez Claude Code ou Codex chercher, télécharger et envoyer des fichiers sur un NAS Synology en HTTPS ou via QuickConnect avec co syno. L’accès se fait depuis votre ordinateur : il ne s’agit pas d’installer Claude Code sur le NAS."
+source: "81f0049fd38b"
+anchors: ["install-connectonion-with-the-synology-extra","make-a-dsm-user-for-the-agent","sign-in","list-and-search","copy-files-in-both-directions","ask-your-agent","create-a-share-link-that-expires","faq","does-it-work-away-from-home","my-nas-uses-its-own-certificate-can-i-skip-the-check","can-the-agent-see-disk-health-and-storage","do-my-files-pass-through-openonion","can-i-run-claude-code-on-a-synology-nas","do-i-need-a-synology-nas-mcp-server","is-there-a-skill-for-synology-nas","related"]
 ---
 
-Lancez `co syno login` avec l’adresse de votre NAS ou votre ID QuickConnect et un compte DSM. Claude Code ou Codex peut alors lister les dossiers, chercher par nom de fichier, télécharger, envoyer et créer des liens de partage à durée limitée avec `co syno`. Rien n’est installé sur le NAS et vous n’avez pas besoin de SSH. Créez un utilisateur DSM distinct qui ne peut ouvrir que les dossiers utiles à l’agent.
+Lancez `co syno login` avec l’adresse de votre NAS ou votre ID QuickConnect et un compte DSM. Claude Code ou Codex peut alors lister les dossiers, chercher par nom de fichier, télécharger, envoyer et créer des liens de partage à durée limitée avec `co syno`. Rien n’est installé sur le NAS et vous n’avez pas besoin de SSH. Cette page explique comment accéder aux fichiers du NAS depuis Claude Code ou Codex sur votre ordinateur. Elle n’installe pas Claude Code sur le Synology et ne l’y exécute pas. Créez un utilisateur DSM distinct qui ne peut ouvrir que les dossiers utiles à l’agent.
 
 Il vous faut Python 3.11 ou une version plus récente ; `python3 --version` affiche la vôtre.
 
@@ -86,9 +86,21 @@ Oui, une fois la supervision configurée. `co syno storage` et `co syno network`
 
 Non. Votre ordinateur communique directement avec le NAS, ou par le relais de Synology quand vous utilisez QuickConnect. Ce que lit l’agent est transmis au modèle d’IA que vous utilisez avec lui.
 
+### Puis-je exécuter Claude Code sur un NAS Synology ?
+
+Ce guide n’en parle pas. `co syno` permet à Claude Code ou Codex, sur votre ordinateur, de chercher, télécharger et envoyer des fichiers sur le NAS. Rien n’est installé sur le NAS.
+
+### Me faut-il un serveur MCP pour un NAS Synology ?
+
+Non. `co syno` est une commande ordinaire. `co syno --help` l’explique, et tout agent doté d’un shell peut la lancer. Si vous utilisez déjà un serveur MCP, vous pouvez le garder. Voir [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe-t-il un skill pour les NAS Synology ?
+
+Oui, `co-synology`. Lancez `co skills link` pour l’ajouter à Claude Code et Codex : ils sauront ainsi quand utiliser `co syno`. Il est facultatif : un agent peut aussi lancer la commande quand vous le lui demandez.
+
 ## À lire aussi
 
-- [Référence de co syno](/cli/synology)
+- [CLI NAS Synology](/cli/synology)
 - [Connecter Claude Code ou Codex à Google Drive](/guides/claude-code-google-drive)
 - [Donner à un agent IA un navigateur connecté à vos comptes](/guides/ai-agent-browser)
 

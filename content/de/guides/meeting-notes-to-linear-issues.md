@@ -3,7 +3,7 @@ title: "Mit KI aus Meeting-Notizen Linear-Issues machen | ConnectOnion"
 description: "Lies eine Meeting-Notiz aus Obsidian oder Granola, lass Claude Code die Issues entwerfen, prüf die Vorschauen und leg sie dann in Linear an. Mit allen Befehlen."
 heading: "So machst du mit Claude Code aus Meeting-Notizen Linear-Issues"
 lead: "Lies eine Meeting-Notiz aus Obsidian oder Granola, lass Claude Code die Issues entwerfen, prüf die Vorschauen und leg sie dann in Linear an. Mit allen Befehlen."
-source: "da11dba484b4"
+source: "2d078386fb07"
 anchors: ["install-co-and-connect-linear","read-the-note","let-the-agent-draft-without-creating","check-the-list-then-create","faq","can-this-run-without-me","does-it-work-with-notion-or-google-docs-notes","can-i-use-jira-or-asana","how-do-i-avoid-duplicates-next-week","related"]
 ---
 
@@ -75,7 +75,7 @@ Bitte den Agenten, die Namen der neuen Issues mit `co obsidian append` ans Ende 
 
 ## Verwandte Seiten
 
-- [Claude Code oder Codex mit Linear verbinden](/guides/claude-code-linear)
+- [Claude Code oder Codex ohne MCP-Server mit Linear verbinden](/guides/claude-code-linear)
 - [Claude Code oder Codex mit Granola verbinden](/guides/claude-code-granola)
 - [Claude Code oder Codex mit Obsidian verbinden](/guides/claude-code-obsidian)
 

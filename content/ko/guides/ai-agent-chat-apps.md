@@ -3,7 +3,7 @@ title: "AI 에이전트 Telegram·Discord·Feishu·SMS 연동 | ConnectOnion"
 description: "각 채팅 앱이 파일로 된 인박스가 됩니다. 에이전트는 receive로 읽고 reply로 답합니다. co telegram, co discord, co feishu, co lark, co sms를 지원하며, 리스너가 밖으로 연결하므로 공개 웹훅이 필요 없습니다."
 heading: "AI 에이전트를 Telegram, Discord, Feishu, SMS에 연결하는 방법"
 lead: "각 채팅 앱이 파일로 된 인박스가 됩니다. 에이전트는 receive로 읽고 reply로 답합니다. co telegram, co discord, co feishu, co lark, co sms를 지원하며, 리스너가 밖으로 연결하므로 공개 웹훅이 필요 없습니다."
-source: "ff0999b8a61a"
+source: "c7bb41be0828"
 anchors: ["telegram","discord-experimental","feishu-or-lark","sms","answer-every-message-with-an-agent","faq","do-i-need-a-server-or-public-url","does-it-use-openonion-credits","which-verbs-are-the-same-across-apps","which-parts-are-experimental","related"]
 ---
 
@@ -79,11 +79,11 @@ Telegram, Discord, Feishu는 내 봇으로 플랫폼을 직접 호출하므로 O
 
 ## 관련 문서
 
-- [Claude Code·Codex Telegram 연동](/guides/claude-code-telegram)
-- [Claude Code·Codex Discord 연동](/guides/claude-code-discord)
-- [Claude Code·Codex Slack 연동](/guides/claude-code-slack)
-- [co feishu · co lark](/cli/feishu)
-- [co sms](/cli/sms)
+- [Claude Code·Codex용 Telegram 봇](/guides/claude-code-telegram)
+- [Claude Code·Codex용 Discord 봇](/guides/claude-code-discord)
+- [MCP 서버 없이 Claude Code·Codex Slack 연동하기](/guides/claude-code-slack)
+- [Feishu CLI](/cli/feishu)
+- [SMS CLI](/cli/sms)
 - [AI 에이전트 WhatsApp 연동](/guides/ai-agent-whatsapp)
 
 2026-09-26 업데이트. 명령어는 ConnectOnion 1.8.8에서 확인했습니다.

@@ -1,12 +1,14 @@
 ---
-title: "Google Drive CLI(co gdrive): 검색, 다운로드, 업로드 | ConnectOnion"
-description: "co gdrive로 터미널에서 Google Drive(구글 드라이브) 파일을 검색하고, 다운로드하고, 업로드하세요. Google Cloud 프로젝트 없이 Google Docs는 마크다운으로, Sheets는 CSV로 내보낼 수 있습니다."
+title: "Google Drive CLI: 대용량 파일용 gdrive CLI | ConnectOnion"
+description: "대용량 파일을 업로드하고 다운로드하는 Google Drive(구글 드라이브) CLI이자 gdrive CLI입니다. co gdrive get은 중단된 다운로드를 이어서 받습니다. 파일은 디스크에 남고 MCP 페이로드나 모델의 컨텍스트 창을 거치지 않습니다."
 heading: "Google Drive CLI(`co gdrive`)"
-source: "44e6c72cd405"
-anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","see-also"]
+source: "f96251547b1e"
+anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-터미널에서 Drive 파일을 나열, 검색, 다운로드, 업로드합니다. 에이전트가 [GDrive 도구](../useful_tools/gdrive.md)로 얻는 것과 같은 Drive 접근을 명령으로 제공합니다.
+`co gdrive`는 gdrive CLI라고도 부르는 Google Drive CLI입니다. 터미널에서 Drive 파일을 나열, 검색, 다운로드, 업로드합니다. 에이전트가 [GDrive 도구](../useful_tools/gdrive.md)로 얻는 것과 같은 Drive 접근을 명령으로 제공합니다.
+
+CLI가 로컬 파일을 직접 읽고 쓰므로, 큰 파일을 업로드하거나 다운로드할 때 MCP 페이로드나 모델의 컨텍스트 창에 제한받지 않습니다. `co gdrive get`은 파일을 받는 대로 디스크에 쓰고, 중단되면 이어서 받습니다. `co gdrive put`은 Drive의 재개 가능 업로드 프로토콜로 로컬 파일을 업로드합니다.
 
 1.8.4 구현은 기본적으로 전역 설정을 사용합니다. 프로젝트를 고르려면 `co --env-file /absolute/project/.env gdrive list`를 쓰세요. [환경 선택](environment.md)을 참고하세요.
 
@@ -147,7 +149,7 @@ co gdrive put report.pdf
 co gdrive put ./out/report.pdf --name "Q3 Report.pdf"
 ```
 
-Drive의 최상위 폴더에 업로드하고 링크를 출력합니다.
+Drive의 최상위 폴더에 업로드하고 링크를 출력합니다. 로컬 파일을 읽어 Drive의 재개 가능 업로드 프로토콜로 보내므로, 큰 파일을 업로드할 때 MCP 페이로드나 모델의 컨텍스트 창에 제한받지 않습니다.
 
 ### `co gdrive rm <#>`: 휴지통으로 이동
 
@@ -212,6 +214,20 @@ drive.upload("report.pdf")
 - **"Google Drive permission missing"** → 토큰이 Drive 지원 이전에 발급된 것입니다. `co auth google`을 다시 실행해 동의하세요.
 - **`No file #N in your last listing`** → 번호가 범위를 벗어났거나 목록이 바뀌었습니다. `co gdrive`를 실행해 번호를 새로 고치세요.
 - **Drive에는 보이는데 검색되지 않음** → Drive는 부분 문자열이 아니라 단어의 앞부분을 찾습니다. 이름에 있는 단어의 첫 부분으로 검색해 보세요.
+
+## 자주 묻는 질문
+
+### `co gdrive`는 Google Drive CLI인가요?
+
+네. `co gdrive`는 ConnectOnion에 포함된 Google Drive CLI, 즉 gdrive CLI입니다. `co auth google`을 실행한 뒤 터미널에서 검색, 다운로드, 업로드를 하거나, Claude Code나 Codex가 같은 명령을 실행하게 할 수 있습니다.
+
+### 이 gdrive CLI로 큰 파일을 업로드하고 다운로드할 수 있나요?
+
+네. `co gdrive get`은 파일을 받는 대로 디스크의 `.part` 파일에 쓰고, 중단되면 Range로 이어서 받고, 전송이 멈추면 다시 시도하며, 이름을 바꾸기 전에 크기와 md5를 확인합니다. `co gdrive put`은 Drive의 재개 가능 업로드 프로토콜로 로컬 파일을 업로드합니다.
+
+### 파일을 모델 컨텍스트에 넣지 않고 CLI를 쓰는 이유는 무엇인가요?
+
+CLI는 로컬 파일을 읽고 씁니다. 파일의 바이트가 MCP 페이로드를 거치거나 모델의 컨텍스트 창에 들어갈 필요가 없으므로, 큰 파일을 업로드하거나 다운로드할 때 그런 제한을 받지 않습니다.
 
 ## 관련 문서
 

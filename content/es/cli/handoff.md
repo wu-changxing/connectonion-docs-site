@@ -3,13 +3,13 @@ title: "Comparte una sesión de Codex o Claude Code con co handoff | ConnectOnio
 description: "Mira la vista previa de una sesión, revisa lo que se oculta y envíale a alguien de tu equipo el contexto para seguir en Codex o Claude Code. Comprueba si lo recogió o retira un handoff pendiente."
 heading: "co handoff"
 lead: "Pásale tu sesión de Codex o Claude Code al agente de alguien de tu equipo: todos los mensajes que escribiste, las respuestas de la IA y dónde está el código. Primero se oculta lo privado, se cifra en tu equipo y se envía solo cuando dices que sí."
-source: "861f6d80ade3"
+source: "3b599e1ae7bd"
 anchors: ["quick-start","what-bob-gets","what-leaves-your-machine","encrypted-on-your-machine","commands","sending","receiving","questions","which-agents-work","what-if-bob-is-offline","can-i-send-one-session-to-several-people"]
 ---
 
-Dile a tu agente: "Pásale esto a Bob". Bob pega una línea en su propio Codex o Claude Code, que sigue donde lo dejaste.
-
-[Mira un handoff de sesión](https://handoff.openonion.ai/#how) o [revisa qué se comparte](https://handoff.openonion.ai/#privacy).
+- Dile a tu agente: "Pásale esto a Bob". Bob pega una línea en su propio Codex o Claude Code, que sigue donde lo dejaste.
+- [Mira un handoff de sesión](https://handoff.openonion.ai/#how) o [revisa qué se comparte](https://handoff.openonion.ai/#privacy).
+- [Pasar una sesión entre Claude Code y Codex](/guides/claude-code-codex-handoff) · [Guía en chino](/zh/guides/claude-code-codex-handoff)
 
 ## Inicio rápido
 

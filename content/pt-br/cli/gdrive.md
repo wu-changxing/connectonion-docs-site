@@ -1,12 +1,14 @@
 ---
-title: "CLI do Google Drive (co gdrive) | ConnectOnion"
-description: "Busque, baixe e envie arquivos do Google Drive pelo terminal com o co gdrive. Exporte Google Docs em Markdown e Sheets em CSV sem criar um projeto no Google Cloud."
+title: "CLI do Google Drive: CLI gdrive para arquivos grandes | ConnectOnion"
+description: "Uma CLI do Google Drive (CLI gdrive) para enviar e baixar arquivos grandes. O co gdrive get retoma o download após uma interrupção. Os arquivos ficam em disco, fora do payload MCP e da janela de contexto do modelo."
 heading: "CLI do Google Drive (`co gdrive`)"
-source: "44e6c72cd405"
-anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","see-also"]
+source: "f96251547b1e"
+anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-Liste, busque, baixe e envie arquivos do Drive pelo terminal. É o mesmo acesso ao Drive que seus agentes têm com a [ferramenta GDrive](../useful_tools/gdrive.md), em forma de comando.
+O `co gdrive` é uma CLI do Google Drive, também chamada de CLI gdrive: liste, busque, baixe e envie arquivos do Drive pelo terminal. É o mesmo acesso ao Drive que seus agentes têm com a [ferramenta GDrive](../useful_tools/gdrive.md), em forma de comando.
+
+A CLI lê e grava o arquivo local diretamente, então um envio ou download grande não é limitado por um payload MCP nem pela janela de contexto de um modelo. `co gdrive get` grava o arquivo em disco à medida que ele chega e retoma após uma interrupção. `co gdrive put` envia a partir do arquivo local com o protocolo de upload retomável do Drive.
 
 A implementação da 1.8.4 usa as configurações globais por padrão. Selecione um projeto com `co --env-file /absolute/project/.env gdrive list`; veja [seleção de ambiente](environment.md).
 
@@ -147,7 +149,7 @@ co gdrive put report.pdf
 co gdrive put ./out/report.pdf --name "Q3 Report.pdf"
 ```
 
-Envia o arquivo para a raiz do seu Drive e imprime o link.
+Envia o arquivo para a raiz do seu Drive e imprime o link. O comando lê o arquivo local e o envia com o protocolo de upload retomável do Drive, então um envio grande não é limitado por um payload MCP nem pela janela de contexto de um modelo.
 
 ### `co gdrive rm <#>`: mover para a lixeira
 
@@ -212,6 +214,20 @@ O corpo dos erros do provedor é omitido. Perder a resposta de um envio não pro
 - **"Google Drive permission missing"** → seu token é anterior ao suporte ao Drive; execute `co auth google` de novo para renovar o consentimento.
 - **`No file #N in your last listing`** → o número está fora do intervalo ou a listagem mudou; execute `co gdrive` para atualizar a numeração.
 - **Uma busca não encontra algo que você vê no Drive** → o Drive compara prefixos de palavras, não trechos. Tente o começo de uma palavra do nome.
+
+## Perguntas frequentes
+
+### O `co gdrive` é uma CLI do Google Drive?
+
+Sim. O `co gdrive` é a CLI do Google Drive, ou CLI gdrive, do ConnectOnion. Depois de `co auth google`, você pode buscar, baixar e enviar pelo terminal ou deixar o Claude Code ou o Codex executar os mesmos comandos.
+
+### Esta CLI gdrive consegue enviar e baixar arquivos grandes?
+
+Sim. `co gdrive get` transmite o arquivo para o disco, grava um arquivo `.part`, retoma com Range após uma interrupção, tenta de novo quando a transferência trava e confere o tamanho e o md5 antes de renomear. `co gdrive put` envia a partir do arquivo local com o protocolo de upload retomável do Drive.
+
+### Por que usar a CLI em vez de colocar o arquivo no contexto do modelo?
+
+A CLI lê e grava o arquivo local. Os bytes do arquivo não precisam passar por um payload MCP nem ocupar a janela de contexto de um modelo, então um envio ou download grande não fica preso a esses limites.
 
 ## Veja também
 

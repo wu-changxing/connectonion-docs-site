@@ -3,8 +3,8 @@ title: "Conectar Claude Code o Codex con Obsidian | ConnectOnion"
 description: "Deja que Claude Code o Codex busque, lea y añada texto a tus notas de Obsidian desde la línea de comandos. No necesita plugin, funciona sin conexión y solo en las carpetas que indiques."
 heading: "Cómo conectar Claude Code o Codex con Obsidian"
 lead: "Deja que Claude Code o Codex busque, lea y añada texto a tus notas de Obsidian desde la línea de comandos. No necesita plugin, funciona sin conexión y solo en las carpetas que indiques."
-source: "078bec0bed5c"
-anchors: ["install-co","find-your-vault","search-the-folders-you-choose","preview-a-change-then-save-it","ask-your-agent","faq","claude-code-can-already-read-files-why-use-co-obsidian","does-it-work-with-icloud-or-obsidian-sync","can-it-edit-or-delete-existing-text","are-my-notes-uploaded","related"]
+source: "25cac606a6ef"
+anchors: ["install-co","find-your-vault","search-the-folders-you-choose","preview-a-change-then-save-it","ask-your-agent","faq","claude-code-can-already-read-files-why-use-co-obsidian","does-it-work-with-icloud-or-obsidian-sync","can-it-edit-or-delete-existing-text","are-my-notes-uploaded","do-i-need-a-obsidian-mcp-server","is-there-a-skill-for-obsidian","related"]
 ---
 
 Instala ConnectOnion y ejecuta `co obsidian`. Encuentra las bóvedas que Obsidian ya conoce, así que no hay plugin, clave de API ni inicio de sesión. Claude Code o Codex puede entonces listar notas, buscar por título, texto, etiquetas y enlaces, y leer una nota. Añadir texto a una nota requiere dos pasos: una vista previa y un segundo comando con el código de esa vista previa.
@@ -75,10 +75,18 @@ No. Puede crear una nota nueva o añadir texto al final de una.
 
 `co obsidian` funciona sin conexión. El texto que lee tu agente va al modelo de IA que usa ese agente.
 
+### ¿Necesito un servidor MCP de Obsidian?
+
+No. `co obsidian` es un comando normal. `co obsidian --help` lo explica, y puede ejecutarlo cualquier agente con un shell. Si ya usas un servidor MCP, puedes conservarlo. Consulta [CLI vs MCP](/guides/cli-vs-mcp).
+
+### ¿Hay una skill para Obsidian?
+
+Sí, `co-obsidian`. Ejecuta `co skills link` para añadirla a Claude Code y Codex, así sabrán cuándo usar `co obsidian`. Es opcional: un agente también puede ejecutar el comando cuando se lo pidas.
+
 ## Relacionado
 
 - [Referencia de co obsidian](/cli/obsidian)
-- [Conectar Claude Code o Codex con Notion](/guides/claude-code-notion)
+- [Conectar Claude Code o Codex con Notion sin servidor MCP](/guides/claude-code-notion)
 - [Convertir notas de reuniones en issues de Linear](/guides/meeting-notes-to-linear-issues)
 
 Actualizado el 2026-12-23. Ejecutamos list, search, read, la vista previa de append y la petición a Claude Code en una bóveda de prueba con ConnectOnion 1.9.9a5.

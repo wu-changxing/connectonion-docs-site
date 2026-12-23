@@ -3,7 +3,7 @@ title: "Ist deine CLI bereit für KI-Agenten? Prüf sie mit co audit | ConnectOn
 description: "Ein KI-Agent hat nur das, was eine CLI ausgibt. co audit ruft die --help-Seiten eines Befehls samt allen Unterbefehlen auf und bewertet sie: Ausgabe, kein Hängen, keine geschriebenen Dateien, Usage-Zeile, Beispiele, dokumentierte Flags."
 heading: "So erkennst du, ob eine CLI für einen KI-Agenten taugt"
 lead: "Ein KI-Agent hat nur das, was eine CLI ausgibt. co audit ruft die --help-Seiten eines Befehls samt allen Unterbefehlen auf und bewertet sie: Ausgabe, kein Hängen, keine geschriebenen Dateien, Usage-Zeile, Beispiele, dokumentierte Flags."
-source: "ae4f9157eae9"
+source: "2def17ec9ba3"
 anchors: ["install-connectonion","audit-a-cli","read-the-result","ask-a-model-to-review-the-pages-optional","check-only-what-changed","faq","what-makes-a-cli-usable-by-an-ai-agent","does-co-audit-read-the-source-code","what-does-it-run-on-my-machine","which-help-formats-does-it-understand","is-it-in-the-stable-release","related"]
 ---
 
@@ -80,7 +80,7 @@ Panels von Typer und Rich, Abschnitte im Stil von `Commands:` (uv, click, kubect
 
 ### Ist es in der stabilen Version enthalten?
 
-Noch nicht. co audit kommt mit der Vorabversion 1.8.9. Installiere sie mit `pip install --pre connectonion`.
+Ja, seit 1.8.9. Installiere oder aktualisiere mit `pip install --upgrade connectonion`.
 
 ## Verwandte Seiten
 

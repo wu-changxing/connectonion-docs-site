@@ -1,10 +1,10 @@
 ---
-title: "Connecter Claude Code ou Codex à Discord | ConnectOnion"
-description: "Configurez un bot Discord avec co discord setup, puis laissez Claude Code ou Codex lire les salons, publier des messages et gérer un serveur. Aperçu avant chaque changement."
-heading: "Comment connecter Claude Code ou Codex à Discord"
-lead: "Configurez un bot Discord avec co discord setup, puis laissez Claude Code ou Codex lire les salons, publier des messages et gérer un serveur. Les changements restent en aperçu jusqu’à votre confirmation."
-source: "0e64513f094b"
-anchors: ["install-connectonion","save-the-bot-token","add-the-bot-to-your-server","read-a-channel","post-a-message-preview-first","give-the-skill-to-claude-code-and-codex","faq","which-commands-send-immediately","can-i-use-my-own-discord-account-instead-of-a-bot","can-the-agent-moderate-a-server","does-it-need-a-public-address","related"]
+title: "Bot Discord pour Claude Code et Codex : lire, publier, gérer | ConnectOnion"
+description: "Configurez un bot Discord avec co discord setup, puis laissez Claude Code ou Codex lire les salons, publier des messages et gérer un serveur. Les changements sur le serveur restent en aperçu jusqu’à votre confirmation."
+heading: "Bot Discord pour Claude Code et Codex : lire les salons, publier et gérer un serveur"
+lead: "Configurez un bot Discord avec co discord setup, puis laissez Claude Code ou Codex lire les salons, publier des messages et gérer un serveur. Les changements sur le serveur restent en aperçu jusqu’à votre confirmation."
+source: "63261e8384ca"
+anchors: ["install-connectonion","save-the-bot-token","add-the-bot-to-your-server","read-a-channel","post-a-message-preview-first","give-the-skill-to-claude-code-and-codex","faq","which-commands-send-immediately","can-i-use-my-own-discord-account-instead-of-a-bot","can-the-agent-moderate-a-server","does-it-need-a-public-address","do-i-need-a-discord-mcp-server","is-there-a-skill-for-discord","related"]
 ---
 
 Créez un bot dans le Discord Developer Portal, lancez `co discord setup --yes` et collez son jeton, puis ouvrez le lien d’installation pour ajouter le bot à votre serveur. Claude Code ou Codex peut lire les salons et, avec votre confirmation, publier des messages et gérer les salons, les rôles et les membres. Les changements sur le serveur s’affichent en aperçu tant que vous n’ajoutez pas `--yes`. `co discord` est expérimental.
@@ -81,10 +81,18 @@ Oui, dans la limite des permissions que vous accordez. Il peut lister les membre
 
 Non. Le bot se connecte à Discord depuis votre ordinateur.
 
+### Me faut-il un serveur MCP Discord ?
+
+Non. `co discord` est une commande ordinaire. `co discord --help` l’explique, et tout agent doté d’un shell peut la lancer. Si vous utilisez déjà un serveur MCP, vous pouvez le garder. Voir [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe-t-il un skill pour Discord ?
+
+Oui, `co-discord`. Lancez `co skills link` pour l’ajouter à Claude Code et Codex : ils sauront ainsi quand utiliser `co discord`. Il est facultatif : un agent peut aussi lancer la commande quand vous le lui demandez.
+
 ## À lire aussi
 
-- [Référence de co discord](/cli/discord)
-- [Connecter Claude Code ou Codex à Slack](/guides/claude-code-slack)
-- [Connecter un agent IA à d’autres applications de chat](/guides/ai-agent-chat-apps)
+- [CLI Discord](/cli/discord)
+- [Connecter Claude Code ou Codex à Slack sans serveur MCP](/guides/claude-code-slack)
+- [Connecter un agent IA à Telegram, Discord, Feishu ou aux SMS](/guides/ai-agent-chat-apps)
 
 Mis à jour le 22 décembre 2026. Commandes vérifiées dans l’aide de ConnectOnion 1.9.8.

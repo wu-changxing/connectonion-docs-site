@@ -1,10 +1,10 @@
 ---
-title: "Claude Code·Codex Telegram 연동 방법 | ConnectOnion"
-description: "BotFather로 봇을 만들고 토큰을 저장하세요. Claude Code나 Codex가 co telegram으로 내 컴퓨터에서 텔레그램(Telegram) 메시지를 보내거나 답할 수 있습니다."
-heading: "Claude Code나 Codex를 Telegram에 연결하는 방법"
-lead: "BotFather로 봇을 만들고 토큰을 저장하세요. Claude Code나 Codex가 co telegram으로 내 컴퓨터에서 Telegram 메시지를 보내거나 답할 수 있습니다."
-source: "44c6d1df158a"
-anchors: ["install-connectonion","create-a-bot-and-save-its-token","check-the-bot","find-your-chat-id","send-a-message","let-claude-answer-messages","faq","do-i-need-a-server-or-a-webhook","why-does-the-bot-ignore-messages-in-a-group","what-if-my-computer-is-off","is-it-safe-to-let-claude-answer-everyone","related"]
+title: "Claude Code·Codex용 Telegram 봇: 알림 보내기와 메시지 답장 | ConnectOnion"
+description: "BotFather로 텔레그램(Telegram) 봇을 만들고 토큰을 저장하세요. Claude Code나 Codex가 co telegram으로 내 컴퓨터에서 알림을 보내거나 메시지에 답할 수 있습니다."
+heading: "Claude Code·Codex용 Telegram 봇: 알림 보내기와 메시지 답장"
+lead: "BotFather로 Telegram 봇을 만들고 토큰을 저장하세요. Claude Code나 Codex가 co telegram으로 내 컴퓨터에서 알림을 보내거나 메시지에 답할 수 있습니다."
+source: "924d5effb313"
+anchors: ["install-connectonion","create-a-bot-and-save-its-token","check-the-bot","find-your-chat-id","send-a-message","let-claude-answer-messages","faq","do-i-need-a-server-or-a-webhook","why-does-the-bot-ignore-messages-in-a-group","what-if-my-computer-is-off","is-it-safe-to-let-claude-answer-everyone","do-i-need-a-telegram-mcp-server","is-there-a-skill-for-telegram","related"]
 ---
 
 Telegram에서 @BotFather로 봇을 만들고, 토큰을 `~/.co/keys.env`에 `TELEGRAM_BOT_TOKEN`으로 넣은 뒤 `co telegram check`를 실행하세요. 그러면 Claude Code나 Codex가 `co telegram send`로 메시지를 보낼 수 있습니다. 봇에게 메시지를 보낸 사람들에게 Claude가 답하게 하려면 `co telegram consume -- claude -p`를 실행하세요. 보내기는 안정 기능이고, 받기와 답장은 실험 기능입니다.
@@ -80,10 +80,18 @@ Telegram은 읽지 않은 업데이트를 하루 동안 보관합니다. 그보�
 
 봇을 찾은 사람은 누구나 프롬프트를 보낼 수 있습니다. `--once`로 테스트하고, 낯선 사람이 접근하면 안 되는 파일이나 계정의 접근 권한을 그 명령에 주지 마세요.
 
+### Telegram MCP 서버가 필요한가요?
+
+아니요. `co telegram`은 평범한 명령어입니다. 사용법은 `co telegram --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Telegram용 스킬이 있나요?
+
+아직 없습니다. 에이전트에게 `co telegram --help`를 읽으라고 하세요. 모든 옵션이 설명되어 있습니다.
+
 ## 관련 문서
 
-- [co telegram 레퍼런스](/cli/telegram)
+- [Telegram CLI](/cli/telegram)
 - [AI 에이전트 WhatsApp 연동](/guides/ai-agent-whatsapp)
-- [AI 에이전트를 다른 채팅 앱에 연결하기](/guides/ai-agent-chat-apps)
+- [AI 에이전트 Telegram·Discord·Feishu·SMS 연동](/guides/ai-agent-chat-apps)
 
 2026-12-22 업데이트. 명령어는 ConnectOnion 1.9.8의 도움말과 대조해 확인했습니다.

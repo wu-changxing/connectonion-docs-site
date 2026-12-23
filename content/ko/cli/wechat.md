@@ -2,13 +2,13 @@
 title: "Mac용 WeChat CLI: 채팅 읽고 검색하기(co wechat) | ConnectOnion"
 description: "Mac에서 쓰는 읽기 전용 WeChat(위챗) CLI입니다. 터미널에서 최근 채팅을 나열하고, 읽고, 메시지를 검색하고, 연락처를 찾으세요. 메시지를 보낼 수는 없습니다."
 heading: "WeChat CLI(`co wechat`)"
-source: "fddcd90ce007"
+source: "c4084c054d56"
 anchors: ["quick-start","commands","before-you-capture-keys","privacy","missing-messages"]
 ---
 
 터미널에서 Mac용 WeChat의 내 채팅을 읽습니다. 최근 채팅을 나열하고, 하나를 읽고, 전체를 검색하고, 연락처를 찾을 수 있습니다. 읽기 전용입니다. 보내기, 답장, 삭제는 할 수 없고 macOS에서만 동작합니다.
 
-Claude Code나 Codex와 함께 처음 쓰는 방법은 [Claude Code나 Codex로 WeChat 읽기](/guides/claude-code-wechat)([中文](/zh/guides/claude-code-wechat))를 참고하세요.
+Claude Code나 Codex와 함께 처음 쓰는 방법은 [Claude Code나 Codex로 WeChat 채팅 기록 읽고 요약하기](/guides/claude-code-wechat)([中文](/zh/guides/claude-code-wechat))를 참고하세요.
 
 ## 빠른 시작
 

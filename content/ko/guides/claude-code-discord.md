@@ -1,10 +1,10 @@
 ---
-title: "Claude Code·Codex Discord 연동 방법 | ConnectOnion"
-description: "co discord setup으로 디스코드(Discord) 봇을 설정하고, Claude Code나 Codex가 채널을 읽고, 메시지를 올리고, 서버를 관리하게 하세요. 변경은 확인하기 전까지 미리보기만 보여 줍니다."
-heading: "Claude Code나 Codex를 Discord에 연결하는 방법"
-lead: "co discord setup으로 Discord 봇을 설정하고, Claude Code나 Codex가 채널을 읽고, 메시지를 올리고, 서버를 관리하게 하세요. 변경은 확인하기 전까지 미리보기만 보여 줍니다."
-source: "0e64513f094b"
-anchors: ["install-connectonion","save-the-bot-token","add-the-bot-to-your-server","read-a-channel","post-a-message-preview-first","give-the-skill-to-claude-code-and-codex","faq","which-commands-send-immediately","can-i-use-my-own-discord-account-instead-of-a-bot","can-the-agent-moderate-a-server","does-it-need-a-public-address","related"]
+title: "Claude Code·Codex용 Discord 봇: 채널 읽기, 게시, 서버 관리 | ConnectOnion"
+description: "co discord setup으로 디스코드(Discord) 봇을 설정하고, Claude Code나 Codex가 채널을 읽고, 메시지를 올리고, 서버를 관리하게 하세요. 서버 변경은 확인하기 전까지 미리보기만 보여 줍니다."
+heading: "Claude Code·Codex용 Discord 봇: 채널 읽기, 메시지 게시, 서버 관리"
+lead: "co discord setup으로 Discord 봇을 설정하고, Claude Code나 Codex가 채널을 읽고, 메시지를 올리고, 서버를 관리하게 하세요. 서버 변경은 확인하기 전까지 미리보기만 보여 줍니다."
+source: "63261e8384ca"
+anchors: ["install-connectonion","save-the-bot-token","add-the-bot-to-your-server","read-a-channel","post-a-message-preview-first","give-the-skill-to-claude-code-and-codex","faq","which-commands-send-immediately","can-i-use-my-own-discord-account-instead-of-a-bot","can-the-agent-moderate-a-server","does-it-need-a-public-address","do-i-need-a-discord-mcp-server","is-there-a-skill-for-discord","related"]
 ---
 
 Discord Developer Portal에서 봇을 만들고 `co discord setup --yes`를 실행해 토큰을 붙여 넣은 다음, 설치 링크를 열어 봇을 서버에 추가하세요. Claude Code나 Codex는 채널을 읽을 수 있고, 내가 확인하면 메시지를 올리고 채널, 역할, 멤버를 관리할 수 있습니다. 서버 변경은 `--yes`를 붙이기 전까지 미리보기만 보여 줍니다. `co discord`는 실험 기능입니다.
@@ -81,10 +81,18 @@ Discord는 개인 계정 자동화를 금지하며 계정을 폐쇄할 수 있�
 
 아니요. 봇이 내 컴퓨터에서 Discord로 연결합니다.
 
+### Discord MCP 서버가 필요한가요?
+
+아니요. `co discord`는 평범한 명령어입니다. 사용법은 `co discord --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Discord용 스킬이 있나요?
+
+네, `co-discord`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co discord`를 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
-- [co discord 레퍼런스](/cli/discord)
-- [Claude Code·Codex Slack 연동](/guides/claude-code-slack)
-- [AI 에이전트를 다른 채팅 앱에 연결하기](/guides/ai-agent-chat-apps)
+- [Discord CLI](/cli/discord)
+- [MCP 서버 없이 Claude Code·Codex Slack 연동하기](/guides/claude-code-slack)
+- [AI 에이전트 Telegram·Discord·Feishu·SMS 연동](/guides/ai-agent-chat-apps)
 
 2026-12-22 업데이트. 명령어는 ConnectOnion 1.9.8의 도움말과 대조해 확인했습니다.

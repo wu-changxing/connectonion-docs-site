@@ -1,10 +1,10 @@
 ---
-title: "Claude Code oder Codex mit Notion verbinden | ConnectOnion"
+title: "Claude Code oder Codex ohne MCP-Server mit Notion verbinden | ConnectOnion"
 description: "Leg fest, welche Notion-Seiten dein Agent sehen darf. Danach können Claude Code oder Codex mit co notion suchen, lesen und Datenbanken abfragen. Ohne MCP-Server."
-heading: "So verbindest du Claude Code oder Codex mit Notion"
+heading: "Claude Code oder Codex ohne MCP-Server mit Notion verbinden"
 lead: "Leg fest, welche Notion-Seiten dein Agent sehen darf. Danach können Claude Code oder Codex mit co notion suchen, lesen und Datenbanken abfragen. Ohne MCP-Server."
-source: "be41a0be28a7"
-anchors: ["install-co-and-choose-pages","check-what-it-can-see","search-and-read","query-a-database","ask-your-agent","faq","can-it-search-inside-pages","can-it-write-to-notion","i-would-rather-paste-a-token-can-i","how-is-this-different-from-notion39s-mcp-server","related"]
+source: "3e22540740db"
+anchors: ["install-co-and-choose-pages","check-what-it-can-see","search-and-read","query-a-database","ask-your-agent","faq","can-it-search-inside-pages","can-it-write-to-notion","i-would-rather-paste-a-token-can-i","how-is-this-different-from-notion39s-mcp-server","is-there-a-skill-for-notion","related"]
 ---
 
 Führ `co auth notion` aus und wähl die Seiten, die du freigeben möchtest. Danach können Claude Code oder Codex mit `co notion` Seitentitel durchsuchen, Seiten lesen und Datenbanken abfragen. Sie sehen nur, was du ausgewählt hast, und die Seiten darunter. Die stabile Version kann Notion lesen. Seiten anlegen und bearbeiten geht in der Vorabversion 1.9.9.
@@ -74,9 +74,13 @@ Ja. `co auth notion --paste` nimmt das Token einer internen Verbindung an. Eine 
 
 Ein MCP-Server wird in jedem Client einzeln eingerichtet. `co notion` ist ein Befehl, den jeder Agent mit einer Shell ausführen kann. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
 
+### Gibt es einen Skill für Notion?
+
+Ja, `co-notion`. Führ `co skills link` aus, um ihn zu Claude Code und Codex hinzuzufügen. Dann wissen beide, wann sie `co notion` nutzen sollen. Der Skill ist optional: Ein Agent kann den Befehl auch ausführen, wenn du ihn darum bittest.
+
 ## Verwandte Seiten
 
-- [Referenz zu co notion](/cli/notion)
+- [Notion-CLI](/cli/notion)
 - [CLI vs MCP](/guides/cli-vs-mcp)
 - [Claude Code mit deinen Apps verbinden](/guides/connect-claude-code-to-apps)
 

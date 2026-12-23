@@ -3,8 +3,8 @@ title: "Claude Code oder Codex mit Google Sheets verbinden | ConnectOnion"
 description: "Lass Claude Code oder Codex im Terminal Zeilen aus einem Google Sheet lesen, eine Zeile hinzufügen oder eine Zelle ändern, ohne die Datei herunter- und wieder hochzuladen."
 heading: "So verbindest du Claude Code oder Codex mit Google Sheets"
 lead: "Lass Claude Code oder Codex im Terminal Zeilen aus einem Google Sheet lesen, eine Zeile hinzufügen oder eine Zelle ändern, ohne die Datei herunter- und wieder hochzuladen."
-source: "96e7e9c5196d"
-anchors: ["install-the-preview-and-connect-google","find-the-sheet-and-read-it","filter-the-rows","add-a-row-or-change-a-cell","ask-your-agent-and-keep-approval-on-for-writes","faq","can-i-undo-a-change","are-formulas-kept","can-it-create-a-new-sheet","the-stable-release-does-not-have-it-what-can-i-use","related"]
+source: "da1013a7ee54"
+anchors: ["install-the-preview-and-connect-google","find-the-sheet-and-read-it","filter-the-rows","add-a-row-or-change-a-cell","ask-your-agent-and-keep-approval-on-for-writes","faq","can-i-undo-a-change","are-formulas-kept","can-it-create-a-new-sheet","the-stable-release-does-not-have-it-what-can-i-use","do-i-need-a-google-sheets-mcp-server","is-there-a-skill-for-google-sheets","related"]
 ---
 
 Führ `co auth google` aus und nimm dann `co gsheet`. Der Befehl liest ein Sheet als ein JSON-Objekt pro Zeile und verwendet die erste Zeile als Spaltennamen, damit ein Agent leicht filtern kann. Er kann auch eine Zeile hinzufügen oder benannte Zellen ändern, während andere das Sheet bearbeiten. Hinzufügen und Ändern passieren sofort, ohne Vorschau. `co gsheet` gibt es in der Vorabversion 1.9.9, noch nicht in der stabilen Version.
@@ -79,6 +79,14 @@ Nein. Leg es zuerst in Google Sheets an.
 ### In der stabilen Version fehlt der Befehl. Was kann ich nehmen?
 
 [co gdrive](/guides/claude-code-google-drive) lädt das erste Tabellenblatt eines Sheets als CSV herunter. Zum Lesen reicht das.
+
+### Brauche ich einen MCP-Server für Google Sheets?
+
+Nein. `co gsheet` ist ein gewöhnlicher Befehl. `co gsheet --help` erklärt ihn, und jeder Agent mit einer Shell kann ihn ausführen. Wenn du schon einen MCP-Server nutzt, kannst du ihn behalten. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Gibt es einen Skill für Google Sheets?
+
+Noch nicht. Bitte deinen Agenten, `co gsheet --help` zu lesen. Dort ist jede Option erklärt.
 
 ## Verwandte Seiten
 

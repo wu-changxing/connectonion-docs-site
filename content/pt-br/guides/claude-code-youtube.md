@@ -3,8 +3,8 @@ title: "Enviar vídeos ao YouTube com Claude Code ou Codex | ConnectOnion"
 description: "Use o co youtube para enviar vídeos, editar títulos e ler os números do canal pelo terminal. Cada envio exige um código de prévia, então nada vai ao ar por acidente."
 heading: "Como enviar vídeos ao YouTube com o Claude Code ou o Codex"
 lead: "Use o co youtube para enviar vídeos, editar títulos e ler os números do canal pelo terminal. Cada envio exige um código de prévia, então nada vai ao ar por acidente."
-source: "7af59b53ad23"
-anchors: ["install-co-and-connect-google","find-your-channel-id","preview-the-upload","upload-it","ask-your-agent","faq","can-it-publish-a-video-as-public","can-it-upload-shorts","can-it-upload-to-tiktok-as-well","can-it-read-another-channel","related"]
+source: "e5315cad9f0b"
+anchors: ["install-co-and-connect-google","find-your-channel-id","preview-the-upload","upload-it","ask-your-agent","faq","can-it-publish-a-video-as-public","can-it-upload-shorts","can-it-upload-to-tiktok-as-well","can-it-read-another-channel","do-i-need-a-youtube-mcp-server","is-there-a-skill-for-youtube","related"]
 ---
 
 Execute `co auth google` e peça ao Claude Code ou ao Codex que prepare um envio com `co youtube put --dry-run`. Ele imprime o plano exato e um código de confirmação. O envio só acontece quando o comando é repetido com esse código, e os vídeos novos são privados por padrão. O mesmo comando lê os detalhes do canal e edita títulos e descrições.
@@ -65,6 +65,14 @@ Não. O [co tiktok](/cli/tiktok) pode verificar um plano de publicação, mas n�
 ### Ele pode ler outro canal?
 
 Sim, detalhes públicos e envios recentes: `co youtube list @YouTube`.
+
+### Preciso de um servidor MCP do YouTube?
+
+Não. O `co youtube` é um comando comum. `co youtube --help` explica como usá-lo, e qualquer agente com shell pode executá-lo. Se você já usa um servidor MCP, pode mantê-lo. Veja [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe uma skill para o YouTube?
+
+Sim, a `co-google`. Execute `co skills link` para adicioná-la ao Claude Code e ao Codex, para que eles saibam quando usar o `co youtube`. Ela é opcional: um agente também pode executar o comando quando você pedir.
 
 ## Veja também
 
