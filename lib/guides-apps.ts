@@ -228,11 +228,11 @@ export const APP_GUIDES: Guide[] = [
   {
     slug: 'claude-code-google-drive',
     title: 'How to connect Claude Code or Codex to Google Drive',
-    seoTitle: 'Connect Claude Code or Codex to Google Drive | ConnectOnion',
+    seoTitle: 'Google Drive CLI for Claude Code or Codex | ConnectOnion',
     description:
-      'Let Claude Code or Codex find, download and upload Google Drive files. Google Docs arrive as Markdown and Sheets as CSV, ready for an agent to read.',
+      'Use the Google Drive CLI (gdrive CLI) from Claude Code or Codex to upload and download large files. Docs arrive as Markdown; file bytes stay out of the model context.',
     answer:
-      'Run `co auth google` once, then Claude Code or Codex can find files with `co gdrive search`, download them with `co gdrive get` and upload with `co gdrive put`. A Google Doc downloads as Markdown and a Google Sheet as CSV, which a coding agent can read directly. You don\'t create a Google Cloud project.',
+      'Run `co auth google` once, then Claude Code or Codex can use this Google Drive CLI, also called a gdrive CLI: find files with `co gdrive search`, download them with `co gdrive get` and upload with `co gdrive put`. The CLI reads and writes the local file, so a large upload or download is not limited by an MCP payload or a model\'s context window. Downloads resume after an interruption. A Google Doc downloads as Markdown and a Google Sheet as CSV, which a coding agent can read directly. You don\'t create a Google Cloud project.',
     steps: [
       { name: 'Install ConnectOnion and sign in', text: 'Skip `co init` if you have run it on this computer before.', code: INSTALL },
       {
@@ -247,7 +247,7 @@ export const APP_GUIDES: Guide[] = [
       },
       {
         name: 'Download it',
-        text: 'Use a full file ID, or a row number together with the listing ID printed above the rows. An existing local file is never replaced; the new copy gets a number in its name.',
+        text: 'Use a full file ID, or a row number together with the listing ID printed above the rows. The file streams to disk. If the download is interrupted, run the same command again to resume. An existing local file is never replaced; the new copy gets a number in its name.',
         code: 'co gdrive get 1 --listing <listing-id> --to ./notes/',
       },
       {
@@ -255,9 +255,12 @@ export const APP_GUIDES: Guide[] = [
         text: 'Link the skills, then try "download the project brief from my Drive and turn it into a task list".',
         code: 'co skills link',
       },
-      { name: 'Upload the result', text: '`put` uploads at once, so check the file first.', code: 'co gdrive put report.pdf --name "Q3 report.pdf"' },
+      { name: 'Upload the result', text: '`put` uploads the local file at once with Drive\'s resumable upload protocol, so check the file first.', code: 'co gdrive put report.pdf --name "Q3 report.pdf"' },
     ],
     faq: [
+      ['Is there a Google Drive CLI?', '`co gdrive` is a Google Drive CLI, also called a gdrive CLI. After `co auth google`, you or Claude Code or Codex can search, download and upload from the terminal.'],
+      ['Can this gdrive CLI upload and download large files?', 'Yes. `co gdrive get` streams a download to disk and resumes after an interruption. `co gdrive put` uploads from the local file with Drive\'s resumable upload protocol.'],
+      ['Why use the CLI instead of putting the file in the model context?', 'The CLI reads and writes the local file directly. A large upload or download is not limited by an MCP payload or a model\'s context window.'],
       ['What format do Google files arrive in?', 'Docs become Markdown, Sheets become CSV (first sheet only), and Slides and Drawings become PDF. Other files download unchanged. Folders and Forms cannot be downloaded.'],
       ['Can ChatGPT use this too?', 'Codex can, because it runs commands on your computer. ChatGPT in a browser cannot run `co`; use its own Google Drive connection there.'],
       ['Can the agent delete my files?', '`co gdrive rm` moves a file to the Drive trash at once, and Drive deletes it after 30 days. Keep command approval on if you don\'t want that to run without you.'],
@@ -268,8 +271,8 @@ export const APP_GUIDES: Guide[] = [
       ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
       ['Connect Claude Code or Codex to a Synology NAS', '/guides/claude-code-synology'],
     ],
-    keywords: ['connect Claude Code to Google Drive', 'Codex Google Drive', 'Google Drive CLI for AI agents', 'AI agent read Google Docs', 'Google Docs to Markdown CLI'],
-    updated: UPDATED,
+    keywords: ['google drive cli', 'gdrive cli', 'Google Drive CLI for AI agents', 'connect Claude Code to Google Drive', 'Codex Google Drive', 'large file Google Drive upload', 'AI agent read Google Docs', 'Google Docs to Markdown CLI'],
+    updated: '2026-12-23',
     checked: CHECKED,
   },
 

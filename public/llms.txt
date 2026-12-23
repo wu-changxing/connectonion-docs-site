@@ -47,7 +47,7 @@
 - [How to connect Claude Code or Codex to Slack](https://docs.connectonion.com/guides/claude-code-slack): Create a Slack app you own with co auth slack, then let Claude Code or Codex read channel history, search messages and reply in threads. No public URL.
 - [How to connect Claude Code or Codex to Telegram](https://docs.connectonion.com/guides/claude-code-telegram): Create a bot with BotFather, save its token, and let Claude Code or Codex send Telegram messages or answer them from your computer with co telegram.
 - [How to connect Claude Code or Codex to Discord](https://docs.connectonion.com/guides/claude-code-discord): Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Changes preview until you confirm.
-- [How to connect Claude Code or Codex to Google Drive](https://docs.connectonion.com/guides/claude-code-google-drive): Let Claude Code or Codex find, download and upload Google Drive files. Google Docs arrive as Markdown and Sheets as CSV, ready for an agent to read.
+- [How to connect Claude Code or Codex to Google Drive](https://docs.connectonion.com/guides/claude-code-google-drive): Use the Google Drive CLI (gdrive CLI) from Claude Code or Codex to upload and download large files. Docs arrive as Markdown; file bytes stay out of the model context.
 - [How to connect Claude Code or Codex to a Synology NAS](https://docs.connectonion.com/guides/claude-code-synology): Sign in to your Synology NAS over HTTPS or QuickConnect, then let Claude Code or Codex search, download, upload and share files with co syno.
 - [How to connect Claude Code to Gmail, Slack, Notion and other apps](https://docs.connectonion.com/guides/connect-claude-code-to-apps): Give Claude Code one command line for Gmail, Slack, Notion, YouTube and more. Install co, link its skills, then allow only the commands you trust.
 - [How to connect Codex to Gmail, Slack, Notion and other apps](https://docs.connectonion.com/guides/connect-codex-to-apps): Codex can use Gmail, Slack, Notion and YouTube through the co command, but its sandbox blocks the network. One narrow rule fixes that. Tested steps.
@@ -84,7 +84,7 @@
 - [把 Telegram 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-telegram): 用 BotFather 创建机器人，让 Claude Code 或 Codex 完成任务后发 Telegram 通知，或者替你回复消息。不需要服务器。
 - [把 Slack 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-slack): 创建你自己的 Slack 应用，让 Claude Code 或 Codex 读频道历史、搜索消息、在话题里回复。不需要公网地址。
 - [把 Discord 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-discord): 配置一个 Discord 机器人，让 Claude Code 或 Codex 读频道、发消息、管理服务器。改动服务器前先预览。
-- [把 Google Drive 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-google-drive): 让 Claude Code 或 Codex 查找、下载和上传 Google Drive 文件。Google 文档会转成 Markdown，表格会转成 CSV。
+- [把 Google Drive 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-google-drive): 用 Google Drive 命令行（gdrive CLI）让 Claude Code 或 Codex 上传、下载大文件。文件直接读写本地磁盘，不受 MCP 载荷或模型上下文长度限制。
 - [把 Google Sheets 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-google-sheets): 让 Claude Code 或 Codex 按行读取 Google 表格、追加一行或修改某一格，不用下载再上传整个文件。
 - [把 Google 日历接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-google-calendar): 让 Claude Code 或 Codex 查看 Google 日历、创建日程和 Meet 会议。每次改动都先预览，并提醒你注意时区。
 - [用 Claude Code 或 Codex 上传 YouTube 视频](https://docs.connectonion.com/zh/guides/claude-code-youtube): 用 co youtube 在命令行上传视频、修改标题和简介、查看频道数据。上传前必须先预览并填确认码，不会误发。
@@ -124,7 +124,7 @@
 - [co browser](https://docs.connectonion.com/cli/browser-command): Drive one persistent, logged-in Chrome browser across commands
 - [co search](https://docs.connectonion.com/cli/search): Web search and page fetching for agents
 - [co proxy](https://docs.connectonion.com/cli/proxy): Lend an agent this computer's internet connection
-- [co gdrive](https://docs.connectonion.com/cli/gdrive): Google Drive files
+- [co gdrive](https://docs.connectonion.com/cli/gdrive): A Google Drive CLI and gdrive CLI for large-file upload and download. Downloads resume after an interruption; files stay on disk, outside an MCP payload or a model context window.
 - [co syno](https://docs.connectonion.com/cli/synology): A Synology NAS
 - [co youtube](https://docs.connectonion.com/cli/youtube): The YouTube Data API
 - [co tiktok](https://docs.connectonion.com/cli/tiktok): Experimental: TikTok post plans and read-only readiness
