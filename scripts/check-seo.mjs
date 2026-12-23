@@ -57,6 +57,12 @@ for (const route of routes) {
     const altRoute = new URL(alt[1], BASE_URL).pathname.replace(/\/$/, '') || '/'
     if (!existsSync(pageFile(altRoute))) fail(route + ': hreflang points at a missing page: ' + alt[1])
   }
+  const englishPath = translatedDocs().find((doc) => doc.path === route)?.englishPath ?? route
+  for (const doc of translatedDocs().filter((doc) => doc.englishPath === englishPath)) {
+    for (const target of [doc.path, englishPath]) {
+      if (!html.includes(`<a href="${target}" hrefLang=`)) fail(route + ': the language menu does not link to ' + target)
+    }
+  }
   const title = head.match(/<title[^>]*>([^<]+)<\/title>/)?.[1]
   const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1]
   const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1]

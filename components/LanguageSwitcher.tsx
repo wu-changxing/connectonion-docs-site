@@ -1,9 +1,9 @@
 /**
  * @purpose The nav's language menu: a small pill that opens a list of the
- *   eight home pages, each named in its own language
- * @context Rendered by SiteNav on every route. Only the home is translated,
- *   so each entry links to that language's home; on a docs page the current
- *   language reads as English.
+ *   eight languages, each named in itself
+ * @context Rendered by SiteNav on every route. Each entry links to this page in
+ *   that language; pathInLocale picks the section index or the home when the
+ *   page has no translation.
  * @llm-note A plain link list, not a select, so it works with any pointer and
  *   without script. Picking a language remembers it in localStorage, which
  *   stops LocaleRedirect from second-guessing the reader on /.
@@ -12,7 +12,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { HiOutlineCheck, HiOutlineChevronDown, HiOutlineLanguage } from 'react-icons/hi2'
-import { LOCALES, LOCALE_CHOICE_KEY, LOCALE_INFO, type Locale } from '../lib/i18n'
+import { LOCALES, LOCALE_CHOICE_KEY, LOCALE_INFO, pathInLocale, type Locale } from '../lib/i18n'
 
 const LABEL: Record<Locale, string> = {
   en: 'Language',
@@ -25,7 +25,7 @@ const LABEL: Record<Locale, string> = {
   'pt-br': 'Idioma',
 }
 
-export function LanguageSwitcher({ current }: { current: Locale }) {
+export function LanguageSwitcher({ current, pathname }: { current: Locale; pathname: string | null }) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const menuId = useId()
@@ -82,7 +82,7 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
           return (
             <li key={l}>
               <a
-                href={LOCALE_INFO[l].path}
+                href={pathInLocale(pathname, l)}
                 hrefLang={LOCALE_INFO[l].hreflang}
                 lang={LOCALE_INFO[l].hreflang}
                 aria-current={active ? 'true' : undefined}
