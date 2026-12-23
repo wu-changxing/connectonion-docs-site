@@ -5,9 +5,9 @@
  *   floating pill 16px from the top, 64px tall, container width, glass
  *   surface with the raised shadow. Official logo left, at most five links,
  *   one primary button right; links hide below 760px. The language menu
- *   (LanguageSwitcher) links to the eight translated homes; the docs
- *   themselves are English, so the nav speaks the home's language only on
- *   a home page.
+ *   (LanguageSwitcher) keeps the reader on the same page when it is
+ *   translated; most docs are English, so the nav speaks another language only on
+ *   a home page or a translated doc.
  */
 'use client'
 
@@ -118,7 +118,7 @@ export function SiteNav({
               )
             })}
           </div>
-          <LanguageSwitcher current={locale} />
+          <LanguageSwitcher current={locale} pathname={pathname} />
           <a
             href="https://github.com/openonion/connectonion"
             target="_blank"
