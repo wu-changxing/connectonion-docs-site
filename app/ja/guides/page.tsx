@@ -17,6 +17,7 @@ export default function GuidesJaPage() {
         <h1 className="heading-1 mb-4">アプリ連携と CLI の使い方</h1>
         <p className="mb-10 text-lg text-gray-600">
           社内の連絡は LINE、海外の取引先とは WeChat や WhatsApp を使う場合、どこまで作業を任せられるでしょうか。LINE 連携用のコマンドはありません。メールやチャットを扱う前に、各ガイドで必要な端末と権限を確認してください。
+          <Link href="/guides" className="underline">English guides</Link>
         </p>
         <div className="space-y-4">
           {GUIDES.map((g) => (

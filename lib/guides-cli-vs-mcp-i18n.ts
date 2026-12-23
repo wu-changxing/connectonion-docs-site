@@ -107,6 +107,7 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
       ['既存の MCP 連携を残したまま使えますか？', 'はい。MCP 対応のクライアントでは接続済みのサーバーを使い、シェルからは `co` を実行できます。ただし `co mcp` が呼び出せるのは Codex 側のツールです。Claude 独自のコネクタは Claude を通して使います。'],
     ],
     related: [
+      ['DeepSeek Harness の使い方と GitHub 連携', '/ja/guides/deepseek-harness-integrations'],
       ['アプリ別の連携条件を確認する', '/ja/guides/muse-integrations'],
       ['日本語ガイド一覧', '/ja/guides'],
     ],
