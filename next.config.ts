@@ -7,25 +7,14 @@
  *   Integration: configures images, server actions, React compiler, and performance options
  */
 import type { NextConfig } from "next";
-import translatedDocs from "./lib/translated-docs.json";
+import { englishOnlySections, missingTranslationRedirects } from "./scripts/translated-docs.mjs";
 
-const LOCALE_PREFIXES = ['/zh', '/ja', '/ko', '/es', '/fr', '/de', '/pt-br'] as const
-
-/** Locale-prefixed docs redirect to English, except the real translated pages. */
+/** /ja/<doc> goes to the English doc until the translation exists. */
 function localeDocRedirects() {
-  return LOCALE_PREFIXES.map((prefix) => {
-    const kept = translatedDocs
-      .filter((doc) => doc.path.startsWith(prefix + '/'))
-      .map(({ path }) => path.slice(prefix.length + 1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-    if (kept.length === 0) {
-      return { source: `${prefix}/:path+`, destination: '/:path+', permanent: true as const }
-    }
-    return {
-      source: `${prefix}/:path((?!(?:${kept.join('|')})(?:\\.md)?/?$).*)`,
-      destination: '/:path',
-      permanent: true as const,
-    }
-  })
+  return [
+    ...missingTranslationRedirects().map(([source, destination]) => ({ source, destination, permanent: false as const })),
+    ...englishOnlySections().map(([from, to]) => ({ source: `${from}/:path+`, destination: `${to}/:path+`, permanent: false as const })),
+  ]
 }
 
 const pages = process.env.CF_PAGES === '1';
@@ -77,9 +66,7 @@ const nextConfig: NextConfig = {
       // One canonical MCP comparison. Alias URLs must not become a second page.
       { source: '/guides/connectonion-vs-mcp', destination: '/guides/cli-vs-mcp', permanent: true },
       { source: '/vs/mcp', destination: '/guides/cli-vs-mcp', permanent: true },
-      // Docs stay English except the translated comparison pages listed in
-      // lib/translated-docs.json. Send /zh/quickstart to /quickstart. Do not
-      // match the home (/zh) or a translated comparison URL.
+      // Send /zh/<doc> to /<doc> while it has no Chinese page.
       ...localeDocRedirects(),
     ]
   },

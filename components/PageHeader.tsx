@@ -73,10 +73,10 @@ export function PageHeader({
       {/* Header */}
       <div className="mb-12">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-4">
-          <div className="flex items-center gap-3">
-            <div>
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="min-w-0">
               <div className="flex items-center gap-3 flex-wrap">
-                <h1 className="heading-1">{title}</h1>
+                <h1 className="heading-1 min-w-0 [overflow-wrap:anywhere] lg:[&:lang(ja)]:text-[2.6rem]">{title}</h1>
                 {badge}
               </div>
               <p className="oo-lead mt-3 max-w-[60ch]">{description}</p>

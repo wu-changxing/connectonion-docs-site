@@ -12,7 +12,10 @@
 
 import { trackCompanyEvent } from '../lib/companyAnalytics'
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import { HiOutlineClipboard, HiOutlineCheck, HiOutlineArrowDownTray, HiOutlineArrowPath } from 'react-icons/hi2'
+import { localeFromPath } from '../lib/i18n'
+import { ui } from '../lib/ui'
 
 interface CopyMarkdownButtonProps {
   // For new implementation with static files
@@ -34,6 +37,7 @@ export function CopyMarkdownButton({
   floatingMobile = true,
   showMobileLabel = false
 }: CopyMarkdownButtonProps) {
+  const t = ui(localeFromPath(usePathname()))
   const [copied, setCopied] = useState(false)
   const [content, setContent] = useState(directContent || '')
   const [loading, setLoading] = useState(false)
@@ -123,7 +127,7 @@ export function CopyMarkdownButton({
 
   return (
     <>
-      <span role="status" aria-live="polite" className="sr-only">{copied ? 'Copied' : ''}</span>
+      <span role="status" aria-live="polite" className="sr-only">{copied ? t.copied : ''}</span>
       {/* Desktop buttons - hidden on mobile if using floating */}
       <div className={`${floatingMobile ? 'hidden lg:flex' : 'flex'} gap-2 ${className}`}>
         {/* Copy Button */}
@@ -142,23 +146,23 @@ export function CopyMarkdownButton({
             ${loading || !content ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
             active:scale-95
           `}
-          title={copied ? "Copied to clipboard!" : "Copy to clipboard"}
-          aria-label={copied ? "Copied to clipboard" : "Copy to clipboard"}
+          title={copied ? t.copiedToClipboard : t.copyToClipboard}
+          aria-label={copied ? t.copiedToClipboard : t.copyToClipboard}
         >
           {loading ? (
             <>
               <HiOutlineArrowPath className="w-4 h-4 animate-spin" />
-              <span className={showMobileLabel ? 'inline' : 'hidden sm:inline'}>Loading...</span>
+              <span className={showMobileLabel ? 'inline' : 'hidden sm:inline'}>{t.loading}</span>
             </>
           ) : copied ? (
             <>
               <HiOutlineCheck className="w-4 h-4 animate-in fade-in zoom-in duration-200" />
-              <span className={showMobileLabel ? 'inline' : 'hidden sm:inline'}>Copied!</span>
+              <span className={showMobileLabel ? 'inline' : 'hidden sm:inline'}>{t.copied}</span>
             </>
           ) : (
             <>
               <HiOutlineClipboard className="w-4 h-4" />
-              <span className={showMobileLabel ? 'inline' : 'hidden sm:inline'}>{showMobileLabel ? 'Copy page' : 'Copy'}</span>
+              <span className={showMobileLabel ? 'inline' : 'hidden sm:inline'}>{showMobileLabel ? t.copyPage : t.copy}</span>
             </>
           )}
         </button>
@@ -178,10 +182,10 @@ export function CopyMarkdownButton({
                 text-sm font-semibold cursor-pointer
                 active:scale-95
               "
-              title="Download markdown file"
+              title={t.downloadMarkdown}
             >
               <HiOutlineArrowDownTray className="w-4 h-4" />
-              <span className="hidden sm:inline">Download</span>
+              <span className="hidden sm:inline">{t.download}</span>
             </a>
           ) : (
             <button
@@ -197,10 +201,10 @@ export function CopyMarkdownButton({
                 ${loading || !content ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
                 active:scale-95
               `}
-              title="Download markdown file"
+              title={t.downloadMarkdown}
             >
               <HiOutlineArrowDownTray className="w-4 h-4" />
-              <span className="hidden sm:inline">Download</span>
+              <span className="hidden sm:inline">{t.download}</span>
             </button>
           )}
         </div>
@@ -226,7 +230,8 @@ export function CopyMarkdownButton({
               }
               ${loading || !content ? 'opacity-50 cursor-not-allowed' : ''}
             `}
-            title={copied ? "Copied!" : "Copy page as markdown"}
+            title={copied ? t.copied : t.copyPageMarkdown}
+            aria-label={copied ? t.copied : t.copyPageMarkdown}
           >
             {loading ? (
               <HiOutlineArrowPath className="w-6 h-6 animate-spin" />

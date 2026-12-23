@@ -353,7 +353,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   }
   // The eight homes list each other as alternates (hreflang), English as x-default.
-  // Every target must be a real page. Do not invent /zh/quickstart.
+  // Every target must be a real page.
   for (const locale of LOCALES) {
     const path = LOCALE_INFO[locale].path
     const pageFile = path === '/' ? 'app/page.tsx' : `app${path}/page.tsx`
@@ -406,13 +406,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   const englishPathOf = new Map(TRANSLATED_DOCS.flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]))
   for (const [path, englishPath] of englishPathOf) {
-    // A blog post or topic is one [slug] page for the whole folder.
-    if (!existsSync(`app${path}/page.tsx`) && !existsSync(`app${path.replace(/[^/]+$/, '[slug]')}/page.tsx`)) {
-      throw new Error(`hreflang target has no page: ${path}`)
-    }
-    const entry = entries.get(path)
+    // scripts/i18n/sync.mjs only lists pages it found, so the English entry is enough to check.
+    const english = entries.get(englishPath)
+    if (!english) throw new Error(`hreflang target has no page: ${englishPath}`)
     entries.set(path, {
-      ...entry,
+      ...(entries.get(path) ?? english),
       url: `${BASE_URL}${path}`,
       alternates: { languages: docLanguages(englishPath)! },
     })

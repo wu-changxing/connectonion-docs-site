@@ -24,7 +24,7 @@ export default function GuidesPage() {
       <div className="max-w-4xl mx-auto min-w-0">
         <h1 className="heading-1 mb-4">Connect your AI agent to your apps</h1>
         <p className="oo-lead">
-          Each guide takes Claude Code, Codex or your own agent from install to a first working command. <Link href="/zh/guides" className="underline">中文教程</Link>
+          Each guide takes Claude Code, Codex or your own agent from install to a first working command. <Link href="/zh/guides" hrefLang="zh-CN" lang="zh-CN" className="underline">中文教程</Link>
         </p>
         <div className="mb-12">
           <CommandLogoWall />
