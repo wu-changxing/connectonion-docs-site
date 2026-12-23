@@ -682,5 +682,17 @@
     "path": "/ja/blog/the-login-you-already-have",
     "englishPath": "/blog/the-login-you-already-have",
     "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/deepseek-harness-integrations",
+    "englishPath": "/guides/deepseek-harness-integrations",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/deepseek-harness-integrations",
+    "englishPath": "/guides/deepseek-harness-integrations",
+    "hreflang": "ja"
   }
 ]

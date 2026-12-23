@@ -92,6 +92,7 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
     related: [
       ['English version', '/guides/connect-opencode-to-apps'],
       ['让 Codex 连接你的应用', '/zh/guides/connect-codex-to-apps'],
+      ['DeepSeek Harness 接入微信和飞书', '/zh/guides/deepseek-harness-integrations'],
       ['让 Hermes Agent 连接你的应用', '/zh/guides/connect-hermes-agent-to-apps'],
     ],
     keywords: ['OpenCode 教程', 'OpenCode 连接 Gmail', 'OpenCode 技能', 'OpenCode 不用 MCP', 'OpenCode 免费模型'],
@@ -118,6 +119,7 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
       ['要用什么模型？', '你在 Hermes 里配置好、能使用终端工具的模型都可以。'],
     ],
     related: [
+      ['DeepSeek Harness 接入微信和飞书', '/zh/guides/deepseek-harness-integrations'],
       ['English version', '/guides/connect-hermes-agent-to-apps'],
       ['让 OpenCode 连接你的应用', '/zh/guides/connect-opencode-to-apps'],
       ['微信怎么接入 Codex、Claude Code、Hermes 和 OpenClaw', '/zh/guides/wechat-ai-agent'],

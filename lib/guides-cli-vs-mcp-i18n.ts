@@ -152,6 +152,7 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
       ],
     ],
     related: [
+      ['DeepSeek Harness の使い方と GitHub 連携', '/ja/guides/deepseek-harness-integrations'],
       ['co mcp', '/cli/mcp'],
       ['agent CLI harness とは？', '/guides/what-is-an-agent-cli-harness'],
       ['すべての co コマンド', '/cli'],

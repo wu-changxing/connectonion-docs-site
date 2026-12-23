@@ -1,3 +1,4 @@
+import { deepSeekJa } from '../../../lib/guides-deepseek'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CLI_VS_MCP_I18N } from '../../../lib/guides-cli-vs-mcp-i18n'
@@ -10,7 +11,7 @@ export const metadata: Metadata = translatedGuideMetadata(
   'Claude Code、Codex、OpenCode、Hermes から Gmail、Slack、Notion、Google Drive などを使う手順を日本語で説明します。どのガイドにも、そのまま使えるコマンドがあります。',
 )
 
-const GUIDES = [...Object.values(GUIDES_JA), CLI_VS_MCP_I18N.ja]
+const GUIDES = [...Object.values(GUIDES_JA), CLI_VS_MCP_I18N.ja, deepSeekJa]
 
 export default function GuidesJaPage() {
   return (
