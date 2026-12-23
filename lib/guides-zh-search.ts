@@ -93,6 +93,53 @@ export const GUIDES_ZH_SEARCH: Record<string, Guide> = {
     updated: UPDATED,
     checked: CHECKED,
   },
+  'claude-code-codex-handoff': {
+    slug: 'claude-code-codex-handoff',
+    title: '在 Claude Code 和 Codex 之间交接对话，或分享给同事',
+    description: '用 co handoff 把 Codex 对话交给 Claude Code，或反向交接。先核对脱敏预览，再加密发给自己或同事，在项目目录里粘贴一行提示就能继续。',
+    seoTitle: 'Codex 和 Claude Code 如何互相导入对话、分享会话 | ConnectOnion',
+    answer: '**想在 Claude Code 里接着用 Codex 的对话，先把会话发给自己。** 核对脱敏预览，确认发送后，在同一项目目录里新开 Claude Code 对话，粘贴 `send` 打印的那一行。反过来，从 Claude Code 发出，粘贴到 Codex 即可。`co handoff` 目前是实验功能，即使在同一台电脑上也要经过[加密交接服务](https://handoff.openonion.ai)，暂不支持离线导入。',
+    steps: [
+      {
+        name: '安装技能和命令行工具',
+        text: '给智能体安装 [handoff 技能](https://github.com/openonion/handoff)，再更新 ConnectOnion 命令行工具。下面的 pip 命令允许安装预发布版。接收方需要联网，并使用 Codex 或 Claude Code。',
+        code: 'npx skills add openonion/handoff\npip install --upgrade --pre connectonion',
+      },
+      {
+        name: '在项目目录里预览会话',
+        text: '在原对话里说“把这次讨论交给 bob@example.com，先给我看预览”，也可以在终端按下面的例子发给自己。收件人必填，把 `you@example.com` 换成自己的邮箱或已保存的本人联系人名称。也可以填完整的 `0x` 智能体地址。\n\n要从 Claude Code 发给 Codex，把参数换成 `--agent claude`。省略 `--agent` 时，co 会从当前目录中选取最新的受支持会话。要选旧会话，用 `--session` 指定 ID 或路径。',
+        code: 'co handoff send you@example.com "在 Claude Code 里继续写 slugify 测试" --agent codex --lang zh',
+      },
+      {
+        name: '检查脱敏结果，确认后再发送',
+        text: '上一条命令只生成预览。核对收件人、自己的原话、AI 回复（长回复可能会截短）、报告、代码位置和附带的改动。需要修改时，加 `--edit` 重新预览。加 `--no-code` 可排除未推送的提交和未提交的改动。报告和通知的语言只支持 `--lang zh` 和 `--lang en`。\n\n确认内容无误后，保持收件人不变，把示例 ID 换成刚核对过的草稿 ID。加上 `--draft <id> --yes` 才会发送。',
+        code: 'co handoff send you@example.com --draft ho-1a2b3c4d --yes',
+      },
+      {
+        name: '粘贴提示，接着上次的对话继续',
+        text: '复制 `send` 打印的那一行，也可以从通知里复制。在同一目录下用另一个工具新开对话，粘贴这一行。同事接收时，在自己的项目目录里操作。智能体会用提示里的接收码运行 `co handoff accept <code>`，发件人会收到你的智能体地址。\n\n在 Codex 侧栏或 `/resume` 里找 `Handoff from <sender>: <title>`。在 Claude Code 里用 `claude --resume` 查看列表。找不到时，在项目目录里用已接收的交接 ID 运行 `co handoff thread <id> --agent claude` 补写会话。要写入 Codex，改用 `--agent codex`。',
+      },
+      {
+        name: '向发件人提问或交回结果',
+        text: '接收方用接收码提问 `co handoff ask <code> "下划线要保留吗？"`，完成后运行 `co handoff done <code> "已补上 slugify 测试"`，可加 `--file result.patch` 附上补丁。发件人用交接 ID 查看进度 `co handoff status <id>`，用 `co handoff answer <id> "保留"` 回复。',
+      },
+      {
+        name: '保护交接链接',
+        text: '自动脱敏后仍要检查预览。检测到凭据时，co 会阻止发送。工具调用及其输出留在本机。交接内容在本机加密，但通知是普通邮件。链接里带有密钥，请妥善保管链接和粘贴提示。服务只保留有限时间。用 `co handoff withdraw <id>` 可以提前删除页面并停止领取，已送达的邮件和已下载的副本仍会保留。',
+      },
+    ],
+    faq: [
+      ['能在另一台电脑上把 Codex 对话导入 Claude Code 吗？', '可以。先发给自己，再在另一台电脑的项目目录里打开 Claude Code，粘贴提示。发送和接收时都需要联网。'],
+      ['怎么把 Claude Code 对话分享给同事？', '把 `co handoff send bob@example.com "检查 slugify 测试" --agent claude` 中的邮箱换成同事的地址。核对预览后向同一地址发送这份草稿。同事在 Codex 或 Claude Code 里粘贴提示就能继续。'],
+      ['能把 Claude Code 对话导出为 Markdown 吗？', '目前没有 Markdown 导出命令。可以直接复制预览中的 Markdown 文本，无需发送。'],
+    ],
+    related: [
+      ['co handoff 命令参考', '/cli/handoff'],
+    ],
+    keywords: ['Codex 导入 Claude Code 对话', 'Claude Code 导出对话给 Codex', 'Claude Code 分享对话', 'Codex 会话迁移', 'co handoff'],
+    updated: UPDATED,
+    checked: '命令已对照 co 1.9.8a26+rempages.1 的帮助核对。',
+  },
   'workbuddy-wechat': {
     slug: 'workbuddy-wechat',
     title: 'WorkBuddy 怎么接入微信、怎么读微信聊天记录：两种用法分清',

@@ -185,6 +185,53 @@ export const SEARCH_GUIDES: Guide[] = [
     checked: CHECKED,
   },
   {
+    slug: 'claude-code-codex-handoff',
+    title: 'Move a session between Claude Code and Codex or share it with a teammate',
+    description: 'Transfer a Codex session to Claude Code or go the other way. Review the redacted draft, send it to yourself or a teammate and resume in the project folder.',
+    seoTitle: 'Transfer sessions between Claude Code and Codex | ConnectOnion',
+    answer: '**To continue a Codex session in Claude Code, send it to yourself.** Review the redacted draft, approve it, then paste the line that `send` prints into a new Claude Code conversation in the same project folder. To go the other way, start in Claude Code and paste into Codex. Even on one machine, experimental `co handoff` uses the [encrypted handoff service](https://handoff.openonion.ai). There is no offline import.',
+    steps: [
+      {
+        name: 'Install the skill and CLI',
+        text: 'Install the [handoff skill](https://github.com/openonion/handoff) in your coding agent and update the ConnectOnion CLI. The pip command allows prereleases. The recipient needs network access and either Codex or Claude Code.',
+        code: 'npx skills add openonion/handoff\npip install --upgrade --pre connectonion',
+      },
+      {
+        name: 'Preview the session in the project folder',
+        text: 'In the original session, ask “Prepare a handoff for bob@example.com and show me the preview.” Or use the terminal example below to send to yourself. Replace `you@example.com` with your own email or saved contact. A recipient is required and can also be a full `0x` agent address.\n\nUse `--agent claude` to start from Claude Code instead. Without `--agent`, co picks the newest supported session here. Use `--session` with an ID or path to select an older one.',
+        code: 'co handoff send you@example.com "Continue the slugify tests in Claude Code" --agent codex',
+      },
+      {
+        name: 'Check the redactions and approve the exact draft',
+        text: 'The first command only previews. Check the recipient, your messages, quoted replies (long ones may be shortened), report, code location and any attached changes. To revise, preview again with `--edit`. Use `--no-code` to omit unpushed commits and uncommitted changes. The report and notification support only `--lang en` or `--lang zh`.\n\nOnly when satisfied, use the same recipient and replace the example ID with the reviewed draft ID. Sending requires `--draft <id> --yes`.',
+        code: 'co handoff send you@example.com --draft ho-1a2b3c4d --yes',
+      },
+      {
+        name: 'Paste the line and resume the conversation',
+        text: 'Copy the line printed by `send` or included in the notification. In the same folder, open a new conversation in the other tool and paste it. A teammate should open their own project folder. The agent runs `co handoff accept <code>` with the code from the prompt. Acceptance tells the sender your agent address.\n\nLook for `Handoff from <sender>: <title>` in the Codex sidebar or `/resume`, or run `claude --resume` in Claude Code. If the conversation is missing, run `co handoff thread <id> --agent claude` in the project folder with the accepted handoff ID. Use `--agent codex` for Codex.',
+      },
+      {
+        name: 'Ask a question or return the result',
+        text: 'The recipient uses the prompt code for `co handoff ask <code> "Should we keep underscores?"` and `co handoff done <code> "Added slugify tests"`. Add `--file result.patch` to return a patch. The sender uses the handoff ID for `co handoff status <id>` and `co handoff answer <id> "Yes, keep them"`.',
+      },
+      {
+        name: 'Protect the handoff link',
+        text: 'Review the preview even after automatic redaction. Detected credentials block sending. Tool calls and their output stay local. The handoff is encrypted on your machine, but the notification is ordinary email. The link contains the key, so keep it and the paste line private. Retention is limited. Use `co handoff withdraw <id>` to remove the page and disable pickup early. Delivered mail and downloaded copies remain.',
+      },
+    ],
+    faq: [
+      ['Can I import a Codex session into Claude Code on another computer?', 'Yes. Send to yourself, then paste the line into Claude Code in the project folder on the second computer. Both devices need access to the service when sending or receiving.'],
+      ['How do I share a Claude Code session with a colleague?', 'Run `co handoff send bob@example.com "Review the slugify tests" --agent claude` with their address. Review the preview and approve that draft for the same address. They can paste the line into Codex or Claude Code.'],
+      ['Can I export a Claude Code conversation to Markdown?', 'There is no Markdown export command. You can copy the Markdown preview without sending it.'],
+    ],
+    related: [
+      ['co handoff command reference', '/cli/handoff'],
+    ],
+    keywords: ['import Codex session to Claude Code', 'transfer Codex session to Claude Code', 'Claude Code handoff to Codex', 'share Claude Code session with colleague', 'co handoff'],
+    updated: UPDATED,
+    checked: 'Commands checked against co 1.9.8a26+rempages.1 help.',
+  },
+  {
     slug: 'workbuddy-wechat',
     title: 'WorkBuddy and WeChat: assign tasks or read chat history',
     seoTitle: 'WorkBuddy and WeChat history on Mac | ConnectOnion',
