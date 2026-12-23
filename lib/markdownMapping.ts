@@ -13,7 +13,23 @@ const routeToMarkdownMap: Record<string, string> = {
   '/': '/tutorials/getting-started.md',
   '/quickstart': '/quickstart/quickstart.md',
   '/vibe-coding': '/tutorials/vibe-coding.md',
+  '/features/skills': '/skills.md',
   '/cli': '/cli/commands.md',
+  '/cli/ai': '/cli/ai.md',
+  '/cli/auth': '/cli/auth.md',
+  '/cli/call': '/cli/call.md',
+  '/cli/copy': '/cli/copy.md',
+  '/cli/create': '/cli/create.md',
+  '/cli/email': '/cli/email.md',
+  '/cli/gdrive': '/cli/gdrive.md',
+  '/cli/gmail': '/cli/gmail.md',
+  '/cli/handoff': '/cli/handoff.md',
+  '/cli/init': '/cli/init.md',
+  '/cli/mcp': '/cli/mcp.md',
+  '/cli/schedule': '/cli/schedule.md',
+  '/cli/setup': '/cli/setup.md',
+  '/cli/skills': '/cli/skills.md',
+  '/cli/sub': '/cli/sub.md',
   '/cli/browser-command': '/cli/browser.md',
   
   '/cli/env': '/cli/env.md',
@@ -101,15 +117,22 @@ const routeToMarkdownMap: Record<string, string> = {
   // '/roadmap': null (dynamic content)
 }
 
+// Guide Markdown is prerendered by route handlers alongside the HTML pages.
+export function isGuideRoute(path: string): boolean {
+  return path === '/guides' || path === '/zh/guides' || path === '/ja/guides' ||
+    /^\/(?:(?:zh|ja|ko)\/)?guides\/[a-z0-9-]+$/.test(path)
+}
+
 /**
  * Get the markdown file path for a given route
  * @param pathname - The route pathname (e.g., '/quickstart')
- * @returns The path to the markdown file in public folder, or null if not found
+ * @returns The public Markdown URL, or null if not found
  */
 export function getMarkdownPath(pathname: string): string | null {
   // Normalize pathname (remove trailing slash except for root)
   const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/$/, '')
   
+  if (isGuideRoute(normalizedPath)) return normalizedPath + '.md'
   return routeToMarkdownMap[normalizedPath] || null
 }
 

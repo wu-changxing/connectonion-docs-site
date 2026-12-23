@@ -5,9 +5,11 @@ import { translatedDocs, translatedLangs } from './translated-docs.mjs'
 
 const BASE_URL = 'https://docs.connectonion.com'
 const homes = { ...localeHomes(), ...translatedLangs() }
-const allowedPrefixed = new Set(translatedDocs().map((doc) => doc.path))
+const allowedPrefixed = new Set(translatedDocs().flatMap(({ path }) => [path, path + '.md']))
 const pageFile = (route) => (route === '/' ? 'app/page.tsx' : `app${route}/page.tsx`)
 const manifest = JSON.parse(readFileSync('.next/prerender-manifest.json', 'utf8'))
+// A [slug] page has no file of its own; the build's own list says whether it exists.
+const pageExists = (route) => existsSync(pageFile(route)) || route in manifest.routes
 const files = process.argv.includes('--all')
   ? readdirSync('app', { recursive: true })
       .filter((file) => file.endsWith('page.tsx') && !file.startsWith('evidence/') && !file.startsWith('design-evidence/'))
@@ -36,15 +38,33 @@ const checked = []
 const sitemap = readFileSync('.next/server/app/sitemap.xml.body', 'utf8')
 for (const match of sitemap.matchAll(/hreflang="[^"]+" href="([^"]+)"/g)) {
   const route = new URL(match[1]).pathname.replace(/\/$/, '') || '/'
-  if (!existsSync(pageFile(route))) fail('sitemap hreflang points at a missing page: ' + match[1])
+  if (!pageExists(route)) fail('sitemap hreflang points at a missing page: ' + match[1])
 }
 const blogIndex = readFileSync('.next/server/app/blog.html', 'utf8')
 const blogCatalog = readFileSync('.next/server/app/blog/llms.txt.body', 'utf8')
+const docsCatalog = readFileSync('.next/server/app/docs-index.txt.body', 'utf8')
+const catalogs = [docsCatalog, blogCatalog, readFileSync('public/llms.txt', 'utf8'), readFileSync('public/llms-full.txt', 'utf8')]
+const discovered = new Set(
+  Array.from(catalogs.join('\n').matchAll(/https:\/\/docs\.connectonion\.com[^\s)"<>]*/g),
+    ([url]) => new URL(url.replace(/[.,]+$/, '')).pathname)
+)
+for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  if (!discovered.has(new URL(url).pathname)) fail(url + ': absent from AI catalogs')
+}
 for (const route of routes) {
   const path = (process.env.CF_PAGES === '1' ? 'out' : '.next/server/app') + (route === '/' ? '/index' : route) + '.html'
   if (!existsSync(path)) { fail(route + ': static HTML missing'); continue }
   const html = readFileSync(path, 'utf8')
   const head = html.split('</head>')[0]
+  if (!head.includes('rel="describedby" href="/llms.txt"')) fail(route + ': missing llms.txt link')
+  if (/^\/(?:cli|(?:(?:zh|ja|ko)\/)?guides)(?:\/|$)/.test(route)) {
+    const md = head.match(/<link rel="alternate" type="text\/markdown" href="([^"]+)"/)?.[1]
+    if (!md || !docsCatalog.includes('Markdown: ' + BASE_URL + md + '\n')) {
+      fail(route + ': Markdown alternate missing from page or docs catalog')
+    } else if (!existsSync('public' + md) && !existsSync('.next/server/app' + md + '.body')) {
+      fail(route + ': missing Markdown file ' + md)
+    }
+  }
   const htmlLang = head.match(/<html[^>]*\blang="([^"]+)"/)?.[1]
   const expectedLang = homes[route] || 'en'
   if (htmlLang !== expectedLang) fail(route + ': html lang "' + htmlLang + '", expected "' + expectedLang + '"')
@@ -55,7 +75,7 @@ for (const route of routes) {
   }
   for (const alt of head.matchAll(/hrefLang="[^"]+" href="([^"]+)"/g)) {
     const altRoute = new URL(alt[1], BASE_URL).pathname.replace(/\/$/, '') || '/'
-    if (!existsSync(pageFile(altRoute))) fail(route + ': hreflang points at a missing page: ' + alt[1])
+    if (!pageExists(altRoute)) fail(route + ': hreflang points at a missing page: ' + alt[1])
   }
   const englishPath = translatedDocs().find((doc) => doc.path === route)?.englishPath ?? route
   for (const doc of translatedDocs().filter((doc) => doc.englishPath === englishPath)) {

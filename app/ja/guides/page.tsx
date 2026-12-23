@@ -1,24 +1,23 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { CLI_VS_MCP_I18N } from '../../../lib/guides-cli-vs-mcp-i18n'
-import { GUIDES_JA } from '../../../lib/guides-ja'
+import { japaneseGuides as GUIDES } from '../../../lib/guide-files'
 import { translatedDocFromPath, translatedGuideMetadata } from '../../../lib/translated-docs'
 
 export const metadata: Metadata = translatedGuideMetadata(
   translatedDocFromPath('/ja/guides')!,
-  'Claude Code・Codex を Gmail、Slack、Notion に接続 | ConnectOnion',
-  'Claude Code、Codex、OpenCode、Hermes から Gmail、Slack、Notion、Google Drive などを使う手順を日本語で説明します。どのガイドにも、そのまま使えるコマンドがあります。',
+  'Muse のアプリ連携と CLI の使い方 | ConnectOnion',
+  '取引先との納期の確認、訪日客からの問い合わせ、月末の請求書探し。業務に合わせて CLI の使い方と Muse の連携条件を確認できます。',
 )
 
-const GUIDES = [...Object.values(GUIDES_JA), CLI_VS_MCP_I18N.ja]
 
 export default function GuidesJaPage() {
   return (
     <main lang="ja" className="px-4 md:px-8 py-16 md:py-24">
       <div className="max-w-4xl mx-auto min-w-0">
-        <h1 className="heading-1 mb-4">AI エージェントをアプリに接続する</h1>
+        <h1 className="heading-1 mb-4">アプリ連携と CLI の使い方</h1>
         <p className="mb-10 text-lg text-gray-600">
-          どのガイドも、インストールから最初のコマンドまで順に説明します。<Link href="/guides" className="underline">English guides</Link>
+          社内の連絡は LINE、海外の取引先とは WeChat や WhatsApp を使う場合、どこまで作業を任せられるでしょうか。LINE 連携用のコマンドはありません。メールやチャットを扱う前に、各ガイドで必要な端末と権限を確認してください。
+          <Link href="/guides" className="underline">English guides</Link>
         </p>
         <div className="space-y-4">
           {GUIDES.map((g) => (

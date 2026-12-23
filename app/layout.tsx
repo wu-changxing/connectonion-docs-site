@@ -195,6 +195,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData) }}
         />
         {/* AI crawler hints */}
+        <link rel="describedby" href="/llms.txt" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly content index" />
       </head>
       <body className={jakarta.className}>

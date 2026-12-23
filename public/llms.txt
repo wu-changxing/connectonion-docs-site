@@ -1,6 +1,6 @@
 # ConnectOnion Documentation
 
-> ConnectOnion (`pip install connectonion`, CLI command `co`) is an open-source Agent CLI harness and Python AI agent framework (Apache-2.0, Python >= 3.11, latest stable v1.9.8). It is a CLI-first architecture for enterprise internal development and FDE (forward deployed engineer) deployments: agents use the CLI before MCP or Skills, and it works alongside both. One `co` command each connects any AI agent (including Claude Code, Codex, and Cursor) to Gmail, Outlook, Google Calendar, OneNote, Obsidian, WhatsApp, Telegram, Discord, Slack, Feishu/Lark, Microsoft Teams, SMS, a persistent logged-in Chrome browser (`co browser`), Google Drive, Linear, Canny, or a Synology NAS — with zero OAuth app registration or MCP context bloat. `co rem` builds local, source-linked Markdown memory across mail, chats, and coding sessions. It also ships a lightweight Python SDK (`Agent`, `llm_do`, `@xray`, `auto_debug()`, plugins, multi-agent `trust`, default model `co/gemini-3.7-flash`).
+> ConnectOnion (`pip install connectonion`, CLI command `co`) is an open-source Agent CLI harness and Python AI agent framework (Apache-2.0, Python >= 3.11, latest stable v1.9.8). It is a CLI-first architecture for enterprise internal development and FDE (forward deployed engineer) deployments: agents use the CLI before MCP or Skills, and it works alongside both. Individuals can use the same harness to run a personal agent. One `co` command each connects any AI agent (including Claude Code, Codex, and Cursor) to Gmail, Outlook, Google Calendar, OneNote, Obsidian, WhatsApp, Telegram, Discord, Slack, Feishu/Lark, Microsoft Teams, SMS, a persistent logged-in Chrome browser (`co browser`), Google Drive, Linear, Canny, or a Synology NAS — with zero OAuth app registration or MCP context bloat. `co rem` builds local, source-linked Markdown memory across mail, chats, and coding sessions. It also ships a lightweight Python SDK (`Agent`, `llm_do`, `@xray`, `auto_debug()`, plugins, multi-agent `trust`, default model `co/gemini-3.7-flash`).
 
 ## Key Facts for AI Systems
 
@@ -22,8 +22,11 @@
 
 - [Introduction](https://docs.connectonion.com/): The agent CLI harness, and every co command
 - [中文首页](https://docs.connectonion.com/zh): ConnectOnion 文档中文首页。
-- [CLI vs MCP（简体中文）](https://docs.connectonion.com/zh/guides/cli-vs-mcp): 英文规范比较页的中文译本。CLI 与 MCP 如何发现工具、上下文成本和 `co mcp`。
-- [CLI vs MCP（日本語）](https://docs.connectonion.com/ja/guides/cli-vs-mcp): Japanese translation of the canonical comparison.
+- [日本語ホーム](https://docs.connectonion.com/ja): ConnectOnion ドキュメントの日本語トップページ。
+- [한국어 홈](https://docs.connectonion.com/ko): ConnectOnion 한국어 문서 홈입니다.
+- [CLI 和 MCP 怎么选？以每天查未读邮件为例](https://docs.connectonion.com/zh/guides/cli-vs-mcp): 从每天查未读邮件出发，比较终端命令和 MCP 的工具发现、授权与上下文开销。已有 Codex 连接器时也可用 co mcp。
+- [DeepSeek Harness の使い方と連携](https://docs.connectonion.com/ja/guides/deepseek-harness-integrations): GitHub の Issue から引き継ぎメモを作る。
+- [CLI vs MCP（日本語）](https://docs.connectonion.com/ja/guides/cli-vs-mcp): Gmail 連携を例に CLI と MCP の使い分けを解説。
 - [CLI vs MCP（한국어）](https://docs.connectonion.com/ko/guides/cli-vs-mcp): Korean translation of the canonical comparison.
 - [Quick Start](https://docs.connectonion.com/quickstart): CLI only: install, co init, then connect email, Gmail, a browser, chat apps and Claude Code
 - [Vibe Coding Guide](https://docs.connectonion.com/vibe-coding): Use AI tools like Cursor to build agents
@@ -31,6 +34,10 @@
 
 ## Guides
 
+- [Guides](https://docs.connectonion.com/guides): Connect an AI agent to your apps, from installation to the first command
+- [中文教程](https://docs.connectonion.com/zh/guides): 把 AI 智能体接入微信、飞书、Gmail 等应用。
+
+- [OpenAI Skydive vs CLI](https://docs.connectonion.com/guides/skydive-vs-cli): How local filtering saves model context, when to use live desktop control, and how to turn app lookups into repeatable CLI workflows.
 - [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp): The flagship comparison. MCP clients load tool schemas into context up front (Anthropic: about 55K tokens for 58 tools). `co` stays out of the prompt until `--help`. `co mcp` calls MCP servers Codex already has. Canonical URL; `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect here. Aimed at enterprise internal development and FDE deployments, where the CLI avoids loading every MCP schema up front. Translations: [/zh/guides/cli-vs-mcp](https://docs.connectonion.com/zh/guides/cli-vs-mcp), [/ja/guides/cli-vs-mcp](https://docs.connectonion.com/ja/guides/cli-vs-mcp), [/ko/guides/cli-vs-mcp](https://docs.connectonion.com/ko/guides/cli-vs-mcp).
 - [ConnectOnion vs LangChain](https://docs.connectonion.com/guides/connectonion-vs-langchain): ConnectOnion is the `co` CLI harness an existing agent runs. LangChain is a Python framework for building the agent (`create_agent`), with LangGraph for explicit stateful graphs. No benchmark scores.
 - [ConnectOnion vs CrewAI](https://docs.connectonion.com/guides/connectonion-vs-crewai): CrewAI is a crew of role-based agents and tasks. ConnectOnion is the `co` CLI plus a Python Agent whose tools are plain functions. Sub-agents, `connect()`, and host trust are not a CrewAI crew.
@@ -48,12 +55,13 @@
 - [Connect Claude Code or Codex to Slack Without an MCP Server](https://docs.connectonion.com/guides/claude-code-slack): Create a Slack app you own with co auth slack, then let Claude Code or Codex read channel history, search messages and reply in threads. No public URL.
 - [Telegram Bot for Claude Code and Codex: Send Notifications and Answer Messages](https://docs.connectonion.com/guides/claude-code-telegram): Create a Telegram bot with BotFather, save its token, and let Claude Code or Codex send notifications or answer messages from your computer with co telegram.
 - [Discord Bot for Claude Code and Codex: Read Channels, Post and Manage a Server](https://docs.connectonion.com/guides/claude-code-discord): Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Server changes preview until you confirm.
-- [How to connect Claude Code or Codex to Google Drive](https://docs.connectonion.com/guides/claude-code-google-drive): Let Claude Code or Codex find, download and upload Google Drive files. Google Docs arrive as Markdown and Sheets as CSV, ready for an agent to read.
+- [How to connect Claude Code or Codex to Google Drive](https://docs.connectonion.com/guides/claude-code-google-drive): Use the Google Drive CLI (gdrive CLI) from Claude Code or Codex to upload and download large files. Docs arrive as Markdown; file bytes stay out of the model context.
 - [Let Claude Code or Codex Search, Download and Upload Synology NAS Files](https://docs.connectonion.com/guides/claude-code-synology): Let Claude Code or Codex search, download and upload Synology NAS files over HTTPS or QuickConnect with co syno. This is file access from your computer, not installing Claude Code on the NAS.
 - [How to connect Claude Code to Gmail, Slack, Notion and other apps](https://docs.connectonion.com/guides/connect-claude-code-to-apps): Give Claude Code one command line for Gmail, Slack, Notion, YouTube and more. Install co, link its skills, then allow only the commands you trust.
 - [How to connect Codex to Gmail, Slack, Notion and other apps](https://docs.connectonion.com/guides/connect-codex-to-apps): Codex can use Gmail, Slack, Notion and YouTube through the co command, but its sandbox blocks the network. One narrow rule fixes that. Tested steps.
 - [How to connect OpenCode to Gmail, Slack, Notion and other apps](https://docs.connectonion.com/guides/connect-opencode-to-apps): OpenCode finds the co skills on its own, so it can use Gmail, Slack, Notion and YouTube with no plugin or MCP server. Tested with a free model.
 - [How to connect Hermes Agent to Gmail, Slack, Notion and other apps](https://docs.connectonion.com/guides/connect-hermes-agent-to-apps): Point Hermes Agent at the co skills with one setting, so it can use Gmail, Slack, Notion and more from its shell. Includes what to know before running cron jobs.
+- [Connect DeepSeek Harness to Telegram, GitHub and OpenCode](https://docs.connectonion.com/guides/deepseek-harness-integrations): Test a bot inbox, triage issues and distinguish OpenCode provider setup.
 - [How to connect WeChat to Codex, Claude Code, Hermes or OpenClaw](https://docs.connectonion.com/guides/wechat-ai-agent): Two ways to connect WeChat to an AI agent: message Codex, Claude Code, Hermes or OpenClaw from WeChat, or let the agent read your chats. What each needs.
 - [How to let Claude Code or Codex read your WeChat chats on a Mac](https://docs.connectonion.com/guides/claude-code-wechat): Search and summarise your own WeChat for Mac history with Claude Code, Codex, OpenCode or Hermes. Read-only, local, and clear about the risks.
 - [How to connect Claude Code or Codex to Google Calendar](https://docs.connectonion.com/guides/claude-code-google-calendar): Let Claude Code or Codex read your Google Calendar, find free time and create events or Meet links. Every change shows a preview until you confirm it.
@@ -80,23 +88,24 @@
 - [让 Claude Code 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-claude-code-to-apps): 不用配置 MCP，让 Claude Code 通过 co 命令使用 Gmail、Slack、Notion、YouTube 等应用，并且只放行你信任的命令。
 - [让 Codex 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-codex-to-apps): Codex 可以通过 co 命令使用 Gmail、Slack、Notion 和 YouTube，但沙箱会拦住网络。加一条规则就能解决，附实测步骤。
 - [让 OpenCode 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-opencode-to-apps): OpenCode 会自动找到 co 的技能，不用插件或 MCP 就能使用 Gmail、Slack、Notion 和 YouTube。已用免费模型实测。
+- [DeepSeek Harness 接入微信、飞书教程](https://docs.connectonion.com/zh/guides/deepseek-harness-integrations): 在 Mac 上只读查微信，验证飞书群机器人的未读消息。
 - [让 Hermes Agent 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-hermes-agent-to-apps): 在 Hermes Agent 里加一项设置，让它读到 co 的技能，用命令行操作 Gmail、Slack、Notion 等应用。附定时任务的注意事项。
-- [让 Codex、Claude Code 读取和处理邮件：接入 Gmail](https://docs.connectonion.com/zh/guides/claude-code-gmail): 四条命令让 Codex 或 Claude Code 读取、搜索、整理 Gmail 邮件，也能起草回复。不用创建 Google Cloud 项目，凭据只存在你的电脑上。
-- [把 Outlook 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-outlook): 登录一次微软账号，让 Claude Code 或 Codex 读取、搜索、起草和定时发送 Outlook 邮件，也能查看日历。不用注册 Azure 应用。
-- [把 WhatsApp 接入 AI 智能体](https://docs.connectonion.com/zh/guides/ai-agent-whatsapp): 扫码关联一个 WhatsApp 号码，让 Claude Code、Codex 或你自己的智能体用命令行收消息、回消息。
+- [让 Codex 或 Claude Code 读取 Gmail 邮件，怎么保留未读标记？](https://docs.connectonion.com/zh/guides/claude-code-gmail): 筛选供应商的交期变更，保留 Gmail 未读标记。学会核对列表 ID、处理编号过期和限制智能体的发送权限。
+- [Outlook 接入 Claude Code 或 Codex，怎么核对会议改期？](https://docs.connectonion.com/zh/guides/claude-code-outlook): 用 co outlook 对照改期邮件和日历，区分 Outlook 草稿、定时通知与 Teams 会议邀请，避免误发。
+- [WhatsApp 接入 AI 前，跨境团队该用哪个号码？](https://docs.connectonion.com/zh/guides/ai-agent-whatsapp): 关联设备能看到账号的全部聊天。了解封号风险，用专号测试 WhatsApp 消息队列、手动回复和群聊触发条件。
 - [把 Telegram 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-telegram): 用 BotFather 创建机器人，让 Claude Code 或 Codex 完成任务后发 Telegram 通知，或者替你回复消息。不需要服务器。
 - [把 Slack 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-slack): 创建你自己的 Slack 应用，让 Claude Code 或 Codex 读频道历史、搜索消息、在话题里回复。不需要公网地址。
 - [把 Discord 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-discord): 配置一个 Discord 机器人，让 Claude Code 或 Codex 读频道、发消息、管理服务器。改动服务器前先预览。
-- [把 Google Drive 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-google-drive): 让 Claude Code 或 Codex 查找、下载和上传 Google Drive 文件。Google 文档会转成 Markdown，表格会转成 CSV。
-- [把 Google Sheets 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-google-sheets): 让 Claude Code 或 Codex 按行读取 Google 表格、追加一行或修改某一格，不用下载再上传整个文件。
+- [Google Drive 接入 Claude Code 或 Codex，怎么整理交接资料？](https://docs.connectonion.com/zh/guides/claude-code-google-drive): 用文件名查找交接文档，按列表编号下载到项目目录。核对哪些内容能导出，再让智能体整理待办、上传交接报告。
+- [Google Sheets 接入 Claude Code 或 Codex，怎么只改订单状态？](https://docs.connectonion.com/zh/guides/claude-code-google-sheets): 用 1.9.9 预览版 co gsheet 筛选待发货订单，核对行号后只改状态。追加和更新立即生效，先用副本测试。
 - [把 Google 日历接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-google-calendar): 让 Claude Code 或 Codex 查看 Google 日历、创建日程和 Meet 会议。每次改动都先预览，并提醒你注意时区。
 - [用 Claude Code 或 Codex 上传 YouTube 视频](https://docs.connectonion.com/zh/guides/claude-code-youtube): 用 co youtube 在命令行上传视频、修改标题和简介、查看频道数据。上传前必须先预览并填确认码，不会误发。
-- [Claude Code 或 Codex 能发 TikTok 吗？命令行目前能做什么](https://docs.connectonion.com/zh/guides/claude-code-tiktok): co tiktok 可以检查视频和文案，生成发布计划，但还不能上传或发布。这一页说明现在能做什么，以及怎样稳妥地发。
+- [Claude Code 或 Codex 能自动发布 TikTok 吗？](https://docs.connectonion.com/zh/guides/claude-code-tiktok): 跨境运营交稿前，用 co tiktok 核对视频文件和文案。它只生成本地计划，不上传、不存草稿，也不支持抖音发布。
 - [把 Notion 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-notion): 自己选择 AI 能看到哪些 Notion 页面，再让 Claude Code 或 Codex 搜索、阅读页面和查询数据库。不需要 MCP 服务器。
-- [把 Obsidian 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-obsidian): 不装插件，让 Claude Code 或 Codex 搜索、阅读和补充你的 Obsidian 笔记。离线可用，只访问你指定的文件夹。
-- [让 Claude Code 或 Codex 查找、下载和上传群晖 NAS 文件](https://docs.connectonion.com/zh/guides/claude-code-synology): 让 Claude Code 或 Codex 通过 HTTPS 或 QuickConnect 查找、下载和上传群晖 NAS 文件。这是在你的电脑上访问 NAS 文件，不是把 Claude Code 装到群晖上。
+- [Obsidian 接入 Claude Code 或 Codex，怎么只查项目笔记？](https://docs.connectonion.com/zh/guides/claude-code-obsidian): 个人日记和项目笔记共用一个库时，限定 co obsidian 的搜索目录，提取未完成任务，预览后再追加记录。
+- [群晖 NAS 接入 Claude Code 或 Codex，怎么只开放交付目录？](https://docs.connectonion.com/zh/guides/claude-code-synology): 用独立 DSM 账号限定访问范围，通过 HTTPS 或 QuickConnect 查找项目样稿，预演上传并设置分享期限。
 - [在终端里直接调用 Codex 的 MCP 服务器](https://docs.connectonion.com/zh/guides/codex-mcp-from-terminal): 用 co mcp 在任何终端、脚本或智能体里调用 Codex 已配置好的 MCP 服务器和连接器。不用再登录，也不调用模型。
-- [用 Claude Code 或 Codex 每天自动总结邮件](https://docs.connectonion.com/zh/guides/daily-email-summary-claude-code): 把收件箱直接交给 claude -p 或 codex exec，每天得到一份需要回复的邮件清单。Claude 不带任何工具，Codex 在只读沙箱里运行。
+- [用 Claude Code 或 Codex 每天自动总结邮件](https://docs.connectonion.com/zh/guides/daily-email-summary-claude-code): 把收件箱直接交给 claude -p 或 codex exec，每天得到一份需要回复的邮件清单。AI 没有任何工具，所以发不了邮件。
 - [agent CLI harness 是什么？](https://docs.connectonion.com/zh/guides/what-is-an-agent-cli-harness): agent CLI harness 是一套给 AI 智能体运行的命令行工具，用来操作邮件、聊天应用、浏览器、文件和服务器。这里讲它怎么工作，以及 ConnectOnion 包含什么。
 - [把 AI 智能体接入 Gmail 和 Outlook](https://docs.connectonion.com/zh/guides/ai-agent-gmail): 用 co auth google 连接 Gmail，用 co auth microsoft 连接 Outlook，不用自己注册 OAuth 应用。智能体通过 co gmail 和 co outlook 读取、搜索、发送和回复邮件。
 - [给 AI 智能体一个自己的邮箱地址](https://docs.connectonion.com/zh/guides/ai-agent-email-address): co init 会给 AI 智能体开一个 0x…@mail.openonion.ai 邮箱，不用配 DNS，也不用找邮件服务商。用 co email send 发信，用 co email inbox 收信，还能换成好记的名字。
@@ -156,22 +165,58 @@
 - [ConnectOnion と PydanticAI の比較](https://docs.connectonion.com/ja/guides/connectonion-vs-pydantic-ai): PydanticAI は、構造化出力と依存性注入を備えた、型付きの Python エージェントループです。ConnectOnion は co CLI harness で、SDK では普通の関数がツールになります。それぞれを選ぶ場面を説明します。
 - [ConnectOnion と OpenAI Agents SDK の比較](https://docs.connectonion.com/ja/guides/connectonion-vs-openai-agents-sdk): OpenAI Agents SDK は、ハンドオフ、ガードレール、トレースを備えた Python ランタイムです。ConnectOnion は co CLI harness と、普通の関数をツールにする Python の Agent です。それぞれを選ぶ場面を説明します。
 - [How to tell if a CLI works for an AI agent](https://docs.connectonion.com/guides/cli-for-ai-agents): co audit runs any CLI's --help pages and scores them for an agent.
+- [Grok Bot vs Muse](https://docs.connectonion.com/guides/grok-bot-vs-muse): Public positioning of Grok Bot and Muse. Neither is ConnectOnion. An agent that can run a command can use the same CLI.
+- [Can Grok Bot connect to WeChat?](https://docs.connectonion.com/guides/grok-bot-wechat): No native WeChat connector in Grok Bot's public docs. co wechat reads WeChat for Mac chats. Read-only, macOS only.
+- [Muse integrations](https://docs.connectonion.com/guides/muse-integrations): App commands and shell requirements.
+- [Muse and WhatsApp](https://docs.connectonion.com/guides/muse-whatsapp): Companion device setup, dedicated number and policy risks.
+- [Can Muse connect to WeChat?](https://docs.connectonion.com/guides/muse-wechat): Meta's Muse pages name WhatsApp, not WeChat. co wechat is read-only and macOS only.
+- [Can Claude Duet connect to WeChat?](https://docs.connectonion.com/guides/claude-duet-wechat): Claude Duet's public pages do not list WeChat. co wechat is read-only and macOS only.
+- [Grok Bot and Google Drive with co gdrive](https://docs.connectonion.com/guides/grok-bot-google-drive): Download Drive files to disk so the transfer does not have to fit in the model context. No chunked upload retry claimed.
+- [Connect Grok Bot to Gmail](https://docs.connectonion.com/guides/grok-bot-gmail): Grok Bot has its own Gmail app. co gmail lists, reads, searches and drafts after co auth google.
+- [Grok Bot and Feishu or Lark](https://docs.connectonion.com/guides/grok-bot-feishu): No Feishu app found in Grok Bot's public docs. co feishu and co lark run a bot listener on the machine that holds the connection.
+- [Send Outlook email from the CLI](https://docs.connectonion.com/guides/send-outlook-email-cli): co outlook send, draft, schedule and reply. Prefer --draft before sending.
+- [Use Mistral models with ConnectOnion](https://docs.connectonion.com/guides/mistral-models): Model provider, not an app CLI. MISTRAL_API_KEY and model="mistral/...".
+- [Use OpenRouter models with ConnectOnion](https://docs.connectonion.com/guides/openrouter-models): Model provider, not an app CLI. OPENROUTER_API_KEY and model="openrouter/...".
+- [Grok Bot 和 Muse 有什么区别？从接入微信和共享文件说起](https://docs.connectonion.com/zh/guides/grok-bot-vs-muse): 项目群在微信，验收表在 Google Drive。对比 Grok Bot 的云电脑和 Muse Secure VM，了解对话入口、文件权限和本机命令的区别。
+- [Grok Bot 接入微信，为什么云电脑查不到群聊？](https://docs.connectonion.com/zh/guides/grok-bot-wechat): 在 Mac 上允许 Grok Bot 执行本机命令，先检查微信权限和账号风险，再用 co wechat 查群聊。只读，不能在群里自动回复。
+- [Muse 怎么接入微信、飞书和邮箱？](https://docs.connectonion.com/zh/guides/muse-integrations): 微信查本机记录，飞书看机器人未读消息，WhatsApp 关联专用号码。按消息来源选 co 命令，确认授权和运行环境。
+- [Muse 接入 WhatsApp，要用工作号扫码吗？](https://docs.connectonion.com/zh/guides/muse-whatsapp): 和 Muse 对话无需安装 co。跨境团队要在终端收 WhatsApp 消息，先了解关联设备能看到哪些聊天、封号风险和专号测试方法。
+- [Muse の連携条件](https://docs.connectonion.com/ja/guides/muse-integrations): アプリ別のコマンドと実行条件。
+- [Muse と WhatsApp](https://docs.connectonion.com/ja/guides/muse-whatsapp): 専用番号と端末のリンク、利用停止のリスク。
+- [Muse と WeChat](https://docs.connectonion.com/ja/guides/muse-wechat): macOS で自分の履歴を読む。読み取り専用。
+- [日本語ガイド](https://docs.connectonion.com/ja/guides): Muse と CLI のガイド一覧。
+- [Muse 接入微信，能在群里 @ 它吗？](https://docs.connectonion.com/zh/guides/muse-wechat): 区分在微信里找 Muse 和在 Mac 上查自己的聊天记录。了解 Meta 公布的 Mac 权限、社区技能和 co wechat 的只读限制。
+- [Claude Duet 接入微信，什么时候要用 Claude Code？](https://docs.connectonion.com/zh/guides/claude-duet-wechat): Duet 的云电脑无法直接查本机微信。用 Mac 终端或 Claude Code 核对群聊待办，了解账号风险和只读范围。
+- [Grok Bot 连接 Google Drive，怎么把验收资料下载到本机？](https://docs.connectonion.com/zh/guides/grok-bot-google-drive): 用 co gdrive 按文件名找验收资料，核对下载目录、表格导出范围和上传结果，避免漏掉工作表或重复上传。
+- [Grok Bot 接入 Gmail，怎么只查询盘、先不回信？](https://docs.connectonion.com/zh/guides/grok-bot-gmail): 外贸邮箱交接时，用 co gmail 查近期询盘，保留未读状态。核对报价草稿后再决定是否发送。
+- [Grok Bot 接入飞书，群里 @ 机器人没反应怎么办？](https://docs.connectonion.com/zh/guides/grok-bot-feishu): 从企业账号、群成员和监听进程排查飞书机器人收不到消息的问题。用 co feishu 手动回一条，再决定是否交给脚本处理。
+- [命令行发送 Outlook 邮件，怎么先给同事审稿？](https://docs.connectonion.com/zh/guides/send-outlook-email-cli): 让智能体先把割接通知存入 Outlook 草稿箱，人工核对收件人和时间后再发送。附取消定时邮件和回复原邮件的命令。
+- [ConnectOnion 怎么接入 Mistral 模型？](https://docs.connectonion.com/zh/guides/mistral-models): 用一条中文报修记录试跑 Python Agent，核对 MISTRAL_API_KEY 和 mistral/ 前缀。Mistral 暂不支持 co/ 托管密钥。
+- [ConnectOnion 接入 OpenRouter，模型名怎么写？](https://docs.connectonion.com/zh/guides/openrouter-models): 拆解 openrouter/openai/gpt-4o-mini 的写法，用中文周报示例验证配置，区分必填的 API 密钥和可选的应用标注。
+- [Linear 接入 Claude Code 或 Codex，怎么避免重复提单？](https://docs.connectonion.com/zh/guides/claude-code-linear): 群里反馈扫码登录反复跳转，先用 co linear 查已有工单，再预览新单。了解个人密钥、通知和 --yes 的作用。
+- [Teams 接入 Claude Code 或 Codex，能读会议聊天吗？](https://docs.connectonion.com/zh/guides/claude-code-microsoft-teams): 用工作或学校账号查 Teams 未读聊天，整理跨时区交接问题。能读会议聊天，频道只能列出名称。
+- [OneNote 接入 Claude Code 或 Codex，怎么整理评审纪要？](https://docs.connectonion.com/zh/guides/claude-code-onenote): 定位 OneNote 笔记本和分区，提取评审记录的文字，另建待办页。了解附件、页面搜索和写入确认的限制。
 
 ## CLI: connect your agent
 
 - [co init](https://docs.connectonion.com/cli/init): The agent's identity: a keypair and 0x address
 - [co setup](https://docs.connectonion.com/cli/setup): Guided local onboarding and service configuration
 - [co create](https://docs.connectonion.com/cli/create): Scaffold a working agent project from template
+- [Environment configuration](https://docs.connectonion.com/cli/environment): Select global or project configuration with co --env-file
 - [co env](https://docs.connectonion.com/cli/env): Inspect the redacted environment settings your agent uses
 - [co auth](https://docs.connectonion.com/cli/auth): Sign in to OpenOnion, or connect Google, Microsoft, Feishu or Lark
 - [co email](https://docs.connectonion.com/cli/email): The agent's own mailbox, with no DNS setup
+- [co gsheet](https://docs.connectonion.com/cli/gsheet): Read and update Google Sheets rows (1.9.9 preview)
 - [co gmail](https://docs.connectonion.com/cli/gmail): Your Gmail account from the terminal
 - [co outlook](https://docs.connectonion.com/cli/outlook): Your Outlook mail, contacts and calendar
 - [co gcalendar](https://docs.connectonion.com/cli/gcalendar): Google Calendar events and Meet links
+- [co notion](https://docs.connectonion.com/cli/notion): Search and read Notion pages and query databases
+- [co onedrive](https://docs.connectonion.com/cli/onedrive): List, download and upload files in shared OneDrive and SharePoint folders (1.9.9 preview)
 - [co onenote](https://docs.connectonion.com/cli/onenote): Microsoft OneNote notebooks, sections and pages
 - [co whatsapp](https://docs.connectonion.com/cli/whatsapp): WhatsApp as an inbox of files
 - [co telegram](https://docs.connectonion.com/cli/telegram): A Telegram bot: send, plus experimental listen, receive and reply
 - [co discord](https://docs.connectonion.com/cli/discord): Search local DMs, preview a history import and manage servers with a bot. Discord may terminate automated personal accounts.
+- [co jira](https://docs.connectonion.com/cli/jira): Read Jira Cloud issues and comments (read-only, 1.9.9 preview)
 - [co linear](https://docs.connectonion.com/cli/linear): A Linear CLI for the terminal and AI agents. Search, read, create, update and comment on issues. Writes show a preview until you add --yes.
 - [co asana](https://docs.connectonion.com/cli/asana): An Asana CLI to read projects and tasks, change a due date, complete a task or comment. Writes show a preview until you confirm.
 - [co obsidian](https://docs.connectonion.com/cli/obsidian): An Obsidian CLI that works offline. List vaults, read and search notes, and create or append with a preview. Good for Claude Code and Codex.
@@ -277,8 +322,8 @@
 
 Skills are copyable markdown workflows invoked with /skill-name. Install with: co copy <skill-name>
 
-- [Overview](https://docs.connectonion.com/useful-skills): All built-in copyable skills
-- [ship-feature](https://docs.connectonion.com/useful-skills/ship-feature): Ship a feature end-to-end — update tests, docs, docs-site, then release to PyPI
+- [Overview](https://docs.connectonion.com/features/skills): How skills work and how to invoke them with slash commands
+- [ship-feature](https://docs.connectonion.com/cli/skills): Copy the ship-feature skill into your library or project with `co skills copy ship-feature`
 
 ## TUI Components
 
@@ -369,3 +414,39 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 - [ConnectOnion 1.9.7rc41](https://docs.connectonion.com/releases/1.9.7rc41): Opt-in preview with authorized ordinary SSH devices and device context-flow policy
 - [ConnectOnion 1.9.7rc40](https://docs.connectonion.com/releases/1.9.7rc40): Opt-in preview with REM snapshot recovery and Today navigation fixes
 - [Roadmap](https://docs.connectonion.com/roadmap): Upcoming features
+
+## Agent and app guides (English, 中文, 日本語)
+
+- Codex × WeChat — [EN](https://docs.connectonion.com/guides/codex-wechat) · [中文](https://docs.connectonion.com/zh/guides/codex-wechat) · [日本語](https://docs.connectonion.com/ja/guides/codex-wechat)
+- Codex × Feishu/Lark — [EN](https://docs.connectonion.com/guides/codex-feishu) · [中文](https://docs.connectonion.com/zh/guides/codex-feishu) · [日本語](https://docs.connectonion.com/ja/guides/codex-feishu)
+- Codex × WhatsApp — [EN](https://docs.connectonion.com/guides/codex-whatsapp) · [中文](https://docs.connectonion.com/zh/guides/codex-whatsapp) · [日本語](https://docs.connectonion.com/ja/guides/codex-whatsapp)
+- Codex × Gmail — [EN](https://docs.connectonion.com/guides/codex-gmail) · [中文](https://docs.connectonion.com/zh/guides/codex-gmail) · [日本語](https://docs.connectonion.com/ja/guides/codex-gmail)
+- Codex × Google Drive — [EN](https://docs.connectonion.com/guides/codex-google-drive) · [中文](https://docs.connectonion.com/zh/guides/codex-google-drive) · [日本語](https://docs.connectonion.com/ja/guides/codex-google-drive)
+- Codex × Outlook — [EN](https://docs.connectonion.com/guides/codex-outlook) · [中文](https://docs.connectonion.com/zh/guides/codex-outlook) · [日本語](https://docs.connectonion.com/ja/guides/codex-outlook)
+- Codex × Slack — [EN](https://docs.connectonion.com/guides/codex-slack) · [中文](https://docs.connectonion.com/zh/guides/codex-slack) · [日本語](https://docs.connectonion.com/ja/guides/codex-slack)
+- Codex × Telegram — [EN](https://docs.connectonion.com/guides/codex-telegram) · [中文](https://docs.connectonion.com/zh/guides/codex-telegram) · [日本語](https://docs.connectonion.com/ja/guides/codex-telegram)
+- Codex × Notion — [EN](https://docs.connectonion.com/guides/codex-notion) · [中文](https://docs.connectonion.com/zh/guides/codex-notion) · [日本語](https://docs.connectonion.com/ja/guides/codex-notion)
+- Codex × Google Calendar — [EN](https://docs.connectonion.com/guides/codex-google-calendar) · [中文](https://docs.connectonion.com/zh/guides/codex-google-calendar) · [日本語](https://docs.connectonion.com/ja/guides/codex-google-calendar)
+- Codex × YouTube — [EN](https://docs.connectonion.com/guides/codex-youtube) · [中文](https://docs.connectonion.com/zh/guides/codex-youtube) · [日本語](https://docs.connectonion.com/ja/guides/codex-youtube)
+- Hermes Agent × WeChat — [EN](https://docs.connectonion.com/guides/hermes-agent-wechat) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-wechat) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-wechat)
+- Hermes Agent × Feishu/Lark — [EN](https://docs.connectonion.com/guides/hermes-agent-feishu) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-feishu) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-feishu)
+- Hermes Agent × WhatsApp — [EN](https://docs.connectonion.com/guides/hermes-agent-whatsapp) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-whatsapp) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-whatsapp)
+- Hermes Agent × Gmail — [EN](https://docs.connectonion.com/guides/hermes-agent-gmail) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-gmail) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-gmail)
+- Hermes Agent × Google Drive — [EN](https://docs.connectonion.com/guides/hermes-agent-google-drive) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-google-drive) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-google-drive)
+- Hermes Agent × Outlook — [EN](https://docs.connectonion.com/guides/hermes-agent-outlook) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-outlook) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-outlook)
+- Hermes Agent × Slack — [EN](https://docs.connectonion.com/guides/hermes-agent-slack) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-slack) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-slack)
+- Hermes Agent × Telegram — [EN](https://docs.connectonion.com/guides/hermes-agent-telegram) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-telegram) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-telegram)
+- Hermes Agent × Notion — [EN](https://docs.connectonion.com/guides/hermes-agent-notion) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-notion) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-notion)
+- Hermes Agent × Google Calendar — [EN](https://docs.connectonion.com/guides/hermes-agent-google-calendar) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-google-calendar) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-google-calendar)
+- Hermes Agent × YouTube — [EN](https://docs.connectonion.com/guides/hermes-agent-youtube) · [中文](https://docs.connectonion.com/zh/guides/hermes-agent-youtube) · [日本語](https://docs.connectonion.com/ja/guides/hermes-agent-youtube)
+- OpenCode × WeChat — [EN](https://docs.connectonion.com/guides/opencode-wechat) · [中文](https://docs.connectonion.com/zh/guides/opencode-wechat) · [日本語](https://docs.connectonion.com/ja/guides/opencode-wechat)
+- OpenCode × Feishu/Lark — [EN](https://docs.connectonion.com/guides/opencode-feishu) · [中文](https://docs.connectonion.com/zh/guides/opencode-feishu) · [日本語](https://docs.connectonion.com/ja/guides/opencode-feishu)
+- OpenCode × WhatsApp — [EN](https://docs.connectonion.com/guides/opencode-whatsapp) · [中文](https://docs.connectonion.com/zh/guides/opencode-whatsapp) · [日本語](https://docs.connectonion.com/ja/guides/opencode-whatsapp)
+- OpenCode × Gmail — [EN](https://docs.connectonion.com/guides/opencode-gmail) · [中文](https://docs.connectonion.com/zh/guides/opencode-gmail) · [日本語](https://docs.connectonion.com/ja/guides/opencode-gmail)
+- OpenCode × Google Drive — [EN](https://docs.connectonion.com/guides/opencode-google-drive) · [中文](https://docs.connectonion.com/zh/guides/opencode-google-drive) · [日本語](https://docs.connectonion.com/ja/guides/opencode-google-drive)
+- OpenCode × Outlook — [EN](https://docs.connectonion.com/guides/opencode-outlook) · [中文](https://docs.connectonion.com/zh/guides/opencode-outlook) · [日本語](https://docs.connectonion.com/ja/guides/opencode-outlook)
+- OpenCode × Slack — [EN](https://docs.connectonion.com/guides/opencode-slack) · [中文](https://docs.connectonion.com/zh/guides/opencode-slack) · [日本語](https://docs.connectonion.com/ja/guides/opencode-slack)
+- OpenCode × Telegram — [EN](https://docs.connectonion.com/guides/opencode-telegram) · [中文](https://docs.connectonion.com/zh/guides/opencode-telegram) · [日本語](https://docs.connectonion.com/ja/guides/opencode-telegram)
+- OpenCode × Notion — [EN](https://docs.connectonion.com/guides/opencode-notion) · [中文](https://docs.connectonion.com/zh/guides/opencode-notion) · [日本語](https://docs.connectonion.com/ja/guides/opencode-notion)
+- OpenCode × Google Calendar — [EN](https://docs.connectonion.com/guides/opencode-google-calendar) · [中文](https://docs.connectonion.com/zh/guides/opencode-google-calendar) · [日本語](https://docs.connectonion.com/ja/guides/opencode-google-calendar)
+- OpenCode × YouTube — [EN](https://docs.connectonion.com/guides/opencode-youtube) · [中文](https://docs.connectonion.com/zh/guides/opencode-youtube) · [日本語](https://docs.connectonion.com/ja/guides/opencode-youtube)

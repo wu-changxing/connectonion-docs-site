@@ -145,8 +145,8 @@
     "path": "/cli/email"
   },
   "/cli/gdrive": {
-    "title": "Google Drive CLI: search, download, upload (co gdrive) | ConnectOnion",
-    "description": "A Google Drive CLI with no Google Cloud project to set up. Search, download and upload files; Google Docs arrive as Markdown and Sheets as CSV.",
+    "title": "Google Drive CLI: gdrive CLI for large files | ConnectOnion",
+    "description": "A Google Drive CLI and gdrive CLI for large-file upload and download. co gdrive get resumes after an interruption. Files stay on disk, outside an MCP payload or a model context window.",
     "path": "/cli/gdrive"
   },
   "/cli/schedule": {
@@ -514,6 +514,11 @@
     "description": "See how a forward deployed engineer can turn a Sage ERP invoice lookup into a read-only CLI command and give a ConnectOnion agent access to it.",
     "path": "/guides/headless-agents"
   },
+  "/guides/skydive-vs-cli": {
+    "title": "OpenAI Skydive vs CLI: token costs for app automation",
+    "description": "Compare live desktop video with a filtered command result. Try a Gmail example and decide when to steer Skydive on screen or save a script for your team.",
+    "path": "/guides/skydive-vs-cli"
+  },
   "/guides/what-is-an-agent-cli-harness": {
     "title": "What is an agent CLI harness? | ConnectOnion",
     "description": "An agent CLI harness is a set of command-line tools an AI agent runs to reach email, chat apps, a browser, files and servers. How it works, and what ConnectOnion includes.",
@@ -570,8 +575,8 @@
     "path": "/guides/claude-code-discord"
   },
   "/guides/claude-code-google-drive": {
-    "title": "Connect Claude Code or Codex to Google Drive | ConnectOnion",
-    "description": "Let Claude Code or Codex find, download and upload Google Drive files. Google Docs arrive as Markdown and Sheets as CSV, ready for an agent to read.",
+    "title": "Google Drive CLI for Claude Code or Codex | ConnectOnion",
+    "description": "Use the Google Drive CLI (gdrive CLI) from Claude Code or Codex to upload and download large files. Docs arrive as Markdown; file bytes stay out of the model context.",
     "path": "/guides/claude-code-google-drive"
   },
   "/guides/claude-code-synology": {
@@ -895,8 +900,8 @@
     "path": "/zh/guides/claude-code-discord"
   },
   "/zh/guides/claude-code-google-drive": {
-    "title": "把 Google Drive 接入 Claude Code 或 Codex | ConnectOnion",
-    "description": "让 Claude Code 或 Codex 查找、下载和上传 Google Drive 文件。Google 文档会转成 Markdown，表格会转成 CSV。",
+    "title": "Google Drive 命令行（gdrive CLI）接入 Claude Code | ConnectOnion",
+    "description": "用 Google Drive 命令行（gdrive CLI）让 Claude Code 或 Codex 上传、下载大文件。文件直接读写本地磁盘，不受 MCP 载荷或模型上下文长度限制。",
     "path": "/zh/guides/claude-code-google-drive"
   },
   "/zh/guides/claude-code-google-sheets": {

@@ -1,8 +1,15 @@
 # Google Drive CLI (`co gdrive`)
 
-List, search, download, and upload Drive files from the terminal — the same
-Drive access your agents get from the [GDrive tool](../useful_tools/gdrive.md),
+`co gdrive` is a Google Drive CLI, also called a gdrive CLI: list, search,
+download, and upload Drive files from the terminal. It is the same Drive
+access your agents get from the [GDrive tool](../useful_tools/gdrive.md),
 as a command.
+
+The CLI reads and writes the local file directly, so a large upload or
+download is not limited by an MCP payload or a model's context window.
+`co gdrive get` streams the file to disk and resumes after an interruption.
+`co gdrive put` uploads from the local file with Drive's resumable upload
+protocol.
 
 The 1.8.4 implementation uses global settings by default. Select a project with
 `co --env-file /absolute/project/.env gdrive list`; see [environment selection](environment.md).
@@ -188,7 +195,9 @@ co gdrive put report.pdf
 co gdrive put ./out/report.pdf --name "Q3 Report.pdf"
 ```
 
-Uploads to the root of your Drive and prints the link.
+Uploads to the root of your Drive and prints the link. The command reads the
+local file and sends it with Drive's resumable upload protocol, so a large
+upload is not limited by an MCP payload or a model's context window.
 
 ### `co gdrive rm <#>` — Trash
 
@@ -264,6 +273,27 @@ avoid duplicates. The printed recovery command remains visible through pipes.
   listing changed; run `co gdrive` to refresh the numbering.
 - **A search finds nothing you can see in Drive** → Drive matches word
   prefixes, not substrings. Try the beginning of a word in the name.
+
+## FAQ
+
+### Is `co gdrive` a Google Drive CLI?
+
+Yes. `co gdrive` is the Google Drive CLI, or gdrive CLI, in ConnectOnion.
+After `co auth google`, you can search, download, and upload from the
+terminal, or let Claude Code or Codex run the same commands.
+
+### Can this gdrive CLI upload and download large files?
+
+Yes. `co gdrive get` streams a file to disk, writes a `.part` file, resumes
+with Range after an interruption, retries stalls, and checks size and md5
+before renaming. `co gdrive put` uploads from the local file with Drive's
+resumable upload protocol.
+
+### Why use the CLI instead of putting the file in the model context?
+
+The CLI reads and writes the local file. File bytes do not have to pass
+through an MCP payload or sit in a model's context window, so a large
+upload or download is not bounded by those limits.
 
 ## See also
 

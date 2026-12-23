@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next'
-import { getAllBlogPosts } from '../lib/blog-content.mjs'
+import { BLOG_TOPICS, getAllBlogPosts, getTranslatedPosts } from '../lib/blog-content.mjs'
 import { existsSync, readdirSync } from 'node:fs'
 import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i18n'
 import { isPrerelease } from '../lib/prerelease'
+import { MATRIX_GUIDES } from '../lib/guides-matrix'
 import { docLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
 
 const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
@@ -33,7 +34,20 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/connect-claude-code-to-apps', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/connect-codex-to-apps', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/connect-opencode-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/deepseek-harness-integrations', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/connect-hermes-agent-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/grok-bot-vs-muse', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/grok-bot-wechat', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/muse-integrations', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/muse-whatsapp', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/muse-wechat', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/claude-duet-wechat', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/grok-bot-google-drive', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/grok-bot-gmail', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/grok-bot-feishu', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/send-outlook-email-cli', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/mistral-models', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/openrouter-models', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/wechat-ai-agent', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-wechat', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-google-calendar', priority: 0.9, changeFrequency: 'monthly' },
@@ -55,8 +69,29 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/daily-email-summary-claude-code', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/meeting-notes-to-linear-issues', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/cli-for-ai-agents', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/skydive-vs-cli', priority: 0.9, changeFrequency: 'monthly' },
+  ...MATRIX_GUIDES.flatMap(({ slug }) =>
+    ['', '/zh', '/ja'].map(prefix => ({
+      path: `${prefix}/guides/${slug}`, priority: 0.9, changeFrequency: 'monthly' as const,
+    })),
+  ),
   { path: '/guides/cli-vs-mcp', priority: 0.95, changeFrequency: 'weekly' },
   { path: '/zh/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/zh/guides/grok-bot-vs-muse', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/grok-bot-wechat', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/muse-integrations', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/muse-whatsapp', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/muse-wechat', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/claude-duet-wechat', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/grok-bot-google-drive', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/grok-bot-gmail', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/grok-bot-feishu', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/send-outlook-email-cli', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/mistral-models', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/openrouter-models', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/claude-code-linear', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/claude-code-microsoft-teams', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/claude-code-onenote', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/wechat-ai-agent', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/claude-code-wechat', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides', priority: 0.9, changeFrequency: 'monthly' },
@@ -64,6 +99,7 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/zh/guides/connect-claude-code-to-apps', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/connect-codex-to-apps', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/connect-opencode-to-apps', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/deepseek-harness-integrations', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/connect-hermes-agent-to-apps', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/claude-code-gmail', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/claude-code-outlook', priority: 0.9, changeFrequency: 'monthly' },
@@ -97,7 +133,6 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/zh/guides/connectonion-vs-crewai', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/connectonion-vs-pydantic-ai', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/connectonion-vs-openai-agents-sdk', priority: 0.9, changeFrequency: 'monthly' },
-  { path: '/ja/guides', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/what-is-an-agent-cli-harness', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/claude-code-gmail', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/ai-agent-gmail', priority: 0.9, changeFrequency: 'monthly' },
@@ -140,6 +175,11 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/ja/guides/connectonion-vs-crewai', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/connectonion-vs-pydantic-ai', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/connectonion-vs-openai-agents-sdk', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/ja/guides', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/ja/guides/deepseek-harness-integrations', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/ja/guides/muse-integrations', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/ja/guides/muse-whatsapp', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/ja/guides/muse-wechat', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/ko/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/guides/connectonion-vs-langchain', priority: 0.9, changeFrequency: 'monthly' },
@@ -323,19 +363,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: homeLanguages() },
     })
   }
-  const englishPathOf = new Map(TRANSLATED_DOCS.flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]))
-  for (const [path, englishPath] of englishPathOf) {
-    const pageFile = `app${path}/page.tsx`
-    if (!existsSync(pageFile)) {
-      throw new Error(`hreflang target has no page: ${path} (${pageFile})`)
-    }
-    const entry = entries.get(path)
-    entries.set(path, {
-      ...entry,
-      url: `${BASE_URL}${path}`,
-      alternates: { languages: docLanguages(englishPath)! },
-    })
-  }
   for (const file of readdirSync('public/releases')) {
     if (!/^\d+\.\d+\.\d+(?:a\d+|b\d+|rc\d+)?\.md$/.test(file)) continue
     if (isPrerelease(file.slice(0, -3))) continue
@@ -361,6 +388,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'weekly',
     priority: 0.8,
   })
+  for (const root of ['/blog', '/zh/blog', '/ja/blog']) {
+    for (const topic of BLOG_TOPICS) {
+      entries.set(`${root}/topics/${topic.slug}`, { url: `${BASE_URL}${root}/topics/${topic.slug}`, changeFrequency: 'weekly', priority: 0.7 })
+    }
+  }
+  for (const lang of ['zh', 'ja']) {
+    const posts = getTranslatedPosts(lang)
+    entries.set(`/${lang}/blog`, { url: `${BASE_URL}/${lang}/blog`, lastModified: posts[0].date, changeFrequency: 'weekly', priority: 0.7 })
+    for (const post of posts) {
+      entries.set(post.href, { url: `${BASE_URL}${post.href}`, lastModified: post.date, changeFrequency: 'monthly', priority: 0.6 })
+    }
+  }
+  const englishPathOf = new Map(TRANSLATED_DOCS.flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]))
+  for (const [path, englishPath] of englishPathOf) {
+    // A blog post or topic is one [slug] page for the whole folder.
+    if (!existsSync(`app${path}/page.tsx`) && !existsSync(`app${path.replace(/[^/]+$/, '[slug]')}/page.tsx`)) {
+      throw new Error(`hreflang target has no page: ${path}`)
+    }
+    const entry = entries.get(path)
+    entries.set(path, {
+      ...entry,
+      url: `${BASE_URL}${path}`,
+      alternates: { languages: docLanguages(englishPath)! },
+    })
+  }
   return [...entries.values()]
 }
 

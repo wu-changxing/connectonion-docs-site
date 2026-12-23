@@ -514,5 +514,689 @@
     "path": "/ja/guides/connectonion-vs-openai-agents-sdk",
     "englishPath": "/guides/connectonion-vs-openai-agents-sdk",
     "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog",
+    "englishPath": "/blog",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/remote-browser",
+    "englishPath": "/blog/topics/remote-browser",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/codex-and-claude-code",
+    "englishPath": "/blog/topics/codex-and-claude-code",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/agent-permissions",
+    "englishPath": "/blog/topics/agent-permissions",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/agent-memory",
+    "englishPath": "/blog/topics/agent-memory",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/agent-email",
+    "englishPath": "/blog/topics/agent-email",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/agent-cli-design",
+    "englishPath": "/blog/topics/agent-cli-design",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/testing-ai-agents",
+    "englishPath": "/blog/topics/testing-ai-agents",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/a-memory-must-know-who-spoke",
+    "englishPath": "/blog/a-memory-must-know-who-spoke",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/authorise-in-advance-so-nobody-signs-at-3am",
+    "englishPath": "/blog/authorise-in-advance-so-nobody-signs-at-3am",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/every-test-was-green-and-it-had-never-worked",
+    "englishPath": "/blog/every-test-was-green-and-it-had-never-worked",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
+    "englishPath": "/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/the-cli-is-the-product",
+    "englishPath": "/blog/the-cli-is-the-product",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/the-login-you-already-have",
+    "englishPath": "/blog/the-login-you-already-have",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog",
+    "englishPath": "/blog",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/remote-browser",
+    "englishPath": "/blog/topics/remote-browser",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/codex-and-claude-code",
+    "englishPath": "/blog/topics/codex-and-claude-code",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/agent-permissions",
+    "englishPath": "/blog/topics/agent-permissions",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/agent-memory",
+    "englishPath": "/blog/topics/agent-memory",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/agent-email",
+    "englishPath": "/blog/topics/agent-email",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/agent-cli-design",
+    "englishPath": "/blog/topics/agent-cli-design",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/testing-ai-agents",
+    "englishPath": "/blog/topics/testing-ai-agents",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/a-memory-must-know-who-spoke",
+    "englishPath": "/blog/a-memory-must-know-who-spoke",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/authorise-in-advance-so-nobody-signs-at-3am",
+    "englishPath": "/blog/authorise-in-advance-so-nobody-signs-at-3am",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/every-test-was-green-and-it-had-never-worked",
+    "englishPath": "/blog/every-test-was-green-and-it-had-never-worked",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
+    "englishPath": "/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/the-cli-is-the-product",
+    "englishPath": "/blog/the-cli-is-the-product",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/the-login-you-already-have",
+    "englishPath": "/blog/the-login-you-already-have",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/deepseek-harness-integrations",
+    "englishPath": "/guides/deepseek-harness-integrations",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/deepseek-harness-integrations",
+    "englishPath": "/guides/deepseek-harness-integrations",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-wechat",
+    "englishPath": "/guides/codex-wechat",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-wechat",
+    "englishPath": "/guides/codex-wechat",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-feishu",
+    "englishPath": "/guides/codex-feishu",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-feishu",
+    "englishPath": "/guides/codex-feishu",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-whatsapp",
+    "englishPath": "/guides/codex-whatsapp",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-whatsapp",
+    "englishPath": "/guides/codex-whatsapp",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-gmail",
+    "englishPath": "/guides/codex-gmail",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-gmail",
+    "englishPath": "/guides/codex-gmail",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-google-drive",
+    "englishPath": "/guides/codex-google-drive",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-google-drive",
+    "englishPath": "/guides/codex-google-drive",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-outlook",
+    "englishPath": "/guides/codex-outlook",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-outlook",
+    "englishPath": "/guides/codex-outlook",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-slack",
+    "englishPath": "/guides/codex-slack",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-slack",
+    "englishPath": "/guides/codex-slack",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-telegram",
+    "englishPath": "/guides/codex-telegram",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-telegram",
+    "englishPath": "/guides/codex-telegram",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-notion",
+    "englishPath": "/guides/codex-notion",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-notion",
+    "englishPath": "/guides/codex-notion",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-google-calendar",
+    "englishPath": "/guides/codex-google-calendar",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-google-calendar",
+    "englishPath": "/guides/codex-google-calendar",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/codex-youtube",
+    "englishPath": "/guides/codex-youtube",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/codex-youtube",
+    "englishPath": "/guides/codex-youtube",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-wechat",
+    "englishPath": "/guides/hermes-agent-wechat",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-wechat",
+    "englishPath": "/guides/hermes-agent-wechat",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-feishu",
+    "englishPath": "/guides/hermes-agent-feishu",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-feishu",
+    "englishPath": "/guides/hermes-agent-feishu",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-whatsapp",
+    "englishPath": "/guides/hermes-agent-whatsapp",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-whatsapp",
+    "englishPath": "/guides/hermes-agent-whatsapp",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-gmail",
+    "englishPath": "/guides/hermes-agent-gmail",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-gmail",
+    "englishPath": "/guides/hermes-agent-gmail",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-google-drive",
+    "englishPath": "/guides/hermes-agent-google-drive",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-google-drive",
+    "englishPath": "/guides/hermes-agent-google-drive",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-outlook",
+    "englishPath": "/guides/hermes-agent-outlook",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-outlook",
+    "englishPath": "/guides/hermes-agent-outlook",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-slack",
+    "englishPath": "/guides/hermes-agent-slack",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-slack",
+    "englishPath": "/guides/hermes-agent-slack",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-telegram",
+    "englishPath": "/guides/hermes-agent-telegram",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-telegram",
+    "englishPath": "/guides/hermes-agent-telegram",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-notion",
+    "englishPath": "/guides/hermes-agent-notion",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-notion",
+    "englishPath": "/guides/hermes-agent-notion",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-google-calendar",
+    "englishPath": "/guides/hermes-agent-google-calendar",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-google-calendar",
+    "englishPath": "/guides/hermes-agent-google-calendar",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/hermes-agent-youtube",
+    "englishPath": "/guides/hermes-agent-youtube",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/hermes-agent-youtube",
+    "englishPath": "/guides/hermes-agent-youtube",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-wechat",
+    "englishPath": "/guides/opencode-wechat",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-wechat",
+    "englishPath": "/guides/opencode-wechat",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-feishu",
+    "englishPath": "/guides/opencode-feishu",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-feishu",
+    "englishPath": "/guides/opencode-feishu",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-whatsapp",
+    "englishPath": "/guides/opencode-whatsapp",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-whatsapp",
+    "englishPath": "/guides/opencode-whatsapp",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-gmail",
+    "englishPath": "/guides/opencode-gmail",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-gmail",
+    "englishPath": "/guides/opencode-gmail",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-google-drive",
+    "englishPath": "/guides/opencode-google-drive",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-google-drive",
+    "englishPath": "/guides/opencode-google-drive",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-outlook",
+    "englishPath": "/guides/opencode-outlook",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-outlook",
+    "englishPath": "/guides/opencode-outlook",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-slack",
+    "englishPath": "/guides/opencode-slack",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-slack",
+    "englishPath": "/guides/opencode-slack",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-telegram",
+    "englishPath": "/guides/opencode-telegram",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-telegram",
+    "englishPath": "/guides/opencode-telegram",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-notion",
+    "englishPath": "/guides/opencode-notion",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-notion",
+    "englishPath": "/guides/opencode-notion",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-google-calendar",
+    "englishPath": "/guides/opencode-google-calendar",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-google-calendar",
+    "englishPath": "/guides/opencode-google-calendar",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/opencode-youtube",
+    "englishPath": "/guides/opencode-youtube",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/opencode-youtube",
+    "englishPath": "/guides/opencode-youtube",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/grok-bot-vs-muse",
+    "englishPath": "/guides/grok-bot-vs-muse",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/grok-bot-wechat",
+    "englishPath": "/guides/grok-bot-wechat",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/muse-wechat",
+    "englishPath": "/guides/muse-wechat",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-duet-wechat",
+    "englishPath": "/guides/claude-duet-wechat",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/grok-bot-google-drive",
+    "englishPath": "/guides/grok-bot-google-drive",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/grok-bot-gmail",
+    "englishPath": "/guides/grok-bot-gmail",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/grok-bot-feishu",
+    "englishPath": "/guides/grok-bot-feishu",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/send-outlook-email-cli",
+    "englishPath": "/guides/send-outlook-email-cli",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/mistral-models",
+    "englishPath": "/guides/mistral-models",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/openrouter-models",
+    "englishPath": "/guides/openrouter-models",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-linear",
+    "englishPath": "/guides/claude-code-linear",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-microsoft-teams",
+    "englishPath": "/guides/claude-code-microsoft-teams",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/claude-code-onenote",
+    "englishPath": "/guides/claude-code-onenote",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/muse-integrations",
+    "englishPath": "/guides/muse-integrations",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/muse-whatsapp",
+    "englishPath": "/guides/muse-whatsapp",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/muse-integrations",
+    "englishPath": "/guides/muse-integrations",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/muse-whatsapp",
+    "englishPath": "/guides/muse-whatsapp",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/muse-wechat",
+    "englishPath": "/guides/muse-wechat",
+    "hreflang": "ja"
   }
 ]
