@@ -56,53 +56,52 @@ export const MUSE_GUIDES: Guide[] = [
   },
 ]
 
-const checkedZh = '命令已对照 ConnectOnion 帮助和应用文档核对，尚未验证 Muse 能否运行 co。'
-const skillsZh: GuideStep = {
-  name: '需要 Muse MCP 或技能吗？',
-  text: '如果你在找 Muse MCP 或 skill，可以先试对应应用的 CLI。能运行终端命令的智能体可以直接调用它。`co skills link` 把 ConnectOnion 自带的技能链接到 Claude Code 和 Codex，不会配置 Muse。参见 [CLI 与 MCP](/zh/guides/cli-vs-mcp)。',
-}
-const warningZh = '务必使用专用号码，绝不要用个人号码或员工的主号。关联设备能看到该账号的所有聊天。自动操作消费版客户端违反 WhatsApp 的商业消息政策，Meta 可能会封号。关联前请阅读 [WhatsApp CLI 风险提示](/cli/whatsapp)。'
+const checkedZh = '命令已按 ConnectOnion 的应用文档核对。尚未验证 Muse 能否调用 co。'
+const warningZh = '只用专用号码，切勿关联私人号或员工日常使用的主号。关联设备能看到该账号的全部聊天。自动操作个人版客户端违反 [WhatsApp 商业消息政策](https://business.whatsapp.com/policy)，Meta 可能封停号码。扫码前请读 [WhatsApp CLI 风险说明](/cli/whatsapp)。'
+const skillsZh = '`co skills link` 只把 ConnectOnion 自带的技能链接到 Claude Code 和 Codex，不会配置 Muse。能执行终端命令的智能体可以直接调用对应应用的 CLI。详见 [CLI 与 MCP](/zh/guides/cli-vs-mcp)。'
 
 export const MUSE_GUIDES_ZH: Record<string, Guide> = {
   'muse-integrations': {
     slug: 'muse-integrations',
-    title: 'Muse 能接入哪些应用？微信、WhatsApp、飞书和邮箱接入指南',
-    seoTitle: 'Muse 接入微信、WhatsApp、飞书、Telegram 和邮箱 | ConnectOnion',
-    description: '按应用查找 ConnectOnion 命令，了解微信、WhatsApp、Gmail、Outlook、Slack、Telegram、飞书、Lark 和 Google Drive 的使用条件。',
-    answer: '先确认智能体能否在已授权的电脑上运行终端命令。我们还没有验证 Muse 能否执行命令。下面列出的是 ConnectOnion 的命令，安装后不会给 Muse 添加原生连接器。',
+    title: 'Muse 怎么接入微信、飞书和邮箱？',
+    seoTitle: 'Muse 接入微信、接入飞书与连接邮箱的条件 | ConnectOnion',
+    description: '微信查本机记录，飞书看机器人未读消息，WhatsApp 关联专用号码。按消息来源选 co 命令，确认授权和运行环境。',
+    answer: '同事在微信群改了发版时间，飞书群里又 @ 了机器人。想让 Muse 整理这两条消息，先看记录存在哪儿、谁能读。微信要在登录微信的 Mac 上查，飞书要查机器人的收件箱。下面用的是 ConnectOnion 命令，安装后 Muse 不会多出原生连接器。我们尚未验证 Muse 能否执行这些命令。',
     steps: [
-      { name: '确认命令在哪台电脑上运行', text: '在自己的电脑上安装，先运行 `co commands`，再让智能体执行同一条命令。如果它无法列出命令，就用终端或能执行命令的智能体。按对应应用的文档完成授权。', code: install },
-      { name: '读取聊天记录', text: '[Muse 如何接入微信](/zh/guides/muse-wechat)介绍了 [`co wechat`](/cli/wechat)。它仅支持 macOS，只能列出、读取、搜索本机聊天和查找联系人，不能发送、回复或删除。\n\n[Muse 如何接入 WhatsApp](/zh/guides/muse-whatsapp)介绍了如何用 `co whatsapp` 关联设备。' + warningZh },
-      { name: '查邮件和文件', text: '找发票时，用 [Gmail](/cli/gmail) 的 `co gmail inbox` 或 [Outlook](/cli/outlook) 的 `co outlook inbox` 查看最近的邮件。如果对方分享的是文件，用 `co gdrive` 查看 [Google Drive](/cli/gdrive) 最近的文件。' },
-      { name: 'Muse 如何接入飞书、Telegram 或 Slack？', text: '先按文档配置机器人，再列出未读消息。[飞书](/cli/feishu)用 `co feishu ls`，海外版 Lark 用 `co lark ls`，[Telegram](/cli/telegram) 用 `co telegram ls`，[Slack](/cli/slack) 用 `co slack ls`。' },
-      skillsZh,
+      { name: '接入微信，能查群聊还是能在群里回复？', text: '要核对谁说过“推迟上线”，在登录微信 Mac 版的电脑上用 [`co wechat`](/zh/guides/muse-wechat)。仅限 macOS，可列出、读取、搜索自己的本地聊天和查询联系人，不能发消息、回复或删除。只在云端安装，读不到 Mac 上的记录。' },
+      { name: '接入飞书，先确认群里加的是哪个机器人', text: '按各应用的说明配置好机器人，再查未读消息。国内团队用[飞书](/zh/guides/claude-code-feishu)时运行 `co feishu ls`，海外同事用 Lark 时运行 `co lark ls`。跨团队协作也可以查 [Slack](/zh/guides/claude-code-slack) 的 `co slack ls` 或 [Telegram](/zh/guides/claude-code-telegram) 的 `co telegram ls`。' },
+      { name: '在有权限的电脑上试一次', text: '先自己在终端运行下面的命令，再让智能体在同一台电脑上执行 `co commands`。如果拿不到命令列表，就自己操作，或换用有终端权限的智能体。能列出命令后，还得逐个应用完成授权。', code: install },
+      { name: '找发版通知和验收单', text: '通知发到了工作邮箱？用 [Gmail](/zh/guides/claude-code-gmail) 的 `co gmail inbox` 或 [Outlook](/zh/guides/claude-code-outlook) 的 `co outlook inbox` 看最近的邮件。群里只贴了共享链接？用 `co gdrive` 列出 [Google Drive](/zh/guides/claude-code-google-drive) 最近的文件，核对验收单的版本。' },
+      { name: '海外项目组用 WhatsApp，扫码前先核对号码', text: '[`co whatsapp`](/zh/guides/muse-whatsapp) 需要关联设备。' + warningZh },
     ],
     faq: [
-      ['安装 co 后 Muse 就能读邮箱吗？', '还需要授权邮箱，并确认智能体可以在这台电脑上运行命令。'],
-      ['搜“Muse 接入 QQ”能找到对应命令吗？', '当前命令列表中没有 `co qq`。'],
+      ['Muse 连接微信要装 MCP 或技能吗？', skillsZh],
+      ['为什么能列出命令，却看不到工作邮件？', '命令列表只说明装好了 co。请核对邮箱授权和智能体执行命令的位置，两者要在同一台电脑上。'],
+      ['搜索“Muse 接入 QQ”有对应命令吗？', '目前没有 `co qq`。'],
     ],
-    related: [['Muse 和 WhatsApp', '/zh/guides/muse-whatsapp'], ['Muse 和微信', '/zh/guides/muse-wechat'], ['Grok Bot 和 Muse', '/zh/guides/grok-bot-vs-muse']],
-    keywords: ['Muse 接入应用', 'Muse 接入飞书', 'Muse 接入 Telegram', 'Muse 连接微信'],
+    related: [['Muse 和微信', '/zh/guides/muse-wechat'], ['Muse 和 WhatsApp', '/zh/guides/muse-whatsapp'], ['Grok Bot 和 Muse', '/zh/guides/grok-bot-vs-muse']],
+    keywords: ['Muse 接入微信', 'Muse 接入飞书', 'Muse 连接微信', 'Muse 连接邮箱', 'Muse 接入 WhatsApp'],
     updated, checked: checkedZh,
   },
   'muse-whatsapp': {
     slug: 'muse-whatsapp',
-    title: 'Muse 如何接入 WhatsApp？',
-    seoTitle: 'Muse 接入 WhatsApp：聊天与专用号码收件指南 | ConnectOnion',
-    description: '想在 WhatsApp 里和 Muse 聊天，还是想在终端读取新消息？了解 co whatsapp 如何关联专用号码、测试收件，以及关联前的隐私和封号风险。',
-    answer: '想在 WhatsApp 里和 Muse 聊天，请先看 [Meta 的 Muse 页面](https://ai.meta.com/muse/)，无需安装 ConnectOnion。想在终端收消息，可以用 `co whatsapp` 关联设备。它不会把消息转发给 Muse，我们也尚未验证 Muse 能否运行这条命令。',
+    title: 'Muse 接入 WhatsApp，要用工作号扫码吗？',
+    seoTitle: 'Muse 接入 WhatsApp：和 Muse 聊天、用专号收消息 | ConnectOnion',
+    description: '和 Muse 对话无需安装 co。跨境团队要在终端收 WhatsApp 消息，先了解关联设备能看到哪些聊天、封号风险和专号测试方法。',
+    answer: '只想在 WhatsApp 里问 Muse 问题，按 [Meta 的 Muse 说明](https://ai.meta.com/muse/) 操作即可，无需安装 ConnectOnion。外贸团队想把询盘交给 Muse 整理，则要先弄清消息去向。`co whatsapp` 把电脑关联为另一台设备，新消息进入本机队列，不会转发给 Muse。我们也没有验证 Muse 能否调用 co。',
     steps: [
-      { name: '先评估关联风险', text: warningZh + ' 给客户发消息时，优先使用官方 WhatsApp Cloud API。' },
-      { name: '用专用手机扫码', text: '先安装 libmagic。macOS 用 `brew install libmagic`，Debian 或 Ubuntu 用 `apt install libmagic1`。安装 WhatsApp 扩展并启动监听，在专用手机的“已关联设备”中选择“关联设备”，扫描终端二维码。保持监听运行。', code: listen },
-      { name: '验证一条测试消息', text: '给专用号码发一条测试消息。在同一台电脑另开终端，检查连接，从队列取出下一条 JSON 消息。交给智能体之前先核对发送人和正文。这两条命令都不会回复消息。', code: receive },
-      skillsZh,
+      { name: '先排除业务员的主号', text: '即使只想看打样群，过滤收件队列也限制不了关联设备的访问范围。' + warningZh + ' 需要联系客户时，优先使用官方 [WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api/)。' },
+      { name: '先约定一条测试消息', text: '请同事等你扫码后，给专号发一句“样品已寄出，测试用”。不用真实订单号或客户地址。测试只核对发件人和这句话，不需要把群聊交给模型。' },
+      { name: '终端一保持监听', text: '先装 libmagic。macOS 运行 `brew install libmagic`，Debian 或 Ubuntu 运行 `apt install libmagic1`。再安装 WhatsApp 扩展，启动监听。用专号所在的手机打开“已关联设备”，选择“关联设备”，扫描终端二维码。保持这个终端运行，再请同事发消息。', code: listen },
+      { name: '终端二核对收到的是哪一条', text: '在同一台电脑另开终端。`check` 检查连接，`receive` 取出队列中的下一条消息，输出 JSON。先核对发件人和正文，确认可以分享后再交给智能体。两条命令都不会回复。', code: receive },
     ],
     faq: [
-      ['Muse 会自动回复吗？', '不会。监听程序把消息写入本地队列，还需要另一个程序读取并处理。'],
-      ['能只关联一个群吗？', '关联设备能看到整个账号的聊天。事后过滤队列无法缩小设备的访问范围。'],
+      ['收到 JSON，为什么同事没等到 Muse 回复？', '消息只进了本机队列。自动回复还需要另写程序读取消息、判断是否回复和回复什么。'],
+      ['只收打样群的消息，可以用私人号吗？', '不要用私人号。即使程序只处理一个群，设备关联的仍是整个账号。'],
+      ['装了 WhatsApp 技能，Muse 就能读队列吗？', skillsZh],
     ],
-    related: [['WhatsApp CLI', '/cli/whatsapp'], ['Muse 应用接入指南', '/zh/guides/muse-integrations'], ['Muse 和微信', '/zh/guides/muse-wechat']],
-    keywords: ['Muse 接入 WhatsApp', 'Muse WhatsApp MCP', 'Muse WhatsApp 技能'],
+    related: [['WhatsApp 接入 AI 的风险', '/zh/guides/ai-agent-whatsapp'], ['Muse 应用接入指南', '/zh/guides/muse-integrations'], ['Muse 接入微信', '/zh/guides/muse-wechat']],
+    keywords: ['Muse 接入 WhatsApp', 'Muse WhatsApp MCP', 'Muse WhatsApp 技能', 'WhatsApp 自动回复'],
     updated, checked: checkedZh,
   },
 }

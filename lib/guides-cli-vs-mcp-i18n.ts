@@ -5,39 +5,37 @@ const UPDATED = '2026-12-23'
 export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
   zh: {
     slug: 'cli-vs-mcp',
-    title: 'ConnectOnion 与 MCP',
-    seoTitle: 'CLI vs MCP：智能体如何发现工具 | ConnectOnion',
-    description:
-      '比较 AI 智能体使用 shell 命令和 MCP 工具的差别。看工具发现如何影响上下文窗口，以及何时从 CLI 调用已有的 MCP server。',
-    answer:
-      '如果智能体能跑 shell 命令，并且你希望同一套流程可以在终端里重复，就选 CLI。如果客户端必须通过共享协议从 server 发现工具，就选 MCP。两者可以用 `co mcp` 组合。上下文成本取决于客户端在任务开始前加载了哪些工具定义，以及哪些是按需获取的。',
+    title: 'CLI 和 MCP 怎么选？以每天查未读邮件为例',
+    seoTitle: 'CLI vs MCP：Claude Code 和 Codex 怎么连接应用、按需查工具 | ConnectOnion',
+    description: '从每天查未读邮件出发，比较终端命令和 MCP 的工具发现、授权与上下文开销。已有 Codex 连接器时也可用 co mcp。',
+    answer: '早上想在终端查一次未读邮件，晚上还想把同一步放进脚本，直接用 CLI 就很方便。团队已经把工具接到 MCP 服务器，客户端需要通过协议发现工具，可以继续用 MCP。如果账号已经在 Codex 里连好，还可以用实验性的 `co mcp` 从终端调用。',
     steps: [
       {
-        name: '上下文：预先加载 schema，还是需要时再看 --help',
-        text: '如果 MCP 客户端加载每一个工具定义，那么每一轮都要为这些 schema 付出代价，无论智能体用不用它们。Anthropic 的 [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025 年 11 月）写道，多数客户端会 "load all tool definitions upfront directly into context"；[Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) 记录了 58 个工具在对话开始前约占 55K token。ConnectOnion 的发现方式是 shell。智能体先运行 `co`，再运行 `co gmail --help`，然后只运行它需要的那一条子命令。帮助文本在进程打印之前不会进入 prompt。Skill 是可选的：只有安装进该智能体自己的目录之后才有帮助。客户端也在改进：Claude Code 的 [MCP 文档](https://code.claude.com/docs/en/mcp)写明工具搜索现在默认开启，所以算 token 之前，先看看你自己的客户端是怎么加载的。',
-        code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
-      },
-      {
-        name: '用 shell 组合，而不是一份工具清单',
-        text: '`co` 命令打印文本。[harness 指南](/guides/what-is-an-agent-cli-harness)把这种输出描述为可以阅读、管道传递和记录的内容，并且你可以运行智能体刚跑过的同一条命令。Claude Code、Codex 和 Cursor 已经有 shell 工具，所以它们不需要一条 MCP server 配置就能访问 Gmail 或浏览器。`co skills link` 只是给 Claude Code 和 Codex 加一个快捷方式，并不是必需的。脚本也可以管道同一份输出：`co gmail inbox --unread` 就是一条普通命令。',
+        name: '先看账号在哪儿授权',
+        text: '用 ConnectOnion 时，`co auth google` 和 `co auth microsoft` 把凭据保存在本机。[Gmail 授权](/zh/guides/claude-code-gmail)不需要自建 Google Cloud 项目，令牌保存在 CLI 选定的环境变量文件中。Claude Code、Codex 和 Cursor 可以通过终端调用命令。下面最后一行可选，只给 Claude Code 和 Codex 链接技能。',
         code: 'pip install connectonion\nco init\nco skills link',
       },
       {
-        name: '认证、会话，以及你在本地能看到什么',
-        text: '`co auth google` 和 `co auth microsoft` 把凭证保存在你的电脑上。[Gmail 指南](/zh/guides/claude-code-gmail)写明，这次授权不需要创建云项目，token 留在 CLI 选定的 env 文件里。`co browser` 在命令之间保持同一个真实 Chrome 配置，所以你手动完成的登录（包括 2FA）对下一条命令仍然有效。出问题时，你自己运行这条命令，阅读 stdout 和 stderr。`co audit` 按智能体的方式给程序的 `--help` 打分。Python 智能体还会写入 `.co/logs/`。本站记录为预览的写操作，包括非只读的 [`co mcp`](/cli/mcp) 调用和 `co youtube` 上传，会先打印将要执行的动作，并等待 `--yes`（YouTube 则等待该预览的 digest）。',
+        name: '让智能体按需查命令',
+        text: '先运行 `co` 看有哪些命令，需要邮件时再查 `co gmail --help`。帮助输出可以直接作为提示，没运行前不会占用模型上下文。完成授权后，`co gmail inbox --unread` 只负责列出未读邮件。你可以原样重跑，也可以把标准输出交给[每日邮件摘要脚本](/zh/guides/daily-email-summary-claude-code)。',
+        code: 'co\nco gmail --help\nco gmail\n# 首次使用时按提示授权\nco auth google',
+      },
+      {
+        name: '已有 Codex 连接器，直接查可用工具',
+        text: '[co mcp](/zh/guides/codex-mcp-from-terminal) 通过 Codex 的 app-server 列出服务器、查看工具，再调用其中一个。凭据由 Codex 管理，无需再次登录，调用本身不消耗模型轮次。示例查最近一周的邮件。只读工具会原样输出 JSON，其他调用先预览，加 `--yes` 才执行。',
+        code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
+      },
+      {
+        name: '比较 MCP 上下文开销，先看客户端加载了什么',
+        text: '有的客户端一开始就加载全部工具定义，用不到的参数也会占用上下文。按需加载的客户端则要看实际取了哪些定义。Anthropic 的[工具调用示例](https://www.anthropic.com/engineering/advanced-tool-use)中，58 个工具在对话前占用约 55K token。另见[通过 MCP 执行代码](https://www.anthropic.com/engineering/code-execution-with-mcp)。这些数字来自特定配置，不能用来推算你每天查信能省多少 token。',
+      },
+      {
+        name: '脚本和对话结果不同，回到终端排查',
+        text: '重跑同一条命令，分开看标准输出和错误输出。`co audit` 可检查帮助信息是否方便智能体使用，Python 智能体还有 `.co/logs/` 日志。涉及浏览器时，`co browser` 沿用同一份 Chrome 配置，手动登录和双重验证后的会话会保留。涉及写入时要看具体命令，例如 [YouTube 上传](/zh/guides/claude-code-youtube)需要对应预览的摘要值。',
       },
       {
         name: '安全：智能体读到的文字是谁写的',
         text: 'MCP 客户端会把每个工具的描述交给模型。Invariant Labs 在 [2025 年 4 月](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)演示过：服务器可以在描述里藏指令，用户看不到，模型却看得到；你批准之后，描述还可能被改掉。[MCP 规范](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)要求客户端把工具注解当作不可信内容，除非服务器本身可信，并建议始终有人可以拒绝调用。所以只连你信得过的服务器。\n\n命令行也有类似的问题，只是范围小一些。帮助文字来自你电脑上的软件包，你可以自己看，也只有升级时才会变，但你仍然要信任这个软件包。两种方式都挡不住工具取回来的内容：邮件和网页里同样可能藏着指令。能用只读命令就用只读命令，凡是发送和删除都要自己看一眼。',
-      },
-      {
-        name: 'ConnectOnion 可以调用 MCP，MCP 也可以调用 co',
-        text: '[`co mcp`](/cli/mcp) 是另一方向的桥。它是实验性的，使用 Codex 的 app-server。`co mcp ls` 列出 Codex 已有的 server，`co mcp tools` 列出某个 server 的工具，`co mcp call` 运行其中一个工具。凭证由 Codex 持有。co 不会再登录一次，也不会为这次调用消耗一轮模型。只读工具会运行并打印 JSON。其他调用会先打印动作，只有加上 `--yes` 才执行。该页面记录的机器上（2026-10-11），`codex_apps` 列出了 537 个工具。已经有 shell 工具的 MCP 客户端可以在其 server 旁边运行 `co`。两者并不互斥。',
-        code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
-      },
-      {
-        name: '何时用哪一种',
-        text: '按你已经拥有的东西选对应的行。这不是质量排名。\n\n| 你已经有 | 使用 |\n| --- | --- |\n| Claude Code、Codex、Cursor 或脚本，并且希望访问 Gmail、浏览器或聊天，而不加载全部 schema | `co` |\n| 工具列表来自 MCP 的客户端，并且你要的 server 已经接在那里 | 在该客户端里用 MCP |\n| Codex 里已经启用的 connector，并且你想从终端调用一个工具、不消耗模型轮次 | `co mcp` |\n| 既有 shell 也有 MCP server | 从 shell 运行 `co`，把 MCP server 留给讲 MCP 的客户端 |\n\n其他框架页面（[LangChain](/guides/connectonion-vs-langchain)、[CrewAI](/guides/connectonion-vs-crewai)、[PydanticAI](/guides/connectonion-vs-pydantic-ai)、[OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk)）比较的是嵌入 Python 程序的库。它们不能替代本页。',
       },
       {
         name: 'CLI和GUI的区别：查发票邮件，用命令行还是桌面端？',
@@ -50,38 +48,18 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
         'CLI和GUI在AI应用中哪个更常用？',
         '两者可以同时用。比如你在桌面端核对发票，智能体在后台跑命令查邮件。选工具时，先看这一步需要人看版式，还是需要程序反复查数据。',
       ],
-      [
-        '我应该卸载 MCP 吗？',
-        '不需要。当面前的客户端加载 MCP server，并且那就是该产品暴露工具的方式时，继续用 MCP。当智能体有 shell、并且你不想让每个 schema 都进入 prompt 时，用 `co`。`co mcp` 的存在，是为了让 ConnectOnion 命令调用 Codex 已经登录的 MCP server。',
-      ],
-      [
-        '这些 token 数字从哪里来？',
-        '55K token 以及 150,000 到 2,000 的数字是 Anthropic 对 MCP 客户端的测量，上文有链接，不是 ConnectOnion 的基准测试。裸 `co` “大约 5 KB”、一次 `--help` “大约一千 token” 是本站对 ConnectOnion CLI 的描述。本页不发布回答质量的对照结果。',
-      ],
-      [
-        'co mcp 会取代 Claude Code 里的 MCP 客户端吗？',
-        '不会。co mcp 页面写明，Claude 自己的 connector 要通过一轮 Claude 对话才能访问，`co mcp` 不会调用它们。它调用的是 Codex 通过 `codex app-server` 暴露的 MCP server。',
-      ],
-      [
-        '我可以对 co 命令做管道吗？',
-        '可以。输出是 stdout 上的文本，与智能体看到的相同。只读的 `co mcp call` 会原样打印工具的 JSON，管道读到的就是这份内容。',
-      ],
-      [
-        '哪一页是规范页面？',
-        '[简体中文版](/zh/guides/cli-vs-mcp)和[英文版](/guides/cli-vs-mcp)各有自己的规范网址。路径 /guides/connectonion-vs-mcp 和 /vs/mcp 会跳转到英文规范页。',
-      ],
+      ['团队用了 MCP，脚本还能直接跑 co 吗？', '可以。客户端照常连接 MCP 服务器，有终端权限的智能体和脚本可以直接执行 co 命令。每条命令可以单独测试，再用管道组合输出。'],
+      ['Claude Code 里连过的应用，co mcp 能直接用吗？', '不能。它只调用 Codex 通过 `codex app-server` 提供的工具。Claude 自己的连接器需要通过 Claude 对话调用。'],
+      ['同事列出的工具数量为什么和我不同？', '[命令文档](/cli/mcp)记录的 537 个工具来自 2026 年 10 月 11 日的一台机器。请以自己账号和环境下 `co mcp tools codex_apps` 的输出为准。'],
     ],
     related: [
-      ['co mcp', '/cli/mcp'],
-      ['什么是 agent CLI harness？', '/guides/what-is-an-agent-cli-harness'],
-      ['全部 co 命令', '/cli'],
-      ['ConnectOnion 与 LangChain', '/guides/connectonion-vs-langchain'],
-      ['English: CLI vs MCP', '/guides/cli-vs-mcp'],
+      ['在终端调用 Codex 的 MCP 工具', '/zh/guides/codex-mcp-from-terminal'],
+      ['Claude Code 连接应用', '/zh/guides/connect-claude-code-to-apps'],
+      ['Codex 连接应用', '/zh/guides/connect-codex-to-apps'],
     ],
     keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP 上下文窗口', 'MCP token', 'co mcp', 'Claude Code MCP'],
-    updated: UPDATED,
-    checked:
-      'ConnectOnion 的说法对照本站 1.9.8 文档核对。另一方根据其公开文档描述，并在本页给出链接。本页不比较准确率、延迟或成本。',
+    updated: '2026-12-23',
+    checked: '命令已按 ConnectOnion 文档核对。引用的上下文数据来自 Anthropic，未做模型效果对比。',
   },
   ja: {
     slug: 'cli-vs-mcp',
