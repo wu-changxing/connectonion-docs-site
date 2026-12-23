@@ -1,3 +1,4 @@
+import { fdeGuide } from './guides-fde'
 import { MUSE_GUIDES } from './guides-muse'
 import type { Guide } from './guides'
 
@@ -19,6 +20,7 @@ const WECHAT_LIMIT =
   '`co wechat` reads your own WeChat for Mac chats from the terminal: list, read, search and contacts. It is read-only. It cannot send, reply or delete, and it works only on macOS.'
 
 export const SEARCH_GUIDES: Guide[] = [
+  fdeGuide,
   ...MUSE_GUIDES,
   {
     slug: 'grok-bot-vs-muse',

@@ -102,6 +102,7 @@ export const GUIDES_ZH: Record<string, Guide> = {
     ],
     related: [
       ['English version', '/guides/claude-code-wechat'],
+      ['前线部署工程师（FDE）到客户现场怎么选 Agent 框架？', '/zh/guides/fde-agent-framework'],
       ['Claude Code 与 Codex 会话交接', '/zh/guides/claude-code-codex-handoff'],
       ['WorkBuddy 接入微信和读取聊天记录', '/zh/guides/workbuddy-wechat'],
       ['微信怎么接入 Codex、Claude Code、Hermes 和 OpenClaw', '/zh/guides/wechat-ai-agent'],

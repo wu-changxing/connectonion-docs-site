@@ -444,6 +444,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     related: [
       ['CLI vs MCP', '/guides/cli-vs-mcp'],
       ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
+      ['Choosing a framework for FDE deployments', '/guides/fde-agent-framework'],
       ['Headless does not mean unconfigured', '/blog/headless-does-not-mean-unconfigured'],
     ],
     keywords: ['headless agents', 'headless software', 'enterprise AI agents', 'FDE deployments', 'Sage ERP CLI', 'Salesforce Headless 360'],

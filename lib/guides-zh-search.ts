@@ -1,3 +1,4 @@
+import { fdeGuideZh } from './guides-fde'
 import { MUSE_GUIDES_ZH } from './guides-muse'
 import type { Guide } from './guides'
 
@@ -11,6 +12,7 @@ const PRIVACY = '智能体读取的文字会发给它使用的模型，只选你
 const GROK = '按 [Grok Bot 的说明](https://docs.grok.com/grok-bot/faq)，在你的电脑上执行命令需要你批准。'
 
 export const GUIDES_ZH_SEARCH: Record<string, Guide> = {
+  [fdeGuideZh.slug]: fdeGuideZh,
   ...MUSE_GUIDES_ZH,
   'grok-bot-vs-muse': {
     slug: 'grok-bot-vs-muse',
