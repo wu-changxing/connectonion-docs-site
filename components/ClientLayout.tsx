@@ -10,6 +10,7 @@
  */
 'use client'
 
+import { trackLinkClick } from '../lib/companyAnalytics'
 import { useCallback, useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { getMarkdownPath } from '../lib/markdownMapping'
@@ -33,6 +34,11 @@ export default function ClientLayout({
   const isBlog = pathname.startsWith('/blog')
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
+
+  useEffect(() => {
+    document.addEventListener('click', trackLinkClick, true)
+    return () => document.removeEventListener('click', trackLinkClick, true)
+  }, [])
 
   // The head script sets <html lang> on a full load; keep it right after a
   // client-side move between a translated home and the English docs.

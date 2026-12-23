@@ -37,6 +37,7 @@
 
 'use client'
 
+import { trackInstallCopy } from '../lib/companyAnalytics'
 import { useState } from 'react'
 import { HiOutlineClipboard, HiOutlineCheck, HiOutlineCommandLine, HiOutlineCodeBracket } from 'react-icons/hi2'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
@@ -65,6 +66,7 @@ export default function CodeWithResult({
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(code)
+    trackInstallCopy(code)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }

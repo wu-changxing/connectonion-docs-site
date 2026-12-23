@@ -5,6 +5,8 @@
  *           falls back to DEFAULT_CONTENT if fetch fails, enables AI-assisted development workflow
  */
 
+import { trackCompanyEvent } from './companyAnalytics'
+
 // Default content in case fetch fails
 const DEFAULT_CONTENT = `# ConnectOnion Framework - Quick Reference
 
@@ -54,6 +56,7 @@ export async function copyAllDocsToClipboard(): Promise<boolean> {
   try {
     const content = await getAllDocsContent();
     await navigator.clipboard.writeText(content);
+    trackCompanyEvent('copy_docs_for_ai', { location: 'sidebar' })
     return true;
   } catch (error) {
     console.error('Failed to copy docs to clipboard:', error);

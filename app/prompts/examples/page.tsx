@@ -1,5 +1,6 @@
 'use client'
 
+import { InstallConnectOnion } from '../../../components/InstallConnectOnion'
 import React from 'react'
 import { HiOutlineArrowRight, HiOutlineUser, HiOutlineCodeBracket, HiOutlineCircleStack, HiOutlineDocumentText, HiOutlineShieldCheck, HiOutlineArrowTrendingUp } from 'react-icons/hi2'
 import Link from 'next/link'
@@ -243,6 +244,7 @@ export default function PromptsExamplesPage() {
         </div>
       </div>
 
+      <InstallConnectOnion />
       {/* Navigation */}
       <nav className="flex justify-between items-center pt-12 mt-12 border-t border-gray-200">
         <Link 

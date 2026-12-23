@@ -9,6 +9,7 @@
  */
 'use client'
 
+import { trackCompanyEvent } from '../lib/companyAnalytics'
 import { useState, useCallback } from 'react'
 import { getMarkdownPath } from '../lib/markdownMapping'
 
@@ -60,6 +61,7 @@ export function useCopyMarkdown(defaultPathname?: string): UseCopyMarkdownReturn
       
       // Copy to clipboard
       await navigator.clipboard.writeText(text)
+      trackCompanyEvent('copy_docs_for_ai', { location: 'page' })
       
       // Haptic feedback for mobile devices
       if ('vibrate' in navigator && window.innerWidth < 1024) {

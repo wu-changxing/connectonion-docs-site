@@ -1,5 +1,6 @@
 'use client'
 
+import { InstallConnectOnion } from '../../../components/InstallConnectOnion'
 import CodeWithResult from '../../../components/CodeWithResult'
 import { PageHeader } from '../../../components/PageHeader'
 import { HiOutlineBellAlert } from 'react-icons/hi2'
@@ -52,6 +53,7 @@ agent = Agent("worker", plugins=[watch_events(claim_events)])`}
             This plugin only handles events during an active turn.
           </p>
         </section>
+        <InstallConnectOnion />
       </div>
     </div>
   )

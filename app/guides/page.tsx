@@ -1,3 +1,4 @@
+import { InstallConnectOnion } from '../../components/InstallConnectOnion'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CommandLogoWall } from '../../components/CommandLogoWall'
@@ -43,6 +44,7 @@ export default function GuidesPage() {
             </Link>
           ))}
         </div>
+        <InstallConnectOnion />
       </div>
     </main>
   )

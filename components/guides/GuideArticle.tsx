@@ -1,8 +1,9 @@
 import { withSkillAnswers } from '../../lib/guide-skills'
+import { InstallConnectOnion } from '../InstallConnectOnion'
 import { GuideHeader } from './GuideHeader'
 import { ContentNavigation } from '../ContentNavigation'
 import { renderBlogMarkdown } from '../../lib/blog-content.mjs'
-import { getGuide, guideMarkdown, GUIDES_UPDATED, type Guide } from '../../lib/guides'
+import { getGuide, guideMarkdownParts, GUIDES_UPDATED, type Guide } from '../../lib/guides'
 import { docLanguages, translatedPathsFor } from '../../lib/translated-docs'
 
 const BASE = 'https://docs.connectonion.com'
@@ -32,7 +33,7 @@ export function GuideArticle({
   path?: string
 }) {
   const g = withSkillAnswers(guide ?? getGuide(slug), lang)
-  const md = guideMarkdown(g, lang)
+  const { body, related } = guideMarkdownParts(g, lang)
   const updated = g.updated ?? GUIDES_UPDATED
   const checked = g.checked ?? 'Commands checked against ConnectOnion 1.8.8.'
   const url = `${BASE}${path ?? `/guides/${g.slug}`}`
@@ -97,7 +98,7 @@ export function GuideArticle({
         <GuideHeader
           title={g.title}
           description={g.description}
-          markdown={md}
+          markdown={body + related}
           docsLabel={t.docs}
           guidesLabel={t.guides}
           homeHref={lang === 'en' ? '/' : `/${lang}`}
@@ -111,7 +112,9 @@ export function GuideArticle({
             ))}
           </p>
         )}
-        <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(md.replace(/^# .*\n/, '').replaceAll(`](${BASE}/guides-img/`, '](/guides-img/')) }} />
+        <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(body.replace(/^# .*\n/, '').replaceAll(`](${BASE}/guides-img/`, '](/guides-img/')) }} />
+        <InstallConnectOnion lang={lang} />
+        <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(related) }} />
         <p className="mt-10 text-sm text-gray-500">{t.updated} {updated}. {checked}</p>
         {/* Japanese guides link to local articles in the related section. */}
         {lang !== 'ja' && <ContentNavigation />}
