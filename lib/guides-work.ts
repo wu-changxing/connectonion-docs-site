@@ -51,7 +51,7 @@ export const WORK_GUIDES: Guide[] = [
     ],
     related: [
       ['co obsidian reference', '/cli/obsidian'],
-      ['Connect Claude Code or Codex to Notion', '/guides/claude-code-notion'],
+      ['Connect Claude Code or Codex to Notion Without an MCP Server', '/guides/claude-code-notion'],
       ['Turn meeting notes into Linear issues', '/guides/meeting-notes-to-linear-issues'],
     ],
     keywords: ['connect Claude Code to Obsidian', 'Codex Obsidian', 'Obsidian CLI', 'Obsidian AI agent without plugin', 'search Obsidian vault terminal'],
@@ -60,8 +60,8 @@ export const WORK_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-linear',
-    title: 'How to connect Claude Code or Codex to Linear',
-    seoTitle: 'Connect Claude Code or Codex to Linear | ConnectOnion',
+    title: 'Connect Claude Code or Codex to Linear Without an MCP Server',
+    seoTitle: 'Connect Claude Code or Codex to Linear Without an MCP Server | ConnectOnion',
     description:
       'Give Claude Code or Codex your Linear issues with one API key. List, search, create, update and comment from the terminal, with a preview before each change.',
     answer:
@@ -85,7 +85,7 @@ export const WORK_GUIDES: Guide[] = [
       ['Can it close an issue?', 'Yes: `co linear update ENG-123 --state Done --yes`. State names differ between teams; `co linear states --team ENG` lists them.'],
     ],
     related: [
-      ['co linear reference', '/cli/linear'],
+      ['Linear CLI', '/cli/linear'],
       ['Turn meeting notes into Linear issues', '/guides/meeting-notes-to-linear-issues'],
       ['Connect Claude Code or Codex to Jira', '/guides/claude-code-jira'],
     ],
@@ -117,10 +117,11 @@ export const WORK_GUIDES: Guide[] = [
       ['Does it work with Jira Server or Data Center?', 'It is made for Jira Cloud, where the address ends in `atlassian.net`.'],
       ['Why is an issue missing?', 'The token sees what your account sees. Deleted issues and issues you cannot open are not listed.'],
       ['Does it read attachments?', 'No. It reads the fields, the description and the comments.'],
+      ['How is this different from Jira\'s MCP server?', 'An MCP server is set up in each client. `co jira` is one read-only command that any agent with a shell can run. See [CLI vs MCP](/guides/cli-vs-mcp).'],
     ],
     related: [
-      ['co jira reference', '/cli/jira'],
-      ['Connect Claude Code or Codex to Linear', '/guides/claude-code-linear'],
+      ['Jira CLI', '/cli/jira'],
+      ['Connect Claude Code or Codex to Linear Without an MCP Server', '/guides/claude-code-linear'],
       ['Connect Claude Code or Codex to Asana', '/guides/claude-code-asana'],
     ],
     keywords: ['connect Claude Code to Jira', 'Codex Jira', 'Jira CLI', 'read Jira issues terminal', 'Jira AI agent read-only'],
@@ -159,8 +160,8 @@ export const WORK_GUIDES: Guide[] = [
     ],
     related: [
       ['co asana reference', '/cli/asana'],
-      ['Connect Claude Code or Codex to Linear', '/guides/claude-code-linear'],
-      ['Connect Claude Code or Codex to Notion', '/guides/claude-code-notion'],
+      ['Connect Claude Code or Codex to Linear Without an MCP Server', '/guides/claude-code-linear'],
+      ['Connect Claude Code or Codex to Notion Without an MCP Server', '/guides/claude-code-notion'],
     ],
     keywords: ['connect Claude Code to Asana', 'Codex Asana', 'Asana CLI', 'Asana without MCP', 'AI agent Asana tasks'],
     updated: UPDATED,
@@ -310,7 +311,7 @@ export const WORK_GUIDES: Guide[] = [
     related: [
       ['co granola reference', '/cli/granola'],
       ['Turn meeting notes into Linear issues', '/guides/meeting-notes-to-linear-issues'],
-      ['Connect Claude Code or Codex to Notion', '/guides/claude-code-notion'],
+      ['Connect Claude Code or Codex to Notion Without an MCP Server', '/guides/claude-code-notion'],
     ],
     keywords: ['connect Claude Code to Granola', 'Codex Granola', 'Granola CLI', 'Granola API meeting notes', 'AI agent meeting notes'],
     updated: UPDATED,
@@ -339,8 +340,8 @@ export const WORK_GUIDES: Guide[] = [
     ],
     related: [
       ['co canny reference', '/cli/canny'],
-      ['Connect Claude Code or Codex to Linear', '/guides/claude-code-linear'],
-      ['Connect Claude Code or Codex to Slack', '/guides/claude-code-slack'],
+      ['Connect Claude Code or Codex to Linear Without an MCP Server', '/guides/claude-code-linear'],
+      ['Connect Claude Code or Codex to Slack Without an MCP Server', '/guides/claude-code-slack'],
     ],
     keywords: ['Canny CLI', 'connect Claude Code to Canny', 'Codex customer feedback', 'AI agent feature requests', 'Canny API terminal'],
     updated: UPDATED,
@@ -412,8 +413,8 @@ export const WORK_GUIDES: Guide[] = [
     ],
     related: [
       ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
-      ['Connect Claude Code or Codex to Telegram', '/guides/claude-code-telegram'],
-      ['co gmail reference', '/cli/gmail'],
+      ['Telegram Bot for Claude Code and Codex', '/guides/claude-code-telegram'],
+      ['Gmail CLI', '/cli/gmail'],
     ],
     keywords: ['daily email summary AI', 'Claude Code email summary', 'codex exec email', 'summarise Gmail inbox terminal', 'claude -p pipe'],
     updated: UPDATED,
@@ -445,7 +446,7 @@ export const WORK_GUIDES: Guide[] = [
       ['How do I avoid duplicates next week?', 'Ask the agent to add the new issue names to the end of the note with `co obsidian append`. It can then see what was already filed.'],
     ],
     related: [
-      ['Connect Claude Code or Codex to Linear', '/guides/claude-code-linear'],
+      ['Connect Claude Code or Codex to Linear Without an MCP Server', '/guides/claude-code-linear'],
       ['Connect Claude Code or Codex to Granola', '/guides/claude-code-granola'],
       ['Connect Claude Code or Codex to Obsidian', '/guides/claude-code-obsidian'],
     ],

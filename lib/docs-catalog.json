@@ -550,17 +550,17 @@
     "path": "/guides/claude-code-outlook"
   },
   "/guides/claude-code-slack": {
-    "title": "Connect Claude Code or Codex to Slack | ConnectOnion",
+    "title": "Connect Claude Code or Codex to Slack Without an MCP Server | ConnectOnion",
     "description": "Create a Slack app you own with co auth slack, then let Claude Code or Codex read channel history, search messages and reply in threads. No public URL.",
     "path": "/guides/claude-code-slack"
   },
   "/guides/claude-code-telegram": {
-    "title": "Connect Claude Code or Codex to Telegram | ConnectOnion",
-    "description": "Create a bot with BotFather, save its token, and let Claude Code or Codex send Telegram messages or answer them from your computer with co telegram.",
+    "title": "Telegram Bot for Claude Code and Codex: Send Notifications and Answer Messages | ConnectOnion",
+    "description": "Create a Telegram bot with BotFather, save its token, and let Claude Code or Codex send notifications or answer messages from your computer with co telegram.",
     "path": "/guides/claude-code-telegram"
   },
   "/guides/claude-code-discord": {
-    "title": "Connect Claude Code or Codex to Discord | ConnectOnion",
+    "title": "Discord Bot for Claude Code and Codex: Read Channels, Post and Manage a Server | ConnectOnion",
     "description": "Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Changes preview until you confirm.",
     "path": "/guides/claude-code-discord"
   },
@@ -570,8 +570,8 @@
     "path": "/guides/claude-code-google-drive"
   },
   "/guides/claude-code-synology": {
-    "title": "Connect Claude Code or Codex to a Synology NAS | ConnectOnion",
-    "description": "Sign in to your Synology NAS over HTTPS or QuickConnect, then let Claude Code or Codex search, download, upload and share files with co syno.",
+    "title": "Let Claude Code or Codex Search, Download and Upload Synology NAS Files | ConnectOnion",
+    "description": "Let Claude Code or Codex search, download and upload Synology NAS files over HTTPS or QuickConnect with co syno. This is file access from your computer, not installing Claude Code on the NAS.",
     "path": "/guides/claude-code-synology"
   },
   "/guides/connect-claude-code-to-apps": {
@@ -595,8 +595,8 @@
     "path": "/guides/connect-hermes-agent-to-apps"
   },
   "/guides/claude-code-wechat": {
-    "title": "Read WeChat with Claude Code or Codex on a Mac | ConnectOnion",
-    "description": "Search and summarise your own WeChat for Mac history with Claude Code, Codex, OpenCode or Hermes. Read-only, local, and clear about the risks.",
+    "title": "Read and Summarise WeChat Chat History with Claude Code or Codex (Mac) | ConnectOnion",
+    "description": "Read and summarise your own WeChat for Mac chat history with Claude Code, Codex, OpenCode or Hermes. Read-only on a Mac: it cannot send, reply, or act as a WeChat bot.",
     "path": "/guides/claude-code-wechat"
   },
   "/guides/claude-code-google-calendar": {
@@ -610,7 +610,7 @@
     "path": "/guides/claude-code-youtube"
   },
   "/guides/claude-code-notion": {
-    "title": "Connect Claude Code or Codex to Notion | ConnectOnion",
+    "title": "Connect Claude Code or Codex to Notion Without an MCP Server | ConnectOnion",
     "description": "Choose which Notion pages your agent may see, then let Claude Code or Codex search, read and query databases with co notion. No MCP server needed.",
     "path": "/guides/claude-code-notion"
   },
@@ -645,12 +645,12 @@
     "path": "/zh/guides/cli-vs-mcp"
   },
   "/zh/guides/claude-code-wechat": {
-    "title": "让 Claude Code、Codex 读取微信聊天记录（Mac）| ConnectOnion",
-    "description": "用 co wechat 在 Mac 上搜索、读取和总结自己的微信聊天记录，支持 Claude Code、Codex、OpenCode 和 Hermes。只读，不能发消息。",
+    "title": "用 AI 读取和总结微信聊天记录：Claude Code、Codex（Mac）| ConnectOnion",
+    "description": "用 AI 在 Mac 上读取和总结自己的微信聊天记录，支持 Claude Code、Codex、OpenCode 和 Hermes。只读，不能接入微信机器人，也不能自动回复。",
     "path": "/zh/guides/claude-code-wechat"
   },
   "/zh/guides/claude-code-feishu": {
-    "title": "把飞书接入 Claude Code 或 Codex（命令行）| ConnectOnion",
+    "title": "飞书接入 Claude Code 或 Codex：扫码创建飞书机器人，收发消息 | ConnectOnion",
     "description": "扫码创建飞书机器人，让 Claude Code 或 Codex 在你的电脑上收消息、回消息。不需要公网地址，也不用进开发者后台。",
     "path": "/zh/guides/claude-code-feishu"
   },
@@ -770,7 +770,7 @@
     "path": "/guides/claude-code-obsidian"
   },
   "/guides/claude-code-linear": {
-    "title": "Connect Claude Code or Codex to Linear | ConnectOnion",
+    "title": "Connect Claude Code or Codex to Linear Without an MCP Server | ConnectOnion",
     "description": "Give Claude Code or Codex your Linear issues with one API key. List, search, create, update and comment from the terminal, with a preview before each change.",
     "path": "/guides/claude-code-linear"
   },
@@ -915,8 +915,8 @@
     "path": "/zh/guides/claude-code-obsidian"
   },
   "/zh/guides/claude-code-synology": {
-    "title": "把群晖 NAS 接入 Claude Code 或 Codex | ConnectOnion",
-    "description": "通过 HTTPS 或 QuickConnect 登录群晖，让 Claude Code 或 Codex 查找、下载、上传和分享 NAS 文件。不用开 SSH。",
+    "title": "让 Claude Code 或 Codex 查找、下载和上传群晖 NAS 文件 | ConnectOnion",
+    "description": "让 Claude Code 或 Codex 通过 HTTPS 或 QuickConnect 查找、下载和上传群晖 NAS 文件。这是在你的电脑上访问 NAS 文件，不是把 Claude Code 装到群晖上。",
     "path": "/zh/guides/claude-code-synology"
   },
   "/zh/guides/codex-mcp-from-terminal": {

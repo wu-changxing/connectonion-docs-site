@@ -13,29 +13,33 @@ import Link from 'next/link'
 import { HiOutlineArrowLeft, HiOutlineArrowRight } from 'react-icons/hi2'
 import { usePathname } from 'next/navigation'
 import { getPageByHref } from '../lib/navigation'
-import { translatedDocFromPath } from '../lib/translated-docs'
+import { localizedDocHref, translatedDocFromPath } from '../lib/translated-docs'
 
 export function ContentNavigation() {
   const pathname = usePathname()
-  const currentPage = getPageByHref(translatedDocFromPath(pathname)?.englishPath ?? pathname)
+  const currentDoc = translatedDocFromPath(pathname)
+  const currentPage = getPageByHref(currentDoc?.englishPath ?? pathname)
+  const isZh = currentDoc?.locale === 'zh'
 
   if (!currentPage) return null
 
   const { prev, next } = currentPage
   const prevPage = prev ? getPageByHref(prev.href) : null
   const nextPage = next ? getPageByHref(next.href) : null
+  const prevHref = prev ? localizedDocHref(pathname, prev.href) : null
+  const nextHref = next ? localizedDocHref(pathname, next.href) : null
 
   return (
     <div className="mt-16 pt-10 border-t border-gray-200">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {prev ? (
+        {prev && prevHref ? (
           <Link
-            href={prev.href}
+            href={prevHref}
             className="oo-card oo-card-link group flex flex-col gap-1.5 px-6 py-5"
           >
             <div className="flex items-center gap-1.5 text-gray-500 group-hover:text-gray-600 transition-colors">
               <HiOutlineArrowLeft className="w-3.5 h-3.5" />
-              <span className="text-[13px] font-semibold">Previous</span>
+              <span className="text-[13px] font-semibold">{isZh ? '上一篇' : 'Previous'}</span>
             </div>
             {prevPage?.section && (
               <div className="text-[11px] text-gray-500 font-mono">{prevPage.section}</div>
@@ -46,14 +50,14 @@ export function ContentNavigation() {
           <div />
         )}
 
-        {next ? (
+        {next && nextHref ? (
           <Link
-            href={next.href}
+            href={nextHref}
             className="oo-card oo-card-link group flex flex-col gap-1.5 px-6 py-5 sm:items-end sm:text-right"
           >
             <div className="flex items-center gap-1.5 text-gray-500 group-hover:text-gray-600 transition-colors sm:flex-row-reverse">
               <HiOutlineArrowRight className="w-3.5 h-3.5" />
-              <span className="text-[13px] font-semibold">Next</span>
+              <span className="text-[13px] font-semibold">{isZh ? '下一篇' : 'Next'}</span>
             </div>
             {nextPage?.section && (
               <div className="text-[11px] text-gray-500 font-mono">{nextPage.section}</div>

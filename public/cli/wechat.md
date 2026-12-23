@@ -5,7 +5,7 @@ search across them and look up contacts. It is read-only. It cannot send, reply 
 delete, and it works only on macOS.
 
 For a first-use walkthrough with Claude Code or Codex, see
-[Read WeChat with Claude Code or Codex](https://docs.connectonion.com/guides/claude-code-wechat)
+[Read and summarise WeChat chat history with Claude Code or Codex](https://docs.connectonion.com/guides/claude-code-wechat)
 ([中文](https://docs.connectonion.com/zh/guides/claude-code-wechat)).
 
 ## Quick start

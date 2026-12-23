@@ -19,7 +19,7 @@ import { useCopyMarkdown } from '../hooks/useCopyMarkdown'
 import { hasMarkdownContent } from '../lib/markdownMapping'
 import { navigation as navData } from '../lib/navigation'
 import { VERSION } from '../lib/version'
-import { translatedDocFromPath } from '../lib/translated-docs'
+import { localizedDocHref, translatedDocFromPath } from '../lib/translated-docs'
 
 interface SearchResult {
   item: typeof navData[0]
@@ -140,7 +140,7 @@ export function DocsSidebar() {
         case 'Enter':
           e.preventDefault()
           if (searchResults[selectedIndex]) {
-            router.push(searchResults[selectedIndex].item.href)
+            router.push(localizedDocHref(pathname, searchResults[selectedIndex].item.href))
             setSearchQuery('')
             setSearchResults([])
           }
@@ -154,7 +154,7 @@ export function DocsSidebar() {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [searchQuery, searchResults, selectedIndex, router])
+  }, [searchQuery, searchResults, selectedIndex, router, pathname])
 
   useEffect(() => {
     const timer = setTimeout(() => performSearch(searchQuery), 150)
@@ -236,7 +236,7 @@ export function DocsSidebar() {
                 {searchResults.map((result, idx) => (
                   <Link
                     key={result.item.href}
-                    href={result.item.href}
+                    href={localizedDocHref(pathname, result.item.href)}
                     className={`block px-3 py-2 rounded-md text-sm transition-all ${
                       idx === selectedIndex
                         ? 'bg-[var(--oo-surface-sunk)] text-[var(--oo-text)]'
@@ -295,7 +295,7 @@ export function DocsSidebar() {
                     <li key={item.href} role="listitem" ref={isActive ? activeItemRef : undefined}>
                       <div className="relative group">
                         <Link
-                          href={item.href}
+                          href={localizedDocHref(pathname, item.href)}
                           className={`block rounded-md px-3 py-1.5 text-sm transition-colors ${
                             isActive
                               ? 'bg-[var(--oo-surface)] font-semibold text-[var(--oo-text)]'
@@ -342,7 +342,7 @@ export function DocsSidebar() {
                             return (
                               <li key={child.href} role="listitem" className="relative group">
                                 <Link
-                                  href={child.href}
+                                  href={localizedDocHref(pathname, child.href)}
                                   className={`block rounded-md px-2.5 py-1 text-[13px] transition-colors ${
                                     isChildActive
                                       ? 'bg-[var(--oo-surface)] font-semibold text-[var(--oo-text)]'

@@ -48,7 +48,7 @@ export const AGENT_GUIDES: Guide[] = [
     ],
     related: [
       ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
-      ['Connect Claude Code or Codex to Slack', '/guides/claude-code-slack'],
+      ['Connect Claude Code or Codex to Slack Without an MCP Server', '/guides/claude-code-slack'],
       ['Connect Codex to your apps', '/guides/connect-codex-to-apps'],
     ],
     keywords: ['connect Claude Code to apps', 'Claude Code CLI tools', 'Claude Code without MCP', 'Claude Code Gmail Slack Notion', 'claude -p allowedTools'],
@@ -185,12 +185,12 @@ export const AGENT_GUIDES: Guide[] = [
 
   {
     slug: 'claude-code-wechat',
-    title: 'How to let Claude Code or Codex read your WeChat chats on a Mac',
-    seoTitle: 'Read WeChat with Claude Code or Codex on a Mac | ConnectOnion',
+    title: 'Read and Summarise WeChat Chat History with Claude Code or Codex (Mac)',
+    seoTitle: 'Read and Summarise WeChat Chat History with Claude Code or Codex (Mac) | ConnectOnion',
     description:
-      'Search and summarise your own WeChat for Mac history with Claude Code, Codex, OpenCode or Hermes. Read-only, local, and clear about the risks.',
+      'Read and summarise your own WeChat for Mac chat history with Claude Code, Codex, OpenCode or Hermes. Read-only on a Mac: it cannot send, reply, or act as a WeChat bot.',
     answer:
-      'On a Mac, `co wechat` reads your own WeChat history from the files WeChat keeps on your computer. Claude Code, Codex and other agents can then search it, read a chat and summarise it. It is read-only: it cannot send a message or answer for you. Setup needs Full Disk Access and one key capture, which runs a re-signed copy of WeChat, so read that step before you start.',
+      'On a Mac, `co wechat` reads your own WeChat chat history from the files WeChat keeps on your computer. Claude Code, Codex and other agents can then search it, read a chat and summarise it. It is read-only: it cannot send a message, auto-reply, or let you control Claude Code from WeChat. Setup needs Full Disk Access and one key capture, which runs a re-signed copy of WeChat, so read that step before you start.',
     steps: [
       { name: 'Install co', text: 'WeChat for Mac must be installed and signed in.', code: INSTALL, image: img('wechat', 'co wechat --help lists read, search and contacts, and states that nothing is sent') },
       { name: 'Give your terminal access', text: 'macOS protects WeChat\'s folder. In System Settings, open Privacy & Security, then Full Disk Access, and switch on your terminal app. `doctor` tells you what is still missing.', code: 'co wechat doctor' },
@@ -201,19 +201,21 @@ export const AGENT_GUIDES: Guide[] = [
       },
       { name: 'Read and search yourself first', text: 'The first command lists recent chats with numbers. The number works for 15 minutes; a chat name also works.', code: 'co wechat\nco wechat read 1 --limit 50\nco wechat search invoice' },
       { name: 'Ask your agent', text: 'For example: "Use co wechat to read the last 100 messages in the group called Project Lantern and list the open tasks." What the agent reads is sent to the AI model you use, so choose chats you are allowed to share.' },
+      { name: 'Summarise a group chat', text: 'Ask for a summary of one named chat, such as "summarise today\'s messages in Project Lantern and list the open questions." The agent reads that history with `co wechat` and writes the summary. It still cannot post the summary back into WeChat.' },
     ],
     faq: [
+      ['Can ConnectOnion connect WeChat as a bot, auto-reply, or control Claude Code from WeChat?', 'No. `co wechat` is read-only on a Mac. It cannot send a message, auto-reply, or let you chat with or control Claude Code from WeChat.'],
       ['Can it reply to WeChat messages?', 'No. `co wechat` only reads.'],
       ['Does it work on Windows, iPhone or Android?', 'No. It reads the files of WeChat for Mac.'],
       ['Why are some messages missing?', 'WeChat adds new databases, for example after you move history from your phone. The last line of the list says how many it could open. Run `co wechat key capture` again if one has no key.'],
       ['Do my chats go to OpenOnion?', 'The files are read on your Mac. The text your agent reads goes to that agent\'s AI model, which is OpenOnion\'s service only if you use a `co/` model.'],
     ],
     related: [
-      ['中文版：让 Claude Code 或 Codex 读取微信聊天记录', '/zh/guides/claude-code-wechat'],
+      ['中文版：用 AI 读取和总结微信聊天记录', '/zh/guides/claude-code-wechat'],
       ['Connect an AI agent to WhatsApp', '/guides/ai-agent-whatsapp'],
-      ['Connect Codex to your apps', '/guides/connect-codex-to-apps'],
+      ['WeChat CLI', '/cli/wechat'],
     ],
-    keywords: ['Claude Code WeChat', 'Codex WeChat', 'WeChat CLI Mac', 'summarise WeChat group chat AI', 'read WeChat history Mac'],
+    keywords: ['read WeChat chat history Claude Code', 'summarise WeChat chat history', 'Codex WeChat chat history', 'WeChat CLI Mac', 'read WeChat history Mac'],
     updated: UPDATED,
     checked: 'Commands and effects were checked against the help text of ConnectOnion 1.9.8 and 1.9.9a5. We have not repeated the key capture for this page.',
   },
@@ -242,9 +244,10 @@ export const AGENT_GUIDES: Guide[] = [
       ['Can it see other people\'s calendars?', 'No. It reads your primary calendar, so it cannot tell whether an attendee is free.'],
       ['Can it delete events?', 'Yes, with `co gcalendar delete` and `--yes`. Without `--yes` you see a preview.'],
       ['Does it support Outlook calendars?', 'Use `co outlook calendar`; see the [Outlook guide](/guides/claude-code-outlook).'],
+      ['How is this different from Google Calendar\'s MCP server?', 'An MCP server is set up in each client. `co gcalendar` is one command that any agent with a shell can run. See [CLI vs MCP](/guides/cli-vs-mcp).'],
     ],
     related: [
-      ['co gcalendar reference', '/cli/gcalendar'],
+      ['Google Calendar CLI', '/cli/gcalendar'],
       ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
       ['Connect Claude Code or Codex to Outlook', '/guides/claude-code-outlook'],
     ],
@@ -289,8 +292,8 @@ export const AGENT_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-notion',
-    title: 'How to connect Claude Code or Codex to Notion',
-    seoTitle: 'Connect Claude Code or Codex to Notion | ConnectOnion',
+    title: 'Connect Claude Code or Codex to Notion Without an MCP Server',
+    seoTitle: 'Connect Claude Code or Codex to Notion Without an MCP Server | ConnectOnion',
     description:
       'Choose which Notion pages your agent may see, then let Claude Code or Codex search, read and query databases with co notion. No MCP server needed.',
     answer:
@@ -314,7 +317,7 @@ export const AGENT_GUIDES: Guide[] = [
       ['How is this different from Notion\'s MCP server?', 'An MCP server is set up in each client. `co notion` is one command that any agent with a shell can run. See [CLI vs MCP](/guides/cli-vs-mcp).'],
     ],
     related: [
-      ['co notion reference', '/cli/notion'],
+      ['Notion CLI', '/cli/notion'],
       ['CLI vs MCP', '/guides/cli-vs-mcp'],
       ['Connect Claude Code to your apps', '/guides/connect-claude-code-to-apps'],
     ],
@@ -343,9 +346,9 @@ export const AGENT_GUIDES: Guide[] = [
       ['Who can make the agent do things?', 'Anyone who can message the bot. Run `consume` with an agent that has only the access those people should have.'],
     ],
     related: [
-      ['中文版：把飞书接入 Claude Code 或 Codex', '/zh/guides/claude-code-feishu'],
+      ['中文版：飞书接入 Claude Code 或 Codex', '/zh/guides/claude-code-feishu'],
       ['co feishu and co lark reference', '/cli/feishu'],
-      ['Connect Claude Code or Codex to Slack', '/guides/claude-code-slack'],
+      ['Connect Claude Code or Codex to Slack Without an MCP Server', '/guides/claude-code-slack'],
     ],
     keywords: ['connect Claude Code to Feishu', 'Codex Feishu bot', 'Lark CLI bot', 'Feishu CLI', 'AI agent Lark bot'],
     updated: UPDATED,

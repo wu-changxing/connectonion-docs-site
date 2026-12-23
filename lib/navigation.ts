@@ -171,33 +171,33 @@ export const navigation = [
     section: 'Guides',
     keywords: ['outlook', 'claude code', 'codex', 'connect'],
     prev: { href: '/guides/ai-agent-chat-apps', title: 'Telegram, Discord, Feishu, SMS' },
-    next: { href: '/guides/claude-code-slack', title: 'Claude Code or Codex + Slack' }
+    next: { href: '/guides/claude-code-slack', title: 'Slack without an MCP server' }
   },
   {
-    title: 'Claude Code or Codex + Slack',
+    title: 'Slack without an MCP server',
     href: '/guides/claude-code-slack',
     icon: VscComment,
     section: 'Guides',
     keywords: ['slack', 'claude code', 'codex', 'connect'],
     prev: { href: '/guides/claude-code-outlook', title: 'Claude Code or Codex + Outlook' },
-    next: { href: '/guides/claude-code-telegram', title: 'Claude Code or Codex + Telegram' }
+    next: { href: '/guides/claude-code-telegram', title: 'Telegram bot for Claude Code and Codex' }
   },
   {
-    title: 'Claude Code or Codex + Telegram',
+    title: 'Telegram bot for Claude Code and Codex',
     href: '/guides/claude-code-telegram',
     icon: VscComment,
     section: 'Guides',
     keywords: ['telegram', 'claude code', 'codex', 'connect'],
-    prev: { href: '/guides/claude-code-slack', title: 'Claude Code or Codex + Slack' },
-    next: { href: '/guides/claude-code-discord', title: 'Claude Code or Codex + Discord' }
+    prev: { href: '/guides/claude-code-slack', title: 'Slack without an MCP server' },
+    next: { href: '/guides/claude-code-discord', title: 'Discord bot for Claude Code and Codex' }
   },
   {
-    title: 'Claude Code or Codex + Discord',
+    title: 'Discord bot for Claude Code and Codex',
     href: '/guides/claude-code-discord',
     icon: VscComment,
     section: 'Guides',
     keywords: ['discord', 'claude code', 'codex', 'connect'],
-    prev: { href: '/guides/claude-code-telegram', title: 'Claude Code or Codex + Telegram' },
+    prev: { href: '/guides/claude-code-telegram', title: 'Telegram bot for Claude Code and Codex' },
     next: { href: '/guides/claude-code-google-drive', title: 'Claude Code or Codex + Google Drive' }
   },
   {
@@ -206,11 +206,11 @@ export const navigation = [
     icon: HiOutlineFolderOpen,
     section: 'Guides',
     keywords: ['google drive', 'claude code', 'codex', 'connect'],
-    prev: { href: '/guides/claude-code-discord', title: 'Claude Code or Codex + Discord' },
-    next: { href: '/guides/claude-code-synology', title: 'Claude Code or Codex + Synology NAS' }
+    prev: { href: '/guides/claude-code-discord', title: 'Discord bot for Claude Code and Codex' },
+    next: { href: '/guides/claude-code-synology', title: 'Synology NAS files' }
   },
   {
-    title: 'Claude Code or Codex + Synology NAS',
+    title: 'Synology NAS files',
     href: '/guides/claude-code-synology',
     icon: HiOutlineServerStack,
     section: 'Guides',
@@ -224,7 +224,7 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ["claude", "code", "apps"],
-    prev: { href: '/guides/claude-code-synology', title: 'Claude Code or Codex + Synology NAS' },
+    prev: { href: '/guides/claude-code-synology', title: 'Synology NAS files' },
     next: { href: '/guides/connect-codex-to-apps', title: 'Codex + your apps' }
   },
   {
@@ -252,10 +252,10 @@ export const navigation = [
     section: 'Guides',
     keywords: ["hermes", "agent", "apps"],
     prev: { href: '/guides/connect-opencode-to-apps', title: 'OpenCode + your apps' },
-    next: { href: '/guides/claude-code-wechat', title: 'Claude Code or Codex + WeChat' }
+    next: { href: '/guides/claude-code-wechat', title: 'Read and summarise WeChat history' }
   },
   {
-    title: 'Claude Code or Codex + WeChat',
+    title: 'Read and summarise WeChat history',
     href: '/guides/claude-code-wechat',
     icon: VscComment,
     section: 'Guides',
@@ -269,7 +269,7 @@ export const navigation = [
     icon: HiOutlineCalendar,
     section: 'Guides',
     keywords: ["claude", "code", "codex", "google", "calendar"],
-    prev: { href: '/guides/claude-code-wechat', title: 'Claude Code or Codex + WeChat' },
+    prev: { href: '/guides/claude-code-wechat', title: 'Read and summarise WeChat history' },
     next: { href: '/guides/claude-code-youtube', title: 'Claude Code or Codex + YouTube' }
   },
   {
@@ -279,10 +279,10 @@ export const navigation = [
     section: 'Guides',
     keywords: ["claude", "code", "codex", "youtube"],
     prev: { href: '/guides/claude-code-google-calendar', title: 'Claude Code or Codex + Google Calendar' },
-    next: { href: '/guides/claude-code-notion', title: 'Claude Code or Codex + Notion' }
+    next: { href: '/guides/claude-code-notion', title: 'Notion without an MCP server' }
   },
   {
-    title: 'Claude Code or Codex + Notion',
+    title: 'Notion without an MCP server',
     href: '/guides/claude-code-notion',
     icon: HiOutlineDocumentText,
     section: 'Guides',
@@ -296,7 +296,7 @@ export const navigation = [
     icon: VscComment,
     section: 'Guides',
     keywords: ["claude", "code", "codex", "feishu"],
-    prev: { href: '/guides/claude-code-notion', title: 'Claude Code or Codex + Notion' },
+    prev: { href: '/guides/claude-code-notion', title: 'Notion without an MCP server' },
     next: { href: '/guides/codex-mcp-from-terminal', title: 'Codex MCP servers from the terminal' }
   },
   {
@@ -315,10 +315,10 @@ export const navigation = [
     section: 'Guides',
     keywords: ["claude", "code", "codex", "obsidian"],
     prev: { href: '/guides/codex-mcp-from-terminal', title: 'Codex MCP servers from the terminal' },
-    next: { href: '/guides/claude-code-linear', title: 'Claude Code or Codex + Linear' }
+    next: { href: '/guides/claude-code-linear', title: 'Linear without an MCP server' }
   },
   {
-    title: 'Claude Code or Codex + Linear',
+    title: 'Linear without an MCP server',
     href: '/guides/claude-code-linear',
     icon: HiOutlineCheckCircle,
     section: 'Guides',
@@ -332,7 +332,7 @@ export const navigation = [
     icon: HiOutlineCheckCircle,
     section: 'Guides',
     keywords: ["claude", "code", "codex", "jira"],
-    prev: { href: '/guides/claude-code-linear', title: 'Claude Code or Codex + Linear' },
+    prev: { href: '/guides/claude-code-linear', title: 'Linear without an MCP server' },
     next: { href: '/guides/claude-code-asana', title: 'Claude Code or Codex + Asana' }
   },
   {

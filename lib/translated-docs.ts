@@ -30,6 +30,14 @@ export function translatedPathsFor(englishPath: string): TranslatedDoc[] {
   return TRANSLATED_DOCS.filter((doc) => doc.englishPath === englishPath)
 }
 
+/** On a locale-prefixed page, send an English docs href to that locale when a translation exists. */
+export function localizedDocHref(pathname: string | null | undefined, href: string): string {
+  const current = translatedDocFromPath(pathname)
+  if (!current) return href
+  const translated = TRANSLATED_DOCS.find((doc) => doc.locale === current.locale && doc.englishPath === href)
+  return translated?.path ?? href
+}
+
 /** hreflang set for an English doc and its translations; null when it has none. */
 export function docLanguages(englishPath: string): Record<string, string> | null {
   const translations = translatedPathsFor(englishPath)
