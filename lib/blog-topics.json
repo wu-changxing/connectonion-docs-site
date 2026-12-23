@@ -1,0 +1,360 @@
+[
+  {
+    "slug": "remote-browser",
+    "en": {
+      "name": "Remote browser",
+      "title": "Remote browsers for AI agents: isolation, proxies and tabs",
+      "description": "How to run a browser on a server for an AI agent: keep private networks out of reach, send traffic through your own connection, and stop one tab from blocking another.",
+      "intro": "A remote browser runs on a server while an agent drives it. Two things tend to go wrong. The browser can reach places it should not, such as a private network. And one slow page can hold up every other tab. These posts show how we found both problems in ConnectOnion and what we changed."
+    },
+    "zh": {
+      "name": "远程浏览器",
+      "title": "给 AI 智能体用的远程浏览器：隔离、代理与多标签页",
+      "description": "怎样在服务器上给 AI 智能体跑浏览器：挡住内网地址，让流量走你自己的网络，并且不让一个标签页拖住其他标签页。",
+      "intro": "远程浏览器跑在服务器上，由智能体来操作。最容易出两类问题：浏览器能访问不该访问的地方，比如内网；一个慢页面拖住所有标签页。这些文章记录了我们在 ConnectOnion 里怎么发现它们，又改了什么。"
+    },
+    "ja": {
+      "name": "リモートブラウザ",
+      "title": "AI エージェント向けリモートブラウザ：隔離、プロキシ、タブ",
+      "description": "AI エージェント用のブラウザをサーバーで動かす方法。社内ネットワークへの接続を防ぎ、自分の回線を経由させ、1 つのタブがほかのタブを止めないようにします。",
+      "intro": "リモートブラウザはサーバー上で動き、エージェントが操作します。起きやすい問題は 2 つあります。社内ネットワークのような、接続してはいけない場所に届いてしまうこと。そして、遅いページ 1 つがすべてのタブを止めてしまうことです。ここでは、ConnectOnion でそれらをどう見つけ、何を変えたかを紹介します。"
+    },
+    "guides": [
+      "/guides/ai-agent-browser"
+    ],
+    "posts": [
+      "a-server-browser-that-uses-your-address",
+      "authorise-in-advance-so-nobody-signs-at-3am",
+      "the-wall-was-the-hard-part-not-the-pipe",
+      "every-test-was-green-and-it-had-never-worked",
+      "the-url-passed-but-the-socket-was-still-unknown",
+      "the-check-and-the-browser-read-different-names",
+      "the-gateway-held-but-the-answer-leaked",
+      "the-suffix-list-and-the-table-that-checked-itself",
+      "127-0-0-1-did-not-look-like-an-ip-address",
+      "the-proxy-replied-but-the-429-disappeared",
+      "a-private-tab-is-not-a-private-browser",
+      "a-session-id-is-not-browser-authority",
+      "the-browser-opened-before-we-knew-it-was-safe",
+      "a-reason-that-nothing-read",
+      "bind-first-then-prepare",
+      "one-daemon-many-conversations",
+      "the-second-tab-was-not-concurrent",
+      "a-thread-is-not-an-async-runtime",
+      "sync-on-the-outside-async-on-the-inside",
+      "sleep-was-the-global-lock",
+      "the-matcher-left-the-loop",
+      "the-model-was-holding-the-browser",
+      "the-paid-launcher-was-on-the-wrong-loop",
+      "one-browser-api-three-engine-promises",
+      "input-was-the-uncancellable-part",
+      "focus-before-delete",
+      "the-upload-button-was-in-another-document",
+      "the-timeout-that-blocked-recovery",
+      "the-browser-must-not-replace-its-supervisor",
+      "the-pointer-was-still-on-its-way",
+      "the-daemon-was-not-the-slow-part"
+    ]
+  },
+  {
+    "slug": "codex-and-claude-code",
+    "en": {
+      "name": "Codex and Claude Code",
+      "title": "Run Codex and Claude Code from another device",
+      "description": "What it takes to follow and steer Codex or Claude Code from a browser: live status, approvals that reach you, a Stop that really stops, and connectors you can reuse.",
+      "intro": "Codex and Claude Code run in a terminal on one computer. ConnectOnion lets you follow and answer them from a browser somewhere else. That sounds like copying the terminal to a web page. It is mostly about smaller questions: did the message arrive, is the agent waiting for you, and did Stop stop anything?"
+    },
+    "zh": {
+      "name": "Codex 与 Claude Code",
+      "title": "从另一台设备使用 Codex 和 Claude Code",
+      "description": "从浏览器跟进和指挥 Codex 或 Claude Code 需要什么：实时状态、能送到你面前的审批、真正停得下来的停止，以及可以复用的连接器。",
+      "intro": "Codex 和 Claude Code 跑在某台电脑的终端里，ConnectOnion 让你在别处用浏览器跟进和回复。听起来像是把终端搬到网页上，真正花时间的却是一些小问题：消息送到了吗？智能体是不是在等你？按了停止，到底停了没有？"
+    },
+    "ja": {
+      "name": "Codex と Claude Code",
+      "title": "別の端末から Codex と Claude Code を使う",
+      "description": "ブラウザから Codex や Claude Code の様子を見て指示を出すために必要なこと。リアルタイムの状態、手元に届く承認、本当に止まる停止、再利用できるコネクターについて。",
+      "intro": "Codex と Claude Code は、1 台のコンピュータのターミナルで動きます。ConnectOnion を使うと、別の場所のブラウザから様子を見て返事ができます。ターミナルを Web に写すだけに見えますが、手間がかかったのはもっと小さな問いでした。メッセージは届いたのか。エージェントは返事を待っているのか。停止を押したら、本当に止まったのか。"
+    },
+    "guides": [
+      "/guides/connect-codex-to-apps",
+      "/guides/connect-claude-code-to-apps",
+      "/guides/codex-mcp-from-terminal"
+    ],
+    "posts": [
+      "connectonion-1-7",
+      "the-login-you-already-have",
+      "the-approval-the-browser-could-not-see",
+      "an-id-before-a-session",
+      "a-message-is-not-accepted-until-codex-accepts-it",
+      "a-stop-request-is-not-a-stop",
+      "stop-is-a-process-tree-operation",
+      "the-tool-finished-but-the-turn-did-not",
+      "a-tool-result-is-not-a-final-answer",
+      "arm-the-deadline-before-the-tool-returns",
+      "an-approval-is-not-execution-time",
+      "the-approval-belonged-to-the-wrong-room",
+      "workroom-is-a-view",
+      "a-transcript-is-not-a-client",
+      "the-workroom-lost-the-conversation",
+      "a-work-room-is-a-summary-not-a-transcript",
+      "a-tool-transaction-is-not-a-work-room",
+      "a-workroom-has-one-writer",
+      "a-session-id-is-not-a-work-room",
+      "a-name-is-not-an-adapter",
+      "one-browser-boundary",
+      "oip-native-coding-adapters",
+      "a-snapshot-is-not-live-state",
+      "the-snapshot-that-arrived-thirty-nine-times",
+      "the-second-connection-was-still-the-first",
+      "the-screenshot-was-not-the-test",
+      "a-thumbnail-is-evidence-not-a-placeholder",
+      "one-wiki-folder-in-codex",
+      "a-saved-schedule-still-has-to-run",
+      "an-archived-wrapper-is-not-an-empty-sidebar"
+    ]
+  },
+  {
+    "slug": "agent-permissions",
+    "en": {
+      "name": "Agent permissions",
+      "title": "AI agent permissions: what to allow, ask about and refuse",
+      "description": "How to let an AI agent work unattended without giving it everything: clear modes, approvals in one place, and rules that hold when nobody is there to click.",
+      "intro": "An agent that asks about everything gets ignored. An agent that asks about nothing is a risk. These posts are about the space between: which actions can run on their own, who answers when one cannot, and what happens to a permission when you take it back."
+    },
+    "zh": {
+      "name": "智能体权限",
+      "title": "AI 智能体权限：哪些放行、哪些要问、哪些拒绝",
+      "description": "怎样让 AI 智能体无人值守地工作，又不把所有权限都交出去：清楚的模式、集中的审批，以及没人点按钮时依然有效的规则。",
+      "intro": "什么都要问的智能体，最后没人理它；什么都不问的智能体，又让人不放心。这些文章讲的是中间这一段：哪些操作可以自己做，做不了的时候该问谁，以及你收回权限之后会发生什么。"
+    },
+    "ja": {
+      "name": "エージェントの権限",
+      "title": "AI エージェントの権限：許可、確認、拒否の線引き",
+      "description": "AI エージェントにすべてを任せず、無人で作業させる方法。わかりやすいモード、1 か所にまとまった承認、だれも見ていないときにも守られるルールについて。",
+      "intro": "何でも確認してくるエージェントは、やがて無視されます。何も確認しないエージェントは危険です。ここで扱うのはその間です。どの操作を自動で進めてよいのか、進められないときはだれが答えるのか、そして許可を取り消すと何が起きるのか。"
+    },
+    "guides": [
+      "/guides/cli-vs-mcp"
+    ],
+    "posts": [
+      "auto-is-a-boundary-not-a-bypass",
+      "auto-must-mean-the-same-promise",
+      "headless-does-not-mean-unconfigured",
+      "no-dialog-is-not-approval",
+      "one-approval-boundary-is-enough",
+      "three-labels-were-one-decision",
+      "a-mode-is-not-a-compatibility-shim",
+      "the-work-room-needed-its-own-permissions",
+      "a-permission-is-a-complete-state",
+      "a-permission-change-has-one-public-truth",
+      "a-durable-downgrade-must-also-be-live",
+      "the-first-correct-snapshot-was-still-wrong",
+      "the-workspace-default-was-already-known",
+      "a-workspace-boundary-is-not-a-path",
+      "authorise-in-advance-so-nobody-signs-at-3am",
+      "sharing-a-mailbox-is-not-the-same-as-giving-it-away",
+      "trust-keyword",
+      "the-owner-needs-a-door",
+      "deployed-agent-identity"
+    ]
+  },
+  {
+    "slug": "agent-memory",
+    "en": {
+      "name": "Agent memory",
+      "title": "AI agent memory: what to keep, cite and correct",
+      "description": "Notes from building REM, a notebook that an AI agent writes from your mail, chats and coding sessions: who said it, where the proof is, and how to correct it.",
+      "intro": "REM reads your mail, chats and coding sessions and writes pages about the people and projects in them. Writing a page is easy. Writing one you can trust is harder: it must know who was speaking, point to the message that proves a claim, and accept a correction. These posts are the mistakes we made on the way."
+    },
+    "zh": {
+      "name": "智能体记忆",
+      "title": "AI 智能体的记忆：该记什么、怎么引用、怎么更正",
+      "description": "开发 REM 的笔记。REM 会根据你的邮件、聊天和编程会话写成一本笔记，难点在于：话是谁说的，证据在哪里，写错了怎么改。",
+      "intro": "REM 会读你的邮件、聊天和编程会话，为其中的人和项目各写一页。写出一页很容易，写出一页信得过的就难了：它要知道话是谁说的，要能指出哪条消息可以证明，还要接受更正。这些文章记录的，就是我们一路上犯过的错。"
+    },
+    "ja": {
+      "name": "エージェントの記憶",
+      "title": "AI エージェントの記憶：残す、引用する、訂正する",
+      "description": "メールやチャット、コーディングの記録から AI エージェントがノートを書く REM の開発記録。だれの発言か、根拠はどこか、間違いをどう直すかを考えます。",
+      "intro": "REM はメール、チャット、コーディングの記録を読み、そこに出てくる人やプロジェクトのページを書きます。ページを書くのは簡単です。信頼できるページを書くのは、そう簡単ではありません。だれの発言かを知り、根拠になるメッセージを示し、訂正を受け入れる必要があります。ここにあるのは、その途中で私たちがした失敗です。"
+    },
+    "guides": [
+      "/guides/claude-code-obsidian"
+    ],
+    "posts": [
+      "a-memory-must-know-who-spoke",
+      "a-correction-is-new-evidence",
+      "the-last-request-is-not-an-insight",
+      "the-first-memory-was-a-request",
+      "rem-first-run-should-remember",
+      "a-first-run-must-finish-its-map",
+      "a-first-run-that-investigates",
+      "an-empty-map-needs-an-explanation",
+      "let-initialization-start",
+      "a-map-needs-a-next-step",
+      "the-nine-projects-after-the-map",
+      "the-people-below-the-fold",
+      "the-people-outside-the-memory",
+      "context-over-control-in-rem",
+      "the-notebook-that-quoted-itself",
+      "a-purpose-needs-its-evidence",
+      "the-line-break-is-evidence",
+      "a-date-is-not-a-relationship-origin",
+      "a-folder-is-a-route-not-a-proof",
+      "three-matches-zero-evals",
+      "the-project-page-that-borrowed-a-reply",
+      "rem-should-open-on-a-decision",
+      "what-rem-carried-into-the-morning",
+      "the-page-that-read-five-months",
+      "the-page-that-could-only-grow",
+      "pages-you-can-read",
+      "rem-direct-chat",
+      "rem-wechat-message-numbers",
+      "wechat-contacts-without-email",
+      "rem-finished-review",
+      "rem-blank-line",
+      "rem-fifteenth-citation",
+      "the-search-that-never-ran",
+      "the-maintainer-filled-recent-history",
+      "1-9-3rc11-upkeep-keeps-its-quotes"
+    ]
+  },
+  {
+    "slug": "agent-email",
+    "en": {
+      "name": "Email for agents",
+      "title": "Email for AI agents: Gmail, Outlook and shared mailboxes",
+      "description": "What breaks when an AI agent reads and sends email through Gmail or Outlook: duplicate sends, changed message IDs, lost attachments, and mailboxes used by two agents.",
+      "intro": "Email looks simple until a program does it for you. A retry can send the same message twice. A provider can change the ID you saved. A download can overwrite a file with the same name. Each post here starts with one of those failures and ends with the rule we now follow."
+    },
+    "zh": {
+      "name": "智能体收发邮件",
+      "title": "AI 智能体收发邮件：Gmail、Outlook 与共享邮箱",
+      "description": "AI 智能体通过 Gmail 或 Outlook 收发邮件时会出什么问题：重复发送、消息 ID 改变、附件丢失，以及两个智能体共用一个邮箱。",
+      "intro": "邮件看起来简单，交给程序来做就不一样了。重试一次，可能把同一封信发两遍；你存下来的 ID，服务商可能会改掉；下载附件，可能覆盖同名文件。这里每篇文章都从这样一次失败开始，最后落到我们现在遵守的规则。"
+    },
+    "ja": {
+      "name": "エージェントのメール",
+      "title": "AI エージェントのメール：Gmail、Outlook、共有メールボックス",
+      "description": "AI エージェントが Gmail や Outlook でメールを読み書きすると何が起きるか。二重送信、変わるメッセージ ID、失われる添付ファイル、2 つのエージェントで使うメールボックスについて。",
+      "intro": "メールは簡単に見えますが、プログラムに任せると話が変わります。再試行で同じメールが 2 回送られることがあります。保存した ID をサービス側が変えることもあります。ダウンロードが同じ名前のファイルを上書きすることもあります。どの記事もそうした失敗から始まり、今の私たちが守っているルールで終わります。"
+    },
+    "guides": [
+      "/guides/claude-code-gmail",
+      "/guides/claude-code-outlook",
+      "/guides/ai-agent-email-address"
+    ],
+    "posts": [
+      "sharing-a-mailbox-is-not-the-same-as-giving-it-away",
+      "the-mailbox-everyone-shares",
+      "gmail-kept-the-body-and-changed-the-id",
+      "the-command-that-blamed-the-wrong-password",
+      "the-draft-that-was-still-number-one",
+      "outlook-attachment-collisions",
+      "the-mail-that-left-its-attachment-behind",
+      "the-third-argument-was-already-taken",
+      "a-page-should-not-become-a-wall",
+      "no-new-mail-was-not-no-new-feedback",
+      "the-mailbox-that-failed-at-the-end",
+      "the-mailbox-that-was-there",
+      "the-domain-was-in-the-menu",
+      "a-mail-you-can-read-on-a-phone",
+      "connectonion-1-6-12"
+    ]
+  },
+  {
+    "slug": "agent-cli-design",
+    "en": {
+      "name": "CLI design for agents",
+      "title": "CLI design for AI agents: help, errors and next steps",
+      "description": "How to write a command line tool that an AI agent can use on its own: help that names the feature, errors that name the next command, and output that survives a pipe.",
+      "intro": "A person at a terminal remembers yesterday. An agent has only the text in front of it. So help pages, error messages and even exit codes become the whole interface. These posts show where our own commands left an agent stuck, and the small changes that fixed them."
+    },
+    "zh": {
+      "name": "面向智能体的命令行设计",
+      "title": "给 AI 智能体设计命令行：帮助、报错与下一步",
+      "description": "怎样写一个 AI 智能体自己就能用的命令行工具：帮助里写清功能，报错里给出下一条命令，输出经过管道也不丢信息。",
+      "intro": "坐在终端前的人记得昨天做过什么，智能体只有眼前这段文字。于是帮助页、报错信息，甚至退出码，就成了全部的界面。这些文章讲我们自己的命令在哪里把智能体卡住了，以及修好它们的那些小改动。"
+    },
+    "ja": {
+      "name": "エージェント向け CLI 設計",
+      "title": "AI エージェント向けの CLI 設計：ヘルプ、エラー、次の一手",
+      "description": "AI エージェントが自力で使えるコマンドラインツールの作り方。機能がわかるヘルプ、次のコマンドを示すエラー、パイプに通しても情報が消えない出力について。",
+      "intro": "ターミナルの前にいる人は、昨日のことを覚えています。エージェントにあるのは、目の前の文字だけです。そのため、ヘルプ、エラーメッセージ、終了コードまでもが、インターフェースのすべてになります。ここでは、私たちのコマンドがどこでエージェントを立ち往生させたか、そしてそれを直した小さな変更を紹介します。"
+    },
+    "guides": [
+      "/guides/cli-for-ai-agents",
+      "/guides/what-is-an-agent-cli-harness"
+    ],
+    "posts": [
+      "the-cli-is-the-product",
+      "help-should-get-you-to-the-next-command",
+      "cli-ux-progressive-disclosure",
+      "an-iteration-limit-is-not-success",
+      "the-log-sent-us-to-the-wrong-file",
+      "a-url-is-one-piece-of-data",
+      "the-command-that-had-to-run-on-a-broken-file",
+      "initialization-should-not-depend-on-the-first-command",
+      "an-invite-is-not-an-environment",
+      "the-draft-that-was-still-number-one",
+      "discord-history",
+      "an-action-is-not-a-reason",
+      "the-beta-caught-the-wrong-question",
+      "one-default-five-answers",
+      "the-long-tail-of-a-default",
+      "ten-minutes-was-not-a-timeout-policy",
+      "the-cache-was-invisible",
+      "the-bill-and-the-counter-disagreed",
+      "input-method",
+      "llm-do",
+      "naming-is-hard",
+      "asr-is-a-capability-not-a-device"
+    ]
+  },
+  {
+    "slug": "testing-ai-agents",
+    "en": {
+      "name": "Testing AI agents",
+      "title": "Testing AI agents: when every test is green and it still fails",
+      "description": "How to test an AI agent and release it safely: run the real browser and provider, prove that a check can fail, and never change a build after you tested it.",
+      "intro": "Most of these posts begin with a green test suite and a broken feature. A fake browser agreed with the code. A check passed because it never ran. A package was tested, then changed. They describe how each gap was found and which test now fails when the problem comes back."
+    },
+    "zh": {
+      "name": "测试 AI 智能体",
+      "title": "测试 AI 智能体：测试全绿，功能却是坏的",
+      "description": "怎样测试并安全发布 AI 智能体：用真实的浏览器和服务商来跑，证明检查真的会失败，测过的安装包不再改动。",
+      "intro": "这里的文章，大多从“测试全绿、功能却坏了”开始。假浏览器和代码的想法一致；某项检查能通过，是因为它根本没跑；安装包测完之后又被改过。每篇都讲了缺口是怎么发现的，以及问题再次出现时，哪个测试会变红。"
+    },
+    "ja": {
+      "name": "AI エージェントのテスト",
+      "title": "AI エージェントのテスト：全部成功でも動かないとき",
+      "description": "AI エージェントをテストし、安全にリリースする方法。本物のブラウザとプロバイダーで動かし、検査が失敗できることを確かめ、テスト後のビルドは変えません。",
+      "intro": "ここの記事の多くは、テストは全部成功しているのに機能が壊れている、という場面から始まります。偽のブラウザがコードの思い込みに合わせていた。検査が通ったのは、そもそも動いていなかったから。テストした後にパッケージが変わっていた。すき間をどう見つけたか、そして同じ問題が戻ったときにどのテストが失敗するかを書いています。"
+    },
+    "guides": [
+      "/guides/what-is-an-agent-cli-harness"
+    ],
+    "posts": [
+      "every-test-was-green-and-it-had-never-worked",
+      "the-suite-was-green-and-a-thread-was-spinning",
+      "the-screenshot-was-not-the-test",
+      "the-browser-gate-was-only-windows",
+      "a-release-candidate-is-a-testable-artifact",
+      "a-stable-candidate-cannot-ignore-late-evidence",
+      "a-new-candidate-needs-a-new-name",
+      "the-last-change-is-the-name",
+      "one-fix-every-newer-line",
+      "a-patch-must-move-forward",
+      "new-feature-work-needs-a-new-number",
+      "labels-need-a-release-home",
+      "every-pr-tells-its-story",
+      "evaluation-is-a-choice",
+      "fourteen-failures-in-two-minutes",
+      "an-image-prefix-is-not-an-image",
+      "the-footer-became-a-log",
+      "old-words-are-not-an-unchanged-claim",
+      "a-project-host-inherited-the-operators-handoffs"
+    ]
+  }
+]

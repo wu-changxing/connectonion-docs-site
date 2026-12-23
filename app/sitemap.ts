@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { getAllBlogPosts } from '../lib/blog-content.mjs'
+import { BLOG_TOPICS, getAllBlogPosts, getTranslatedPosts } from '../lib/blog-content.mjs'
 import { existsSync, readdirSync } from 'node:fs'
 import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i18n'
 import { isPrerelease } from '../lib/prerelease'
@@ -301,6 +301,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'weekly',
     priority: 0.8,
   })
+  for (const root of ['/blog', '/zh/blog', '/ja/blog']) {
+    for (const topic of BLOG_TOPICS) {
+      entries.set(`${root}/topics/${topic.slug}`, { url: `${BASE_URL}${root}/topics/${topic.slug}`, changeFrequency: 'weekly', priority: 0.7 })
+    }
+  }
+  for (const lang of ['zh', 'ja']) {
+    const posts = getTranslatedPosts(lang)
+    entries.set(`/${lang}/blog`, { url: `${BASE_URL}/${lang}/blog`, lastModified: posts[0].date, changeFrequency: 'weekly', priority: 0.7 })
+    for (const post of posts) {
+      entries.set(post.href, { url: `${BASE_URL}${post.href}`, lastModified: post.date, changeFrequency: 'monthly', priority: 0.6 })
+    }
+  }
   return [...entries.values()]
 }
 

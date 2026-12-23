@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CopyMarkdownButton } from '../../../components/CopyMarkdownButton'
-import { BLOG_BASE_URL, getDynamicBlogPosts, getMarkdownPostBySlug, getRelatedBlogPosts, renderBlogMarkdown } from '../../../lib/blog-content.mjs'
+import { TopicLinks } from '../../../components/blog/TopicLinks'
+import { docLanguages } from '../../../lib/translated-docs'
+import { BLOG_BASE_URL, getDynamicBlogPosts, getMarkdownPostBySlug, getRelatedBlogPosts, getTopicsForPost, renderBlogMarkdown } from '../../../lib/blog-content.mjs'
 
 export const dynamicParams = false
 
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: post.description,
     authors: [{ name: post.author, url: BLOG_BASE_URL }],
     keywords: [...post.tags, 'ConnectOnion', 'Python AI agents'],
-    alternates: { canonical: canonicalPath },
+    alternates: { canonical: canonicalPath, languages: docLanguages(canonicalPath) ?? undefined },
     openGraph: { title: post.title, description: post.description, url: canonicalPath, siteName: 'ConnectOnion Docs', type: 'article', publishedTime: `${post.date}T00:00:00+10:00`, modifiedTime: `${post.date}T00:00:00+10:00`, authors: [post.author], tags: post.tags, images: [{ url: socialImage, width: 1200, height: 630, alt: post.title }] },
     twitter: { card: 'summary_large_image', title: post.title, description: post.description, images: [socialImage] },
   }
@@ -51,7 +53,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-gray-950 sm:text-6xl">{post.title}</h1>
           <p className="mt-6 text-xl leading-8 text-gray-600">{post.description}</p>
           <div className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><p className="text-sm text-gray-500">By {post.author} · {post.readMinutes} min read · {post.wordCount.toLocaleString('en-AU')} words</p>{post.sourcePath && <CopyMarkdownButton markdownPath={post.sourcePath} filename={post.filename} floatingMobile={false} />}</div>
-          <div className="mt-6 flex flex-wrap gap-2">{post.tags.map((tag) => <span key={tag} className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700">{tag}</span>)}</div>
+          <TopicLinks topics={getTopicsForPost(post.slug)} lang="en" />
         </header>
         <div className="blog-prose mt-10" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(post.body) }} />
         <footer className="mt-16 border-t border-gray-200 pt-10">
