@@ -20,7 +20,7 @@ export const caseStudies: Guide = {
     },
     {
       name: 'WeChat group brief',
-      text: 'After a long discussion, which decisions still need an owner? On macOS, [co wechat](/cli/wechat) reads your own local WeChat history. Ask the agent to list decisions, owners and unresolved questions with message timestamps. Leave the owner blank when nobody volunteered. The command is read-only and cannot post the brief.\n\n**Check coverage first.** The first run may request folder access and start key capture, which can quit WeChat and open a re-signed copy. Review the [setup risks](/guides/claude-code-wechat) before proceeding. The coverage line names databases without keys. Flag any gaps in the brief. Replace `1` below with the group number from the list and share only messages your model is allowed to process.',
+      text: 'After a long discussion, which decisions still need an owner? [co wechat](/cli/wechat) runs only on macOS and reads your own local WeChat history. Ask the agent to list decisions, owners and unresolved questions with message timestamps. Leave the owner blank when nobody volunteered. The command is read-only and cannot post the brief.\n\n**Check coverage first.** The first run may request folder access and start key capture, which can quit WeChat and open a re-signed copy. Review the [setup risks](/guides/claude-code-wechat) before proceeding. The coverage line names databases without keys. Flag any gaps in the brief. Replace `1` below with the group number from the list and share only messages your model is allowed to process.',
       code: wechat,
     },
     {
@@ -37,6 +37,7 @@ export const caseStudies: Guide = {
     ['Build the sample invoice command', '/guides/headless-agents'],
     ['Read WeChat with Codex', '/guides/codex-wechat'],
     ['WeChat commands and coverage', '/cli/wechat'],
+    ['Move a session between Claude Code and Codex', '/guides/claude-code-codex-handoff'],
     ['Handoff encryption and acceptance', '/cli/handoff'],
   ],
   keywords: ['ConnectOnion case studies', 'Sage ERP', 'co wechat', 'co handoff', 'Claude Code', 'Codex'],
@@ -76,6 +77,7 @@ export const caseStudiesZh: Guide = {
     ['Sage 发票查询脚本（英文）', '/guides/headless-agents'],
     ['让 Codex 读取微信聊天记录', '/zh/guides/codex-wechat'],
     ['微信命令与数据覆盖范围（英文）', '/cli/wechat'],
+    ['在 Claude Code 和 Codex 之间交接会话', '/zh/guides/claude-code-codex-handoff'],
     ['会话交接与加密说明（英文）', '/cli/handoff'],
   ],
   keywords: ['ConnectOnion 实战案例', 'Sage ERP', '微信群摘要', 'co wechat', '会话交接', 'co handoff', 'Claude Code', 'Codex'],

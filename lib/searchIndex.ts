@@ -33,6 +33,20 @@ export const pageContentIndex: PageContent[] = [
     content: '用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。'
   },
   {
+    title: 'Move a session between Claude Code and Codex or share it with a teammate',
+    href: '/guides/claude-code-codex-handoff',
+    section: 'Guides',
+    keywords: ['import Codex session to Claude Code', 'transfer Codex session to Claude Code', 'Claude Code handoff to Codex', 'share Claude Code session with colleague', 'co handoff'],
+    content: 'Transfer a Codex session to Claude Code or go the other way. Review the redacted draft, send it to yourself or a teammate and resume in the project folder.'
+  },
+  {
+    title: '在 Claude Code 和 Codex 之间交接对话，或分享给同事',
+    href: '/zh/guides/claude-code-codex-handoff',
+    section: '指南',
+    keywords: ['Codex 导入 Claude Code 对话', 'Claude Code 导出对话给 Codex', 'Claude Code 分享对话', 'Codex 会话迁移', 'co handoff'],
+    content: '用 co handoff 把 Codex 对话交给 Claude Code，或反向交接。先核对脱敏预览，再加密发给自己或同事，在项目目录里粘贴一行提示就能继续。'
+  },
+  {
     title: 'WorkBuddy 怎么接入微信、怎么读微信聊天记录：两种用法分清',
     href: '/zh/guides/workbuddy-wechat',
     section: '指南',

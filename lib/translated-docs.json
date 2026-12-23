@@ -1123,6 +1123,12 @@
   },
   {
     "locale": "zh",
+    "path": "/zh/guides/claude-code-codex-handoff",
+    "englishPath": "/guides/claude-code-codex-handoff",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
     "path": "/zh/guides/workbuddy-wechat",
     "englishPath": "/guides/workbuddy-wechat",
     "hreflang": "zh-CN"
