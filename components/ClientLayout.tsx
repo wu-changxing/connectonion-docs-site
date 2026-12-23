@@ -12,6 +12,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { getMarkdownPath } from '../lib/markdownMapping'
 import { DocsSidebar } from './DocsSidebar'
 import { MobileDocsDrawer } from './MobileDocsNav'
 import { MobileSectionJump } from './MobileSectionJump'
@@ -27,6 +28,7 @@ export default function ClientLayout({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
+  const markdown = getMarkdownPath(pathname)
   const isHome = isLocaleHome(pathname)
   const isBlog = pathname.startsWith('/blog')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -69,6 +71,7 @@ export default function ClientLayout({
 
   return (
     <div className="flex min-h-screen flex-col">
+      {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
       <SiteNav menuOpen={menuOpen} onMenu={() => setMenuOpen((o) => !o)} />
       <MobileDocsDrawer open={menuOpen} onClose={closeMenu} />
       <HeadingAnchors />

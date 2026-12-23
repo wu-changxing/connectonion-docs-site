@@ -11,7 +11,7 @@ Engineering journal catalog: https://docs.connectonion.com/blog/llms.txt | RSS: 
 
 ## What is ConnectOnion?
 
-ConnectOnion is the open-source Agent CLI harness (`co`) and Python AI agent framework. Current stable version: 1.9.8. License: Apache-2.0. It is a CLI-first architecture for enterprise internal development and FDE (forward deployed engineer) deployments: agents use the CLI before MCP or Skills, and it works alongside both.
+ConnectOnion is the open-source Agent CLI harness (`co`) and Python AI agent framework. Current stable version: 1.9.8. License: Apache-2.0. It is a CLI-first architecture for enterprise internal development and FDE (forward deployed engineer) deployments: agents use the CLI before MCP or Skills, and it works alongside both. Individuals can use the same harness to run a personal agent.
 
 One command line, `co`, gives Claude Code, Codex, Cursor, or your own Python agent direct, progressive-disclosure access to Gmail, Outlook, Google Calendar, OneNote, Obsidian, a real logged-in Chrome browser (`co browser`), WhatsApp, Telegram, Discord, Slack, Feishu/Lark, Microsoft Teams, SMS, Google Drive, Linear, Canny, Synology NAS, and local source-linked Markdown memory (`co rem`). Agents discover tools on demand via `--help` without MCP schema bloat in the system prompt. ConnectOnion also ships a Python SDK (`from connectonion import Agent, llm_do, xray`) where plain Python functions become tools automatically.
 
