@@ -120,7 +120,8 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
     related: [
       ['English version', '/guides/connect-hermes-agent-to-apps'],
       ['让 OpenCode 连接你的应用', '/zh/guides/connect-opencode-to-apps'],
-      ['让 Claude Code、Codex 读取微信聊天记录', '/zh/guides/claude-code-wechat'],
+      ['微信怎么接入 Codex、Claude Code、Hermes 和 OpenClaw', '/zh/guides/wechat-ai-agent'],
+      ['让 Codex、Claude Code 读取微信聊天记录', '/zh/guides/claude-code-wechat'],
     ],
     keywords: ['Hermes Agent 教程', 'Hermes Agent 连接 Gmail', 'Hermes external_dirs', 'Hermes Agent 技能', 'Hermes 智能体'],
     updated: UPDATED,
@@ -128,9 +129,9 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
   },
   'claude-code-gmail': {
     slug: 'claude-code-gmail',
-    title: '把 Gmail 接入 Claude Code 或 Codex',
-    seoTitle: '把 Gmail 接入 Claude Code 或 Codex（命令行）| ConnectOnion',
-    description: '四条命令让 Claude Code 或 Codex 读取、搜索和起草 Gmail。不用创建 Google Cloud 项目，凭据只存在你的电脑上。',
+    title: '让 Codex、Claude Code 读取和处理邮件：接入 Gmail',
+    seoTitle: 'Codex、Claude Code 读取和处理邮件：接入 Gmail | ConnectOnion',
+    description: '四条命令让 Codex 或 Claude Code 读取、搜索、整理 Gmail 邮件，也能起草回复。不用创建 Google Cloud 项目，凭据只存在你的电脑上。',
     answer:
       '一共四条命令：`pip install connectonion`、`co init`、`co auth google` 和 `co skills link`。之后 Claude Code 或 Codex 就能用 `co gmail` 列出、搜索、阅读和起草邮件。你不需要创建 Google Cloud 项目，凭据只存在你的电脑上。交给 AI 之前，先自己读一封，确认已经连上。',
     steps: [
@@ -152,7 +153,7 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
       ['每天自动总结邮件', '/zh/guides/daily-email-summary-claude-code'],
       ['把 Outlook 接入 Claude Code 或 Codex', '/zh/guides/claude-code-outlook'],
     ],
-    keywords: ['Gmail 接入 Claude Code', 'Gmail 接入 Codex', 'Gmail 命令行', 'AI 处理邮件', 'Claude Code 读邮件'],
+    keywords: ['Codex 读取邮件', 'Codex 处理邮件', 'Codex Gmail', 'Claude Code 邮箱', 'Gmail 接入 Codex', 'AI 处理邮件'],
     updated: UPDATED,
     checked: CHECKED,
   },
