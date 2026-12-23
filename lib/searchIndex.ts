@@ -18,6 +18,20 @@ export interface PageContent {
 
 // Page content database - comprehensive full-text search index
 export const pageContentIndex: PageContent[] = [
+  {
+    title: 'WorkBuddy 怎么接入微信、怎么读微信聊天记录：两种用法分清',
+    href: '/zh/guides/workbuddy-wechat',
+    section: '指南',
+    keywords: ['WorkBuddy 微信', 'WorkBuddy 接入微信', 'WorkBuddy 读取微信', 'WorkBuddy 微信聊天记录', 'WorkBuddy 总结微信群聊'],
+    content: '微信助理 Claw 扫码派活。若 WorkBuddy 能在本机运行命令，可用 co wechat 只读 Mac 上自己的微信聊天记录。REM 只读取已授权的聊天。'
+  },
+  {
+    title: 'WorkBuddy and WeChat: assign tasks or read chat history',
+    href: '/guides/workbuddy-wechat',
+    section: 'Guides',
+    keywords: ['WorkBuddy', 'WeChat', 'Claw', 'co wechat', 'REM'],
+    content: 'Assign tasks from WeChat or read your own history on macOS if WorkBuddy can run local commands. Summarize group chats and keep notes from approved sources.'
+  },
   // Getting Started
   {
     title: 'Introduction',

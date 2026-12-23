@@ -1117,6 +1117,12 @@
   },
   {
     "locale": "zh",
+    "path": "/zh/guides/workbuddy-wechat",
+    "englishPath": "/guides/workbuddy-wechat",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
     "path": "/zh/guides/grok-bot-google-drive",
     "englishPath": "/guides/grok-bot-google-drive",
     "hreflang": "zh-CN"

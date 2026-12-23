@@ -205,7 +205,7 @@ export const AGENT_GUIDES: Guide[] = [
     steps: [
       {
         name: 'Pick the one you need',
-        text: '| You want to | Use | Good to know |\n| --- | --- | --- |\n| Message OpenClaw from WeChat | Tencent\'s OpenClaw plugin | Direct chats only, no groups |\n| Message Hermes from WeChat | The Weixin option in `hermes gateway setup` | Personal WeChat; WeCom is a separate setup |\n| Give Codex or Claude Code work from WeChat | cc-connect or a similar bridge | Direct chats only; limit who may use it |\n| Let Codex or Claude Code read your WeChat history | `co wechat` | Mac only, read-only |\n| Put an agent in a group chat | A Feishu or Lark bot | Works in groups, no public address |',
+        text: '| You want to | Use | Good to know |\n| --- | --- | --- |\n| Message OpenClaw from WeChat | Tencent\'s OpenClaw plugin | Direct chats only, no groups |\n| Message Hermes from WeChat | The Weixin option in `hermes gateway setup` | Personal WeChat; WeCom is a separate setup |\n| Give Codex or Claude Code work from WeChat | cc-connect or a similar bridge | Direct chats only; limit who may use it |\n| [Let WorkBuddy read your WeChat history](/guides/workbuddy-wechat) | `co wechat` on a Mac if WorkBuddy can run local commands (untested) | Read-only |\n| Let Codex or Claude Code read your WeChat history | `co wechat` | Mac only, read-only |\n| Put an agent in a group chat | A Feishu or Lark bot | Works in groups, no public address |',
       },
       {
         name: 'OpenClaw: message it from WeChat',
@@ -279,6 +279,7 @@ export const AGENT_GUIDES: Guide[] = [
     ],
     related: [
       ['中文版：让 Codex、Claude Code 读取微信聊天记录', '/zh/guides/claude-code-wechat'],
+      ['WorkBuddy and WeChat history', '/guides/workbuddy-wechat'],
       ['Connect WeChat to Codex, Claude Code, Hermes or OpenClaw', '/guides/wechat-ai-agent'],
       ['Connect an AI agent to WhatsApp', '/guides/ai-agent-whatsapp'],
       ['WeChat CLI', '/cli/wechat'],

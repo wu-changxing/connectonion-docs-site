@@ -93,6 +93,67 @@ export const GUIDES_ZH_SEARCH: Record<string, Guide> = {
     updated: UPDATED,
     checked: CHECKED,
   },
+  'workbuddy-wechat': {
+    slug: 'workbuddy-wechat',
+    title: 'WorkBuddy 怎么接入微信、怎么读微信聊天记录：两种用法分清',
+    seoTitle: 'WorkBuddy 接入微信与读取微信聊天记录（Mac）| ConnectOnion',
+    description: '用 WorkBuddy 微信助理扫码派活，或在 Mac 上查自己的聊天记录。了解本机命令的前提、账号风险，以及 REM 如何整理已授权的聊天。',
+    answer:
+      '**在微信里给 WorkBuddy 派活**，用桌面版的 Claw（微信助理）扫码连接。我们没有亲自跑过这个流程。扫码后，WorkBuddy 只能看到你发给它的消息。\n\n' +
+      '**让 WorkBuddy 读取微信聊天记录**，需要另外的工具。WorkBuddy 本身没有读取个人微信历史的功能。第三方方案多为 Windows 上的 MCP 工具或技能。Mac 上可以用只读的 `co wechat`，前提是 WorkBuddy 能在这台 Mac 上执行命令。我们尚未实测 WorkBuddy 能否调用它。',
+    steps: [
+      {
+        name: '只想在微信里派活？扫码后就可以停在这一步',
+        text: '打开 WorkBuddy 桌面版，点左下角头像，进入 Claw 设置，选微信通道，再用微信扫码。[腾讯发布时的教程](https://ithome.com/0/931/431.htm)要求 iOS 版微信 8.0.70 或更新，当时 ClawBot 插件还在逐步开放。',
+      },
+      {
+        name: '安装 ConnectOnion',
+        text: '要查历史消息，请先在自己的 Mac 上登录微信 Mac 版。' + WECHAT + ' 它只读这台 Mac 上已有的数据。' + PRIVACY,
+        code: 'pip install connectonion',
+      },
+      {
+        name: '在本机终端检查权限',
+        text: '首次初始化前先了解 [co init 的设置范围](/cli/init)，它也会设置 REM。打开「系统设置 → 隐私与安全性 → 完全磁盘访问权限」，勾选你用的终端。用 `doctor` 检查权限和密钥。',
+        code: 'co init\nco skills link\nco wechat doctor',
+      },
+      {
+        name: '缺少密钥时，先评估账号风险',
+        text: RISK + ' 确认后，用手机扫码登录临时副本。从手机迁移聊天记录后，可能需要重新取密钥。',
+        code: 'co wechat key capture',
+      },
+      {
+        name: '先自己核对群名和消息范围',
+        text: '逐条运行。先列出最近的会话，把第二条里的 1 换成目标群的编号（15 分钟内有效），读取最近 50 条消息。最后一条会跨会话搜索“合同”，只想看这个群就跳过。',
+        code: 'co wechat\nco wechat read 1 --limit 50\nco wechat search 合同',
+      },
+      {
+        name: '让 WorkBuddy 总结微信群聊',
+        text: '如果 WorkBuddy 能在这台 Mac 上运行命令，可以这样问：“只读合同评审群最近 50 条消息，列出已确认的修改、负责人和截止日期。每项附消息时间，没说清的标为待确认。” 如果不能运行命令，自己在终端查看结果，只分享获准使用且已脱敏的片段。',
+      },
+      {
+        name: 'REM × 微信',
+        text: '想日后按联系人查到决定的来龙去脉，可以用实验性的 [REM](https://rem.openonion.ai/zh/)（`co rem`）。它把微信作为来源，为联系人建人物页，夜间或按需读取已授权的聊天，写成本地笔记，保留可追溯的消息出处。群聊只包括你明确选择并批准的群。它只能读已同步到这台 Mac 的消息。\n\n先查看来源。只有微信已获授权时，再用第二条预览待处理的消息元数据。预览不读正文、不调用模型，也不写笔记。',
+        code: 'co rem sources\nco rem collect --source wechat --dry-run',
+      },
+      {
+        name: '按需更新笔记',
+        text: '确认授权范围后，可手动运行一晚的任务。这会处理各个已授权来源，调用配置的模型并保存笔记。',
+        code: 'co rem catchup --nights 1',
+      },
+    ],
+    faq: [
+      ['来源列表里有微信，为什么添加时找不到？', 'REM 命令随版本变化。我们核对的 `co rem sources --help` 列出了微信，但 `co rem sources add --help` 没有列出微信。请以本机版本支持的来源和授权选项为准。'],
+      ['为什么找不到手机上的消息？', '先在微信 Mac 版确认消息已经同步。迁移后若仍有缺失，查看 [微信 CLI 说明](/cli/wechat)，检查是否有新数据库缺少密钥。'],
+    ],
+    related: [
+      ['微信接入 AI 的几种方式', '/zh/guides/wechat-ai-agent'],
+      ['让 Codex、Claude Code 读取微信聊天记录', '/zh/guides/claude-code-wechat'],
+      ['REM 命令参考', '/cli/rem'],
+    ],
+    keywords: ['WorkBuddy 微信', 'WorkBuddy 接入微信', 'WorkBuddy 读取微信', 'WorkBuddy 微信聊天记录', 'WorkBuddy 总结微信群聊'],
+    updated: UPDATED,
+    checked: '命令已对照 ConnectOnion 文档和 REM 帮助核对。未实测 WorkBuddy 扫码连接或调用本机命令。',
+  },
   'claude-duet-wechat': {
     slug: 'claude-duet-wechat',
     title: 'Claude Duet 接入微信，什么时候要用 Claude Code？',

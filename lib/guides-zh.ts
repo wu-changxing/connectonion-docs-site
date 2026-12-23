@@ -23,7 +23,7 @@ export const GUIDES_ZH: Record<string, Guide> = {
     steps: [
       {
         name: '先看你要哪一种',
-        text: '| 你想做的事 | 用什么 | 先知道 |\n| --- | --- | --- |\n| 在微信里跟 OpenClaw 对话 | 腾讯的 OpenClaw 微信插件 | 只支持私聊，不能进群 |\n| 在微信里跟 Hermes 对话 | `hermes gateway setup` 里选 Weixin | 接的是个人微信，企业微信要另外配置 |\n| 在微信里用 WorkBuddy | WorkBuddy 桌面版的 Claw 设置 | 扫码连接，见第 4 步 |\n| 在微信里给 Codex、Claude Code 派活 | cc-connect 这类桥接工具 | 只支持私聊，要限制谁能用 |\n| 让 Codex、Claude Code 读微信聊天记录 | `co wechat` | 只支持 Mac，只读 |\n| 让 AI 进群干活 | 飞书机器人 | 能进群，不需要公网地址 |',
+        text: '| 你想做的事 | 用什么 | 先知道 |\n| --- | --- | --- |\n| 在微信里跟 OpenClaw 对话 | 腾讯的 OpenClaw 微信插件 | 只支持私聊，不能进群 |\n| 在微信里跟 Hermes 对话 | `hermes gateway setup` 里选 Weixin | 接的是个人微信，企业微信要另外配置 |\n| 在微信里用 WorkBuddy | WorkBuddy 桌面版的 Claw 设置 | 扫码连接，见第 4 步 |\n| 在微信里给 Codex、Claude Code 派活 | cc-connect 这类桥接工具 | 只支持私聊，要限制谁能用 |\n| [让 WorkBuddy 读微信聊天记录](/zh/guides/workbuddy-wechat) | Mac 上 `co wechat`（前提是 WorkBuddy 能运行本机命令）| 只读 |\n| 让 Codex、Claude Code 读微信聊天记录 | `co wechat` | 只支持 Mac，只读 |\n| 让 AI 进群干活 | 飞书机器人 | 能进群，不需要公网地址 |',
       },
       {
         name: '微信接入 OpenClaw',
@@ -102,6 +102,7 @@ export const GUIDES_ZH: Record<string, Guide> = {
     ],
     related: [
       ['English version', '/guides/claude-code-wechat'],
+      ['WorkBuddy 接入微信和读取聊天记录', '/zh/guides/workbuddy-wechat'],
       ['微信怎么接入 Codex、Claude Code、Hermes 和 OpenClaw', '/zh/guides/wechat-ai-agent'],
       ['Codex、Claude Code 接入飞书', '/zh/guides/claude-code-feishu'],
       ['CLI 与 MCP 对比', '/zh/guides/cli-vs-mcp'],
