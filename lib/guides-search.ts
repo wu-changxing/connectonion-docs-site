@@ -185,6 +185,67 @@ export const SEARCH_GUIDES: Guide[] = [
     checked: CHECKED,
   },
   {
+    slug: 'workbuddy-wechat',
+    title: 'WorkBuddy and WeChat: assign tasks or read chat history',
+    seoTitle: 'WorkBuddy and WeChat history on Mac | ConnectOnion',
+    description: 'Use Claw to assign tasks from WeChat. Learn what it takes to read your own chats on a Mac, the account risks, and how REM handles approved chats.',
+    answer:
+      '**To assign tasks from WeChat**, scan the QR code in Claw (微信助理) in WorkBuddy desktop. We have not tried this setup ourselves. The channel sees only messages you send to the assistant.\n\n' +
+      '**To read existing chats**, you need a separate tool. WorkBuddy has no built-in way to read personal WeChat history. Most third-party options are MCP tools or skills for Windows. On macOS, WorkBuddy could use the read-only `co wechat` CLI if it can run terminal commands on that Mac. We have not tested whether it can.',
+    steps: [
+      {
+        name: 'Scan the QR code to assign tasks',
+        text: 'In WorkBuddy desktop, click your avatar at the bottom left, open Claw settings and choose the WeChat channel. Scan the code with WeChat. [Tencent’s launch tutorial](https://ithome.com/0/931/431.htm) specified WeChat 8.0.70 or later on iOS and said the ClawBot plugin was rolling out gradually. Stop here if you only want to assign tasks.',
+      },
+      {
+        name: 'Install ConnectOnion',
+        text: 'For chat history, sign in to WeChat on your own Mac. ' + WECHAT_LIMIT + ' Only messages stored on this Mac are available. Any text an agent reads goes to the model it uses. Choose only material you have permission to share.',
+        code: 'pip install connectonion',
+      },
+      {
+        name: 'Check access in your local terminal',
+        text: 'Review [what co init sets up](/cli/init) first, including REM. In System Settings → Privacy & Security → Full Disk Access, enable your terminal. Use `doctor` to check access and saved keys.',
+        code: 'co init\nco skills link\nco wechat doctor',
+      },
+      {
+        name: 'Consider the account risk before capturing missing keys',
+        text: 'Key capture quits WeChat and runs a temporary re-signed copy. Tencent does not support this and its terms may prohibit it. Read the [account risk details](/guides/claude-code-wechat) first. If you accept the risk, sign in to the copy with your phone when prompted. You may need to capture keys again after migrating history from your phone.',
+        code: 'co wechat key capture',
+      },
+      {
+        name: 'Check the group and message range yourself',
+        text: 'Run one command at a time. List recent chats, then replace 1 with the group number to read the latest 50 messages. Numbers last 15 minutes. The final command searches across chats for 合同 (contract). Skip it to stay within one group.',
+        code: 'co wechat\nco wechat read 1 --limit 50\nco wechat search 合同',
+      },
+      {
+        name: 'Ask WorkBuddy for a group summary',
+        text: 'If WorkBuddy can run commands on this Mac, try asking “Read only the latest 50 messages in Contract Review. List agreed edits, owners and deadlines. Include message times and mark missing details as unconfirmed.” Otherwise, review the output yourself and share only authorized, redacted excerpts.',
+      },
+      {
+        name: 'REM and WeChat',
+        text: 'Experimental [REM](https://rem.openonion.ai/zh/) (`co rem`) uses WeChat as a source to build a page for each contact. At night or on demand it reads authorized chats and saves local notes with references back to the messages. It includes only groups you explicitly select and approve, and only messages synced to this Mac.\n\nCheck sources first. If WeChat is already approved, preview pending message metadata with the second command. The preview reads no message bodies, makes no model calls and writes no notes.',
+        code: 'co rem sources\nco rem collect --source wechat --dry-run',
+      },
+      {
+        name: 'Update notes on demand',
+        text: 'After reviewing permissions, run one night of work. This processes approved sources beyond WeChat too, calls the configured model and saves notes.',
+        code: 'co rem catchup --nights 1',
+      },
+    ],
+    faq: [
+      ['Why is WeChat missing when I try to add a source?', 'REM commands vary by version. The `co rem sources --help` output we checked lists WeChat, but `co rem sources add --help` omits it. Check the supported sources and approval options in your installed version.'],
+      ['Why are messages from my phone missing?', 'Check that the messages have synced to WeChat for Mac. After migration, use the [WeChat CLI reference](/cli/wechat) to check for new databases with missing keys.'],
+    ],
+    related: [
+      ['Ways to connect WeChat to AI agents', '/guides/wechat-ai-agent'],
+      ['Read WeChat with Claude Code or Codex', '/guides/claude-code-wechat'],
+      ['REM command reference', '/cli/rem'],
+    ],
+    keywords: ['WorkBuddy WeChat', 'WeChat history', 'WorkBuddy Claw', 'co wechat', 'REM'],
+    updated: UPDATED,
+    checked: 'Commands checked against ConnectOnion docs and REM help. We have not tested QR pairing or local command execution with WorkBuddy.',
+  },
+  {
     slug: 'claude-duet-wechat',
     title: 'Can Claude Duet connect to WeChat?',
     seoTitle: 'Claude Duet WeChat: read chats on a Mac | ConnectOnion',
