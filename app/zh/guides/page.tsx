@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CLI_VS_MCP_I18N } from '../../../lib/guides-cli-vs-mcp-i18n'
 import { GUIDES_ZH } from '../../../lib/guides-zh'
+import { GUIDES_ZH_SEARCH } from '../../../lib/guides-zh-search'
 import { translatedDocFromPath, translatedGuideMetadata } from '../../../lib/translated-docs'
 
 export const metadata: Metadata = translatedGuideMetadata(
@@ -10,7 +11,7 @@ export const metadata: Metadata = translatedGuideMetadata(
   '中文教程：让 Claude Code、Codex、OpenCode 和 Hermes 使用微信、飞书、Gmail、Notion、Obsidian、群晖 NAS 等应用。每篇都有可以直接复制的命令。',
 )
 
-const GUIDES = [...Object.values(GUIDES_ZH), CLI_VS_MCP_I18N.zh]
+const GUIDES = [...Object.values(GUIDES_ZH), ...Object.values(GUIDES_ZH_SEARCH), CLI_VS_MCP_I18N.zh]
 
 export default function GuidesZhPage() {
   return (

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CommandLogoWall } from '../../components/CommandLogoWall'
 import { GUIDES } from '../../lib/guides'
+import { SEARCH_GUIDES } from '../../lib/guides-search'
 import { docLanguages } from '../../lib/translated-docs'
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ const FEATURED = 'cli-vs-mcp'
 /** MCP first, then every other guide. One card per slug. */
 export default function GuidesPage() {
   const featured = GUIDES.find((g) => g.slug === FEATURED)
-  const rest = GUIDES.filter((g) => g.slug !== FEATURED)
+  const rest = [...GUIDES.filter((g) => g.slug !== FEATURED), ...SEARCH_GUIDES]
   return (
     <main className="px-4 md:px-8 py-16 md:py-24">
       <div className="max-w-4xl mx-auto min-w-0">
