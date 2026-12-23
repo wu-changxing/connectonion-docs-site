@@ -2,12 +2,12 @@
 
 /**
  * The design system's footer: an ink block, radius 32, inside the container.
- * An intro, three link columns and the legal line. English on docs pages;
- * on a translated home (lib/i18n.ts), that home's language.
+ * An intro, three link columns and the legal line, in the page's language.
  */
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LOCALE_INFO, localeFromPath, type Locale } from '../lib/i18n'
+import { localizeHref } from '../lib/translated-docs'
 
 type Col = { title: string; links: { label: string; href: string; external?: boolean }[] }
 
@@ -185,7 +185,7 @@ export default function Footer() {
                         {l.label}
                       </a>
                     ) : (
-                      <Link href={l.href} className="inline-flex min-h-9 items-center text-[15px] text-[var(--oo-grey-400)] no-underline transition-colors hover:text-[var(--oo-grey-50)]">
+                      <Link href={localizeHref(l.href, locale)} className="inline-flex min-h-9 items-center text-[15px] text-[var(--oo-grey-400)] no-underline transition-colors hover:text-[var(--oo-grey-50)]">
                         {l.label}
                       </Link>
                     )}

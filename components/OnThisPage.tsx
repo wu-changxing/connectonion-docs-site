@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { localeFromPath } from '../lib/i18n'
+import { ui } from '../lib/ui'
 
 interface Heading {
   id: string
@@ -13,6 +15,7 @@ export function OnThisPage() {
   const [headings, setHeadings] = useState<Heading[]>([])
   const [activeId, setActiveId] = useState<string>('')
   const pathname = usePathname()
+  const t = ui(localeFromPath(pathname))
 
   useEffect(() => {
     setHeadings([])
@@ -70,7 +73,7 @@ export function OnThisPage() {
   return (
     <nav className="sticky top-[6.5rem] w-56 flex-shrink-0">
       <p className="mb-2 pl-3 text-[13px] font-semibold text-gray-900">
-        On this page
+        {t.onThisPage}
       </p>
       <ul className="space-y-1">
         {headings.map(h => (

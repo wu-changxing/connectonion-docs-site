@@ -1,6 +1,7 @@
 import { InstallConnectOnion } from '../../../components/InstallConnectOnion'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { contentGuides } from '../../../lib/guide-files'
 import { CLI_VS_MCP_I18N } from '../../../lib/guides-cli-vs-mcp-i18n'
 import { GUIDES_ZH } from '../../../lib/guides-zh'
 import { GUIDES_ZH_SEARCH } from '../../../lib/guides-zh-search'
@@ -12,7 +13,7 @@ export const metadata: Metadata = translatedGuideMetadata(
   '中文教程：让 Claude Code、Codex、OpenCode 和 Hermes 使用微信、飞书、Gmail、Notion、Obsidian、群晖 NAS 等应用。按应用查看授权步骤、命令示例和使用限制。',
 )
 
-const GUIDES = [...Object.values(GUIDES_ZH), ...Object.values(GUIDES_ZH_SEARCH), CLI_VS_MCP_I18N.zh]
+const GUIDES = [...Object.values(GUIDES_ZH), ...Object.values(GUIDES_ZH_SEARCH), CLI_VS_MCP_I18N.zh, ...contentGuides('zh')]
 
 export default function GuidesZhPage() {
   return (
