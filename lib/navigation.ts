@@ -63,6 +63,15 @@ export const navigation = [
     section: 'Guides',
     keywords: ['mcp', 'connectonion vs mcp', 'context', 'cli vs mcp', 'co mcp', 'tokens'],
     prev: { href: '/guides', title: 'All guides' },
+    next: { href: '/guides/skydive-vs-cli', title: 'Skydive vs CLI' }
+  },
+  {
+    title: 'Skydive vs CLI',
+    href: '/guides/skydive-vs-cli',
+    icon: HiOutlineArrowsRightLeft,
+    section: 'Guides',
+    keywords: ['skydive', 'computer use', 'token cost', 'command line'],
+    prev: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' },
     next: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' }
   },
   {
@@ -71,7 +80,7 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['agent cli harness', 'what is', 'cli for agents'],
-    prev: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' },
+    prev: { href: '/guides/skydive-vs-cli', title: 'Skydive vs CLI' },
     next: { href: '/guides/headless-agents', title: 'Headless agents' }
   },
   {

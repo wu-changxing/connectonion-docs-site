@@ -514,6 +514,11 @@
     "description": "See how a forward deployed engineer can turn a Sage ERP invoice lookup into a read-only CLI command and give a ConnectOnion agent access to it.",
     "path": "/guides/headless-agents"
   },
+  "/guides/skydive-vs-cli": {
+    "title": "OpenAI Skydive vs CLI: token costs for app automation",
+    "description": "Compare live desktop video with a filtered command result. Try a Gmail example and decide when to steer Skydive on screen or save a script for your team.",
+    "path": "/guides/skydive-vs-cli"
+  },
   "/guides/what-is-an-agent-cli-harness": {
     "title": "What is an agent CLI harness? | ConnectOnion",
     "description": "An agent CLI harness is a set of command-line tools an AI agent runs to reach email, chat apps, a browser, files and servers. How it works, and what ConnectOnion includes.",
