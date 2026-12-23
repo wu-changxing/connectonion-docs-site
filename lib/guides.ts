@@ -13,6 +13,7 @@
 
 import { deepSeekEn } from './guides-deepseek'
 import { AGENT_GUIDES } from './guides-agents'
+import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
 import { WORK_GUIDES } from './guides-work'
 
@@ -664,6 +665,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   },
   ...APP_GUIDES,
   deepSeekEn,
+  ...MATRIX_GUIDES,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
   {

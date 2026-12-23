@@ -94,6 +94,9 @@ export const AGENT_GUIDES: Guide[] = [
       ['Can co use the connectors I added in Codex?', 'Yes. [`co mcp`](/guides/codex-mcp-from-terminal) calls them from any terminal.'],
     ],
     related: [
+      ['Connect Codex to WeChat', '/guides/codex-wechat'],
+      ['Connect Codex to Feishu', '/guides/codex-feishu'],
+      ['Connect Codex to Gmail', '/guides/codex-gmail'],
       ['Use your Codex MCP servers from the terminal', '/guides/codex-mcp-from-terminal'],
       ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
       ['Connect Claude Code to your apps', '/guides/connect-claude-code-to-apps'],
@@ -132,6 +135,9 @@ export const AGENT_GUIDES: Guide[] = [
       ['Which apps work?', 'Every app in the [guides](/guides), because OpenCode runs the same `co` commands.'],
     ],
     related: [
+      ['Connect OpenCode to WeChat', '/guides/opencode-wechat'],
+      ['Connect OpenCode to Feishu', '/guides/opencode-feishu'],
+      ['Connect OpenCode to Gmail', '/guides/opencode-gmail'],
       ['Connect Codex to your apps', '/guides/connect-codex-to-apps'],
       ['DeepSeek Harness with Telegram and GitHub', '/guides/deepseek-harness-integrations'],
       ['Connect Hermes Agent to your apps', '/guides/connect-hermes-agent-to-apps'],
@@ -176,6 +182,9 @@ export const AGENT_GUIDES: Guide[] = [
     ],
     related: [
       ['DeepSeek Harness with Telegram and GitHub', '/guides/deepseek-harness-integrations'],
+      ['Connect Hermes Agent to WeChat', '/guides/hermes-agent-wechat'],
+      ['Connect Hermes Agent to Feishu', '/guides/hermes-agent-feishu'],
+      ['Connect Hermes Agent to Gmail', '/guides/hermes-agent-gmail'],
       ['Connect OpenCode to your apps', '/guides/connect-opencode-to-apps'],
       ['All app guides', '/guides'],
       ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],

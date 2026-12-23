@@ -1,5 +1,6 @@
 import { deepSeekZh } from './guides-deepseek'
 import type { Guide } from './guides'
+import { MATRIX_ZH } from './guides-matrix-zh'
 import { GUIDES_ZH_APPS } from './guides-zh-apps'
 import { GUIDES_ZH_MORE } from './guides-zh-more'
 
@@ -11,6 +12,7 @@ export const GUIDES_ZH: Record<string, Guide> = {
   [deepSeekZh.slug]: deepSeekZh,
   ...GUIDES_ZH_APPS,
   ...GUIDES_ZH_MORE,
+  ...MATRIX_ZH,
   'wechat-ai-agent': {
     slug: 'wechat-ai-agent',
     title: '微信怎么接入 Codex、Claude Code、Hermes 和 OpenClaw',
