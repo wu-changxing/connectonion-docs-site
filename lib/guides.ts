@@ -348,6 +348,93 @@ export const GUIDES: Guide[] = [
     keywords: ['agent CLI harness', 'AI agent CLI', 'CLI for AI agents', 'CLI is all you need', 'agent tools command line'],
   },
   {
+    slug: 'headless-agents',
+    title: 'Headless agents for enterprise internal systems',
+    seoTitle: 'Headless agents and headless software | ConnectOnion',
+    description: 'See how a forward deployed engineer can turn a Sage ERP invoice lookup into a read-only CLI command and give a ConnectOnion agent access to it.',
+    answer:
+      'Headless software exposes its functions without requiring anyone to operate its graphical interface. Headless agents use those functions to complete tasks without a person clicking through screens. For example, an agent can answer “Has invoice INV-42 been paid?” by running a command that returns the payment status.',
+    steps: [
+      {
+        name: 'Choose how the agent will reach the system',
+        text: 'An application can offer the same invoice lookup three ways. With an **API**, your code sends an authenticated request for the invoice. With a [Model Context Protocol (MCP) tool](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), a client discovers the tool on a server and calls it with the invoice ID. With a **command-line interface (CLI)**, the agent runs a program and reads its output. The command can call the same API underneath.\n\n[Salesforce describes Headless 360](https://developer.salesforce.com/blogs/2026/05/headless-360-what-it-means-for-developers) as making every major Salesforce capability available as “an API, Model Context Protocol (MCP) tool, or CLI command.” You can apply that idea to one operation in an internal system even if the rest still requires a desktop app.',
+      },
+      {
+        name: 'Design the command around one question',
+        text: 'For an agent with shell access, the CLI is our gold standard. An **atomic** command does one job. Looking up payment status cannot also send a reminder. It can be **ultra token-efficient** because the agent only needs the relevant help and a short result. **`--help` is the prompt** when it tells the agent what to pass and shows a working example. **The CLI itself is executable code** that a person can rerun and a script can test.\n\nA skill can explain when to check an invoice and who should review an exception. The command performs the lookup. If the customer already exposes the lookup through MCP, keep that integration. See [CLI vs MCP](/guides/cli-vs-mcp).',
+      },
+      {
+        name: 'Wrap a Sage ERP invoice lookup',
+        text: 'Start with the [Sage ERP CLI rewrite brief](https://github.com/wu-changxing/connectonion-docs-site/issues/388). A forward deployed engineer (FDE) sits with the customer’s finance team and asks which field they check before chasing a payment. For this example, use the distinction between unpaid, part paid and paid in [Sage’s invoice status documentation](https://developer.sage.com/accounting/docs/v1.0.0/guides/learning/key-concepts/artefact-statuses).\n\nSave this standalone example as `invoice_status.py`. It uses sample data and makes no network calls. The script belongs to the customer. ConnectOnion does not ship a Sage command.',
+        lang: 'python',
+        code: `import argparse
+
+parser = argparse.ArgumentParser(
+    description="Read the payment status of one invoice.",
+    epilog="Example: python invoice_status.py INV-42",
+)
+parser.add_argument("invoice_id", help="Invoice ID, such as INV-42")
+args = parser.parse_args()
+
+def lookup(invoice_id):
+    return {"INV-42": "part paid"}.get(invoice_id)
+
+status = lookup(args.invoice_id)
+if status is None:
+    parser.error("Invoice unavailable")
+print(status)`,
+      },
+      {
+        name: 'Test the command as the deployment user',
+        text: 'Run these from the directory containing the script. The first prints usage, the second prints `part paid`, and the last exits with an error. An unavailable invoice must never be treated as unpaid.',
+        code: 'python invoice_status.py --help\npython invoice_status.py INV-42\npython invoice_status.py INV-99',
+      },
+      {
+        name: 'Give a ConnectOnion agent the lookup',
+        text: 'After [setting up ConnectOnion](/quickstart), save this as `finance.py` beside the command and run `python finance.py`. The [Agent](/agent) receives a single Python [tool](/tools). It passes the ID as a separate argument and returns only the status or an explicit failure. The agent can check the invoice without access to a general shell.',
+        lang: 'python',
+        code: `import subprocess
+import sys
+from pathlib import Path
+from connectonion import Agent
+
+command = Path(__file__).with_name("invoice_status.py")
+
+def invoice_status(invoice_id: str) -> str:
+    """Check one invoice before deciding whether to follow up."""
+    result = subprocess.run(
+        [sys.executable, str(command), "--", invoice_id],
+        capture_output=True, text=True,
+    )
+    if result.returncode:
+        return "Status unknown. Ask finance to check."
+    return result.stdout.strip()
+
+agent = Agent("finance", tools=[invoice_status])
+print(agent.input("Check INV-42. Has it been paid in full?"))`,
+      },
+      {
+        name: 'Connect the customer’s data and verify access',
+        text: 'For the live deployment, replace `lookup` with a read from a customer-approved service or an authorized ERP export. If only the graphical interface exists, arrange an export with the system owner first. For an export, include its as-of date so finance can tell whether a recent payment might be missing.\n\nHave the FDE and finance team compare results against known invoices, including a partial payment and a record outside the deployment account’s permissions. Keep the account read-only and test with no one present to approve prompts. Treat sending a reminder as a separate action requiring approval. See [Headless does not mean unconfigured](/blog/headless-does-not-mean-unconfigured).',
+      },
+    ],
+    faq: [
+      ['What are headless agents?', 'They are agents that carry out work through software interfaces without someone operating a graphical app. A scheduled agent could check disputed invoices and flag missing records for finance.'],
+      ['What does headless mean in software?', 'A function works without its usual screen. People can keep using the invoice screen while scripts and agents call the same lookup directly.'],
+      ['Headless agents and Salesforce', '[Salesforce Headless 360](https://developer.salesforce.com/blogs/2026/05/headless-360-what-it-means-for-developers) exposes capabilities through APIs, MCP tools and CLI commands. An agent can use whichever interface its environment supports and its identity is authorized to call.'],
+      ['Do headless agents need MCP?', 'No. An agent can use an API or run a CLI directly. MCP is useful when a server already offers the operation and the agent has a compatible client.'],
+      ['Headless agents vs CLI', 'The agent decides what to check and interprets the answer. The CLI performs the operation. A finance analyst can run the same command independently to verify the result.'],
+    ],
+    related: [
+      ['CLI vs MCP', '/guides/cli-vs-mcp'],
+      ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
+      ['Headless does not mean unconfigured', '/blog/headless-does-not-mean-unconfigured'],
+    ],
+    keywords: ['headless agents', 'headless software', 'enterprise AI agents', 'FDE deployments', 'Sage ERP CLI', 'Salesforce Headless 360'],
+    updated: '2026-12-23',
+    checked: 'Agent example based on the ConnectOnion 1.9.8 docs. Invoice data is illustrative.',
+  },
+  {
     slug: 'claude-code-gmail',
     title: 'How to connect Claude Code or Codex to Gmail',
     seoTitle: 'Connect Claude Code or Codex to Gmail | ConnectOnion',
