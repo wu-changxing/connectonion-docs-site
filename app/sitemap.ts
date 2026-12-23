@@ -3,6 +3,7 @@ import { getAllBlogPosts } from '../lib/blog-content.mjs'
 import { existsSync, readdirSync } from 'node:fs'
 import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i18n'
 import { isPrerelease } from '../lib/prerelease'
+import { MATRIX_GUIDES } from '../lib/guides-matrix'
 import { docLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
 
 const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
@@ -54,6 +55,11 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/daily-email-summary-claude-code', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/meeting-notes-to-linear-issues', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/cli-for-ai-agents', priority: 0.9, changeFrequency: 'monthly' },
+  ...MATRIX_GUIDES.flatMap(({ slug }) =>
+    ['', '/zh', '/ja'].map(prefix => ({
+      path: `${prefix}/guides/${slug}`, priority: 0.9, changeFrequency: 'monthly' as const,
+    })),
+  ),
   { path: '/guides/cli-vs-mcp', priority: 0.95, changeFrequency: 'weekly' },
   { path: '/zh/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/zh/guides/wechat-ai-agent', priority: 0.9, changeFrequency: 'monthly' },
