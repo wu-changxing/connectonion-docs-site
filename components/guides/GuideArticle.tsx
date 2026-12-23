@@ -51,7 +51,7 @@ export function GuideArticle({
         '@type': 'TechArticle',
         '@id': `${url}#article`,
         headline: g.title,
-        description: g.description,
+        description: g.seoDescription ?? g.description,
         abstract: plain(g.answer),
         url,
         dateModified: updated,

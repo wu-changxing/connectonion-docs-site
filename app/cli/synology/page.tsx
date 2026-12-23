@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "Synology NAS CLI: search, transfer, share (co syno) | ConnectOnion",
-  "description": "A Synology NAS CLI over HTTPS or QuickConnect, with no SSH needed. Search, download and upload files, and create share links that expire.",
+  "title": "Synology CLI & NAS CLI: Search, Transfer, Share | ConnectOnion",
+  "description": "Synology CLI for your NAS (co syno): connect over HTTPS or QuickConnect without SSH, search, download and upload files, and create share links that expire.",
   "alternates": {
     "canonical": "/cli/synology"
   }
