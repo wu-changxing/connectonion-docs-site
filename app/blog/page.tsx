@@ -1,12 +1,15 @@
 import type { Metadata } from 'next'
 import BlogIndex, { type BlogIndexPost } from '../../components/BlogIndex'
-import { BLOG_BASE_URL, getAllBlogPosts } from '../../lib/blog-content.mjs'
+import { TopicLinks } from '../../components/blog/TopicLinks'
+import { docLanguages } from '../../lib/translated-docs'
+import { BLOG_BASE_URL, BLOG_TOPICS, getAllBlogPosts } from '../../lib/blog-content.mjs'
 
 export const metadata: Metadata = {
   title: 'ConnectOnion Engineering Blog | AI Agent Design Decisions',
   description: 'Learn how ConnectOnion isolates Chromium egress, bounds agent permissions, tests real provider sessions, and promotes verified Python release candidates.',
   alternates: {
     canonical: '/blog',
+    languages: docLanguages('/blog') ?? undefined,
     types: {
       'application/rss+xml': `${BLOG_BASE_URL}/blog/feed.xml`,
       'text/plain': `${BLOG_BASE_URL}/blog/llms.txt`,
@@ -67,7 +70,7 @@ export default function BlogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd).replace(/</g, '\\u003c') }}
       />
-      <BlogIndex posts={posts} />
+      <BlogIndex posts={posts} topics={<TopicLinks topics={BLOG_TOPICS} lang="en" />} />
     </>
   )
 }

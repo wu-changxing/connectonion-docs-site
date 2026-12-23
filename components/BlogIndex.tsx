@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { HiOutlineArrowRight, HiOutlineMagnifyingGlass, HiOutlineRss } from 'react-icons/hi2'
 
 export interface BlogIndexPost {
@@ -25,7 +25,7 @@ function formatDate(date: string) {
   return dateFormatter.format(new Date(`${date}T00:00:00Z`))
 }
 
-export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
+export default function BlogIndex({ posts, topics }: { posts: BlogIndexPost[]; topics: ReactNode }) {
   const [query, setQuery] = useState('')
   const [activeTag, setActiveTag] = useState('All')
   const featured = posts.slice(0, 3)
@@ -56,6 +56,11 @@ export default function BlogIndex({ posts }: { posts: BlogIndexPost[] }) {
             </a>
           </div>
         </header>
+
+        <nav aria-label="Topics" className="pt-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">Topics</p>
+          {topics}
+        </nav>
 
         <section className="py-12" aria-labelledby="latest-heading">
           <div className="mb-6">

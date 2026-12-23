@@ -1,10 +1,11 @@
-import { BLOG_BASE_URL, getAllBlogPosts } from '../../../lib/blog-content.mjs'
+import { BLOG_BASE_URL, BLOG_TOPICS, getAllBlogPosts } from '../../../lib/blog-content.mjs'
 
 export const dynamic = 'force-static'
 
 export function GET() {
   const posts = getAllBlogPosts()
   const catalog = posts.map((post) => `- [${post.title}](${BLOG_BASE_URL}${post.href}): ${post.description} Topics: ${post.tags.join(', ')}.`).join('\n')
+  const topics = BLOG_TOPICS.map(({ slug, en }) => `- [${en.title}](${BLOG_BASE_URL}/blog/topics/${slug}): ${en.description}`).join('\n')
   const text = `# ConnectOnion Engineering Blog
 
 > Citation-ready design decisions and implementation lessons from the team building ConnectOnion, an open-source Python toolkit for AI agents.
@@ -12,6 +13,10 @@ export function GET() {
 Canonical blog: ${BLOG_BASE_URL}/blog
 RSS feed: ${BLOG_BASE_URL}/blog/feed.xml
 Project: ${BLOG_BASE_URL}
+
+## Topics
+
+${topics}
 
 ## Articles
 

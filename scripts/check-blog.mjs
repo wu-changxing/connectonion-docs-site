@@ -2,10 +2,12 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   BLOG_CONTENT_DIRECTORY,
+  BLOG_TOPICS,
   HANDCRAFTED_POSTS,
   getAllBlogPosts,
   getDynamicBlogPosts,
   getMarkdownPosts,
+  getTranslatedPosts,
   renderBlogMarkdown,
 } from '../lib/blog-content.mjs'
 
@@ -33,6 +35,15 @@ for (const post of markdownPosts) {
 
 for (const post of HANDCRAFTED_POSTS) {
   if (!existsSync(join(process.cwd(), 'app', 'blog', post.slug, 'page.tsx'))) fail(`${post.slug}: legacy public route was not preserved`)
+}
+
+for (const topic of BLOG_TOPICS) {
+  for (const slug of topic.posts) if (!slugs.includes(slug)) fail(`topic ${topic.slug}: no post called ${slug}`)
+}
+for (const lang of ['zh', 'ja']) {
+  for (const post of getTranslatedPosts(lang)) {
+    if (!post.title || !post.description) fail(`${post.sourcePath}: needs a title and a description`)
+  }
 }
 
 const escaped = renderBlogMarkdown('A raw <agent> placeholder.\n\n<script>alert(1)</script>')

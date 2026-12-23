@@ -514,5 +514,173 @@
     "path": "/ja/guides/connectonion-vs-openai-agents-sdk",
     "englishPath": "/guides/connectonion-vs-openai-agents-sdk",
     "hreflang": "ja"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog",
+    "englishPath": "/blog",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/remote-browser",
+    "englishPath": "/blog/topics/remote-browser",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/codex-and-claude-code",
+    "englishPath": "/blog/topics/codex-and-claude-code",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/agent-permissions",
+    "englishPath": "/blog/topics/agent-permissions",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/agent-memory",
+    "englishPath": "/blog/topics/agent-memory",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/agent-email",
+    "englishPath": "/blog/topics/agent-email",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/agent-cli-design",
+    "englishPath": "/blog/topics/agent-cli-design",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/topics/testing-ai-agents",
+    "englishPath": "/blog/topics/testing-ai-agents",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/a-memory-must-know-who-spoke",
+    "englishPath": "/blog/a-memory-must-know-who-spoke",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/authorise-in-advance-so-nobody-signs-at-3am",
+    "englishPath": "/blog/authorise-in-advance-so-nobody-signs-at-3am",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/every-test-was-green-and-it-had-never-worked",
+    "englishPath": "/blog/every-test-was-green-and-it-had-never-worked",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
+    "englishPath": "/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/the-cli-is-the-product",
+    "englishPath": "/blog/the-cli-is-the-product",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/blog/the-login-you-already-have",
+    "englishPath": "/blog/the-login-you-already-have",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog",
+    "englishPath": "/blog",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/remote-browser",
+    "englishPath": "/blog/topics/remote-browser",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/codex-and-claude-code",
+    "englishPath": "/blog/topics/codex-and-claude-code",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/agent-permissions",
+    "englishPath": "/blog/topics/agent-permissions",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/agent-memory",
+    "englishPath": "/blog/topics/agent-memory",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/agent-email",
+    "englishPath": "/blog/topics/agent-email",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/agent-cli-design",
+    "englishPath": "/blog/topics/agent-cli-design",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/topics/testing-ai-agents",
+    "englishPath": "/blog/topics/testing-ai-agents",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/a-memory-must-know-who-spoke",
+    "englishPath": "/blog/a-memory-must-know-who-spoke",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/authorise-in-advance-so-nobody-signs-at-3am",
+    "englishPath": "/blog/authorise-in-advance-so-nobody-signs-at-3am",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/every-test-was-green-and-it-had-never-worked",
+    "englishPath": "/blog/every-test-was-green-and-it-had-never-worked",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
+    "englishPath": "/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/the-cli-is-the-product",
+    "englishPath": "/blog/the-cli-is-the-product",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/blog/the-login-you-already-have",
+    "englishPath": "/blog/the-login-you-already-have",
+    "hreflang": "ja"
   }
 ]
