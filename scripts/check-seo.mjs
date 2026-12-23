@@ -8,6 +8,8 @@ const homes = { ...localeHomes(), ...translatedLangs() }
 const allowedPrefixed = new Set(translatedDocs().map((doc) => doc.path))
 const pageFile = (route) => (route === '/' ? 'app/page.tsx' : `app${route}/page.tsx`)
 const manifest = JSON.parse(readFileSync('.next/prerender-manifest.json', 'utf8'))
+// A [slug] page has no file of its own; the build's own list says whether it exists.
+const pageExists = (route) => existsSync(pageFile(route)) || route in manifest.routes
 const files = process.argv.includes('--all')
   ? readdirSync('app', { recursive: true })
       .filter((file) => file.endsWith('page.tsx') && !file.startsWith('evidence/') && !file.startsWith('design-evidence/'))
@@ -36,7 +38,7 @@ const checked = []
 const sitemap = readFileSync('.next/server/app/sitemap.xml.body', 'utf8')
 for (const match of sitemap.matchAll(/hreflang="[^"]+" href="([^"]+)"/g)) {
   const route = new URL(match[1]).pathname.replace(/\/$/, '') || '/'
-  if (!existsSync(pageFile(route))) fail('sitemap hreflang points at a missing page: ' + match[1])
+  if (!pageExists(route)) fail('sitemap hreflang points at a missing page: ' + match[1])
 }
 const blogIndex = readFileSync('.next/server/app/blog.html', 'utf8')
 const blogCatalog = readFileSync('.next/server/app/blog/llms.txt.body', 'utf8')
@@ -55,7 +57,7 @@ for (const route of routes) {
   }
   for (const alt of head.matchAll(/hrefLang="[^"]+" href="([^"]+)"/g)) {
     const altRoute = new URL(alt[1], BASE_URL).pathname.replace(/\/$/, '') || '/'
-    if (!existsSync(pageFile(altRoute))) fail(route + ': hreflang points at a missing page: ' + alt[1])
+    if (!pageExists(altRoute)) fail(route + ': hreflang points at a missing page: ' + alt[1])
   }
   const title = head.match(/<title[^>]*>([^<]+)<\/title>/)?.[1]
   const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1]
