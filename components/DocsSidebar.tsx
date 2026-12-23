@@ -19,7 +19,9 @@ import { useCopyMarkdown } from '../hooks/useCopyMarkdown'
 import { hasMarkdownContent } from '../lib/markdownMapping'
 import { navigation as navData } from '../lib/navigation'
 import { VERSION } from '../lib/version'
-import { localizedDocHref, translatedDocFromPath } from '../lib/translated-docs'
+import { englishPathOf, localeFromPath, type Locale } from '../lib/i18n'
+import { localizeHref } from '../lib/translated-docs'
+import { fill, navSection, navTitle, ui } from '../lib/ui'
 
 interface SearchResult {
   item: typeof navData[0]
@@ -36,7 +38,10 @@ export function DocsSidebar() {
   const [isClientMounted, setIsClientMounted] = useState(false)
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copying' | 'success'>('idle')
   const pathname = usePathname()
-  const navPath = translatedDocFromPath(pathname)?.englishPath ?? pathname
+  const navPath = englishPathOf(pathname)
+  const locale = localeFromPath(pathname)
+  const t = ui(locale)
+  const titleOf = (item: { href: string; title: string }) => navTitle(locale, item.href, item.title)
   const router = useRouter()
   const searchInputRef = useRef<HTMLInputElement>(null)
   const activeItemRef = useRef<HTMLLIElement>(null)
@@ -83,7 +88,7 @@ export function DocsSidebar() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navPath, isClientMounted])
 
-  const performSearch = useCallback(async (query: string) => {
+  const performSearch = useCallback(async (query: string, locale: Locale) => {
     if (!query.trim()) { setSearchResults([]); return }
 
     const markdownResults = await searchMarkdownDocuments(query)
@@ -113,7 +118,7 @@ export function DocsSidebar() {
         if (processedHrefs.has(item.href)) return
         let score = 0
         const matches: string[] = []
-        if (item.title.toLowerCase().includes(q)) { score += 10; matches.push('title') }
+        if (item.title.toLowerCase().includes(q) || navTitle(locale, item.href, item.title).toLowerCase().includes(q)) { score += 10; matches.push('title') }
         if (item.keywords?.some(k => k.includes(q))) { score += 5; matches.push('keywords') }
         if (score > 0 && results.length < 10) results.push({ item, score, matches })
       })
@@ -140,7 +145,7 @@ export function DocsSidebar() {
         case 'Enter':
           e.preventDefault()
           if (searchResults[selectedIndex]) {
-            router.push(localizedDocHref(pathname, searchResults[selectedIndex].item.href))
+            router.push(localizeHref(searchResults[selectedIndex].item.href, locale))
             setSearchQuery('')
             setSearchResults([])
           }
@@ -154,12 +159,12 @@ export function DocsSidebar() {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [searchQuery, searchResults, selectedIndex, router, pathname])
+  }, [searchQuery, searchResults, selectedIndex, router, locale])
 
   useEffect(() => {
-    const timer = setTimeout(() => performSearch(searchQuery), 150)
+    const timer = setTimeout(() => performSearch(searchQuery, locale), 150)
     return () => clearTimeout(timer)
-  }, [searchQuery, performSearch])
+  }, [searchQuery, performSearch, locale])
 
   const toggleSection = (section: string) => {
     setOpenSections(prev =>
@@ -197,8 +202,8 @@ export function DocsSidebar() {
           <input
             ref={searchInputRef}
             type="text"
-            placeholder="Search docs..."
-            aria-label="Search documentation"
+            placeholder={t.searchDocs}
+            aria-label={t.searchDocs}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="h-12 w-full rounded-lg border border-[var(--oo-text-muted)] bg-[var(--oo-surface)] pl-8 pr-10 text-sm text-[var(--oo-text)] placeholder:text-[var(--oo-text-muted)] transition-colors focus:border-[var(--oo-border-strong)]"
@@ -207,7 +212,7 @@ export function DocsSidebar() {
             <button
               onClick={() => { setSearchQuery(''); setSearchResults([]) }}
               className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-200 rounded transition-colors"
-              aria-label="Clear search"
+              aria-label={t.clearSearch}
             >
               <HiOutlineXMark className="w-3 h-3 text-gray-400" />
             </button>
@@ -219,25 +224,25 @@ export function DocsSidebar() {
         </div>
         {searchQuery && (
           <div className="mt-1 text-[10px] text-gray-500 px-0.5">
-            {searchResults.length === 0 ? 'No results' : `${searchResults.length} result${searchResults.length !== 1 ? 's' : ''} · ↑↓ navigate`}
+            {searchResults.length === 0 ? t.noResults : `${fill(t.resultCount, { n: searchResults.length })} · ${t.navigateHint}`}
           </div>
         )}
       </div>
 
       {/* Navigation */}
-      <nav className="custom-scrollbar flex-1 overflow-y-auto px-1 pb-4" aria-label="Documentation">
+      <nav className="custom-scrollbar flex-1 overflow-y-auto px-1 pb-4" aria-label={t.documentation}>
         {/* Search Results */}
         {searchQuery && searchResults.length > 0 && (
           <div className="mb-3 mx-1">
             <div className="rounded-[14px] border border-[var(--oo-border)] bg-[var(--oo-surface)] p-2">
               <div className="mb-1 px-2 pt-1 text-xs font-semibold text-[var(--oo-text-muted)]">
-                {searchResults.length} result{searchResults.length !== 1 ? 's' : ''}
+                {fill(t.resultCount, { n: searchResults.length })}
               </div>
               <div className="space-y-1">
                 {searchResults.map((result, idx) => (
                   <Link
                     key={result.item.href}
-                    href={localizedDocHref(pathname, result.item.href)}
+                    href={localizeHref(result.item.href, locale)}
                     className={`block px-3 py-2 rounded-md text-sm transition-all ${
                       idx === selectedIndex
                         ? 'bg-[var(--oo-surface-sunk)] text-[var(--oo-text)]'
@@ -249,13 +254,13 @@ export function DocsSidebar() {
                         <result.item.icon className={`w-4 h-4 mt-0.5 flex-shrink-0 text-gray-400`} />
                       )}
                       <div className="flex-1 min-w-0">
-                        <SearchHighlight text={result.item.title} query={searchQuery} />
+                        <SearchHighlight text={titleOf(result.item)} query={searchQuery} />
                         {result.snippet && (
                           <p className="text-search-snippet mt-1 line-clamp-2">
                             <SearchHighlight text={result.snippet} query={searchQuery} />
                           </p>
                         )}
-                        <div className="text-[10px] text-gray-500 mt-1">{result.item.section}</div>
+                        <div className="text-[10px] text-gray-500 mt-1">{navSection(locale, result.item.section)}</div>
                       </div>
                     </div>
                   </Link>
@@ -278,7 +283,7 @@ export function DocsSidebar() {
               }`}
             >
               <span className="flex-1 truncate">
-                <SearchHighlight text={section} query={searchQuery} />
+                <SearchHighlight text={navSection(locale, section)} query={searchQuery} />
               </span>
               {openSections.includes(section)
                 ? <HiOutlineChevronDown className="w-3 h-3 flex-shrink-0" />
@@ -297,7 +302,7 @@ export function DocsSidebar() {
                     <li key={item.href} role="listitem" ref={isActive ? activeItemRef : undefined}>
                       <div className="relative group">
                         <Link
-                          href={localizedDocHref(pathname, item.href)}
+                          href={localizeHref(item.href, locale)}
                           className={`block rounded-md px-3 py-1.5 text-sm transition-colors ${
                             isActive
                               ? 'bg-[var(--oo-surface)] font-semibold text-[var(--oo-text)]'
@@ -311,7 +316,7 @@ export function DocsSidebar() {
                             ) : IconComponent ? (
                               <IconComponent className="h-3.5 w-3.5 flex-shrink-0 text-gray-400" />
                             ) : null}
-                            <SearchHighlight text={item.title} query={searchQuery} className="truncate flex-1 text-[13px]" />
+                            <SearchHighlight text={titleOf(item)} query={searchQuery} className="truncate flex-1 text-[13px]" />
                           </div>
                         </Link>
 
@@ -323,7 +328,7 @@ export function DocsSidebar() {
                                        transition-opacity duration-200
                                        size-9 rounded-full bg-[var(--oo-surface)] text-[var(--oo-text-muted)] hover:bg-gray-100
                                        hidden lg:grid place-items-center"
-                            aria-label={`Copy ${item.title} as markdown`}
+                            aria-label={fill(t.copyTitle, { title: titleOf(item) })}
                           >
                             {itemCopyStatus === 'loading' && copiedPath === item.href ? (
                               <HiOutlineArrowPath className="w-4 h-4 text-gray-400 animate-spin" />
@@ -344,7 +349,7 @@ export function DocsSidebar() {
                             return (
                               <li key={child.href} role="listitem" className="relative group">
                                 <Link
-                                  href={localizedDocHref(pathname, child.href)}
+                                  href={localizeHref(child.href, locale)}
                                   className={`block rounded-md px-2.5 py-1 text-[13px] transition-colors ${
                                     isChildActive
                                       ? 'bg-[var(--oo-surface)] font-semibold text-[var(--oo-text)]'
@@ -358,7 +363,7 @@ export function DocsSidebar() {
                                     ) : ChildIcon ? (
                                       <ChildIcon className="h-3 w-3 flex-shrink-0 text-gray-400" />
                                     ) : null}
-                                    <SearchHighlight text={child.title} query={searchQuery} className="truncate flex-1" />
+                                    <SearchHighlight text={titleOf(child)} query={searchQuery} className="truncate flex-1" />
                                   </div>
                                 </Link>
                               </li>
@@ -376,8 +381,8 @@ export function DocsSidebar() {
 
         {searchQuery && searchResults.length === 0 && (
           <div className="px-4 py-8 text-center">
-            <div className="text-gray-600 mb-1">No results found</div>
-            <div className="text-xs text-gray-500">Try different keywords</div>
+            <div className="text-gray-600 mb-1">{t.noResultsFound}</div>
+            <div className="text-xs text-gray-500">{t.tryOther}</div>
           </div>
         )}
       </nav>
@@ -401,8 +406,8 @@ export function DocsSidebar() {
             onClick={handleCopyAllDocs}
             disabled={copyStatus === 'copying'}
             className="p-2 rounded-full text-[var(--oo-text-muted)] hover:text-gray-700 hover:bg-gray-100 transition-all disabled:opacity-50"
-            title={copyStatus === 'success' ? 'Copied!' : 'Copy all docs to clipboard'}
-            aria-label={copyStatus === 'copying' ? 'Copying documentation' : copyStatus === 'success' ? 'Copied!' : 'Copy all docs to clipboard'}
+            title={copyStatus === 'success' ? t.copied : t.copyAllDocs}
+            aria-label={copyStatus === 'copying' ? t.copyingDocs : copyStatus === 'success' ? t.copied : t.copyAllDocs}
           >
             {copyStatus === 'copying' ? (
               <div className="w-3.5 h-3.5 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />

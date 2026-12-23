@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { japaneseGuides as GUIDES } from '../../../lib/guide-files'
+import { contentGuides, japaneseGuides } from '../../../lib/guide-files'
 import { translatedDocFromPath, translatedGuideMetadata } from '../../../lib/translated-docs'
 
 export const metadata: Metadata = translatedGuideMetadata(
@@ -9,6 +9,8 @@ export const metadata: Metadata = translatedGuideMetadata(
   '取引先との納期の確認、訪日客からの問い合わせ、月末の請求書探し。業務に合わせて CLI の使い方と Muse の連携条件を確認できます。',
 )
 
+
+const GUIDES = [...japaneseGuides, ...contentGuides('ja')]
 
 export default function GuidesJaPage() {
   return (

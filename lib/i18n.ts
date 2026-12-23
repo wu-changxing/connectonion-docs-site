@@ -1,18 +1,14 @@
 /**
- * @purpose The docs home's languages: one list of locales, their paths, hreflang
+ * @purpose The docs' languages: one list of locales, their paths, hreflang
  *   codes and own names, and the metadata helpers every home page shares
- * @llm-note Home pages are translated for every locale. A few docs listed in
- *   lib/translated-docs.json are also real pages (the CLI vs MCP comparison
- *   in zh, ja and ko). Every other /<locale>/<doc> still redirects to the
- *   English doc. English lives at /, locale homes at /<path>.
- *
- *   localeFromPath returns the locale of a home or a translated doc, so
- *   html lang, the nav and the footer follow the page. Untranslated
- *   locale-prefixed URLs never render: next.config.ts redirects them.
+ * @llm-note English lives at /<doc>, every other language at /<locale>/<doc>.
+ *   A translated doc is a file, content/<locale>/<doc>.md (see
+ *   content/README.md); lib/translated-docs.ts knows which ones exist. An
+ *   address with a locale in front but no translation redirects to English,
+ *   so a rendered page's language is simply its prefix.
  */
 import type { Metadata } from 'next'
 import { twitterMeta } from './social'
-import { TRANSLATED_DOCS, translatedDocFromPath } from './translated-docs'
 
 export const BASE_URL = 'https://docs.connectonion.com'
 
@@ -44,28 +40,17 @@ export const LOCALE_INFO: Record<
   'pt-br': { path: '/pt-br', hreflang: 'pt-BR', og: 'pt_BR', name: 'Português', short: 'PT' },
 }
 
-/** The locale of a translated home or translated doc, else 'en'.
- *  /zh is Chinese. /zh/guides/cli-vs-mcp is the Chinese comparison.
- *  /zh/quickstart is not a translated page, so it stays 'en'
- *  (and next.config.ts redirects it to /quickstart). */
+/** The language of an address: /ja/quickstart is 'ja', /quickstart is 'en'. */
 export function localeFromPath(pathname: string | null | undefined): Locale {
-  const path = (pathname || '/').split('?')[0].replace(/\/+$/, '') || '/'
-  for (const locale of LOCALES) {
-    if (locale !== 'en' && path === LOCALE_INFO[locale].path) return locale
-  }
-  return translatedDocFromPath(path)?.locale ?? 'en'
+  const first = (pathname || '/').split(/[/?#]/)[1]
+  return first !== 'en' && (LOCALES as readonly string[]).includes(first) ? (first as Locale) : 'en'
 }
 
-/** Where the language menu goes from this page: the same page in that language,
- *  else that language's index of the section, else its home. */
-export function pathInLocale(pathname: string | null | undefined, locale: Locale): string {
-  const path = (pathname || '/').split('?')[0].replace(/\/+$/, '') || '/'
-  if (isLocaleHome(path)) return LOCALE_INFO[locale].path
-  const english = translatedDocFromPath(path)?.englishPath ?? path
-  if (locale === 'en') return english
-  const inLocale = (englishPath: string) =>
-    TRANSLATED_DOCS.find((doc) => doc.locale === locale && doc.englishPath === englishPath)?.path
-  return inLocale(english) ?? inLocale(`/${english.split('/')[1]}`) ?? LOCALE_INFO[locale].path
+/** The English address of a page: /ja/quickstart → /quickstart, /ja → /. */
+export function englishPathOf(pathname: string | null | undefined): string {
+  const path = (pathname || '/').split(/[?#]/)[0].replace(/\/+$/, '') || '/'
+  const locale = localeFromPath(path)
+  return locale === 'en' ? path : path.slice(locale.length + 1) || '/'
 }
 
 /** True on one of the eight home pages. */
@@ -122,18 +107,7 @@ export function localeHomeMetadata(locale: Locale, title: string, description: s
   }
 }
 
-/** localStorage keys: an explicit choice in the switcher, and the one-time
- *  browser-language check on /. */
+/** localStorage keys: the language picked in the menu, and the one-time look at
+ *  the browser's language (lib/locale-redirect.mjs). */
 export const LOCALE_CHOICE_KEY = 'co-docs-locale'
 export const LOCALE_AUTO_KEY = 'co-docs-locale-auto'
-
-/** The supported locale for the reader's first preferred language, or null. */
-export function matchBrowserLocale(languages: readonly string[]): Locale | null {
-  for (const tag of languages) {
-    const primary = tag.toLowerCase().split('-')[0]
-    if (primary === 'en') return 'en'
-    if (primary === 'pt') return 'pt-br'
-    if ((LOCALES as readonly string[]).includes(primary)) return primary as Locale
-  }
-  return null
-}
