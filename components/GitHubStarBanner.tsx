@@ -82,12 +82,13 @@ export default function GitHubStarBanner() {
 
   return (
     <div
-      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 transition-all duration-500 ease-out ${
-        isVisible ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0'
+      inert={!isVisible}
+      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 transition-opacity duration-200 ${
+        isVisible ? 'opacity-100' : 'opacity-0'
       }`}
     >
       {isExpanded ? (
-        <div className="relative max-w-[300px] overflow-hidden rounded-[24px] border border-gray-200 bg-white p-5 shadow-2xl sm:max-w-[340px] sm:p-6">
+        <div className="relative w-[min(300px,calc(100vw-32px))] rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl sm:w-[340px] sm:p-6">
 
           <button
             onClick={handleDismiss}
@@ -110,7 +111,7 @@ export default function GitHubStarBanner() {
 
           <button
             onClick={handleStarClick}
-            className="oo-btn oo-btn-primary w-full text-sm"
+            className="oo-btn oo-btn-secondary w-full flex-wrap py-2 text-sm"
           >
             <FaStar className="w-3.5 h-3.5" />
             <span>Star on GitHub</span>

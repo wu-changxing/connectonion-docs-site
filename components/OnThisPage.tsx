@@ -72,7 +72,7 @@ export function OnThisPage() {
       <p className="mb-2 pl-3 text-[13px] font-semibold text-gray-900">
         On this page
       </p>
-      <ul className="space-y-0.5">
+      <ul className="space-y-1">
         {headings.map(h => (
           <li key={h.id}>
             <a
@@ -86,7 +86,7 @@ export function OnThisPage() {
                   : 'text-gray-500 hover:text-gray-900'
               }`}
             >
-              <span className="truncate leading-snug">{h.text}</span>
+              <span className="min-w-0 leading-snug [overflow-wrap:anywhere]">{h.text}</span>
             </a>
           </li>
         ))}

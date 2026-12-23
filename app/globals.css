@@ -41,6 +41,7 @@
   --font-mono: var(--oo-font-mono);
   --font-display: var(--oo-font-display);
 
+  --radius: var(--oo-radius-sm);
   --radius-xs: var(--oo-radius-sm);
   --radius-sm: var(--oo-radius-sm);
   --radius-md: var(--oo-radius-sm);
@@ -196,27 +197,17 @@ body {
   line-height: var(--oo-leading-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--oo-font-display);
+h1, h2, h3, h4, h5, h6 {
   font-stretch: var(--oo-heading-stretch);
   letter-spacing: var(--oo-tracking-heading);
 }
-h1 { font-weight: 800; }
 
-/* Focus everywhere: 2px outline, never removed. */
 /* Translated homes: Korean wraps between words, not between syllables;
    Japanese wraps between phrases where the browser can tell them apart. */
 :lang(ko) { word-break: keep-all; }
 :lang(ja) { word-break: auto-phrase; }
-
-*:focus-visible {
-  outline: 2px solid var(--oo-focus);
-  outline-offset: 3px;
-}
-input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offset: 2px; }
 
 a, p, span, div {
   overflow-wrap: break-word;
@@ -251,12 +242,19 @@ pre {
 ::selection { background: color-mix(in srgb, var(--oo-green) 35%, transparent); }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
+  :where(*:hover, *:active) {
+    scale: none !important;
+  }
+  .oo-card-link:hover, .card-interactive:hover, .btn:is(:hover, :active), .oo-btn:is(:hover, :active) {
+    transform: none !important;
+  }
   *, *::before, *::after {
+    scroll-behavior: auto !important;
     animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0ms !important;
   }
-  .loading-spinner, .animate-spin { animation-duration: 1s !important; }
+  .loading-spinner, .animate-spin { animation-duration: 1s !important; animation-iteration-count: infinite !important; }
 }
 
 }
@@ -338,10 +336,10 @@ pre {
 /* ── Heading anchor links — appear on heading hover ── */
 .heading-anchor {
   display: inline-block;
-  margin-left: 0.45rem;
-  color: var(--oo-text-faint);
+  margin-left: var(--oo-space-2);
+  color: var(--oo-text-muted);
   font-weight: 400;
-  font-family: var(--oo-font-mono);
+  font-family: var(--oo-font-body);
   font-size: 0.7em;
   text-decoration: none;
   opacity: 0;
@@ -391,10 +389,8 @@ h3 .heading-anchor:focus {
 }
 
 .doc-content--reference .heading-2 {
-  font-family: var(--oo-font-mono);
-  font-stretch: normal;
-  font-size: 0.9375rem;
-  font-weight: 700;
+  font-size: var(--oo-text-lg);
+  font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--oo-text);
   margin-bottom: 1rem;
@@ -472,10 +468,10 @@ h3 .heading-anchor:focus {
   color: var(--oo-on-ink);
   font-size: 0.875rem;
   line-height: 1.65;
-  margin: 1.75rem 0;
+  margin: var(--oo-space-5) 0;
   max-width: 100%;
   overflow-x: auto;
-  padding: 1.25rem;
+  padding: var(--oo-space-4);
 }
 .blog-prose pre code { background: transparent; color: inherit; padding: 0; border: 0; }
 .blog-prose table {
@@ -539,7 +535,7 @@ section > .heading-2:first-child {
   font-stretch: var(--oo-heading-stretch);
   font-size: var(--oo-text-xl);
   line-height: var(--oo-leading-snug);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: var(--oo-tracking-heading);
   margin-bottom: 1rem;
   color: var(--oo-text);
@@ -553,7 +549,7 @@ section > .heading-2:first-child {
   font-stretch: var(--oo-heading-stretch);
   font-size: var(--oo-text-lg);
   line-height: 1.4;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--oo-text);
 }
 
@@ -579,7 +575,7 @@ section > .heading-2:first-child {
   gap: 8px;
   min-height: 48px;
   min-width: 48px;
-  padding: 0 22px;
+  padding: 0 var(--oo-space-5);
   border-radius: var(--oo-radius-pill);
   border: 1px solid transparent;
   font-family: var(--oo-font-body);
@@ -587,7 +583,8 @@ section > .heading-2:first-child {
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
-  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
   cursor: pointer;
   touch-action: manipulation;
   transition: background-color var(--oo-dur-fast) var(--oo-ease), border-color var(--oo-dur-fast) var(--oo-ease), color var(--oo-dur-fast) var(--oo-ease), transform var(--oo-dur) var(--oo-ease);
@@ -704,8 +701,8 @@ section > .heading-2:first-child {
   scrollbar-color: var(--oo-grey-300) transparent;
 }
 .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-.custom-scrollbar::-webkit-scrollbar-track { background: transparent; border-radius: 100px; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--oo-grey-300); border-radius: 100px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; border-radius: var(--oo-radius-pill); }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--oo-grey-300); border-radius: var(--oo-radius-pill); }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--oo-grey-400); }
 
 .z-dropdown { z-index: 10; }
@@ -820,7 +817,7 @@ section > .heading-2:first-child {
   margin-bottom: 1.5rem;
   border: 1px solid var(--oo-border);
   border-radius: var(--oo-radius-md);
-  overflow: hidden;
+  overflow-x: auto;
 }
 .doc-content table thead tr { background: var(--oo-surface-sunk); }
 .doc-content table thead th {
@@ -839,6 +836,15 @@ section > .heading-2:first-child {
 }
 .doc-content table tbody tr:last-child td { border-bottom: none; }
 .doc-content table td code { font-size: 0.8125rem; }
+
+@media (max-width: 640px) {
+  .doc-content table { display: block; }
+  .doc-content table thead th,
+  .doc-content table tbody td {
+    padding: var(--oo-space-2);
+    overflow-wrap: anywhere;
+  }
+}
 
 }
 
@@ -863,9 +869,9 @@ section > .heading-2:first-child {
 /* Docs pages still carry the tall top padding they had under the old
    full-width header. Inside the white surface that leaves a gap, so trim
    the first block's top padding (unlayered, so it beats py-* utilities). */
-.doc-content > :first-child { padding-top: 40px; }
+.doc-content > :first-child { padding-top: var(--oo-space-7); }
 @media (max-width: 768px) {
-  .doc-content > :first-child { padding-top: 24px; }
+  .doc-content > :first-child { padding-top: var(--oo-space-5); }
 }
 
 /* Gradients are retired. Older pages still use from-/to- utilities, so
@@ -875,3 +881,20 @@ section > .heading-2:first-child {
   --tw-gradient-to: var(--tw-gradient-from);
   --tw-gradient-via-stops: initial;
 }
+
+/* Legacy utility weights, radii and focus colours must not override the kit. */
+:is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--oo-font-display);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+button { border-radius: var(--oo-radius-pill); }
+*:focus-visible {
+  outline: 2px solid var(--oo-focus);
+  outline-offset: 3px;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offset: 2px; }
+
+/* Ink is also the light theme's focus colour. Use the dark theme's
+   focus token on controls inside permanently dark code panels. */
+:is(.code-block, .blog-prose pre, footer) { --oo-focus: var(--oo-green); }

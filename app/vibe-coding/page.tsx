@@ -254,7 +254,7 @@ The same vibe-coding approach works with Cursor, Copilot, or any AI coding assis
               <button
                 onClick={() => {
                   const el = document.getElementById('plugin-usage-examples')
-                  el?.scrollIntoView({ behavior: 'smooth' })
+                  el?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
                 }}
                 className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-lg transition-all text-sm text-gray-700"
               >

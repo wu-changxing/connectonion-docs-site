@@ -48,7 +48,7 @@ export function MobileSectionJump() {
     const id = e.target.value
     if (!id) return
     const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' })
     e.target.value = ''
   }
 
@@ -59,7 +59,7 @@ export function MobileSectionJump() {
         <select
           onChange={handleChange}
           defaultValue=""
-          className="w-full min-h-11 text-[14px] text-gray-900 font-medium bg-transparent appearance-none cursor-pointer pr-5"
+          className="min-w-0 w-full min-h-11 text-[14px] text-gray-900 font-medium bg-transparent appearance-none cursor-pointer pr-5"
           aria-label="Jump to section"
         >
           <option value="" disabled className="text-gray-500">Jump to section…</option>
