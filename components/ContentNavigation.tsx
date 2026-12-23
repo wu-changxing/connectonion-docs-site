@@ -31,14 +31,14 @@ export function ContentNavigation() {
         {prev ? (
           <Link
             href={prev.href}
-            className="oo-card oo-card-link group flex flex-col gap-1.5 px-6 py-5"
+            className="oo-card oo-card-link group flex flex-col gap-2 p-6"
           >
-            <div className="flex items-center gap-1.5 text-gray-500 group-hover:text-gray-600 transition-colors">
+            <div className="flex items-center gap-2 text-gray-500 group-hover:text-gray-600 transition-colors">
               <HiOutlineArrowLeft className="w-3.5 h-3.5" />
               <span className="text-[13px] font-semibold">Previous</span>
             </div>
             {prevPage?.section && (
-              <div className="text-[11px] text-gray-500 font-mono">{prevPage.section}</div>
+              <div className="text-xs font-semibold text-[var(--oo-text-muted)]">{prevPage.section}</div>
             )}
             <div className="text-base font-semibold text-gray-900 leading-snug">{prev.title}</div>
           </Link>
@@ -49,14 +49,14 @@ export function ContentNavigation() {
         {next ? (
           <Link
             href={next.href}
-            className="oo-card oo-card-link group flex flex-col gap-1.5 px-6 py-5 sm:items-end sm:text-right"
+            className="oo-card oo-card-link group flex flex-col gap-2 p-6 sm:items-end sm:text-right"
           >
-            <div className="flex items-center gap-1.5 text-gray-500 group-hover:text-gray-600 transition-colors sm:flex-row-reverse">
+            <div className="flex items-center gap-2 text-gray-500 group-hover:text-gray-600 transition-colors sm:flex-row-reverse">
               <HiOutlineArrowRight className="w-3.5 h-3.5" />
               <span className="text-[13px] font-semibold">Next</span>
             </div>
             {nextPage?.section && (
-              <div className="text-[11px] text-gray-500 font-mono">{nextPage.section}</div>
+              <div className="text-xs font-semibold text-[var(--oo-text-muted)]">{nextPage.section}</div>
             )}
             <div className="text-base font-semibold text-gray-900 leading-snug">{next.title}</div>
           </Link>

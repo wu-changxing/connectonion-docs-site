@@ -121,6 +121,7 @@ export function CopyMarkdownButton({
 
   return (
     <>
+      <span role="status" aria-live="polite" className="sr-only">{copied ? 'Copied' : ''}</span>
       {/* Desktop buttons - hidden on mobile if using floating */}
       <div className={`${floatingMobile ? 'hidden lg:flex' : 'flex'} gap-2 ${className}`}>
         {/* Copy Button */}
@@ -135,7 +136,7 @@ export function CopyMarkdownButton({
             }
             border rounded-full
             transition-all duration-200 ease-out
-            text-sm font-medium
+            text-sm font-semibold
             ${loading || !content ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
             active:scale-95
           `}
@@ -172,7 +173,7 @@ export function CopyMarkdownButton({
                 hover:border-gray-900
                 rounded-full
                 transition-all duration-200 ease-out
-                text-sm font-medium cursor-pointer
+                text-sm font-semibold cursor-pointer
                 active:scale-95
               "
               title="Download markdown file"
@@ -190,7 +191,7 @@ export function CopyMarkdownButton({
                 hover:border-gray-900
                 rounded-full
                 transition-all duration-200 ease-out
-                text-sm font-medium
+                text-sm font-semibold
                 ${loading || !content ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
                 active:scale-95
               `}
@@ -211,13 +212,14 @@ export function CopyMarkdownButton({
           ${showFloating ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}
         `}>
           <button
+            inert={!showFloating}
             onClick={handleCopy}
             disabled={loading || !content}
             className={`
-              p-3.5 rounded-full shadow-2xl
+              p-3 rounded-full shadow-2xl
               transition-all duration-200 transform active:scale-95
               ${copied 
-                ? 'bg-green-500 text-gray-900'
+                ? 'bg-[var(--oo-green)] text-[var(--oo-ink)]'
                 : 'bg-gray-900 text-white'
               }
               ${loading || !content ? 'opacity-50 cursor-not-allowed' : ''}

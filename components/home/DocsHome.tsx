@@ -20,62 +20,58 @@ import { CopyCommand } from '../CopyCommand'
 import { STABLE_VERSION } from '../../lib/version'
 import { LOCALE_INFO, type Locale } from '../../lib/i18n'
 
-/* A service another company makes keeps its logo in its own brand colour
-   (a product logo is kept as it is); a capability built into co is green ink. */
-const BUILT_IN = 'var(--oo-green-ink)'
-
-const COMMANDS: { cmd: string; href: string; icon: IconType; color: string; label: Record<Locale, string> }[] = [
+const COMMANDS: { cmd: string; href: string; icon: IconType; label: Record<Locale, string> }[] = [
   {
-    cmd: 'co init', href: '/cli/init', icon: LuAtSign, color: BUILT_IN,
+    cmd: 'co init', href: '/cli/init', icon: LuAtSign,
     label: {
       en: 'Give your agent an address', zh: '给智能体一个地址和邮箱', ja: 'エージェントにアドレスを付ける', ko: '에이전트에 주소와 메일함 주기',
       es: 'Dale una dirección a tu agente', fr: 'Donnez une adresse à votre agent', de: 'Gib deinem Agenten eine Adresse', 'pt-br': 'Dê um endereço ao seu agente',
     },
   },
   {
-    cmd: 'co auth google', href: '/cli/auth', icon: SiGoogle, color: '#4285F4',
+    cmd: 'co auth google', href: '/cli/auth', icon: SiGoogle,
     label: {
       en: 'Connect Google once', zh: '连接一次 Google 账号', ja: 'Google を一度だけ連携', ko: 'Google 한 번만 연결하기',
       es: 'Conecta Google una sola vez', fr: 'Connectez Google une fois pour toutes', de: 'Verbinde Google einmalig', 'pt-br': 'Conecte o Google uma única vez',
     },
   },
   {
-    cmd: 'co gmail inbox', href: '/cli/gmail', icon: SiGmail, color: '#EA4335',
+    cmd: 'co gmail inbox', href: '/cli/gmail', icon: SiGmail,
     label: {
       en: 'Read your Gmail', zh: '读你的 Gmail', ja: 'Gmail を読む', ko: 'Gmail 읽기',
       es: 'Lee tu Gmail', fr: 'Lisez votre Gmail', de: 'Lies dein Gmail', 'pt-br': 'Leia seu Gmail',
     },
   },
   {
-    cmd: 'co outlook', href: '/cli/outlook', icon: PiMicrosoftOutlookLogoFill, color: '#0078D4',
+    cmd: 'co outlook', href: '/cli/outlook', icon: PiMicrosoftOutlookLogoFill,
     label: {
       en: 'Read your Outlook', zh: '读你的 Outlook', ja: 'Outlook を読む', ko: 'Outlook 읽기',
       es: 'Lee tu Outlook', fr: 'Lisez votre Outlook', de: 'Lies dein Outlook', 'pt-br': 'Leia seu Outlook',
     },
   },
   {
-    cmd: 'co browser', href: '/cli/browser-command', icon: SiGooglechrome, color: '#4285F4',
+    cmd: 'co browser', href: '/cli/browser-command', icon: SiGooglechrome,
     label: {
       en: 'Drive your own Chrome', zh: '操作你自己的 Chrome', ja: '自分の Chrome を操作する', ko: '내 Chrome 조작하기',
       es: 'Controla tu propio Chrome', fr: 'Pilotez votre propre Chrome', de: 'Steuere dein eigenes Chrome', 'pt-br': 'Controle seu próprio Chrome',
     },
   },
   {
-    cmd: 'co whatsapp listen', href: '/cli/whatsapp', icon: SiWhatsapp, color: '#128C7E',
+    cmd: 'co whatsapp listen', href: '/cli/whatsapp', icon: SiWhatsapp,
     label: {
       en: 'Receive WhatsApp messages', zh: '接收 WhatsApp 消息', ja: 'WhatsApp のメッセージを受け取る', ko: 'WhatsApp 메시지 받기',
       es: 'Recibe mensajes de WhatsApp', fr: 'Recevez vos messages WhatsApp', de: 'Empfange WhatsApp-Nachrichten', 'pt-br': 'Receba mensagens do WhatsApp',
     },
   },
   {
-    cmd: 'co skills link', href: '/cli/skills', icon: SiClaude, color: '#C15F3C',
+    cmd: 'co skills link', href: '/cli/skills', icon: SiClaude,
     label: {
       en: 'Teach Claude Code and Codex', zh: '让 Claude Code 和 Codex 会用 co', ja: 'Claude Code と Codex に co を教える', ko: 'Claude Code와 Codex에 co 가르치기',
       es: 'Enséñale co a Claude Code y Codex', fr: 'Apprenez co à Claude Code et Codex', de: 'Bring Claude Code und Codex co bei', 'pt-br': 'Ensine o co ao Claude Code e ao Codex',
     },
   },
   {
-    cmd: 'co rem init', href: '/rem', icon: LuBrain, color: BUILT_IN,
+    cmd: 'co rem init', href: '/rem', icon: LuBrain,
     label: {
       en: 'Build your personal context', zh: '建立你的个人上下文', ja: '自分専用のコンテキストを作る', ko: '나만의 컨텍스트 만들기',
       es: 'Construye tu contexto personal', fr: 'Construisez votre contexte personnel', de: 'Bau deinen persönlichen Kontext auf', 'pt-br': 'Monte seu contexto pessoal',
@@ -345,9 +341,9 @@ export function DocsHome({ lang }: { lang: Locale }) {
                 <Link href={target} className="oo-card oo-card-link group flex h-full items-center justify-between gap-4 p-6 no-underline sm:p-7">
                   <span className="min-w-0">
                     <span className="block text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-[var(--oo-text)] [font-family:var(--oo-font-display)] [font-stretch:85%]">{title}</span>
-                    <span className="mt-1.5 block text-[15px] text-[var(--oo-text-muted)]">{sub}</span>
+                    <span className="mt-2 block text-[15px] text-[var(--oo-text-muted)]">{sub}</span>
                   </span>
-                  <HiOutlineArrowRight className="h-5 w-5 shrink-0 text-[var(--oo-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--oo-text)]" aria-hidden="true" />
+                  <HiOutlineArrowRight className="h-5 w-5 shrink-0 text-[var(--oo-text-muted)] transition-transform motion-safe:group-hover:translate-x-0.5 group-hover:text-[var(--oo-text)]" aria-hidden="true" />
                 </Link>
               </li>
             )
@@ -357,21 +353,20 @@ export function DocsHome({ lang }: { lang: Locale }) {
 
       {/* Key commands */}
       <section className="mx-auto w-full max-w-[1232px] pb-16 md:pb-24" aria-labelledby="key-commands">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <h2 id="key-commands" className="heading-2 !mb-0">{t.cmdTitle}</h2>
-          <Link href="/cli" className="inline-flex min-h-10 items-center gap-1.5 text-[15px] font-semibold text-[var(--oo-text)] underline decoration-[var(--oo-border)] underline-offset-4 hover:text-[var(--oo-link-hover)]">
+          <Link href="/cli" className="inline-flex min-h-10 items-center gap-2 text-[15px] font-semibold text-[var(--oo-text)] underline decoration-[var(--oo-border)] underline-offset-4 hover:text-[var(--oo-link-hover)]">
             {t.cmdMore}
             <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {COMMANDS.map(({ cmd, href, icon: Icon, color, label }) => (
-            <li key={cmd} className="oo-card flex flex-col gap-4 p-5">
+          {COMMANDS.map(({ cmd, href, icon: Icon, label }) => (
+            <li key={cmd} className="oo-card flex flex-col gap-4 p-6">
               <Link href={href} className="group flex items-center gap-3 no-underline">
                 <span
                   aria-hidden="true"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px]"
-                  style={{ color, backgroundColor: `color-mix(in srgb, ${color} 12%, var(--oo-surface))` }}
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[var(--oo-surface-sunk)] text-[var(--oo-text)]"
                 >
                   <Icon className="h-5 w-5" />
                 </span>
@@ -385,7 +380,7 @@ export function DocsHome({ lang }: { lang: Locale }) {
 
       {/* Community */}
       <section className="mx-auto w-full max-w-[1232px] pb-8" aria-labelledby="community">
-        <div className="oo-card flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="oo-card flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <h2 id="community" className="heading-3 !mb-0">{t.communityTitle}</h2>
           <div className="flex flex-wrap gap-3">
             <a href="https://github.com/openonion/connectonion" target="_blank" rel="noopener noreferrer" className="oo-btn oo-btn-secondary">

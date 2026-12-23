@@ -169,7 +169,7 @@ export function DocsSidebar() {
 
   useEffect(() => {
     if (activeItemRef.current) {
-      activeItemRef.current.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      activeItemRef.current.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
     }
   }, [pathname])
 
@@ -186,8 +186,9 @@ export function DocsSidebar() {
 
   return (
     <div className="flex h-full w-full flex-col">
-      {/* Header — only shown in mobile drawer; desktop has top bar */}
-
+      <span className="sr-only" role="status" aria-live="polite">
+        {copyStatus === 'success' || itemCopyStatus === 'success' ? 'Copied' : ''}
+      </span>
 
       {/* Search */}
       <div className="px-2 pb-3 pt-2">
@@ -200,7 +201,7 @@ export function DocsSidebar() {
             aria-label="Search documentation"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-10 w-full rounded-full border border-[var(--oo-border)] bg-[var(--oo-surface)] pl-8 pr-10 text-sm text-[var(--oo-text)] placeholder:text-[var(--oo-text-muted)] transition-colors focus:border-[var(--oo-border-strong)]"
+            className="h-12 w-full rounded-lg border border-[var(--oo-text-muted)] bg-[var(--oo-surface)] pl-8 pr-10 text-sm text-[var(--oo-text)] placeholder:text-[var(--oo-text-muted)] transition-colors focus:border-[var(--oo-border-strong)]"
           />
           {searchQuery ? (
             <button
@@ -268,8 +269,9 @@ export function DocsSidebar() {
         {Object.entries(navigationSections).map(([section, items], idx) => (
           <div key={section} className={`mb-2 ${idx > 0 ? 'pt-1' : ''}`}>
             <button
+              aria-expanded={openSections.includes(section)}
               onClick={() => toggleSection(section)}
-              className={`w-full flex min-h-8 items-center justify-between px-3 py-1 text-left text-[13px] font-semibold transition-colors rounded-md ${
+              className={`w-full flex min-h-9 items-center justify-between px-3 py-1 text-left text-[13px] font-semibold transition-colors rounded-full ${
                 openSections.includes(section)
                   ? 'text-gray-900'
                   : 'text-gray-500 hover:text-gray-900'
@@ -317,10 +319,10 @@ export function DocsSidebar() {
                           <button
                             onClick={(e) => { e.preventDefault(); e.stopPropagation(); copyMarkdown(item.href) }}
                             className="absolute right-2 top-1/2 -translate-y-1/2
-                                       opacity-0 group-hover:opacity-100
+                                       opacity-0 group-hover:opacity-100 focus-visible:opacity-100
                                        transition-opacity duration-200
-                                       min-h-[44px] min-w-[44px] p-2 rounded-md hover:bg-gray-100
-                                       hidden lg:block"
+                                       size-9 rounded-full bg-[var(--oo-surface)] text-[var(--oo-text-muted)] hover:bg-gray-100
+                                       hidden lg:grid place-items-center"
                             aria-label={`Copy ${item.title} as markdown`}
                           >
                             {itemCopyStatus === 'loading' && copiedPath === item.href ? (
@@ -384,21 +386,21 @@ export function DocsSidebar() {
       <div className="border-t border-[var(--oo-border)] px-1 py-2">
         <div className="flex items-center gap-1">
           <a href="https://github.com/openonion/connectonion" target="_blank" rel="noopener noreferrer"
-            className="p-2 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-all" title="GitHub">
+            className="p-2 rounded-full text-[var(--oo-text-muted)] hover:text-gray-700 hover:bg-gray-100 transition-all" title="GitHub">
             <FaGithub className="w-3.5 h-3.5" />
           </a>
           <a href="https://pypi.org/project/connectonion/" target="_blank" rel="noopener noreferrer"
-            className="p-2 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-all" title="PyPI">
+            className="p-2 rounded-full text-[var(--oo-text-muted)] hover:text-gray-700 hover:bg-gray-100 transition-all" title="PyPI">
             <FaPython className="w-3.5 h-3.5" />
           </a>
           <a href="https://discord.gg/4xfD9k8AUF" target="_blank" rel="noopener noreferrer"
-            className="p-2 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-all" title="Discord">
+            className="p-2 rounded-full text-[var(--oo-text-muted)] hover:text-gray-700 hover:bg-gray-100 transition-all" title="Discord">
             <FaDiscord className="w-3.5 h-3.5" />
           </a>
           <button
             onClick={handleCopyAllDocs}
             disabled={copyStatus === 'copying'}
-            className="p-2 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-all disabled:opacity-50"
+            className="p-2 rounded-full text-[var(--oo-text-muted)] hover:text-gray-700 hover:bg-gray-100 transition-all disabled:opacity-50"
             title={copyStatus === 'success' ? 'Copied!' : 'Copy all docs to clipboard'}
             aria-label={copyStatus === 'copying' ? 'Copying documentation' : copyStatus === 'success' ? 'Copied!' : 'Copy all docs to clipboard'}
           >

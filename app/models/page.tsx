@@ -178,7 +178,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
         <h2 className="heading-2">Quick Start (60 Seconds)</h2>
 
         {/* Managed Keys Path */}
-        <div className="bg-gradient-to-br from-gray-50 to-gray-100 p-6 rounded-xl border border-gray-200 mb-6">
+        <div className="oo-card p-4 sm:p-6 mb-6">
           <h3 className="text-xl font-semibold mb-4 flex items-center text-gray-900">
             <HiOutlineBolt className="mr-2 h-5 w-5 icon-ui" />
             Easiest Way: Use Managed Keys
@@ -296,8 +296,8 @@ response = agent.input("Explain quantum computing")`}
           When you don't specify a model, ConnectOnion uses co/gemini-3.8-flash. Out of credits? co status names the free co/gemma and co/llama, or a local model as ollama/&lt;model&gt;:
         </p>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-6">
-          <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div className="oo-card p-4 sm:p-6">
             <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
               <HiOutlineUsers className="mr-2 h-5 w-5 icon-ui" />
               Agent Default
@@ -320,7 +320,7 @@ agent = Agent("assistant", model="co/gemini-3.8-flash")
             </p>
           </div>
 
-          <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+          <div className="oo-card p-4 sm:p-6">
             <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
               <HiOutlineBolt className="mr-2 h-5 w-5 icon-ui" />
               llm_do Default
@@ -359,40 +359,44 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
         <div className="flex flex-wrap gap-2 mb-6">
           <button
             onClick={() => setActiveProvider('openai')}
-            className={`px-4 py-2 min-h-[48px] rounded-lg font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${
+            aria-pressed={activeProvider === 'openai'}
+            className={`min-h-12 rounded-full border px-4 py-2 font-semibold transition-colors ${
               activeProvider === 'openai'
-                ? 'bg-gray-900 text-gray-100'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'border-[var(--oo-border-strong)] bg-[var(--oo-surface-sunk)] text-[var(--oo-text)]'
+                : 'border-[var(--oo-border)] bg-[var(--oo-surface)] text-[var(--oo-text-muted)] hover:border-[var(--oo-border-strong)]'
             }`}
           >
             OpenAI
           </button>
           <button
             onClick={() => setActiveProvider('google')}
-            className={`px-4 py-2 min-h-[48px] rounded-lg font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${
+            aria-pressed={activeProvider === 'google'}
+            className={`min-h-12 rounded-full border px-4 py-2 font-semibold transition-colors ${
               activeProvider === 'google'
-                ? 'bg-gray-900 text-gray-100'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'border-[var(--oo-border-strong)] bg-[var(--oo-surface-sunk)] text-[var(--oo-text)]'
+                : 'border-[var(--oo-border)] bg-[var(--oo-surface)] text-[var(--oo-text-muted)] hover:border-[var(--oo-border-strong)]'
             }`}
           >
             Google Gemini
           </button>
           <button
             onClick={() => setActiveProvider('anthropic')}
-            className={`px-4 py-2 min-h-[48px] rounded-lg font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${
+            aria-pressed={activeProvider === 'anthropic'}
+            className={`min-h-12 rounded-full border px-4 py-2 font-semibold transition-colors ${
               activeProvider === 'anthropic'
-                ? 'bg-gray-900 text-gray-100'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'border-[var(--oo-border-strong)] bg-[var(--oo-surface-sunk)] text-[var(--oo-text)]'
+                : 'border-[var(--oo-border)] bg-[var(--oo-surface)] text-[var(--oo-text-muted)] hover:border-[var(--oo-border-strong)]'
             }`}
           >
             Anthropic Claude
           </button>
           <button
             onClick={() => setActiveProvider('mistral')}
-            className={`px-4 py-2 min-h-[48px] rounded-lg font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${
+            aria-pressed={activeProvider === 'mistral'}
+            className={`min-h-12 rounded-full border px-4 py-2 font-semibold transition-colors ${
               activeProvider === 'mistral'
-                ? 'bg-gray-900 text-gray-100'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'border-[var(--oo-border-strong)] bg-[var(--oo-surface-sunk)] text-[var(--oo-text)]'
+                : 'border-[var(--oo-border)] bg-[var(--oo-surface)] text-[var(--oo-text-muted)] hover:border-[var(--oo-border-strong)]'
             }`}
           >
             Mistral AI
@@ -401,7 +405,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
 
         {activeProvider === 'openai' && (
           <div className="space-y-4">
-            <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+            <div className="oo-card p-4 sm:p-6">
               <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
                 <HiOutlineCpuChip className="mr-2 h-5 w-5 icon-ui" />
                 GPT-5 Series
@@ -422,7 +426,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
               </div>
             </div>
 
-            <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+            <div className="oo-card p-4 sm:p-6">
               <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
                 <HiOutlineCpuChip className="mr-2 h-5 w-5 icon-ui" />
                 Reasoning Models
@@ -439,7 +443,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
 
         {activeProvider === 'google' && (
           <div className="space-y-4">
-            <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+            <div className="oo-card p-4 sm:p-6">
               <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
                 <HiOutlineCpuChip className="mr-2 h-5 w-5 icon-ui" />
                 Gemini 3 (Newest)
@@ -468,7 +472,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
               </div>
             </div>
 
-            <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+            <div className="oo-card p-4 sm:p-6">
               <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
                 <HiOutlineEye className="mr-2 h-5 w-5 icon-ui" />
                 Gemini 2.5
@@ -485,7 +489,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
               </div>
             </div>
 
-            <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+            <div className="oo-card p-4 sm:p-6">
               <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
                 <HiOutlineBolt className="mr-2 h-5 w-5 icon-ui" />
                 Gemini 2.0
@@ -506,7 +510,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
 
         {activeProvider === 'anthropic' && (
           <div className="space-y-4">
-            <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+            <div className="oo-card p-4 sm:p-6">
               <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
                 <HiOutlineSquare3Stack3D className="mr-2 h-5 w-5 icon-ui" />
                 Claude 4.5 Series (Latest)
@@ -527,12 +531,12 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
               </div>
               <div className="mt-4 p-3 bg-gray-50 rounded border border-gray-200">
                 <p className="text-xs text-gray-500">
-                  <span className="inline-flex items-center gap-1"><HiOutlineCheckCircle className="w-3.5 h-3.5 text-green-600 flex-shrink-0" />All 4.5 series models support <strong>structured output</strong> with Pydantic models</span>
+                  <span className="inline"><HiOutlineCheckCircle className="mr-1 inline size-4 text-[var(--oo-success)]" />All 4.5 series models support <strong>structured output</strong> with Pydantic models</span>
                 </p>
               </div>
             </div>
 
-            <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+            <div className="oo-card p-4 sm:p-6">
               <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
                 <HiOutlineGlobeAlt className="mr-2 h-5 w-5 icon-ui" />
                 Claude 4 Series (Previous Gen)
@@ -559,7 +563,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
 
         {activeProvider === 'mistral' && (
           <div className="space-y-4">
-            <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+            <div className="oo-card p-4 sm:p-6">
               <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
                 <HiOutlineCpuChip className="mr-2 h-5 w-5 icon-ui" />
                 Mistral Latest
@@ -580,7 +584,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
               </div>
               <div className="mt-4 p-3 bg-gray-50 rounded border border-gray-200">
                 <p className="text-xs text-gray-500">
-                  <span className="inline-flex items-center gap-1"><HiOutlineExclamationTriangle className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />Mistral models require the <code className="bg-gray-100 px-1 rounded">mistral/</code> prefix and your own API key</span> (<code className="bg-gray-100 px-1 rounded">MISTRAL_API_KEY</code>).
+                  <span className="inline"><HiOutlineExclamationTriangle className="mr-1 inline size-4 text-[var(--oo-warning-text)]" />Mistral models require the <code className="bg-gray-100 px-1 rounded">mistral/</code> prefix and your own API key</span> (<code className="bg-gray-100 px-1 rounded">MISTRAL_API_KEY</code>).
                   Unlike other providers, there's no bare-name inference — the prefix is required. Managed keys (<code className="bg-gray-100 px-1 rounded">co/</code> prefix) are not yet available for Mistral.
                 </p>
               </div>
@@ -593,8 +597,8 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
       <section className="mb-16">
         <h2 className="heading-2">Model Selection Guide</h2>
         
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="oo-card p-4 sm:p-6">
             <h3 className="font-semibold mb-4 flex items-center text-gray-900">
               <HiOutlineCpuChip className="mr-2 h-5 w-5 icon-ui" />
               Best for Coding
@@ -606,7 +610,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
             />
           </div>
 
-          <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+          <div className="oo-card p-4 sm:p-6">
             <h3 className="font-semibold mb-4 flex items-center text-gray-900">
               <HiOutlineBolt className="mr-2 h-5 w-5 icon-ui" />
               Fast Responses
@@ -618,7 +622,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
             />
           </div>
 
-          <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+          <div className="oo-card p-4 sm:p-6">
             <h3 className="font-semibold mb-4 flex items-center text-gray-900">
               <HiOutlineCurrencyDollar className="mr-2 h-5 w-5 icon-ui" />
               Cost-Optimized
@@ -630,7 +634,7 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
             />
           </div>
 
-          <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+          <div className="oo-card p-4 sm:p-6">
             <h3 className="font-semibold mb-4 flex items-center text-gray-900">
               <HiOutlineEye className="mr-2 h-5 w-5 icon-ui" />
               Multimodal
@@ -648,9 +652,9 @@ result = llm_do("...", model="co/gemini-3.7-flash")`}
       <section className="mb-16">
         <h2 className="heading-2">Two Ways to Use Models</h2>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Managed Keys */}
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 p-6 rounded-xl border border-gray-200">
+          <div className="oo-card p-4 sm:p-6">
             <h3 className="text-lg font-semibold mb-4 flex items-center text-gray-900">
               <HiOutlineBolt className="mr-2 h-5 w-5 icon-ui" />
               Option 1: Managed Keys

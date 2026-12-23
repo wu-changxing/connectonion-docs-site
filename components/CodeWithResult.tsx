@@ -37,8 +37,8 @@
 
 'use client'
 
-import { useState } from 'react'
-import { HiOutlineClipboard, HiOutlineCheck, HiOutlineCommandLine, HiOutlineCodeBracket } from 'react-icons/hi2'
+import { CopyCodeButton } from './CopyCommand'
+import { HiOutlineCommandLine, HiOutlineCodeBracket } from 'react-icons/hi2'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { ooPrism } from '../lib/ooPrism'
 // lib/ooPrism is the design system's code theme: no per-token backgrounds,
@@ -61,14 +61,6 @@ export default function CodeWithResult({
   showRunButton = false,
   fileName
 }: CodeWithResultProps) {
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(code)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-
   // Function to render Python REPL output with syntax highlighting
   const renderPythonRepl = (text: string) => {
     const lines = text.split('\n')
@@ -159,11 +151,11 @@ export default function CodeWithResult({
   }
 
   return (
-    <div className={`code-block bg-gray-950 rounded-[14px] overflow-hidden border border-gray-800 ${className}`}>
+    <div className={`code-block bg-gray-950 rounded-lg overflow-hidden border border-gray-800 ${className}`}>
       <div className="flex flex-col divide-y divide-gray-800">
         {/* Code Section */}
         <div className="relative">
-          <div className="flex items-center justify-between py-1.5 pl-4 pr-1.5 border-b border-gray-800">
+          <div className="flex items-center justify-between py-2 pl-4 pr-2 border-b border-gray-800">
             <div className="flex items-center gap-2">
               {language === 'python' ? (
                 <div className="flex items-center gap-2">
@@ -190,15 +182,8 @@ export default function CodeWithResult({
               )}
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono text-gray-500 select-none hidden sm:block">{language}</span>
-              <button
-                onClick={handleCopy}
-                className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${copied ? 'bg-green-500 text-gray-950' : 'text-gray-400 hover:bg-gray-800 hover:text-gray-50'}`}
-                title="Copy code"
-                aria-label="Copy code to clipboard"
-              >
-                {copied ? <HiOutlineCheck className="h-4 w-4" /> : <HiOutlineClipboard className="h-4 w-4" />}
-              </button>
+              <span className="text-xs text-[var(--oo-grey-400)] select-none hidden sm:block">{language}</span>
+              <CopyCodeButton value={code} label="Copy code to clipboard" />
             </div>
           </div>
           <div className="relative">
