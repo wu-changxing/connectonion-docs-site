@@ -5,6 +5,8 @@ Complete generated catalogs: https://docs.connectonion.com/docs-index.txt and ht
 This file contains comprehensive, citation-ready documentation for ConnectOnion.
 Source: https://docs.connectonion.com | Website: https://www.connectonion.com | GitHub: https://github.com/openonion/connectonion | PyPI: https://pypi.org/project/connectonion/
 
+[Claude Code and Codex session handoff](https://docs.connectonion.com/guides/claude-code-codex-handoff) ([中文指南](https://docs.connectonion.com/zh/guides/claude-code-codex-handoff)) explains how to preview, approve and resume an experimental co handoff. Even on one machine, send to your own address through the encrypted service.
+
 [WorkBuddy and WeChat](https://docs.connectonion.com/guides/workbuddy-wechat) ([中文指南](https://docs.connectonion.com/zh/guides/workbuddy-wechat)) covers assigning tasks via Claw and reading your own local WeChat history on macOS. WorkBuddy would need to run local commands, which we have not tested. Experimental REM can keep traceable notes from approved chats.
 
 Engineering journal catalog: https://docs.connectonion.com/blog/llms.txt | RSS: https://docs.connectonion.com/blog/feed.xml

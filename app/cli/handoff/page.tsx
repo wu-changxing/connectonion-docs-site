@@ -7,6 +7,7 @@
 
 'use client'
 
+import Link from 'next/link'
 import { HiOutlineArrowsRightLeft, HiOutlineBolt, HiOutlineCommandLine, HiOutlineLockClosed, HiOutlineQuestionMarkCircle, HiOutlineShieldCheck, HiOutlineUserGroup } from 'react-icons/hi2'
 import CodeWithResult from '../../../components/CodeWithResult'
 import { CommandBlock } from '../../../components/CommandBlock'
@@ -41,6 +42,10 @@ export default function CliHandoffPage() {
             <p className="mt-3">
               <a className="underline" href="https://handoff.openonion.ai/#how">See a session handoff</a>
               {' '}or <a className="underline" href="https://handoff.openonion.ai/#privacy">review what gets shared</a>.
+            </p>
+            <p className="mt-3">
+              <Link className="underline" href="/guides/claude-code-codex-handoff">Move a session between Claude Code and Codex</Link>
+              {' · '}<Link className="underline" href="/zh/guides/claude-code-codex-handoff" lang="zh-CN">中文指南</Link>
             </p>
           </div>
         </section>

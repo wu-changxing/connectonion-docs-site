@@ -171,6 +171,7 @@
 - [Muse and WhatsApp](https://docs.connectonion.com/guides/muse-whatsapp): Companion device setup, dedicated number and policy risks.
 - [Can Muse connect to WeChat?](https://docs.connectonion.com/guides/muse-wechat): Meta's Muse pages name WhatsApp, not WeChat. co wechat is read-only and macOS only.
 - [Can Claude Duet connect to WeChat?](https://docs.connectonion.com/guides/claude-duet-wechat): Claude Duet's public pages do not list WeChat. co wechat is read-only and macOS only.
+- [Claude Code and Codex session handoff](https://docs.connectonion.com/guides/claude-code-codex-handoff): Transfer a Codex session to Claude Code or go the other way. Review the redacted draft, send it to yourself or a teammate and resume in the project folder.
 - [WorkBuddy and WeChat](https://docs.connectonion.com/guides/workbuddy-wechat): Assign tasks via Claw or read your own chats on macOS. WorkBuddy terminal access is untested. Includes REM source permissions.
 - [Grok Bot and Google Drive with co gdrive](https://docs.connectonion.com/guides/grok-bot-google-drive): Download Drive files to disk so the transfer does not have to fit in the model context. No chunked upload retry claimed.
 - [Connect Grok Bot to Gmail](https://docs.connectonion.com/guides/grok-bot-gmail): Grok Bot has its own Gmail app. co gmail lists, reads, searches and drafts after co auth google.
@@ -188,6 +189,7 @@
 - [日本語ガイド](https://docs.connectonion.com/ja/guides): Muse と CLI のガイド一覧。
 - [Muse 接入微信，能在群里 @ 它吗？](https://docs.connectonion.com/zh/guides/muse-wechat): 区分在微信里找 Muse 和在 Mac 上查自己的聊天记录。了解 Meta 公布的 Mac 权限、社区技能和 co wechat 的只读限制。
 - [Claude Duet 接入微信，什么时候要用 Claude Code？](https://docs.connectonion.com/zh/guides/claude-duet-wechat): Duet 的云电脑无法直接查本机微信。用 Mac 终端或 Claude Code 核对群聊待办，了解账号风险和只读范围。
+- [Claude Code 与 Codex 会话交接](https://docs.connectonion.com/zh/guides/claude-code-codex-handoff): 用 co handoff 把 Codex 对话交给 Claude Code，或反向交接。先核对脱敏预览，再加密发给自己或同事，在项目目录里粘贴一行提示就能继续。
 - [WorkBuddy 接入微信与读取聊天记录](https://docs.connectonion.com/zh/guides/workbuddy-wechat): 微信助理扫码派活、Mac 本机只读条件与 REM 授权范围。尚未实测 WorkBuddy 调用 co wechat。
 - [Grok Bot 连接 Google Drive，怎么把验收资料下载到本机？](https://docs.connectonion.com/zh/guides/grok-bot-google-drive): 用 co gdrive 按文件名找验收资料，核对下载目录、表格导出范围和上传结果，避免漏掉工作表或重复上传。
 - [Grok Bot 接入 Gmail，怎么只查询盘、先不回信？](https://docs.connectonion.com/zh/guides/grok-bot-gmail): 外贸邮箱交接时，用 co gmail 查近期询盘，保留未读状态。核对报价草稿后再决定是否发送。

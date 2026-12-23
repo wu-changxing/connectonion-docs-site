@@ -1,5 +1,7 @@
 # co handoff (experimental)
 
+[Move a session between Claude Code and Codex](/guides/claude-code-codex-handoff) · [中文指南](/zh/guides/claude-code-codex-handoff)
+
 [Session handoff walkthrough](https://handoff.openonion.ai/#how) · [Privacy](https://handoff.openonion.ai/#privacy)
 
 Hand the context of what you discussed with your coding agent to another
