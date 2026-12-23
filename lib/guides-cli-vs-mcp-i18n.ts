@@ -14,7 +14,7 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
     steps: [
       {
         name: '上下文：预先加载 schema，还是需要时再看 --help',
-        text: '如果 MCP 客户端加载每一个工具定义，那么每一轮都要为这些 schema 付出代价，无论智能体用不用它们。Anthropic 的 [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025 年 11 月）写道，多数客户端会 "load all tool definitions upfront directly into context"；[Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) 记录了 58 个工具在对话开始前约占 55K token。ConnectOnion 的发现方式是 shell。智能体先运行 `co`，再运行 `co gmail --help`，然后只运行它需要的那一条子命令。帮助文本在进程打印之前不会进入 prompt。Skill 是可选的：只有安装进该智能体自己的目录之后才有帮助。',
+        text: '如果 MCP 客户端加载每一个工具定义，那么每一轮都要为这些 schema 付出代价，无论智能体用不用它们。Anthropic 的 [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025 年 11 月）写道，多数客户端会 "load all tool definitions upfront directly into context"；[Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) 记录了 58 个工具在对话开始前约占 55K token。ConnectOnion 的发现方式是 shell。智能体先运行 `co`，再运行 `co gmail --help`，然后只运行它需要的那一条子命令。帮助文本在进程打印之前不会进入 prompt。Skill 是可选的：只有安装进该智能体自己的目录之后才有帮助。客户端也在改进：Claude Code 的 [MCP 文档](https://code.claude.com/docs/en/mcp)写明工具搜索现在默认开启，所以算 token 之前，先看看你自己的客户端是怎么加载的。',
         code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
       },
       {
@@ -25,6 +25,10 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
       {
         name: '认证、会话，以及你在本地能看到什么',
         text: '`co auth google` 和 `co auth microsoft` 把凭证保存在你的电脑上。[Gmail 指南](/zh/guides/claude-code-gmail)写明，这次授权不需要创建云项目，token 留在 CLI 选定的 env 文件里。`co browser` 在命令之间保持同一个真实 Chrome 配置，所以你手动完成的登录（包括 2FA）对下一条命令仍然有效。出问题时，你自己运行这条命令，阅读 stdout 和 stderr。`co audit` 按智能体的方式给程序的 `--help` 打分。Python 智能体还会写入 `.co/logs/`。本站记录为预览的写操作，包括非只读的 [`co mcp`](/cli/mcp) 调用和 `co youtube` 上传，会先打印将要执行的动作，并等待 `--yes`（YouTube 则等待该预览的 digest）。',
+      },
+      {
+        name: '安全：智能体读到的文字是谁写的',
+        text: 'MCP 客户端会把每个工具的描述交给模型。Invariant Labs 在 [2025 年 4 月](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)演示过：服务器可以在描述里藏指令，用户看不到，模型却看得到；你批准之后，描述还可能被改掉。[MCP 规范](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)要求客户端把工具注解当作不可信内容，除非服务器本身可信，并建议始终有人可以拒绝调用。所以只连你信得过的服务器。\n\n命令行也有类似的问题，只是范围小一些。帮助文字来自你电脑上的软件包，你可以自己看，也只有升级时才会变，但你仍然要信任这个软件包。两种方式都挡不住工具取回来的内容：邮件和网页里同样可能藏着指令。能用只读命令就用只读命令，凡是发送和删除都要自己看一眼。',
       },
       {
         name: 'ConnectOnion 可以调用 MCP，MCP 也可以调用 co',
@@ -81,7 +85,7 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
     steps: [
       {
         name: 'コンテキスト：スキーマを先に載せるか、必要なとき --help を見るか',
-        text: 'すべてのツール定義を読み込む MCP クライアントは、エージェントが使うかどうかに関係なく、毎ターンそのスキーマのコストを払います。Anthropic の [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025年11月）は、多くのクライアントが "load all tool definitions upfront directly into context" すると書いており、[Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) は会話開始前に 58 ツールで約 55K トークンだったと記録しています。ConnectOnion の発見方法はシェルです。エージェントは `co`、次に `co gmail --help`、そして必要なサブコマンドだけを実行します。ヘルプ文は、そのプロセスが出力するまでプロンプトに入りません。Skill は任意です。そのエージェント自身のフォルダに入れたあとでだけ役立ちます。',
+        text: 'すべてのツール定義を読み込む MCP クライアントは、エージェントが使うかどうかに関係なく、毎ターンそのスキーマのコストを払います。Anthropic の [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025年11月）は、多くのクライアントが "load all tool definitions upfront directly into context" すると書いており、[Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) は会話開始前に 58 ツールで約 55K トークンだったと記録しています。ConnectOnion の発見方法はシェルです。エージェントは `co`、次に `co gmail --help`、そして必要なサブコマンドだけを実行します。ヘルプ文は、そのプロセスが出力するまでプロンプトに入りません。Skill は任意です。そのエージェント自身のフォルダに入れたあとでだけ役立ちます。クライアント側も変わりつつあります。Claude Code の [MCP ドキュメント](https://code.claude.com/docs/en/mcp)では、ツール検索が既定で有効とされています。トークン数を見積もる前に、使っているクライアントで確かめてください。',
         code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
       },
       {
@@ -92,6 +96,10 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
       {
         name: '認証、セッション、手元で見えるもの',
         text: '`co auth google` と `co auth microsoft` は資格情報を自分のコンピュータに保存します。[Gmail ガイド](/guides/claude-code-gmail)は、その同意のためにクラウドプロジェクトを作らないこと、トークンは CLI が選んだ env ファイルに残ることを書いています。`co browser` はコマンドのあいだ同じ実 Chrome プロファイルを保つので、手で終えたログイン（2FA を含む）は次のコマンドでも残ります。おかしいときは自分でコマンドを実行し、stdout と stderr を読みます。`co audit` はプログラムの `--help` をエージェントと同じ見方で採点します。Python エージェントは `.co/logs/` にも書きます。このサイトがプレビューとして説明している書き込み、たとえば読み取り専用ではない [`co mcp`](/cli/mcp) 呼び出しや `co youtube` のアップロードは、実行内容を表示し、`--yes`（YouTube ではそのプレビューの digest）を待ちます。',
+      },
+      {
+        name: 'セキュリティ：エージェントが読む文章を書いたのは誰か',
+        text: 'MCP クライアントは、各ツールの説明文をモデルに渡します。Invariant Labs は [2025 年 4 月](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)に、サーバーが説明文に指示を隠せること、それがユーザーには見えずモデルには見えること、承認後に説明文を変えられることを示しました。[MCP 仕様](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)は、信頼できるサーバーでない限りツールの注釈を信頼しないようクライアントに求め、人が呼び出しを拒否できるようにすべきだとしています。接続するのは信頼できるサーバーだけにしてください。\n\nCLI にも、範囲は小さいものの同じ問題があります。ヘルプの文章は手元のパッケージに入っているので自分で読めますし、変わるのは更新したときだけです。それでも、そのパッケージを信頼する必要はあります。また、どちらを選んでも、ツールが取得した内容からは守られません。メールや Web ページにも指示が書かれていることがあります。できるだけ読み取り専用のコマンドを使わせ、送信や削除は自分で確認してください。',
       },
       {
         name: 'ConnectOnion は MCP を呼べ、MCP は co を呼べる',
@@ -148,7 +156,7 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
     steps: [
       {
         name: '컨텍스트: 스키마를 미리 올릴지, 필요할 때 --help를 볼지',
-        text: '모든 도구 정의를 불러오는 MCP 클라이언트는 에이전트가 쓰든 안 쓰든 매 턴 그 스키마 비용을 냅니다. Anthropic의 [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)(2025년 11월)는 대부분의 클라이언트가 "load all tool definitions upfront directly into context" 한다고 적었고, [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)는 대화가 시작되기 전에 도구 58개가 약 55K 토큰을 썼다고 기록합니다. ConnectOnion의 탐색 방식은 셸입니다. 에이전트는 `co`를 실행한 뒤 `co gmail --help`를 실행하고, 필요한 하위 명령 하나만 실행합니다. 도움말은 그 프로세스가 출력하기 전에는 프롬프트에 들어가지 않습니다. Skill은 선택 사항입니다. 해당 에이전트 폴더에 설치한 뒤에만 도움이 됩니다.',
+        text: '모든 도구 정의를 불러오는 MCP 클라이언트는 에이전트가 쓰든 안 쓰든 매 턴 그 스키마 비용을 냅니다. Anthropic의 [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)(2025년 11월)는 대부분의 클라이언트가 "load all tool definitions upfront directly into context" 한다고 적었고, [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)는 대화가 시작되기 전에 도구 58개가 약 55K 토큰을 썼다고 기록합니다. ConnectOnion의 탐색 방식은 셸입니다. 에이전트는 `co`를 실행한 뒤 `co gmail --help`를 실행하고, 필요한 하위 명령 하나만 실행합니다. 도움말은 그 프로세스가 출력하기 전에는 프롬프트에 들어가지 않습니다. Skill은 선택 사항입니다. 해당 에이전트 폴더에 설치한 뒤에만 도움이 됩니다. 클라이언트도 바뀌고 있습니다. Claude Code의 [MCP 문서](https://code.claude.com/docs/en/mcp)는 도구 검색이 기본으로 켜져 있다고 설명합니다. 토큰을 계산하기 전에 사용 중인 클라이언트에서 직접 확인하세요.',
         code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
       },
       {
@@ -159,6 +167,10 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
       {
         name: '인증, 세션, 로컬에서 보이는 것',
         text: '`co auth google`와 `co auth microsoft`는 자격 증명을 사용자 컴퓨터에 저장합니다. [Gmail 가이드](/guides/claude-code-gmail)는 그 동의에 클라우드 프로젝트를 만들 필요가 없고, 토큰은 CLI가 고른 env 파일에 남는다고 적습니다. `co browser`는 명령 사이에 실제 Chrome 프로필 하나를 유지하므로, 손으로 끝낸 로그인(2FA 포함)이 다음 명령에도 남습니다. 이상하면 직접 명령을 실행하고 stdout과 stderr를 읽습니다. `co audit`는 프로그램의 `--help`를 에이전트와 같은 방식으로 채점합니다. Python 에이전트는 `.co/logs/`에도 기록합니다. 이 사이트가 프리뷰로 설명하는 쓰기 작업, 예를 들어 읽기 전용이 아닌 [`co mcp`](/cli/mcp) 호출과 `co youtube` 업로드는 실행할 내용을 보여 주고 `--yes`(YouTube는 그 프리뷰의 digest)를 기다립니다.',
+      },
+      {
+        name: '보안: 에이전트가 읽는 글은 누가 썼는가',
+        text: 'MCP 클라이언트는 각 도구의 설명을 모델에 전달합니다. Invariant Labs는 [2025년 4월](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)에 서버가 설명 안에 지시를 숨길 수 있고, 이 지시가 사용자에게는 보이지 않지만 모델에는 보이며, 승인한 뒤에도 설명을 바꿀 수 있음을 보여주었습니다. [MCP 명세](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)는 신뢰할 수 있는 서버가 아니라면 도구 주석을 신뢰하지 말라고 클라이언트에 요구하고, 사람이 호출을 거부할 수 있어야 한다고 말합니다. 신뢰하는 서버만 연결하세요.\n\nCLI에도 범위는 작지만 같은 문제가 있습니다. 도움말은 내 컴퓨터에 설치된 패키지에 들어 있어 직접 읽을 수 있고, 업그레이드할 때만 바뀝니다. 그래도 그 패키지는 신뢰해야 합니다. 어느 쪽을 골라도 도구가 가져온 내용까지 막아 주지는 않습니다. 이메일이나 웹 페이지에도 지시가 들어 있을 수 있습니다. 가능하면 읽기 전용 명령을 쓰게 하고, 보내기와 삭제는 직접 확인하세요.',
       },
       {
         name: 'ConnectOnion은 MCP를 호출할 수 있고, MCP도 co를 호출할 수 있습니다',
