@@ -160,5 +160,23 @@
     "path": "/zh/guides/daily-email-summary-claude-code",
     "englishPath": "/guides/daily-email-summary-claude-code",
     "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
+    "path": "/zh/guides/deepseek-harness-integrations",
+    "englishPath": "/guides/deepseek-harness-integrations",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides/deepseek-harness-integrations",
+    "englishPath": "/guides/deepseek-harness-integrations",
+    "hreflang": "ja"
+  },
+  {
+    "locale": "ja",
+    "path": "/ja/guides",
+    "englishPath": "/guides",
+    "hreflang": "ja"
   }
 ]

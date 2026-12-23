@@ -112,11 +112,11 @@ const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Re
   },
   {
     href: '/guides',
-    hrefFor: { zh: '/zh/guides' },
+    hrefFor: { zh: '/zh/guides', ja: '/ja/guides' },
     text: {
       en: ['Guides', 'Gmail, WhatsApp, the browser, Claude Code.'],
       zh: ['指南', 'Gmail、WhatsApp、浏览器、Claude Code。'],
-      ja: ['ガイド', 'Gmail、WhatsApp、ブラウザ、Claude Code。'],
+      ja: ['ガイド', 'DeepSeek Harness の使い方と CLI・MCP の比較。'],
       ko: ['가이드', 'Gmail, WhatsApp, 브라우저, Claude Code.'],
       es: ['Guías', 'Gmail, WhatsApp, el navegador, Claude Code.'],
       fr: ['Guides', 'Gmail, WhatsApp, le navigateur, Claude Code.'],

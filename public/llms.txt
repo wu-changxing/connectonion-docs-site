@@ -23,6 +23,7 @@
 - [Introduction](https://docs.connectonion.com/): The agent CLI harness, and every co command
 - [中文首页](https://docs.connectonion.com/zh): ConnectOnion 文档中文首页。
 - [CLI vs MCP（简体中文）](https://docs.connectonion.com/zh/guides/cli-vs-mcp): 英文规范比较页的中文译本。CLI 与 MCP 如何发现工具、上下文成本和 `co mcp`。
+- [DeepSeek Harness の使い方と連携](https://docs.connectonion.com/ja/guides/deepseek-harness-integrations): GitHub の Issue から引き継ぎメモを作る。
 - [CLI vs MCP（日本語）](https://docs.connectonion.com/ja/guides/cli-vs-mcp): Japanese translation of the canonical comparison.
 - [CLI vs MCP（한국어）](https://docs.connectonion.com/ko/guides/cli-vs-mcp): Korean translation of the canonical comparison.
 - [Quick Start](https://docs.connectonion.com/quickstart): CLI only: install, co init, then connect email, Gmail, a browser, chat apps and Claude Code
@@ -52,6 +53,7 @@
 - [How to connect Claude Code to Gmail, Slack, Notion and other apps](https://docs.connectonion.com/guides/connect-claude-code-to-apps): Give Claude Code one command line for Gmail, Slack, Notion, YouTube and more. Install co, link its skills, then allow only the commands you trust.
 - [How to connect Codex to Gmail, Slack, Notion and other apps](https://docs.connectonion.com/guides/connect-codex-to-apps): Codex can use Gmail, Slack, Notion and YouTube through the co command, but its sandbox blocks the network. One narrow rule fixes that. Tested steps.
 - [How to connect OpenCode to Gmail, Slack, Notion and other apps](https://docs.connectonion.com/guides/connect-opencode-to-apps): OpenCode finds the co skills on its own, so it can use Gmail, Slack, Notion and YouTube with no plugin or MCP server. Tested with a free model.
+- [Connect DeepSeek Harness to Telegram, GitHub and OpenCode](https://docs.connectonion.com/guides/deepseek-harness-integrations): Test a bot inbox, triage issues and distinguish OpenCode provider setup.
 - [How to connect Hermes Agent to Gmail, Slack, Notion and other apps](https://docs.connectonion.com/guides/connect-hermes-agent-to-apps): Point Hermes Agent at the co skills with one setting, so it can use Gmail, Slack, Notion and more from its shell. Includes the safe setting for cron jobs.
 - [How to connect WeChat to Codex, Claude Code, Hermes or OpenClaw](https://docs.connectonion.com/guides/wechat-ai-agent): Two ways to connect WeChat to an AI agent: message Codex, Claude Code, Hermes or OpenClaw from WeChat, or let the agent read your chats. What each needs.
 - [How to let Claude Code or Codex read your WeChat chats on a Mac](https://docs.connectonion.com/guides/claude-code-wechat): Search and summarise your own WeChat for Mac history with Claude Code, Codex, OpenCode or Hermes. Read-only, local, and clear about the risks.
@@ -79,6 +81,7 @@
 - [让 Claude Code 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-claude-code-to-apps): 不用配置 MCP，让 Claude Code 通过 co 命令使用 Gmail、Slack、Notion、YouTube 等应用，并且只放行你信任的命令。
 - [让 Codex 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-codex-to-apps): Codex 可以通过 co 命令使用 Gmail、Slack、Notion 和 YouTube，但沙箱会拦住网络。加一条规则就能解决，附实测步骤。
 - [让 OpenCode 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-opencode-to-apps): OpenCode 会自动找到 co 的技能，不用插件或 MCP 就能使用 Gmail、Slack、Notion 和 YouTube。已用免费模型实测。
+- [DeepSeek Harness 接入微信、飞书教程](https://docs.connectonion.com/zh/guides/deepseek-harness-integrations): 在 Mac 上只读查微信，验证飞书群机器人的未读消息。
 - [让 Hermes Agent 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-hermes-agent-to-apps): 在 Hermes Agent 里加一项设置，让它读到 co 的技能，用命令行操作 Gmail、Slack、Notion 等应用。附定时任务的注意事项。
 - [让 Codex、Claude Code 读取和处理邮件：接入 Gmail](https://docs.connectonion.com/zh/guides/claude-code-gmail): 四条命令让 Codex 或 Claude Code 读取、搜索、整理 Gmail 邮件，也能起草回复。不用创建 Google Cloud 项目，凭据只存在你的电脑上。
 - [把 Outlook 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-outlook): 登录一次微软账号，让 Claude Code 或 Codex 读取、搜索、起草和定时发送 Outlook 邮件，也能查看日历。不用注册 Azure 应用。

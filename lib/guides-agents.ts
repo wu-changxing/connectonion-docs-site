@@ -133,6 +133,7 @@ export const AGENT_GUIDES: Guide[] = [
     ],
     related: [
       ['Connect Codex to your apps', '/guides/connect-codex-to-apps'],
+      ['DeepSeek Harness with Telegram and GitHub', '/guides/deepseek-harness-integrations'],
       ['Connect Hermes Agent to your apps', '/guides/connect-hermes-agent-to-apps'],
       ['All app guides', '/guides'],
     ],
@@ -174,6 +175,7 @@ export const AGENT_GUIDES: Guide[] = [
       ['Which model does it need?', 'Any model you have set up in Hermes that can use its terminal tool.'],
     ],
     related: [
+      ['DeepSeek Harness with Telegram and GitHub', '/guides/deepseek-harness-integrations'],
       ['Connect OpenCode to your apps', '/guides/connect-opencode-to-apps'],
       ['All app guides', '/guides'],
       ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],

@@ -11,6 +11,7 @@
  * the framework repo. Check `co <command> --help` before adding a claim.
  */
 
+import { deepSeekEn } from './guides-deepseek'
 import { AGENT_GUIDES } from './guides-agents'
 import { APP_GUIDES } from './guides-apps'
 import { WORK_GUIDES } from './guides-work'
@@ -560,6 +561,7 @@ export const GUIDES: Guide[] = [
     keywords: ['AI agent Telegram bot', 'AI agent Discord bot', 'Feishu bot AI agent', 'Lark bot', 'AI agent SMS', 'chat app AI agent CLI'],
   },
   ...APP_GUIDES,
+  deepSeekEn,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
   {

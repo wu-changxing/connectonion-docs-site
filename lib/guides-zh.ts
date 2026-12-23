@@ -1,3 +1,4 @@
+import { deepSeekZh } from './guides-deepseek'
 import type { Guide } from './guides'
 import { GUIDES_ZH_APPS } from './guides-zh-apps'
 
@@ -6,6 +7,7 @@ import { GUIDES_ZH_APPS } from './guides-zh-apps'
 const INSTALL = 'pip install connectonion\nco init\nco skills link'
 
 export const GUIDES_ZH: Record<string, Guide> = {
+  [deepSeekZh.slug]: deepSeekZh,
   ...GUIDES_ZH_APPS,
   'wechat-ai-agent': {
     slug: 'wechat-ai-agent',
