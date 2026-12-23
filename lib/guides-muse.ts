@@ -106,76 +106,73 @@ export const MUSE_GUIDES_ZH: Record<string, Guide> = {
   },
 }
 
-const checkedJa = 'コマンドは ConnectOnion のヘルプと各アプリのガイドで確認しました。Muse からの実行は未検証です。'
-const skillsJa: GuideStep = {
-  name: 'Muse 用の MCP サーバーやスキルは必要？',
-  text: 'Muse 用の MCP やスキルを探している方は、まず対象アプリの CLI を試してください。シェルを使えるエージェントなら直接実行できます。`co skills link` は ConnectOnion 付属のスキルを Claude Code と Codex にリンクします。Muse の設定は変わりません。[CLI と MCP の比較](/ja/guides/cli-vs-mcp)もご覧ください。',
-}
-const warningJa = '必ず専用番号を使い、個人の番号や従業員のメイン番号は絶対に使わないでください。リンクした端末からは全チャットが見えます。一般向けクライアントの自動操作は WhatsApp のビジネスメッセージングポリシーに違反し、Meta が番号を利用停止にする可能性があります。事前に [WhatsApp CLI の注意事項](/cli/whatsapp)をお読みください。'
-const wechatJa = '`co wechat` は macOS 専用で読み取りのみです。自分のチャットの一覧表示、閲覧、検索、連絡先の検索ができます。送信、返信、削除はできません。'
+const checkedJa = '各コマンドは ConnectOnion のガイドと CLI ヘルプで確認しました。Muse からの実行は未検証です。'
+const privacyJa = '個人情報を扱う場合は、社内規程と[個人情報保護委員会の個人情報保護法ガイドライン](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/)を参照し、利用目的や外部サービスに渡せる範囲を確認してください。'
+const warningJa = 'リンクした端末からは、そのアカウントの全チャットが見えます。必ず専用番号を用意し、個人の番号や従業員が普段使う番号は使わないでください。一般向けアプリの自動操作は [WhatsApp Business Messaging Policy](https://business.whatsapp.com/policy) に違反し、Meta が番号を利用停止にするおそれがあります。'
+const wechatJa = '`co wechat` は macOS 専用です。自分のチャットの一覧表示・閲覧・検索と連絡先の検索ができます。読み取り専用のため、送信・返信・削除はできません。'
+const skillsJa = 'シェルを使えるエージェントなら CLI を直接実行できます。`co skills link` で付属のスキルをリンクできるのは Claude Code と Codex です。Muse の設定は変わりません。'
 
 export const MUSE_GUIDES_JA: Record<string, Guide> = {
   'muse-integrations': {
     slug: 'muse-integrations',
-    title: 'Muse と連携できるアプリは？ アプリ別の CLI 一覧',
-    seoTitle: 'Muse と連携できるアプリ一覧と CLI の使い方 | ConnectOnion',
-    description: 'WeChat、WhatsApp、Gmail、Outlook、Slack、Telegram、Feishu、Lark、Google Drive で使える ConnectOnion のコマンドと実行条件を紹介します。',
-    answer: 'まず、アプリへのアクセスを許可した端末でエージェントがコマンドを実行できるか確認してください。Muse での実行は未確認です。以下は ConnectOnion のコマンドで、Muse に標準の連携機能を追加するものではありません。',
+    title: 'Muse とのアプリ連携を検討するとき、何を確認する？',
+    seoTitle: 'Muse のアプリ連携｜Gmail・Slack などの CLI の使い方 | ConnectOnion',
+    description: '見積書を探す、納期の変更を確認する。仕事の場面ごとに Gmail、Outlook、Google Drive、Slack などのコマンドと必要な権限を整理します。Muse からの実行は未検証です。',
+    answer: '「見積書はメール、納期変更の連絡はチャット」という案件なら、まず資料と連絡がどのアカウントに届いたかを確認しましょう。以下は ConnectOnion で使えるコマンドです。インストールしても Muse に連携機能は追加されません。Muse がシェルを使えるかは未確認です。',
     steps: [
-      { name: '実行する端末を確認する', text: '自分の端末にインストールし、`co commands` を実行します。次にエージェントにも同じ操作を頼みます。一覧が表示されなければ、ターミナルかシェルを使えるエージェントで進めてください。各ガイドに従ってアプリを認証します。', code: install },
-      { name: 'チャットを読む', text: wechatJa + ' [Muse と WeChat](/ja/guides/muse-wechat)と [WeChat CLI](/cli/wechat)に手順があります。\n\n[Muse と WhatsApp](/ja/guides/muse-whatsapp)では `co whatsapp` で別の端末をリンクします。' + warningJa },
-      { name: 'メールやファイルを探す', text: '領収書を探すなら、[Gmail](/cli/gmail) は `co gmail inbox`、[Outlook](/cli/outlook) は `co outlook inbox` で最近のメールを確認します。共有ファイルの場合は `co gdrive` で [Google Drive](/cli/gdrive) の最近のファイルを表示します。' },
-      { name: 'チームの未読メッセージを確認する', text: 'ボットを設定したら、[Slack](/cli/slack) は `co slack ls`、[Telegram](/cli/telegram) は `co telegram ls`、[Feishu](/cli/feishu) は `co feishu ls`、Lark は `co lark ls` で未読一覧を表示します。' },
-      skillsJa,
+      { name: '会社のメールで見積書を探す', text: 'Gmail なら `co gmail inbox`、Outlook なら `co outlook inbox` で最近の受信メールを一覧にします。添付ファイルが見当たらず、先方から Google Drive で共有された覚えがあれば、`co gdrive` で最近のファイルを確認します。メールの署名には担当者の氏名や直通番号が含まれることもあります。' + privacyJa },
+      { name: '納期変更の連絡がチーム宛てだったら', text: 'ボットを設定したアプリで未読の一覧を確認します。社内の Slack と海外拠点の Lark を併用している場合は、それぞれの受信箱を確認してください。\n\n| 連絡先 | 未読を表示するコマンド |\n| --- | --- |\n| Slack | `co slack ls` |\n| Lark | `co lark ls` |\n| Feishu（飛書） | `co feishu ls` |\n| Telegram | `co telegram ls` |' },
+      { name: '取引先と直接やり取りした場合', text: '[WeChat（微信）の履歴](/ja/guides/muse-wechat)は、ログイン中の Mac で確認します。' + wechatJa + '\n\n[WhatsApp の受信](/ja/guides/muse-whatsapp)には、`co whatsapp` で端末をリンクします。' + warningJa },
+      { name: 'アカウントを使う前に、実行環境を確かめる', text: '自分で管理する端末で次のコマンドを実行し、エージェントにも同じ端末で `co commands` の実行を依頼します。一覧が返ってこなければ、ターミナルかシェルを使えるエージェントで作業してください。各アプリの手順に従って認証し、その端末での実行を許可してから、目的のコマンドを使います。', code: install },
     ],
     faq: [
-      ['インストールだけで Muse がメールを読めますか？', 'メールの認証と、その端末でコマンドを実行できる環境が必要です。'],
-      ['クラウドから Mac の WeChat 履歴を読めますか？', 'ログイン中の Mac 上でコマンドを実行する必要があります。クラウドへのインストールだけでは読めません。'],
+      ['LINE 連携にも同じコマンドが使えますか？', 'いいえ。ConnectOnion に LINE 用のコマンドはありません。国内の窓口で LINE を使っている場合、そのやり取りは上記の未読一覧には含まれません。'],
+      ['クラウド環境にインストールすれば、手元の WeChat も検索できますか？', 'クラウド側には Mac の履歴がありません。WeChat にログインした Mac 上でコマンドを実行できることが条件です。'],
+      ['Muse で使うには MCP サーバーやスキルの設定が必要ですか？', skillsJa],
     ],
-    related: [['Muse と WhatsApp', '/ja/guides/muse-whatsapp'], ['Muse と WeChat', '/ja/guides/muse-wechat']],
-    keywords: ['Muse 連携できるアプリ 一覧', 'Muse Gmail 連携', 'Muse Slack 連携'],
+    related: [['CLI と MCP の使い分け', '/ja/guides/cli-vs-mcp'], ['WhatsApp の専用番号で受信する', '/ja/guides/muse-whatsapp'], ['Mac で WeChat の履歴を調べる', '/ja/guides/muse-wechat']],
+    keywords: ['Muse アプリ連携', 'Muse Gmail 連携', 'Muse Slack 連携', 'CLI 使い方'],
     updated, checked: checkedJa,
   },
   'muse-whatsapp': {
     slug: 'muse-whatsapp',
-    title: 'Muse と WhatsApp を連携するには？',
-    seoTitle: 'Muse と WhatsApp の連携と専用番号での受信 | ConnectOnion',
-    description: 'WhatsApp で Muse と話す場合と、端末でメッセージを受信する場合の違い、専用番号のリンク方法、利用停止のリスクを解説します。',
-    answer: 'WhatsApp で Muse と話すには [Meta の Muse ページ](https://ai.meta.com/muse/)をご覧ください。ConnectOnion は不要です。ターミナルで受信する場合は `co whatsapp` で端末をリンクします。メッセージは Muse に転送されません。Muse が CLI を実行できるかは未確認です。',
+    title: 'Muse と WhatsApp の連携で、問い合わせに自動返信できる？',
+    seoTitle: 'Muse と WhatsApp の連携｜専用番号での受信と CLI の使い方 | ConnectOnion',
+    description: '訪日客向けの問い合わせ窓口を例に、WhatsApp の端末リンクで見える範囲と番号停止のリスク、専用番号で受信を確かめる方法を解説します。',
+    answer: '宿泊施設で国内向けの LINE 窓口に加えて、訪日客向けに WhatsApp を使う場合を考えます。`co whatsapp` で端末をリンクしても、予約の問い合わせが Muse に転送されたり、自動で返信されたりすることはありません。顧客対応には公式の [WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api/) を優先してください。',
     steps: [
-      { name: 'リンクする前にリスクを確認する', text: warningJa + ' 顧客とのやり取りには公式の WhatsApp Cloud API を優先してください。' },
-      { name: '専用番号のスマートフォンで端末をリンクする', text: '先に macOS では `brew install libmagic`、Debian や Ubuntu では `apt install libmagic1` を実行します。次のコマンドで WhatsApp 拡張をインストールし、受信を開始します。スマートフォンの「リンク済みデバイス」から端末の追加を選び、ターミナルの QR コードを読み取ります。受信は続けたままにします。', code: listen },
-      { name: 'テストメッセージを確認する', text: '専用番号にテストメッセージを送ります。同じ端末で別のターミナルを開き、接続を確認してキューから次のメッセージを JSON で取り出します。エージェントに渡す前に送信者と本文を確認してください。どちらのコマンドも返信しません。', code: receive },
-      skillsJa,
+      { name: '予約窓口の番号で試してもよい？', text: warningJa + '\n\nグループごとに受信後のデータを絞り込んでも、端末の閲覧範囲は変わりません。宿泊者名や電話番号が入った予約メッセージをテストに使うのは避けましょう。' + privacyJa },
+      { name: '予約情報を含まないテスト文を用意する', text: '試す場合は、専用番号に「テスト送信です。チェックイン前に荷物を預けられますか？」と送り、自分のパソコンで送信者と本文を照合できれば完了です。受信したメッセージはローカルのキューに入ります。返信の要否を判断して処理するには別のプログラムが必要です。' },
+      { name: '一つ目のターミナルで受信を続ける', text: '先に libmagic をインストールします。macOS では `brew install libmagic`、Debian・Ubuntu では `apt install libmagic1` を実行してください。続いて WhatsApp 用の追加パッケージを入れ、受信を開始します。専用番号のスマートフォンで WhatsApp の「リンク済みデバイス」で端末を追加し、表示された QR コードを読み取ります。このターミナルは開いたままにします。', code: listen },
+      { name: 'もう一つのターミナルでテスト文を照合する', text: '別の端末から専用番号へテスト文を送ります。受信中のパソコンで別のターミナルを開き、接続を確認してからキューの先頭のメッセージを JSON で取り出します。先に届いた別のメッセージかもしれません。エージェントに渡す前に、送信者と本文の両方を確認してください。次の操作で返信が送られることはありません。', code: receive },
     ],
     faq: [
-      ['Muse が自動返信しますか？', 'いいえ。メッセージはローカルのキューに保存されます。返信には別のプログラムが必要です。'],
-      ['一つのグループだけをリンクできますか？', 'リンクした端末にはアカウント全体のチャットが見えます。受信後の絞り込みではアクセス範囲を制限できません。'],
+      ['自分が WhatsApp で Muse に質問するだけでも専用番号が必要ですか？', 'この受信設定も ConnectOnion も不要です。[Meta の Muse 製品ページ](https://ai.meta.com/muse/)をご覧ください。'],
+      ['受信できたら Muse との連携も完了ですか？', '確認できたのはパソコンでの受信までです。Muse から CLI を実行できるかは未検証です。' + skillsJa],
     ],
-    related: [['WhatsApp CLI', '/cli/whatsapp'], ['Muse の連携一覧', '/ja/guides/muse-integrations'], ['Muse と WeChat', '/ja/guides/muse-wechat']],
-    keywords: ['Muse WhatsApp 連携', 'Muse WhatsApp MCP', 'Muse WhatsApp スキル'],
+    related: [['アプリ別の連携条件', '/ja/guides/muse-integrations'], ['CLI と MCP の使い分け', '/ja/guides/cli-vs-mcp'], ['WeChat で確認できる履歴', '/ja/guides/muse-wechat']],
+    keywords: ['Muse WhatsApp 連携', 'WhatsApp 使い方', 'WhatsApp 自動返信'],
     updated, checked: checkedJa,
   },
   'muse-wechat': {
     slug: 'muse-wechat',
-    title: 'Muse と WeChat（微信）を連携できますか？',
-    seoTitle: 'Muse と WeChat（微信）の連携と Mac での閲覧 | ConnectOnion',
-    description: 'Muse の公開情報と、Mac で自分の WeChat 履歴を読む方法を紹介します。co wechat は読み取り専用で、送信、返信、削除はできません。',
-    answer: 'Meta は Muse アプリと WhatsApp での会話を案内していますが、WeChat との標準連携は確認できません。' + wechatJa + ' Muse がログイン中の Mac でこのコマンドを実行できるかは未確認です。',
+    title: 'Muse と WeChat（微信）の連携は可能？ Mac で納期のやり取りを探す',
+    seoTitle: 'Muse と WeChat（微信）の連携｜Mac での履歴検索と制限 | ConnectOnion',
+    description: '中国の仕入先と決めた納期を、Mac 版 WeChat の履歴から探す手順です。初回に必要な権限とアカウントのリスク、Muse 側で未確認の点も説明します。',
+    answer: '「上海の仕入先が出荷日を変更したのはいつ？」と聞かれたら、まず履歴が残っている端末を確認します。iPhone にしかない会話は読めません。' + wechatJa + ' Muse と WeChat の標準連携も、Muse からのコマンド実行も確認できていません。',
     steps: [
-      { name: 'Meta の案内を確認する', text: '[Muse の製品ページ](https://ai.meta.com/muse/)には WhatsApp が登場します。[Mac 向けヘルプ](https://www.meta.com/help/superintelligence/1126304576638594/)にはファイルやアプリの操作、クリックや入力の説明がありますが、ターミナルの実行については記載がありません。' },
-      { name: '読み取れる範囲を確認する', text: wechatJa + ' iPhone 内の履歴は読めません。Muse を WeChat の連絡先に追加する機能もありません。' },
-      { name: 'Mac にインストールする', text: 'Mac 版 WeChat にログインしてから環境を確認します。', code: 'pip install connectonion\nco init\nco wechat doctor' },
-      { name: '初回のアクセス許可とリスクを確認する', text: '初回はフルディスクアクセスが必要です。`co wechat key capture` は再署名した WeChat のコピーを実行します。Tencent のサポート対象外です。[Mac で履歴を読む手順](/guides/claude-code-wechat)を確認し、リスクを受け入れる場合のみ進めてください。', code: 'co wechat key capture\nco wechat\nco wechat read 1 --limit 50\nco wechat search invoice' },
-      skillsJa,
+      { name: '会社の Mac で実行してよいか判断する', text: '初回の読み取りにはフルディスクアクセスが必要です。`co wechat key capture` は再署名した WeChat のコピーを起動します。Tencent のサポート対象外で、利用規約に抵触するおそれがあります。[初回設定の注意事項（英語）](/cli/wechat)を読み、社内で許可が得られ、アカウントへのリスクを受け入れられる場合に限って進めてください。' },
+      { name: '仕入先とやり取りしたアカウントで確認する', text: 'Mac 版 WeChat をインストールし、該当のアカウントにログインします。同じ Mac のターミナルで、履歴の読み取りに必要な環境が整っているか調べます。', code: 'pip install connectonion\nco init\nco wechat doctor' },
+      { name: '会話を絞って「出荷日」を探す', text: '初回の鍵の取得後、一覧から相手を確認します。下の例では一覧の 1 番の直近 50 件を読みます。実際の番号に置き換えてください。最後のコマンドはすべての会話から「出荷日」を探します。英語の請求書なら `co wechat search invoice` と入力します。相手が中国語で書いている場合は「发货日」など、実際の文面に合わせて検索語を変えてください。', code: 'co wechat key capture\nco wechat\nco wechat read 1 --limit 50\nco wechat search 出荷日' },
+      { name: '社内に共有するのはどこまで？', text: '納期の確認なら、該当する日付と変更点だけを抜き出しましょう。履歴全体を渡すと、別案件の金額や担当者の携帯番号まで含まれることがあります。' + privacyJa },
     ],
     faq: [
-      ['Muse WeChat link skill とは？', 'コミュニティが公開している連携用スキルです。Meta の標準機能としては確認できず、動作も未検証です。'],
-      ['Muse から実行できない場合は？', '同じ Mac でシェルを使える Claude Code や Codex から実行できます。'],
-      ['WeChat で返信できますか？', 'いいえ。送信、返信、削除はできません。'],
+      ['Mac で Muse がアプリを操作できれば、履歴検索も頼めますか？', '[Meta の Mac 向けヘルプ](https://www.meta.com/help/superintelligence/1126304576638594/)にはファイルやアプリの操作、クリックや文字入力の説明がありますが、ターミナルでの実行については記載がありません。同じ Mac でシェルを使える Claude Code や Codex からは実行できます。'],
+      ['WeChat の連絡先に Muse を追加して返信を頼めますか？', 'この CLI では追加も返信もできません。[Meta の製品ページ](https://ai.meta.com/muse/)が案内している会話の窓口は Muse アプリと WhatsApp です。'],
+      ['「Muse WeChat link skill」は公式の連携機能ですか？', 'コミュニティが公開しているスキルです。Meta の標準機能としては確認できず、このガイドでは導入も動作確認もしていません。'],
     ],
-    related: [['WeChat CLI', '/cli/wechat'], ['Muse の連携一覧', '/ja/guides/muse-integrations'], ['Muse と WhatsApp', '/ja/guides/muse-whatsapp']],
-    keywords: ['Muse WeChat 連携', 'Muse 微信', 'Muse WeChat link skill'],
+    related: [['アプリ別の連携条件', '/ja/guides/muse-integrations'], ['WhatsApp の受信と返信', '/ja/guides/muse-whatsapp'], ['CLI と MCP の使い分け', '/ja/guides/cli-vs-mcp']],
+    keywords: ['Muse WeChat 連携', 'WeChat 履歴検索', 'Muse 微信', 'Muse WeChat link skill'],
     updated, checked: checkedJa,
   },
 }

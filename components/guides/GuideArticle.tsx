@@ -113,7 +113,8 @@ export function GuideArticle({
         )}
         <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(md.replace(/^# .*\n/, '').replaceAll(`](${BASE}/guides-img/`, '](/guides-img/')) }} />
         <p className="mt-10 text-sm text-gray-500">{t.updated} {updated}. {checked}</p>
-        <ContentNavigation />
+        {/* Japanese guides link to local articles in the related section. */}
+        {lang !== 'ja' && <ContentNavigation />}
       </div>
     </div>
   )

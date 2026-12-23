@@ -63,39 +63,33 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
   },
   ja: {
     slug: 'cli-vs-mcp',
-    title: 'ConnectOnion と MCP',
-    seoTitle: 'CLI vs MCP：エージェントのツール発見 | ConnectOnion',
-    description:
-      'AI エージェントがシェルコマンドと MCP ツールを使う違いを比較します。発見方法がコンテキストウィンドウに与える影響と、CLI から既存の MCP サーバーを呼ぶ場面を示します。',
-    answer:
-      'エージェントがシェルコマンドを実行でき、同じ手順を端末で繰り返したいなら CLI を選びます。クライアントが共有プロトコルでサーバーからツールを発見する必要があるなら MCP を選びます。`co mcp` で組み合わせることもできます。コンテキストコストは、クライアントがタスク前に読み込むツール定義と、必要になってから取得する定義のどちらが多いかで決まります。',
+    title: 'CLI と MCP の違いは？ Gmail 連携で考える使い分け',
+    seoTitle: 'CLI と MCP の違いと使い方｜Gmail 連携と Codex での併用 | ConnectOnion',
+    description: '月末の請求書チェックを例に、未読メールを CLI で確認する方法と、Codex で設定済みの MCP ツールを呼ぶ方法を比較します。認証先やトークン消費の違いも解説します。',
+    answer: '月末に経理から「請求書のメールを見落としていませんか」と聞かれたとします。未読の一覧を自分でもターミナルで確認したいなら CLI が便利です。アプリからサーバー上のツールを探して呼び出すための共通規格が [MCP](https://modelcontextprotocol.io/specification/latest/server/tools) です。すでに Codex で Gmail を連携済みなら、CLI からその MCP ツールを呼ぶ方法もあります。',
     steps: [
       {
-        name: 'コンテキスト：スキーマを先に載せるか、必要なとき --help を見るか',
-        text: 'すべてのツール定義を読み込む MCP クライアントは、エージェントが使うかどうかに関係なく、毎ターンそのスキーマのコストを払います。Anthropic の [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025年11月）は、多くのクライアントが "load all tool definitions upfront directly into context" すると書いており、[Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) は会話開始前に 58 ツールで約 55K トークンだったと記録しています。ConnectOnion の発見方法はシェルです。エージェントは `co`、次に `co gmail --help`、そして必要なサブコマンドだけを実行します。ヘルプ文は、そのプロセスが出力するまでプロンプトに入りません。Skill は任意です。そのエージェント自身のフォルダに入れたあとでだけ役立ちます。クライアント側も変わりつつあります。Claude Code の [MCP ドキュメント](https://code.claude.com/docs/en/mcp)では、ツール検索が既定で有効とされています。トークン数を見積もる前に、使っているクライアントで確かめてください。',
-        code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
+        name: 'シェルが使えるなら、未読の確認をコマンドにする',
+        text: 'Claude Code、Codex、Cursor でシェルを使える場合、Gmail やブラウザを操作するために MCP サーバーを追加する必要はありません。初期設定後に `co skills link` を実行すると、Claude Code と Codex で付属のスキルも使えます。スキルの導入は任意です。',
+        code: 'pip install connectonion\nco init',
       },
       {
-        name: 'ツール一覧ではなく、シェルで組み合わせる',
-        text: '`co` コマンドはテキストを出力します。[harness ガイド](/guides/what-is-an-agent-cli-harness)は、その出力を読み、パイプし、記録でき、エージェントが実行したのと同じコマンドを自分でも実行できるものだと説明しています。Claude Code、Codex、Cursor にはすでにシェルツールがあるので、Gmail やブラウザに届くために MCP サーバー項目は不要です。`co skills link` は Claude Code と Codex 向けの近道を足すだけで、必須ではありません。スクリプトも同じ出力をパイプできます。`co gmail inbox --unread` は普通のコマンドです。',
-        code: 'pip install connectonion\nco init\nco skills link',
+        name: 'Gmail 連携の使い方を --help で調べる',
+        text: 'まず `co` でコマンドを探し、次に Gmail のヘルプを読みます。未接続なら `co auth google` で会社のアカウントを認証します。最後の行で取得するのは未読メールの一覧です。請求書かどうかは件名や差出人から確認しましょう。\n\n一つの操作が一つのコマンドに対応するので、そのままスクリプトに組み込めます。標準出力をパイプで次の処理に渡せば、受信箱全体をエージェントに読ませずに済みます。',
+        code: 'co\nco gmail --help\nco gmail\n# 未接続の場合は co auth google\nco gmail inbox --unread',
       },
       {
-        name: '認証、セッション、手元で見えるもの',
-        text: '`co auth google` と `co auth microsoft` は資格情報を自分のコンピュータに保存します。[Gmail ガイド](/guides/claude-code-gmail)は、その同意のためにクラウドプロジェクトを作らないこと、トークンは CLI が選んだ env ファイルに残ることを書いています。`co browser` はコマンドのあいだ同じ実 Chrome プロファイルを保つので、手で終えたログイン（2FA を含む）は次のコマンドでも残ります。おかしいときは自分でコマンドを実行し、stdout と stderr を読みます。`co audit` はプログラムの `--help` をエージェントと同じ見方で採点します。Python エージェントは `.co/logs/` にも書きます。このサイトがプレビューとして説明している書き込み、たとえば読み取り専用ではない [`co mcp`](/cli/mcp) 呼び出しや `co youtube` のアップロードは、実行内容を表示し、`--yes`（YouTube ではそのプレビューの digest）を待ちます。',
+        name: 'Codex で連携済みなら、既存のツールを調べる',
+        text: '実験機能の [`co mcp`（英語）](/cli/mcp) は `codex app-server` 経由で動きます。サーバーとツールの一覧を順に確認し、下の例では直近 7 日間のメールを検索します（[Gmail の検索演算子](https://support.google.com/mail/answer/7190?hl=ja)）。未読一覧と違い、期間内に届いた既読メールも対象です。\n\n認証情報は Codex が管理します。再ログインもモデルの呼び出しも不要です。読み取り専用のツールは結果をそのまま JSON で返します。それ以外は実行内容が先に表示され、`--yes` を付けて初めて実行されます。別コマンドの `co youtube` で動画をアップロードする場合は、プレビューのダイジェストを使って承認します。',
+        code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
+      },
+      {
+        name: '想定したメールが見つからないときは認証先を確認する',
+        text: '同じコマンドを手元で再実行し、標準出力と標準エラー出力を分けて確認します。`co auth google` と `co auth microsoft` の認証情報は端末に保存されます。Gmail の認証にクラウドプロジェクトの作成は不要で、トークンは CLI が選んだ環境変数ファイルに残ります。`co browser` は同じ Chrome プロファイルを使い続けるため、手動で 2 段階認証を済ませたログイン状態も引き継ぎます。\n\nPython エージェントのログは `.co/logs/` にあります。調査結果を社内で共有する際は、メールアドレスや本文が混ざっていないか確認しましょう。個人情報の扱いは社内規程と[個人情報保護委員会のガイドライン](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/)を参照してください。',
       },
       {
         name: 'セキュリティ：エージェントが読む文章を書いたのは誰か',
         text: 'MCP クライアントは、各ツールの説明文をモデルに渡します。Invariant Labs は [2025 年 4 月](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)に、サーバーが説明文に指示を隠せること、それがユーザーには見えずモデルには見えること、承認後に説明文を変えられることを示しました。[MCP 仕様](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)は、信頼できるサーバーでない限りツールの注釈を信頼しないようクライアントに求め、人が呼び出しを拒否できるようにすべきだとしています。接続するのは信頼できるサーバーだけにしてください。\n\nCLI にも、範囲は小さいものの同じ問題があります。ヘルプの文章は手元のパッケージに入っているので自分で読めますし、変わるのは更新したときだけです。それでも、そのパッケージを信頼する必要はあります。また、どちらを選んでも、ツールが取得した内容からは守られません。メールや Web ページにも指示が書かれていることがあります。できるだけ読み取り専用のコマンドを使わせ、送信や削除は自分で確認してください。',
-      },
-      {
-        name: 'ConnectOnion は MCP を呼べ、MCP は co を呼べる',
-        text: '[`co mcp`](/cli/mcp) は逆方向の橋です。実験的で、Codex の app-server を使います。`co mcp ls` は Codex がすでに持っているサーバーを列挙し、`co mcp tools` は 1 サーバーのツールを列挙し、`co mcp call` は 1 つのツールを実行します。資格情報は Codex が持ちます。co は再ログインせず、その呼び出しでモデルのターンも使いません。読み取り専用ツールは実行して JSON を出します。それ以外は動作を表示し、`--yes` があるときだけ実行します。そのページに記録されたマシン（2026-10-11）では、`codex_apps` が 537 ツールを列挙しました。シェルツールをすでに持つ MCP クライアントは、サーバーの横で `co` を実行できます。二者択一ではありません。',
-        code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
-      },
-      {
-        name: 'どちらを使うか',
-        text: 'すでに持っているものに合う行を使います。品質の順位ではありません。\n\n| 持っているもの | 使うもの |\n| --- | --- |\n| Claude Code、Codex、Cursor、またはスクリプトがあり、スキーマを全部載せずに Gmail、ブラウザ、チャットを使いたい | `co` |\n| ツール一覧が MCP のクライアントで、欲しいサーバーがすでにそこにつながっている | そのクライアント内の MCP |\n| Codex で有効な connector があり、端末からモデルターンなしで 1 ツールを呼びたい | `co mcp` |\n| シェルと MCP サーバーの両方がある | シェルから `co` を実行し、MCP を話すクライアントには MCP サーバーを残す |\n\nほかのフレームワークページ（[LangChain](/guides/connectonion-vs-langchain)、[CrewAI](/guides/connectonion-vs-crewai)、[PydanticAI](/guides/connectonion-vs-pydantic-ai)、[OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk)）は Python プログラムに埋め込むライブラリの比較です。このページの代わりにはなりません。',
       },
       {
         name: 'CLIとGUIの違いは？ 月末の請求書チェックで使い分ける',
@@ -108,39 +102,17 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
         'デスクトップアプリを使うと、毎回スクリーンショットがモデルに送られますか？',
         'アプリ上でコマンドの実行結果を読むだけなら、画面を送る必要はありません。たとえば、請求書を自分で開いて確認するなら、エージェントにはメールの検索までを任せれば十分です。',
       ],
-      [
-        'MCP をアンインストールすべきですか？',
-        'いいえ。目の前のクライアントが MCP サーバーを読み込み、それがその製品のツール公開方法なら MCP を使います。エージェントにシェルがあり、すべてのスキーマをプロンプトに入れたくないなら `co` を使います。`co mcp` は、ConnectOnion コマンドが Codex のログイン済み MCP サーバーを呼べるようにあります。',
-      ],
-      [
-        'トークン数の出典は？',
-        '55K トークンと 150,000 から 2,000 への数字は、上でリンクした Anthropic による MCP クライアントの測定であり、ConnectOnion のベンチマークではありません。素の `co` が「約 5 KB」、1 回の `--help` が「約一千トークン」というのは、このサイトによる ConnectOnion CLI の説明です。このページは回答品質の対決結果を出しません。',
-      ],
-      [
-        'co mcp は Claude Code 内の MCP クライアントを置き換えますか？',
-        'いいえ。co mcp のページは、Claude 自身の connector は Claude のターン経由で届き、`co mcp` はそれらを呼ばないと書いています。呼ぶのは Codex が `codex app-server` で公開する MCP サーバーです。',
-      ],
-      [
-        'co コマンドをパイプできますか？',
-        'はい。出力は stdout のテキストで、エージェントが見るものと同じです。読み取り専用の `co mcp call` はツールの JSON をそのまま出すので、パイプが読むのもその内容です。',
-      ],
-      [
-        '正規ページはどれですか？',
-        '英語の正規ページは https://docs.connectonion.com/guides/cli-vs-mcp です。このページはその日本語訳で、https://docs.connectonion.com/ja/guides/cli-vs-mcp です。/guides/connectonion-vs-mcp と /vs/mcp は英語の正規ページへ転送されます。',
-      ],
+      ['CLI のほうがトークンを節約できますか？', 'ツールの説明をいつ読み込むかによります。CLI では必要な操作の `--help` がその場でエージェントへの指示になります。MCP で全ツールの定義を毎回渡すと、使わない分もトークンを消費します。必要な定義だけを取得するクライアントでは条件が変わります。[Anthropic の解説](https://www.anthropic.com/engineering/code-execution-with-mcp)と[計測例](https://www.anthropic.com/engineering/advanced-tool-use)は ConnectOnion との比較試験ではありません。'],
+      ['社内 CLI のヘルプも点検できますか？', '`co audit` で、エージェントがコマンドの使い方を読み取れるかという観点から `--help` の内容を評価できます。'],
+      ['既存の MCP 連携を残したまま使えますか？', 'はい。MCP 対応のクライアントでは接続済みのサーバーを使い、シェルからは `co` を実行できます。ただし `co mcp` が呼び出せるのは Codex 側のツールです。Claude 独自のコネクタは Claude を通して使います。'],
     ],
     related: [
-      ['DeepSeek Harness の使い方と GitHub 連携', '/ja/guides/deepseek-harness-integrations'],
-      ['co mcp', '/cli/mcp'],
-      ['agent CLI harness とは？', '/guides/what-is-an-agent-cli-harness'],
-      ['すべての co コマンド', '/cli'],
-      ['ConnectOnion と LangChain', '/guides/connectonion-vs-langchain'],
-      ['English: CLI vs MCP', '/guides/cli-vs-mcp'],
+      ['アプリ別の連携条件を確認する', '/ja/guides/muse-integrations'],
+      ['日本語ガイド一覧', '/ja/guides'],
     ],
-    keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP コンテキスト', 'co mcp', 'Claude Code MCP'],
-    updated: UPDATED,
-    checked:
-      'ConnectOnion の記述はこのサイトの 1.9.8 ドキュメントと照合しています。相手側は公開ドキュメントに基づき、このページからリンクしています。正確さ、遅延、コストは比較していません。',
+    keywords: ['CLI と MCP の違い', 'CLI 使い方', 'Gmail 連携', 'Codex MCP', 'co mcp'],
+    updated: '2026-12-23',
+    checked: 'ConnectOnion 1.9.8 のドキュメントと CLI ヘルプを参照しました。回答の精度、応答時間、料金の比較は行っていません。',
   },
   ko: {
     slug: 'cli-vs-mcp',

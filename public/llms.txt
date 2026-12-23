@@ -26,7 +26,7 @@
 - [한국어 홈](https://docs.connectonion.com/ko): ConnectOnion 한국어 문서 홈입니다.
 - [CLI 和 MCP 怎么选？以每天查未读邮件为例](https://docs.connectonion.com/zh/guides/cli-vs-mcp): 从每天查未读邮件出发，比较终端命令和 MCP 的工具发现、授权与上下文开销。已有 Codex 连接器时也可用 co mcp。
 - [DeepSeek Harness の使い方と連携](https://docs.connectonion.com/ja/guides/deepseek-harness-integrations): GitHub の Issue から引き継ぎメモを作る。
-- [CLI vs MCP（日本語）](https://docs.connectonion.com/ja/guides/cli-vs-mcp): Japanese translation of the canonical comparison.
+- [CLI vs MCP（日本語）](https://docs.connectonion.com/ja/guides/cli-vs-mcp): Gmail 連携を例に CLI と MCP の使い分けを解説。
 - [CLI vs MCP（한국어）](https://docs.connectonion.com/ko/guides/cli-vs-mcp): Korean translation of the canonical comparison.
 - [Quick Start](https://docs.connectonion.com/quickstart): CLI only: install, co init, then connect email, Gmail, a browser, chat apps and Claude Code
 - [Vibe Coding Guide](https://docs.connectonion.com/vibe-coding): Use AI tools like Cursor to build agents
@@ -181,7 +181,7 @@
 - [Grok Bot 接入微信，为什么云电脑查不到群聊？](https://docs.connectonion.com/zh/guides/grok-bot-wechat): 在 Mac 上允许 Grok Bot 执行本机命令，先检查微信权限和账号风险，再用 co wechat 查群聊。只读，不能在群里自动回复。
 - [Muse 怎么接入微信、飞书和邮箱？](https://docs.connectonion.com/zh/guides/muse-integrations): 微信查本机记录，飞书看机器人未读消息，WhatsApp 关联专用号码。按消息来源选 co 命令，确认授权和运行环境。
 - [Muse 接入 WhatsApp，要用工作号扫码吗？](https://docs.connectonion.com/zh/guides/muse-whatsapp): 和 Muse 对话无需安装 co。跨境团队要在终端收 WhatsApp 消息，先了解关联设备能看到哪些聊天、封号风险和专号测试方法。
-- [Muse の連携一覧](https://docs.connectonion.com/ja/guides/muse-integrations): アプリ別のコマンドと実行条件。
+- [Muse の連携条件](https://docs.connectonion.com/ja/guides/muse-integrations): アプリ別のコマンドと実行条件。
 - [Muse と WhatsApp](https://docs.connectonion.com/ja/guides/muse-whatsapp): 専用番号と端末のリンク、利用停止のリスク。
 - [Muse と WeChat](https://docs.connectonion.com/ja/guides/muse-wechat): macOS で自分の履歴を読む。読み取り専用。
 - [日本語ガイド](https://docs.connectonion.com/ja/guides): Muse と CLI のガイド一覧。
