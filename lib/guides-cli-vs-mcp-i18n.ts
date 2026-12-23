@@ -24,7 +24,7 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
       },
       {
         name: '认证、会话，以及你在本地能看到什么',
-        text: '`co auth google` 和 `co auth microsoft` 把凭证保存在你的电脑上。[Gmail 指南](/guides/claude-code-gmail)写明，这次授权不需要创建云项目，token 留在 CLI 选定的 env 文件里。`co browser` 在命令之间保持同一个真实 Chrome 配置，所以你手动完成的登录（包括 2FA）对下一条命令仍然有效。出问题时，你自己运行这条命令，阅读 stdout 和 stderr。`co audit` 按智能体的方式给程序的 `--help` 打分。Python 智能体还会写入 `.co/logs/`。本站记录为预览的写操作，包括非只读的 [`co mcp`](/cli/mcp) 调用和 `co youtube` 上传，会先打印将要执行的动作，并等待 `--yes`（YouTube 则等待该预览的 digest）。',
+        text: '`co auth google` 和 `co auth microsoft` 把凭证保存在你的电脑上。[Gmail 指南](/zh/guides/claude-code-gmail)写明，这次授权不需要创建云项目，token 留在 CLI 选定的 env 文件里。`co browser` 在命令之间保持同一个真实 Chrome 配置，所以你手动完成的登录（包括 2FA）对下一条命令仍然有效。出问题时，你自己运行这条命令，阅读 stdout 和 stderr。`co audit` 按智能体的方式给程序的 `--help` 打分。Python 智能体还会写入 `.co/logs/`。本站记录为预览的写操作，包括非只读的 [`co mcp`](/cli/mcp) 调用和 `co youtube` 上传，会先打印将要执行的动作，并等待 `--yes`（YouTube 则等待该预览的 digest）。',
       },
       {
         name: 'ConnectOnion 可以调用 MCP，MCP 也可以调用 co',
