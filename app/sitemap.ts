@@ -263,19 +263,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: homeLanguages() },
     })
   }
-  const englishPathOf = new Map(TRANSLATED_DOCS.flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]))
-  for (const [path, englishPath] of englishPathOf) {
-    const pageFile = `app${path}/page.tsx`
-    if (!existsSync(pageFile)) {
-      throw new Error(`hreflang target has no page: ${path} (${pageFile})`)
-    }
-    const entry = entries.get(path)
-    entries.set(path, {
-      ...entry,
-      url: `${BASE_URL}${path}`,
-      alternates: { languages: docLanguages(englishPath)! },
-    })
-  }
   for (const file of readdirSync('public/releases')) {
     if (!/^\d+\.\d+\.\d+(?:a\d+|b\d+|rc\d+)?\.md$/.test(file)) continue
     if (isPrerelease(file.slice(0, -3))) continue
@@ -312,6 +299,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const post of posts) {
       entries.set(post.href, { url: `${BASE_URL}${post.href}`, lastModified: post.date, changeFrequency: 'monthly', priority: 0.6 })
     }
+  }
+  const englishPathOf = new Map(TRANSLATED_DOCS.flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]))
+  for (const [path, englishPath] of englishPathOf) {
+    // A blog post or topic is one [slug] page for the whole folder.
+    if (!existsSync(`app${path}/page.tsx`) && !existsSync(`app${path.replace(/[^/]+$/, '[slug]')}/page.tsx`)) {
+      throw new Error(`hreflang target has no page: ${path}`)
+    }
+    const entry = entries.get(path)
+    entries.set(path, {
+      ...entry,
+      url: `${BASE_URL}${path}`,
+      alternates: { languages: docLanguages(englishPath)! },
+    })
   }
   return [...entries.values()]
 }
