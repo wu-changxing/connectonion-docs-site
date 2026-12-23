@@ -3,8 +3,8 @@ title: "Conectar Claude Code o Codex con Canny | ConnectOnion"
 description: "Deja que Claude Code o Codex lea las peticiones más votadas de Canny, encuentre duplicados, responda y cambie estados desde la terminal, siempre con una vista previa."
 heading: "Cómo conectar Claude Code o Codex con el feedback de Canny"
 lead: "Deja que Claude Code o Codex lea las peticiones más votadas de Canny, encuentre duplicados, responda y cambie estados desde la terminal, siempre con una vista previa."
-source: "d6fe42e8cac5"
-anchors: ["install-co","save-your-api-key","see-what-people-want-most","change-a-status","ask-your-agent","faq","will-it-email-my-customers-by-accident","can-it-reply-only-to-my-team","can-it-publish-a-changelog","what-can-someone-do-with-the-api-key","related"]
+source: "77814bc452e0"
+anchors: ["install-co","save-your-api-key","see-what-people-want-most","change-a-status","ask-your-agent","faq","will-it-email-my-customers-by-accident","can-it-reply-only-to-my-team","can-it-publish-a-changelog","what-can-someone-do-with-the-api-key","do-i-need-a-canny-mcp-server","is-there-a-skill-for-canny","related"]
 ---
 
 Guarda tu clave secreta de la API de Canny con `co env set CANNY_API_KEY`. Claude Code o Codex puede entonces usar `co canny` para listar publicaciones por votos, leer los comentarios, encontrar duplicados, responder, cambiar un estado y redactar el borrador de una entrada del changelog. Cada cambio muestra una vista previa hasta que el comando incluye `--yes`, incluido cuántos votantes recibirían un correo.
@@ -72,10 +72,18 @@ Guarda un borrador. Añade `--publish` junto con `--yes` para hacerlo público. 
 
 Es una clave secreta de tu cuenta de Canny. Guárdala con `--secret` y no la pegues en un chat.
 
+### ¿Necesito un servidor MCP de Canny?
+
+No. `co canny` es un comando normal. `co canny --help` lo explica, y puede ejecutarlo cualquier agente con un shell. Si ya usas un servidor MCP, puedes conservarlo. Consulta [CLI vs MCP](/guides/cli-vs-mcp).
+
+### ¿Hay una skill para Canny?
+
+Sí, `co-canny`. Ejecuta `co skills link` para añadirla a Claude Code y Codex, así sabrán cuándo usar `co canny`. Es opcional: un agente también puede ejecutar el comando cuando se lo pidas.
+
 ## Relacionado
 
 - [Referencia de co canny](/cli/canny)
-- [Conectar Claude Code o Codex con Linear](/guides/claude-code-linear)
-- [Conectar Claude Code o Codex con Slack](/guides/claude-code-slack)
+- [Conectar Claude Code o Codex con Linear sin servidor MCP](/guides/claude-code-linear)
+- [Conectar Claude Code o Codex con Slack sin servidor MCP](/guides/claude-code-slack)
 
 Actualizado el 2026-12-23. Hicimos la prueba de conexión con ConnectOnion 1.9.9a5. Los demás comandos se comprobaron con el texto de ayuda de 1.9.8 y 1.9.9a5.

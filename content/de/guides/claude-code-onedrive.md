@@ -3,8 +3,8 @@ title: "Claude Code oder Codex mit OneDrive oder SharePoint verbinden | ConnectO
 description: "Gib Claude Code oder Codex einen Freigabelink aus OneDrive oder SharePoint. Damit können sie im Terminal den Ordner auflisten, eine Datei herunterladen und das Ergebnis hochladen."
 heading: "So verbindest du Claude Code oder Codex mit OneDrive und SharePoint"
 lead: "Gib Claude Code oder Codex einen Freigabelink aus OneDrive oder SharePoint. Damit können sie im Terminal den Ordner auflisten, eine Datei herunterladen und das Ergebnis hochladen."
-source: "77533ad2f6ae"
-anchors: ["install-the-preview-and-sign-in","copy-a-sharing-link","list-and-download","upload-a-file","ask-your-agent","faq","does-a-personal-microsoft-account-work","why-do-i-get-a-404-or-403-error","can-it-delete-files","can-it-search-my-whole-onedrive","related"]
+source: "5acaa7428b84"
+anchors: ["install-the-preview-and-sign-in","copy-a-sharing-link","list-and-download","upload-a-file","ask-your-agent","faq","does-a-personal-microsoft-account-work","why-do-i-get-a-404-or-403-error","can-it-delete-files","can-it-search-my-whole-onedrive","do-i-need-a-onedrive-mcp-server","is-there-a-skill-for-onedrive","related"]
 ---
 
 Führ `co auth microsoft` aus und übergib dann einen Freigabelink an `co onedrive`. Claude Code oder Codex können auflisten, was im Ordner liegt, eine Datei herunterladen und eine neue hochladen. Der Befehl arbeitet mit einem Link. Er erreicht deshalb nur den freigegebenen Ordner und durchstöbert kein ganzes Laufwerk. `co onedrive` gibt es in der Vorabversion 1.9.9, noch nicht in der stabilen Version.
@@ -66,6 +66,14 @@ Nein. Um einen Upload rückgängig zu machen, löschst du die Datei in OneDrive 
 ### Kann er mein ganzes OneDrive durchsuchen?
 
 Nein. Er arbeitet mit dem Ordner oder der Datei hinter einem Link.
+
+### Brauche ich einen MCP-Server für OneDrive?
+
+Nein. `co onedrive` ist ein gewöhnlicher Befehl. `co onedrive --help` erklärt ihn, und jeder Agent mit einer Shell kann ihn ausführen. Wenn du schon einen MCP-Server nutzt, kannst du ihn behalten. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Gibt es einen Skill für OneDrive?
+
+Noch nicht. Bitte deinen Agenten, `co onedrive --help` zu lesen. Dort ist jede Option erklärt.
 
 ## Verwandte Seiten
 

@@ -3,7 +3,7 @@ title: "ConnectOnion vs CrewAI : lequel choisir ? | ConnectOnion"
 description: "CrewAI organise le travail en équipe d’agents avec des rôles et des tâches. ConnectOnion est la boîte à outils CLI co, plus un Agent Python dont les outils sont de simples fonctions. Quand choisir l’un ou l’autre."
 heading: "ConnectOnion vs CrewAI"
 lead: "CrewAI organise le travail en équipe d’agents avec des rôles et des tâches. ConnectOnion est la boîte à outils CLI co, plus un Agent Python dont les outils sont de simples fonctions. Quand choisir l’un ou l’autre."
-source: "e9412d42299d"
+source: "ed4b173b6e1f"
 anchors: ["what-crewai-asks-you-to-write","what-connectonion-asks-you-to-run","a-connectonion-agent-is-not-a-crew","when-connectonion-does-use-more-than-one-agent","choose-by-the-thing-you-want-to-maintain","faq","is-a-connectonion-sub-agent-the-same-as-a-crewai-agent","does-connectonion-assign-tasks-sequentially-or-hierarchically","which-one-should-a-coding-agent-use-to-reach-gmail","are-there-benchmark-numbers-on-this-page","related"]
 ---
 
@@ -41,7 +41,7 @@ agent = Agent("helper", tools=[search])
 
 ## 4. Quand ConnectOnion utilise bien plusieurs agents
 
-Cette documentation décrit trois mécanismes, et aucun n’est un crew CrewAI. Le plugin [subagents](/useful-plugins/subagents) permet à un agent parent d’appeler `task(prompt, agent_type)` et de récupérer le résultat d’un agent qui a ses propres outils, son modèle et son prompt système. [connect()](/connect) crée un proxy vers un agent distant. [host()](/host), avec [trust](/features/trust) (`open`, `careful` ou `strict`), décide qui peut appeler l’agent que vous avez publié. `co call` exécute une commande sur un agent distant.
+Cette documentation décrit quatre mécanismes, et aucun n’est un crew CrewAI. Le plugin [subagents](/useful-plugins/subagents) permet à un agent parent d’appeler `task(prompt, agent_type)` et de récupérer le résultat d’un agent qui a ses propres outils, son modèle et son prompt système. [connect()](/connect) crée un proxy vers un agent distant. [host()](/host), avec [trust](/features/trust) (`open`, `careful` ou `strict`), décide qui peut appeler l’agent que vous avez publié. `co call` exécute une commande sur un agent distant.
 
 ## 5. Choisissez selon ce que vous voulez maintenir
 

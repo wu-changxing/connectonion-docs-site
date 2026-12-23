@@ -3,8 +3,8 @@ title: "Claude Code oder Codex mit Gmail verbinden | ConnectOnion"
 description: "Installiere ConnectOnion, melde dich an, autorisiere Google und verlinke den Gmail-Skill. Lies zuerst selbst eine Nachricht, dann lass Claude Code oder Codex an deinen Posteingang."
 heading: "So verbindest du Claude Code oder Codex mit Gmail"
 lead: "Installiere ConnectOnion, melde dich an, autorisiere Google und verlinke den Gmail-Skill. Lies zuerst selbst eine Nachricht, dann lass Claude Code oder Codex an deinen Posteingang."
-source: "9d1be740638b"
-anchors: ["install-connectonion-and-sign-in","connect-your-google-account","link-the-skills-into-claude-code-and-codex","list-your-inbox-and-copy-the-listing-line","read-that-message","if-the-listing-has-expired","ask-your-agent","optional-send-mail","faq","does-this-work-with-outlook-too","where-are-the-gmail-credentials-stored","can-i-limit-what-the-agent-can-access","does-it-also-work-with-google-calendar-and-drive","do-i-need-a-google-cloud-project-or-oauth-client","related"]
+source: "b1f41157bdeb"
+anchors: ["install-connectonion-and-sign-in","connect-your-google-account","link-the-skills-into-claude-code-and-codex","list-your-inbox-and-copy-the-listing-line","read-that-message","if-the-listing-has-expired","ask-your-agent","optional-send-mail","faq","does-this-work-with-outlook-too","where-are-the-gmail-credentials-stored","can-i-limit-what-the-agent-can-access","does-it-also-work-with-google-calendar-and-drive","do-i-need-a-google-cloud-project-or-oauth-client","how-is-this-different-from-gmail39s-mcp-server-or-connector","is-there-a-skill-for-gmail","related"]
 ---
 
 Bei einer frischen Installation brauchst du vier Befehle: `pip install connectonion`, `co init`, um dich bei OpenOnion anzumelden, `co auth google`, um dein Google-Konto zu verbinden, und `co skills link`, um die mitgelieferten Skills von ConnectOnion, darunter co-google, in Claude Code und Codex zu verlinken. Lies dann mit `co gmail inbox` und `co gmail read` selbst eine Nachricht. So weißt du, dass die Verbindung steht, bevor ein Agent sie benutzt. Ein Google-Cloud-Projekt legst du nicht an, und die Zugangsdaten werden nur auf deinem Computer gespeichert.
@@ -103,10 +103,18 @@ Ja. Dieselbe Anmeldung gilt für `co gcalendar` (Termine und Meet-Links) und `co
 
 Nein. Die Zustimmung läuft über die Google-App von OpenOnion. Du brauchst also kein Cloud-Projekt, keinen Zustimmungsbildschirm und keine Verifizierung.
 
+### Was ist der Unterschied zum MCP-Server oder Konnektor von Gmail?
+
+Ein MCP-Server oder Konnektor wird in jedem Client einzeln eingerichtet. `co gmail` ist ein Befehl, den jeder Agent mit einer Shell ausführen kann. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Gibt es einen Skill für Gmail?
+
+Ja, `co-google`. Führ `co skills link` aus, um ihn zu Claude Code und Codex hinzuzufügen. Dann wissen beide, wann sie `co gmail` nutzen sollen. Der Skill ist optional: Ein Agent kann den Befehl auch ausführen, wenn du ihn darum bittest.
+
 ## Verwandte Seiten
 
-- [Tägliche E-Mail-Zusammenfassung bekommen](/guides/daily-email-summary-claude-code)
-- [Referenz zu co gmail](/cli/gmail)
-- [Jedem KI-Agenten Gmail und Outlook geben](/guides/ai-agent-gmail)
+- [Tägliche E-Mail-Zusammenfassung mit Claude Code oder Codex](/guides/daily-email-summary-claude-code)
+- [Gmail-CLI](/cli/gmail)
+- [Einen KI-Agenten mit Gmail und Outlook verbinden](/guides/ai-agent-gmail)
 
 Aktualisiert am 26.09.2026. Befehle mit ConnectOnion 1.8.8 geprüft.

@@ -3,7 +3,7 @@ title: "Codex 앱 연동: CLI로 연결하는 방법 | ConnectOnion"
 description: "Codex는 co 명령어로 Gmail, Slack, Notion, YouTube를 쓸 수 있지만 샌드박스가 네트워크를 막습니다. 범위를 좁힌 규칙 하나면 해결됩니다. 직접 테스트한 단계입니다."
 heading: "Codex를 Gmail, Slack, Notion 등의 앱에 연결하는 방법"
 lead: "Codex는 co 명령어로 Gmail, Slack, Notion, YouTube를 쓸 수 있지만 샌드박스가 네트워크를 막습니다. 범위를 좁힌 규칙 하나면 해결됩니다. 직접 테스트한 단계입니다."
-source: "b12944f53d37"
+source: "fa75bff5cd27"
 anchors: ["install-co-and-link-its-skills","recognise-the-sandbox-error","allow-the-commands-you-trust","check-a-rule-before-you-rely-on-it","ask-codex","faq","why-does-co-work-in-my-terminal-but-fail-in-codex","should-i-turn-the-sandbox-off-instead","can-chatgpt-in-a-browser-use-this","can-co-use-the-connectors-i-added-in-codex","related"]
 ---
 
@@ -75,6 +75,9 @@ Codex는 네트워크 접근을 막을 수 있는 샌드박스에서 명령을 �
 
 ## 관련 문서
 
+- [Codex WeChat 연동](/guides/codex-wechat)
+- [Codex Feishu 연동](/guides/codex-feishu)
+- [Codex Gmail 연동](/guides/codex-gmail)
 - [터미널에서 Codex MCP 서버 사용하기](/guides/codex-mcp-from-terminal)
 - [Claude Code·Codex Gmail 연동](/guides/claude-code-gmail)
 - [Claude Code에 앱 연결하기](/guides/connect-claude-code-to-apps)

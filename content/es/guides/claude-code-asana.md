@@ -3,8 +3,8 @@ title: "Conectar Claude Code o Codex con Asana | ConnectOnion"
 description: "Deja que Claude Code o Codex liste proyectos y tareas de Asana, lea comentarios, cambie fechas de entrega y marque trabajo como hecho. Cada cambio muestra antes una vista previa."
 heading: "Cómo conectar Claude Code o Codex con Asana"
 lead: "Deja que Claude Code o Codex liste proyectos y tareas de Asana, lea comentarios, cambie fechas de entrega y marque trabajo como hecho. Cada cambio muestra antes una vista previa."
-source: "752e3fb4cdf8"
-anchors: ["install-co","connect-asana","list-projects-and-tasks","change-a-task","ask-your-agent","faq","can-it-create-tasks","why-does-it-refuse-to-change-a-due-day","will-followers-be-notified","i-have-several-workspaces-how-do-i-choose","related"]
+source: "587b4a97c3e5"
+anchors: ["install-co","connect-asana","list-projects-and-tasks","change-a-task","ask-your-agent","faq","can-it-create-tasks","why-does-it-refuse-to-change-a-due-day","will-followers-be-notified","i-have-several-workspaces-how-do-i-choose","do-i-need-a-asana-mcp-server","is-there-a-skill-for-asana","related"]
 ---
 
 Ejecuta `co auth asana` para guardar un token de acceso personal. A partir de ahí, Claude Code o Codex puede usar `co asana` para listar proyectos y tareas, leer una tarea con sus comentarios, ver qué ha cambiado, mover una fecha de entrega, marcar una tarea como hecha y comentar. Los cambios solo muestran una vista previa hasta que el comando incluye `--yes`. No puede crear tareas nuevas.
@@ -73,10 +73,18 @@ Asana avisa a los seguidores de una tarea cuando hay un comentario, y el comenta
 
 Añade `--workspace` con el nombre o el ID que muestra `co asana check`.
 
+### ¿Necesito un servidor MCP de Asana?
+
+No. `co asana` es un comando normal. `co asana --help` lo explica, y puede ejecutarlo cualquier agente con un shell. Si ya usas un servidor MCP, puedes conservarlo. Consulta [CLI vs MCP](/guides/cli-vs-mcp).
+
+### ¿Hay una skill para Asana?
+
+Sí, `co-asana`. Ejecuta `co skills link` para añadirla a Claude Code y Codex, así sabrán cuándo usar `co asana`. Es opcional: un agente también puede ejecutar el comando cuando se lo pidas.
+
 ## Relacionado
 
 - [Referencia de co asana](/cli/asana)
-- [Conectar Claude Code o Codex con Linear](/guides/claude-code-linear)
-- [Conectar Claude Code o Codex con Notion](/guides/claude-code-notion)
+- [Conectar Claude Code o Codex con Linear sin servidor MCP](/guides/claude-code-linear)
+- [Conectar Claude Code o Codex con Notion sin servidor MCP](/guides/claude-code-notion)
 
 Actualizado el 2026-12-23. Comprobamos todos los comandos con el texto de ayuda de ConnectOnion 1.9.8 y 1.9.9a5. Todavía no hemos seguido esta página con una cuenta real.

@@ -3,8 +3,8 @@ title: "Claude Code·Codex Gmail 연동 방법 | ConnectOnion"
 description: "클로드 코드(Claude Code)나 Codex를 지메일(Gmail)에 연동하는 방법입니다. ConnectOnion을 설치하고 로그인한 뒤 Google을 인증하고 Gmail 스킬을 링크하세요. 먼저 메시지 하나를 직접 읽어 보고, 그다음 에이전트가 받은편지함을 쓰게 하면 됩니다."
 heading: "Claude Code나 Codex를 Gmail에 연결하는 방법"
 lead: "ConnectOnion을 설치하고 로그인한 뒤 Google을 인증하고 Gmail 스킬을 링크하세요. 먼저 메시지 하나를 직접 읽어 보고, 그다음 Claude Code나 Codex가 받은편지함을 쓰게 하면 됩니다."
-source: "9d1be740638b"
-anchors: ["install-connectonion-and-sign-in","connect-your-google-account","link-the-skills-into-claude-code-and-codex","list-your-inbox-and-copy-the-listing-line","read-that-message","if-the-listing-has-expired","ask-your-agent","optional-send-mail","faq","does-this-work-with-outlook-too","where-are-the-gmail-credentials-stored","can-i-limit-what-the-agent-can-access","does-it-also-work-with-google-calendar-and-drive","do-i-need-a-google-cloud-project-or-oauth-client","related"]
+source: "b1f41157bdeb"
+anchors: ["install-connectonion-and-sign-in","connect-your-google-account","link-the-skills-into-claude-code-and-codex","list-your-inbox-and-copy-the-listing-line","read-that-message","if-the-listing-has-expired","ask-your-agent","optional-send-mail","faq","does-this-work-with-outlook-too","where-are-the-gmail-credentials-stored","can-i-limit-what-the-agent-can-access","does-it-also-work-with-google-calendar-and-drive","do-i-need-a-google-cloud-project-or-oauth-client","how-is-this-different-from-gmail39s-mcp-server-or-connector","is-there-a-skill-for-gmail","related"]
 ---
 
 처음 설치한다면 명령 네 개면 됩니다. `pip install connectonion`으로 설치하고, `co init`으로 OpenOnion에 로그인하고, `co auth google`로 Google 계정을 연결하고, `co skills link`로 co-google을 포함한 ConnectOnion의 번들 스킬을 Claude Code와 Codex에 링크합니다. 그런 다음 `co gmail inbox`와 `co gmail read`로 메시지 하나를 직접 읽어 보세요. 에이전트가 쓰기 전에 연결이 잘 되는지 확인할 수 있습니다. Google Cloud 프로젝트를 만들 필요가 없고, 자격 증명은 내 컴퓨터에만 저장됩니다.
@@ -103,10 +103,18 @@ co gmail draft send <draft-id> --confirm <review-token> --json
 
 아니요. 동의 절차는 OpenOnion의 Google 앱으로 진행되므로 직접 클라우드 프로젝트나 동의 화면을 만들거나 검증 심사를 받을 필요가 없습니다.
 
+### Gmail의 MCP 서버나 커넥터와 무엇이 다른가요?
+
+MCP 서버나 커넥터는 클라이언트마다 설정합니다. `co gmail`은 셸이 있는 에이전트라면 무엇이든 실행할 수 있는 명령어 하나입니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Gmail용 스킬이 있나요?
+
+네, `co-google`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co gmail`을 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
-- [매일 이메일 요약 받기](/guides/daily-email-summary-claude-code)
-- [co gmail 레퍼런스](/cli/gmail)
+- [Claude Code·Codex로 매일 이메일 요약 받기](/guides/daily-email-summary-claude-code)
+- [Gmail CLI](/cli/gmail)
 - [AI 에이전트 Gmail·Outlook 연동](/guides/ai-agent-gmail)
 
 2026-09-26 업데이트. 명령어는 ConnectOnion 1.8.8에서 확인했습니다.

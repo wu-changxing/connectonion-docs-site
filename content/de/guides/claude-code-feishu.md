@@ -3,8 +3,8 @@ title: "Claude Code oder Codex mit Feishu oder Lark verbinden | ConnectOnion"
 description: "Scanne einen QR-Code, um einen Feishu- oder Lark-Bot zu erstellen. Danach empfangen und beantworten Claude Code oder Codex seine Nachrichten auf deinem Computer. Ohne öffentliche URL."
 heading: "So verbindest du Claude Code oder Codex mit Feishu oder Lark"
 lead: "Scanne einen QR-Code, um einen Feishu- oder Lark-Bot zu erstellen. Danach empfangen und beantworten Claude Code oder Codex seine Nachrichten auf deinem Computer. Ohne öffentliche URL."
-source: "de26a2614c5a"
-anchors: ["install-co-and-create-the-bot","add-the-bot-to-a-group-and-check-it","receive-and-reply","let-an-agent-answer","faq","do-i-need-a-server-or-a-public-address","should-i-use-co-feishu-or-lark-cli","can-it-edit-or-delete-messages","who-can-make-the-agent-do-things","related"]
+source: "4c85f85cbe00"
+anchors: ["install-co-and-create-the-bot","add-the-bot-to-a-group-and-check-it","receive-and-reply","let-an-agent-answer","faq","do-i-need-a-server-or-a-public-address","should-i-use-co-feishu-or-lark-cli","can-it-edit-or-delete-messages","who-can-make-the-agent-do-things","do-i-need-a-feishu-mcp-server","is-there-a-skill-for-feishu","related"]
 ---
 
 Führ `co auth feishu` aus und scanne den QR-Code. Damit entsteht ein Bot in deinem eigenen Feishu- oder Lark-Workspace, und seine Zugangsdaten werden auf deinem Computer gespeichert. Füg den Bot zu einer Gruppe hinzu, und Claude Code oder Codex können seine Nachrichten empfangen und mit `co feishu` antworten. Der Befehl ist für Unterhaltungen mit einem Bot gedacht. Für Dokumente, Kalender und Genehmigungen kann [lark-cli](https://github.com/larksuite/cli) von Lark selbst mehr.
@@ -68,10 +68,18 @@ Bei Feishu und Lark noch nicht. Diese Befehle verweigern die Ausführung und sen
 
 Jeder, der dem Bot schreiben kann. Führ `consume` mit einem Agenten aus, der nur die Zugriffe hat, die diese Leute haben sollen.
 
+### Brauche ich einen MCP-Server für Feishu?
+
+Nein. `co feishu` ist ein gewöhnlicher Befehl. `co feishu --help` erklärt ihn, und jeder Agent mit einer Shell kann ihn ausführen. Wenn du schon einen MCP-Server nutzt, kannst du ihn behalten. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Gibt es einen Skill für Feishu?
+
+Ja, `co-inbox`. Führ `co skills link` aus, um ihn zu Claude Code und Codex hinzuzufügen. Dann wissen beide, wann sie `co feishu` nutzen sollen. Der Skill ist optional: Ein Agent kann den Befehl auch ausführen, wenn du ihn darum bittest.
+
 ## Verwandte Seiten
 
 - [中文版：Codex、Claude Code 怎么接入飞书](/zh/guides/claude-code-feishu)
 - [Referenz zu co feishu und co lark](/cli/feishu)
-- [Claude Code oder Codex mit Slack verbinden](/guides/claude-code-slack)
+- [Claude Code oder Codex ohne MCP-Server mit Slack verbinden](/guides/claude-code-slack)
 
 Aktualisiert am 22.12.2026. Die Screenshots stammen aus ConnectOnion 1.9.9a5 auf einem Mac. Die Befehle haben wir mit der Hilfe der stabilen Version 1.9.8 abgeglichen.

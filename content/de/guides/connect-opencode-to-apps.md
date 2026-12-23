@@ -3,7 +3,7 @@ title: "OpenCode per CLI mit deinen Apps verbinden | ConnectOnion"
 description: "OpenCode findet die co-Skills von selbst und kann so Gmail, Slack, Notion und YouTube nutzen, ohne Plugin oder MCP-Server. Getestet mit einem kostenlosen Modell."
 heading: "So verbindest du OpenCode mit Gmail, Slack, Notion und anderen Apps"
 lead: "OpenCode findet die co-Skills von selbst und kann so Gmail, Slack, Notion und YouTube nutzen, ohne Plugin oder MCP-Server. Getestet mit einem kostenlosen Modell."
-source: "62934a369050"
+source: "08d30a0280c9"
 anchors: ["install-co-and-link-its-skills","connect-an-app","check-that-opencode-sees-the-skills","ask-for-something","decide-what-it-may-run","faq","do-i-need-claude-code-installed","opencode-does-not-find-the-skills-what-should-i-check","can-a-free-model-do-this","which-apps-work","related"]
 ---
 
@@ -71,7 +71,11 @@ Alle Apps aus den [Anleitungen](/guides), denn OpenCode führt dieselben `co`-Be
 
 ## Verwandte Seiten
 
+- [OpenCode mit WeChat verbinden](/guides/opencode-wechat)
+- [OpenCode mit Feishu verbinden](/guides/opencode-feishu)
+- [OpenCode mit Gmail verbinden](/guides/opencode-gmail)
 - [Codex mit deinen Apps verbinden](/guides/connect-codex-to-apps)
+- [DeepSeek Harness mit Telegram und GitHub](/guides/deepseek-harness-integrations)
 - [Hermes Agent mit deinen Apps verbinden](/guides/connect-hermes-agent-to-apps)
 - [Alle App-Anleitungen](/guides)
 

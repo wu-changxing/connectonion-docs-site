@@ -3,8 +3,8 @@ title: "Claude Code oder Codex mit Microsoft Teams verbinden | ConnectOnion"
 description: "Lass Claude Code oder Codex im Terminal deine Teams-Chats lesen und Antworten entwerfen. Nur mit Geschäfts-, Schul- oder Unikonten. Nachrichten in Kanälen sind nicht dabei."
 heading: "So verbindest du Claude Code oder Codex mit Microsoft Teams"
 lead: "Lass Claude Code oder Codex im Terminal deine Teams-Chats lesen und Antworten entwerfen. Nur mit Geschäfts-, Schul- oder Unikonten. Nachrichten in Kanälen sind nicht dabei."
-source: "4ecef5771139"
-anchors: ["install-co-and-sign-in","check-your-account","read-a-chat","reply-after-a-preview","ask-your-agent","faq","why-does-my-personal-account-fail","can-it-read-channel-posts","is-this-a-teams-bot","can-it-create-a-teams-meeting","related"]
+source: "308e5b0883b0"
+anchors: ["install-co-and-sign-in","check-your-account","read-a-chat","reply-after-a-preview","ask-your-agent","faq","why-does-my-personal-account-fail","can-it-read-channel-posts","is-this-a-teams-bot","can-it-create-a-teams-meeting","do-i-need-a-microsoft-teams-mcp-server","is-there-a-skill-for-microsoft-teams","related"]
 ---
 
 Melde dich mit `co auth microsoft` mit einem Geschäfts-, Schul- oder Unikonto an und führ dann `co teams check` aus. Claude Code oder Codex können deine Einzel-, Gruppen- und Besprechungschats lesen und nach einer Vorschau eine Nachricht in deinem Namen senden. Zwei Grenzen sind wichtig: Persönliche Microsoft-Konten funktionieren nicht, und in Teamkanälen lassen sich nur die Kanalnamen lesen, nicht die Nachrichten.
@@ -71,6 +71,14 @@ Nein. Der Befehl handelt als du, und die anderen sehen deinen Namen an der Nachr
 ### Kann er eine Teams-Besprechung erstellen?
 
 Ja, mit `co outlook calendar teams`. Siehe die [Outlook-Anleitung](/guides/claude-code-outlook).
+
+### Brauche ich einen MCP-Server für Microsoft Teams?
+
+Nein. `co teams` ist ein gewöhnlicher Befehl. `co teams --help` erklärt ihn, und jeder Agent mit einer Shell kann ihn ausführen. Wenn du schon einen MCP-Server nutzt, kannst du ihn behalten. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Gibt es einen Skill für Microsoft Teams?
+
+Noch nicht. Bitte deinen Agenten, `co teams --help` zu lesen. Dort ist jede Option erklärt.
 
 ## Verwandte Seiten
 

@@ -3,8 +3,8 @@ title: "Agent CLI harness : la boîte à outils CLI des agents IA | ConnectOnio
 description: "Une boîte à outils CLI pour agents (agent CLI harness) réunit des outils en ligne de commande qu’un agent IA lance pour accéder aux e-mails, au chat, à un navigateur, aux fichiers et aux serveurs. Comment cela marche, et ce que contient ConnectOnion."
 heading: "Qu’est-ce qu’une boîte à outils CLI pour agents ?"
 lead: "Une boîte à outils CLI pour agents (agent CLI harness) réunit des outils en ligne de commande qu’un agent IA lance pour accéder aux e-mails, au chat, à un navigateur, aux fichiers et aux serveurs. Comment cela marche, et ce que contient ConnectOnion."
-source: "61e2eb76c50e"
-anchors: ["install-the-harness","give-the-agent-an-identity","connect-the-services-it-needs","hand-it-to-your-coding-agent","see-everything-it-can-do","faq","why-commands-instead-of-an-sdk","which-agents-can-use-an-agent-cli-harness","what-does-the-connectonion-harness-connect-to","is-connectonion-open-source","related"]
+source: "8eafe194e25c"
+anchors: ["install-the-harness","give-the-agent-an-identity","connect-the-services-it-needs","hand-it-to-your-coding-agent","see-everything-it-can-do","what-is-harness-engineering","faq","harness-vs-mcp","harness-vs-skills","why-commands-instead-of-an-sdk","which-agents-can-use-an-agent-cli-harness","what-does-the-connectonion-harness-connect-to","is-connectonion-open-source","related"]
 ---
 
 Une boîte à outils CLI pour agents, « agent CLI harness » en anglais, est un ensemble d’outils en ligne de commande qu’un agent IA lance pour accéder à de vrais services : e-mails, applications de chat, navigateur, fichiers et serveurs. Chaque capacité est une commande shell ordinaire : tout agent capable de lancer un shell peut donc l’utiliser, y compris Claude Code, Codex et les agents que vous construisez vous-même. Une personne peut lancer la même commande pour voir exactement ce que voit l’agent. ConnectOnion est une boîte à outils CLI open source pour agents, et toutes ses commandes commencent par `co`.
@@ -53,7 +53,21 @@ co skills link
 co commands
 ```
 
+## 6. Qu’est-ce que le harness engineering ?
+
+Le harness engineering consiste à concevoir l’environnement dans lequel un agent agit et vérifie ses résultats. L’agent décide de la suite. Le harness lui donne des outils, fixe des limites et lui renvoie un retour. [OpenAI décrit cette approche](https://openai.com/index/harness-engineering/) pour les agents de code.
+
+Pour un résumé de boîte de réception, donnez à l’agent une commande en lecture seule comme `co gmail inbox --unread`, laissez l’envoi hors de ses autorisations et vérifiez qu’il sait distinguer une boîte de réception vide d’un échec de connexion.
+
 ## FAQ
+
+### Harness ou MCP : quelle différence ?
+
+[MCP](https://modelcontextprotocol.io/specification/latest/server/tools) permet à un client de découvrir et d’appeler les outils d’un serveur. Une boîte à outils CLI (harness) remplace cette connexion par une commande exécutable pour chaque opération. Une fois Gmail connecté et avec un accès au shell, l’agent peut lancer `co gmail inbox --unread` directement. Vous pouvez relancer la commande dans un terminal ou la mettre dans un script. Voir [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Harness ou skills : quelle différence ?
+
+Les [skills d’agent](https://agentskills.io/home) réunissent des instructions et, au besoin, des scripts pour une tâche. Une boîte à outils CLI peut remplacer un skill dont le seul rôle est d’expliquer comment appeler un outil. Le texte d’aide sert de prompt. Lancez `co gmail inbox --help` pour voir les options, puis lancez la commande pour récupérer les e-mails. Un skill peut toujours décrire des décisions d’équipe, par exemple quels messages méritent une place dans le résumé du matin.
 
 ### Pourquoi des commandes plutôt qu’un SDK ?
 
@@ -79,4 +93,4 @@ Oui. Il est sous licence Apache-2.0. Le code source se trouve sur github.com/ope
 - [Connecter Claude Code ou Codex à Gmail](/guides/claude-code-gmail)
 - [Connecter Claude Code ou Codex à Outlook](/guides/claude-code-outlook)
 
-Mis à jour le 26 septembre 2026. Commandes vérifiées avec ConnectOnion 1.8.8.
+Mis à jour le 23 décembre 2026. Commandes vérifiées dans la documentation de ConnectOnion 1.9.8.

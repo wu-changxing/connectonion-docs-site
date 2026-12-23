@@ -3,13 +3,13 @@ title: "用 co handoff 把 Codex 或 Claude Code 会话交给同事 | ConnectOni
 description: "先预览会话、检查遮盖的内容，再把上下文发给同事，让对方在 Codex 或 Claude Code 里接着做。可以查看对方是否接手，也可以撤回还没接手的交接。"
 heading: "co handoff"
 lead: "把你的 Codex 或 Claude Code 会话交给同事的智能体：你写的每条消息、AI 的回复，以及代码在哪里。先遮盖敏感内容，在你的电脑上加密，你同意之后才会发出。"
-source: "861f6d80ade3"
+source: "3b599e1ae7bd"
 anchors: ["quick-start","what-bob-gets","what-leaves-your-machine","encrypted-on-your-machine","commands","sending","receiving","questions","which-agents-work","what-if-bob-is-offline","can-i-send-one-session-to-several-people"]
 ---
 
-告诉你的智能体：“把这个交给 Bob。”Bob 在自己的 Codex 或 Claude Code 里粘贴一行文字，它就会从你停下的地方接着做。
-
-[看一次会话交接](https://handoff.openonion.ai/#how)，或[查看会分享哪些内容](https://handoff.openonion.ai/#privacy)。
+- 告诉你的智能体：“把这个交给 Bob。”Bob 在自己的 Codex 或 Claude Code 里粘贴一行文字，它就会从你停下的地方接着做。
+- [看一次会话交接](https://handoff.openonion.ai/#how)，或[查看会分享哪些内容](https://handoff.openonion.ai/#privacy)。
+- [在 Claude Code 和 Codex 之间转移会话](/guides/claude-code-codex-handoff) · [中文指南](/zh/guides/claude-code-codex-handoff)
 
 ## 快速开始
 

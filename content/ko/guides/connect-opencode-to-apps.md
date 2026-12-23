@@ -3,7 +3,7 @@ title: "OpenCode 앱 연동: CLI로 연결하는 방법 | ConnectOnion"
 description: "OpenCode는 co 스킬을 스스로 찾으므로 플러그인이나 MCP 서버 없이 Gmail, Slack, Notion, YouTube를 쓸 수 있습니다. 무료 모델로 테스트했습니다."
 heading: "OpenCode를 Gmail, Slack, Notion 등의 앱에 연결하는 방법"
 lead: "OpenCode는 co 스킬을 스스로 찾으므로 플러그인이나 MCP 서버 없이 Gmail, Slack, Notion, YouTube를 쓸 수 있습니다. 무료 모델로 테스트했습니다."
-source: "62934a369050"
+source: "08d30a0280c9"
 anchors: ["install-co-and-link-its-skills","connect-an-app","check-that-opencode-sees-the-skills","ask-for-something","decide-what-it-may-run","faq","do-i-need-claude-code-installed","opencode-does-not-find-the-skills-what-should-i-check","can-a-free-model-do-this","which-apps-work","related"]
 ---
 
@@ -71,7 +71,11 @@ opencode run -m opencode/deepseek-v4.1-flash-free "Use co to find how many subsc
 
 ## 관련 문서
 
+- [OpenCode WeChat 연동](/guides/opencode-wechat)
+- [OpenCode Feishu 연동](/guides/opencode-feishu)
+- [OpenCode Gmail 연동](/guides/opencode-gmail)
 - [Codex에 앱 연결하기](/guides/connect-codex-to-apps)
+- [DeepSeek Harness와 Telegram·GitHub 연동](/guides/deepseek-harness-integrations)
 - [Hermes Agent에 앱 연결하기](/guides/connect-hermes-agent-to-apps)
 - [전체 앱 가이드](/guides)
 

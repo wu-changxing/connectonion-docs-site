@@ -1,10 +1,10 @@
 ---
-title: "Claude Code oder Codex mit Telegram verbinden | ConnectOnion"
-description: "Erstelle mit BotFather einen Bot und speichere sein Token. Danach senden Claude Code oder Codex mit co telegram Telegram-Nachrichten von deinem Computer aus oder beantworten sie."
-heading: "So verbindest du Claude Code oder Codex mit Telegram"
-lead: "Erstelle mit BotFather einen Bot und speichere sein Token. Danach senden Claude Code oder Codex mit co telegram Telegram-Nachrichten von deinem Computer aus oder beantworten sie."
-source: "44c6d1df158a"
-anchors: ["install-connectonion","create-a-bot-and-save-its-token","check-the-bot","find-your-chat-id","send-a-message","let-claude-answer-messages","faq","do-i-need-a-server-or-a-webhook","why-does-the-bot-ignore-messages-in-a-group","what-if-my-computer-is-off","is-it-safe-to-let-claude-answer-everyone","related"]
+title: "Telegram-Bot für Claude Code und Codex: senden und antworten | ConnectOnion"
+description: "Erstelle mit BotFather einen Telegram-Bot und speichere sein Token. Danach senden Claude Code oder Codex mit co telegram Benachrichtigungen von deinem Computer aus oder beantworten Nachrichten."
+heading: "Telegram-Bot für Claude Code und Codex: Benachrichtigungen senden und Nachrichten beantworten"
+lead: "Erstelle mit BotFather einen Telegram-Bot und speichere sein Token. Danach senden Claude Code oder Codex mit co telegram Benachrichtigungen von deinem Computer aus oder beantworten Nachrichten."
+source: "924d5effb313"
+anchors: ["install-connectonion","create-a-bot-and-save-its-token","check-the-bot","find-your-chat-id","send-a-message","let-claude-answer-messages","faq","do-i-need-a-server-or-a-webhook","why-does-the-bot-ignore-messages-in-a-group","what-if-my-computer-is-off","is-it-safe-to-let-claude-answer-everyone","do-i-need-a-telegram-mcp-server","is-there-a-skill-for-telegram","related"]
 ---
 
 Erstelle in Telegram mit @BotFather einen Bot, trag sein Token als `TELEGRAM_BOT_TOKEN` in `~/.co/keys.env` ein und führ `co telegram check` aus. Danach können Claude Code oder Codex mit `co telegram send` Nachrichten senden. Wenn Claude den Leuten antworten soll, die dem Bot schreiben, führ `co telegram consume -- claude -p` aus. Senden ist stabil. Empfangen und Antworten sind experimentell.
@@ -80,10 +80,18 @@ Telegram hebt ungelesene Updates einen Tag lang auf. Nach einer kürzeren Pause 
 
 Jeder, der den Bot findet, kann ihm einen Prompt schicken. Teste mit `--once` und gib dem Befehl keinen Zugriff auf Dateien oder Konten, an die Fremde nicht kommen sollen.
 
+### Brauche ich einen MCP-Server für Telegram?
+
+Nein. `co telegram` ist ein gewöhnlicher Befehl. `co telegram --help` erklärt ihn, und jeder Agent mit einer Shell kann ihn ausführen. Wenn du schon einen MCP-Server nutzt, kannst du ihn behalten. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Gibt es einen Skill für Telegram?
+
+Noch nicht. Bitte deinen Agenten, `co telegram --help` zu lesen. Dort ist jede Option erklärt.
+
 ## Verwandte Seiten
 
-- [Referenz zu co telegram](/cli/telegram)
+- [Telegram-CLI](/cli/telegram)
 - [Einen KI-Agenten mit WhatsApp verbinden](/guides/ai-agent-whatsapp)
-- [Einen KI-Agenten mit anderen Chat-Apps verbinden](/guides/ai-agent-chat-apps)
+- [Einen KI-Agenten mit Telegram, Discord, Feishu oder SMS verbinden](/guides/ai-agent-chat-apps)
 
 Aktualisiert am 22.12.2026. Befehle mit dem Hilfetext von ConnectOnion 1.9.8 abgeglichen.

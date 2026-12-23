@@ -1,10 +1,10 @@
 ---
-title: "Claude Code·Codex Linear 연동 방법 | ConnectOnion"
+title: "Claude Code·Codex Linear 연동: MCP 서버 없이 연결하기 | ConnectOnion"
 description: "API 키 하나로 Claude Code나 Codex에 Linear 이슈를 연결하세요. 터미널에서 나열, 검색, 생성, 업데이트, 댓글 작성을 하며, 변경할 때마다 미리보기를 먼저 보여 줍니다."
-heading: "Claude Code나 Codex를 Linear에 연결하는 방법"
+heading: "MCP 서버 없이 Claude Code나 Codex를 Linear에 연결하기"
 lead: "API 키 하나로 Claude Code나 Codex에 Linear 이슈를 연결하세요. 터미널에서 나열, 검색, 생성, 업데이트, 댓글 작성을 하며, 변경할 때마다 미리보기를 먼저 보여 줍니다."
-source: "63752d1b071a"
-anchors: ["install-co","save-a-linear-api-key","read-your-issues","preview-an-issue-then-create-it","ask-your-agent","faq","how-is-this-different-from-linear39s-mcp-server","can-it-act-as-a-bot-user","will-teammates-be-notified","can-it-close-an-issue","related"]
+source: "ab407cd54627"
+anchors: ["install-co","save-a-linear-api-key","read-your-issues","preview-an-issue-then-create-it","ask-your-agent","faq","how-is-this-different-from-linear39s-mcp-server","can-it-act-as-a-bot-user","will-teammates-be-notified","can-it-close-an-issue","is-there-a-skill-for-linear","related"]
 ---
 
 Linear에서 개인 API 키를 만들고 `co env set LINEAR_API_KEY`로 저장하세요. 그러면 Claude Code나 Codex가 `co linear`로 이슈를 나열하고, 이슈를 댓글과 함께 읽고, 검색하고, 만들고, 업데이트하고, 댓글을 달 수 있습니다. 만들기, 업데이트, 댓글은 명령에 `--yes`를 넣기 전까지 미리보기만 보여 줍니다. 여기서 한 모든 일은 Linear에 내 이름으로 표시됩니다.
@@ -73,9 +73,13 @@ MCP 서버는 클라이언트마다 설정합니다. `co linear`는 Claude Code,
 
 네. `co linear update ENG-123 --state Done --yes`를 쓰세요. 상태 이름은 팀마다 다르며, `co linear states --team ENG`로 확인할 수 있습니다.
 
+### Linear용 스킬이 있나요?
+
+네, `co-linear`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co linear`를 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
-- [co linear 레퍼런스](/cli/linear)
+- [Linear CLI](/cli/linear)
 - [회의록을 Linear 이슈로 바꾸기](/guides/meeting-notes-to-linear-issues)
 - [Claude Code·Codex Jira 연동](/guides/claude-code-jira)
 

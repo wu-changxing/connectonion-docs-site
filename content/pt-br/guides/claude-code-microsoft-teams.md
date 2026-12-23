@@ -3,8 +3,8 @@ title: "Conectar o Claude Code ou o Codex ao Microsoft Teams | ConnectOnion"
 description: "Deixe o Claude Code ou o Codex ler seus chats do Teams e rascunhar respostas pelo terminal. Só contas corporativas ou de estudante; mensagens de canais não estão incluídas."
 heading: "Como conectar o Claude Code ou o Codex ao Microsoft Teams"
 lead: "Deixe o Claude Code ou o Codex ler seus chats do Teams e rascunhar respostas pelo terminal. Só contas corporativas ou de estudante; mensagens de canais não estão incluídas."
-source: "4ecef5771139"
-anchors: ["install-co-and-sign-in","check-your-account","read-a-chat","reply-after-a-preview","ask-your-agent","faq","why-does-my-personal-account-fail","can-it-read-channel-posts","is-this-a-teams-bot","can-it-create-a-teams-meeting","related"]
+source: "308e5b0883b0"
+anchors: ["install-co-and-sign-in","check-your-account","read-a-chat","reply-after-a-preview","ask-your-agent","faq","why-does-my-personal-account-fail","can-it-read-channel-posts","is-this-a-teams-bot","can-it-create-a-teams-meeting","do-i-need-a-microsoft-teams-mcp-server","is-there-a-skill-for-microsoft-teams","related"]
 ---
 
 Entre com uma conta corporativa ou de estudante usando `co auth microsoft` e execute `co teams check`. O Claude Code ou o Codex pode ler seus chats individuais, em grupo e de reuniões e enviar uma mensagem em seu nome depois de uma prévia. Há dois limites importantes: contas pessoais da Microsoft não funcionam, e as mensagens dos canais das equipes não podem ser lidas, só os nomes dos canais.
@@ -71,6 +71,14 @@ Não. Ele age como você, e as pessoas veem o seu nome na mensagem. Ele não fic
 ### Ele pode criar uma reunião no Teams?
 
 Sim, com `co outlook calendar teams`. Veja o [guia do Outlook](/guides/claude-code-outlook).
+
+### Preciso de um servidor MCP do Microsoft Teams?
+
+Não. O `co teams` é um comando comum. `co teams --help` explica como usá-lo, e qualquer agente com shell pode executá-lo. Se você já usa um servidor MCP, pode mantê-lo. Veja [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe uma skill para o Microsoft Teams?
+
+Ainda não. Peça ao seu agente para ler `co teams --help`, que explica todas as opções.
 
 ## Veja também
 

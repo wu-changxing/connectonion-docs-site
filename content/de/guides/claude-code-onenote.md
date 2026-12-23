@@ -3,8 +3,8 @@ title: "Claude Code oder Codex mit OneNote verbinden | ConnectOnion"
 description: "Lass Claude Code oder Codex im Terminal deine OneNote-Notizbücher auflisten, Seiten als reinen Text lesen und neue anlegen. Vorhandene Seiten werden nie geändert."
 heading: "So verbindest du Claude Code oder Codex mit OneNote"
 lead: "Lass Claude Code oder Codex im Terminal deine OneNote-Notizbücher auflisten, Seiten als reinen Text lesen und neue anlegen. Vorhandene Seiten werden nie geändert."
-source: "10c7cb24d369"
-anchors: ["install-co-and-sign-in","find-a-section","read-a-page","create-a-page","ask-your-agent","faq","can-it-edit-a-page","onenote-refuses-my-sign-in-what-should-i-do","how-does-an-agent-confirm-a-new-page","creating-a-page-timed-out-is-it-lost","related"]
+source: "d6a669739d73"
+anchors: ["install-co-and-sign-in","find-a-section","read-a-page","create-a-page","ask-your-agent","faq","can-it-edit-a-page","onenote-refuses-my-sign-in-what-should-i-do","how-does-an-agent-confirm-a-new-page","creating-a-page-timed-out-is-it-lost","do-i-need-a-onenote-mcp-server","is-there-a-skill-for-onenote","related"]
 ---
 
 Führ einmal `co auth microsoft` aus. Danach können Claude Code oder Codex mit `co onenote` Notizbücher und Abschnitte auflisten, eine Seite als reinen Text lesen und eine neue Seite anlegen. Eine vorhandene Seite wird nie geändert. Persönliche Konten und Geschäftskonten funktionieren beide. In Seiten suchen kann der Befehl nicht, also nenn dem Agenten einen Abschnitt.
@@ -70,6 +70,14 @@ Er kann die Rückfrage nicht beantworten. Lass ihn die ID des Abschnitts aus `co
 ### Beim Anlegen einer Seite kam ein Timeout. Ist sie verloren?
 
 Sieh im Abschnitt nach, bevor du es noch einmal versuchst. Microsoft kann langsam sein, und die Seite ist vielleicht schon da.
+
+### Brauche ich einen MCP-Server für OneNote?
+
+Nein. `co onenote` ist ein gewöhnlicher Befehl. `co onenote --help` erklärt ihn, und jeder Agent mit einer Shell kann ihn ausführen. Wenn du schon einen MCP-Server nutzt, kannst du ihn behalten. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Gibt es einen Skill für OneNote?
+
+Noch nicht. Bitte deinen Agenten, `co onenote --help` zu lesen. Dort ist jede Option erklärt.
 
 ## Verwandte Seiten
 

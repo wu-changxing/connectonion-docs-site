@@ -1,9 +1,9 @@
 ---
 title: "Hermes Agent 앱 연동: CLI로 연결하는 방법 | ConnectOnion"
-description: "설정 하나로 Hermes Agent에 co 스킬의 위치를 알려 주면 셸에서 Gmail, Slack, Notion 등을 쓸 수 있습니다. cron 작업을 위한 안전한 설정도 다룹니다."
+description: "설정 하나로 Hermes Agent에 co 스킬의 위치를 알려 주면 셸에서 Gmail, Slack, Notion 등을 쓸 수 있습니다. cron 작업을 실행하기 전에 알아 둘 점도 다룹니다."
 heading: "Hermes Agent를 Gmail, Slack, Notion 등의 앱에 연결하는 방법"
-lead: "설정 하나로 Hermes Agent에 co 스킬의 위치를 알려 주면 셸에서 Gmail, Slack, Notion 등을 쓸 수 있습니다. cron 작업을 위한 안전한 설정도 다룹니다."
-source: "87d8575bd303"
+lead: "설정 하나로 Hermes Agent에 co 스킬의 위치를 알려 주면 셸에서 Gmail, Slack, Notion 등을 쓸 수 있습니다. cron 작업을 실행하기 전에 알아 둘 점도 다룹니다."
+source: "b292777e4ad8"
 anchors: ["install-co-and-link-its-skills","tell-hermes-where-the-skills-are","check-that-they-appear","ask-for-something","keep-scheduled-jobs-careful","faq","can-hermes-change-the-co-skills","hermes-already-connects-to-whatsapp-and-slack-why-use-co","which-model-does-it-need","related"]
 ---
 
@@ -70,6 +70,10 @@ Hermes에 설정한 모델 중 터미널 도구를 쓸 수 있는 것이면 됩�
 
 ## 관련 문서
 
+- [DeepSeek Harness와 Telegram·GitHub 연동](/guides/deepseek-harness-integrations)
+- [Hermes Agent WeChat 연동](/guides/hermes-agent-wechat)
+- [Hermes Agent Feishu 연동](/guides/hermes-agent-feishu)
+- [Hermes Agent Gmail 연동](/guides/hermes-agent-gmail)
 - [OpenCode에 앱 연결하기](/guides/connect-opencode-to-apps)
 - [전체 앱 가이드](/guides)
 - [에이전트 CLI 하네스란?](/guides/what-is-an-agent-cli-harness)

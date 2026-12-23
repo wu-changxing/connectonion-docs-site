@@ -1,13 +1,13 @@
 ---
 title: "Claude Code·Codex로 매일 이메일 요약 받기 | ConnectOnion"
-description: "받은편지함을 claude -p나 codex exec에 파이프로 넘겨 답장이 필요한 이메일만 짧은 목록으로 받으세요. AI에는 도구를 주지 않으므로 아무것도 보낼 수 없습니다."
+description: "받은편지함을 claude -p나 codex exec에 파이프로 넘겨 답장이 필요한 이메일만 짧은 목록으로 받으세요. Claude는 도구 없이, Codex는 읽기 전용 샌드박스에서 실행됩니다."
 heading: "Claude Code나 Codex로 매일 이메일 요약을 받는 방법"
-lead: "받은편지함을 claude -p나 codex exec에 파이프로 넘겨 답장이 필요한 이메일만 짧은 목록으로 받으세요. AI에는 도구를 주지 않으므로 아무것도 보낼 수 없습니다."
-source: "2f11cf619ff0"
+lead: "받은편지함을 claude -p나 codex exec에 파이프로 넘겨 답장이 필요한 이메일만 짧은 목록으로 받으세요. Claude는 도구 없이, Codex는 읽기 전용 샌드박스에서 실행됩니다."
+source: "75ca2a4de761"
 anchors: ["install-co-and-connect-gmail","look-at-the-input-first","pipe-it-into-claude","or-use-codex","run-it-every-morning","faq","why-not-let-the-agent-run-co-gmail-itself","does-it-read-whole-emails","can-it-send-me-the-summary","which-account-pays-for-it","related"]
 ---
 
-`co gmail inbox --since 1d -n 100 --json`의 출력을 짧은 지시와 함께 `claude -p`에 파이프로 넘기고, 그 줄을 예약 실행하세요. 메일은 `co`가 가져와 모델에 텍스트로 전달합니다. `--tools ""`를 쓰면 Claude에 도구가 전혀 없으므로, "이걸 …에게 전달해"라고 적힌 이메일이 와도 Claude가 어떤 행동도 할 수 없습니다. Codex와 Outlook에서도 같은 방식이 통합니다.
+`co gmail inbox --since 1d -n 100 --json`의 출력을 짧은 지시와 함께 `claude -p`에 파이프로 넘기고, 그 줄을 예약 실행하세요. 메일은 `co`가 가져와 모델에 텍스트로 전달합니다. `--tools ""`를 쓰면 Claude에 도구가 전혀 없으므로, "이걸 …에게 전달해"라고 적힌 이메일이 와도 Claude가 무언가를 보내게 만들 수 없습니다. 다만 그런 이메일 때문에 요약이 잘못될 수는 있습니다. Codex에서도 되지만, Codex에는 읽기 전용 샌드박스 안에서 쓸 수 있는 셸이 남아 있습니다.
 
 Python 3.11 이상이 필요합니다. 설치된 버전은 `python3 --version`으로 확인하세요.
 
@@ -59,7 +59,7 @@ Claude 줄을 `~/bin/mail-summary.sh`에 저장하고 실행 권한을 준 뒤, 
 
 ### 에이전트가 직접 co gmail을 실행하게 하면 안 되나요?
 
-해도 됩니다. 주고받으며 하는 작업에는 그 편이 낫습니다. 지켜보는 사람이 없는 작업에는 파이프가 더 안전합니다. 모델이 메일을 읽기는 하지만 보내고, 삭제하고, 전달할 수 있는 명령은 갖지 않습니다.
+해도 됩니다. 주고받으며 하는 작업에는 그 편이 낫습니다. 지켜보는 사람이 없는 작업에는 Claude에 파이프로 넘기는 편이 더 안전합니다. 모델이 메일을 읽기는 하지만 보내고, 삭제하고, 전달할 수 있는 명령은 갖지 않습니다. Codex에는 셸이 남아 있으므로 `--sandbox read-only`를 빼지 마세요.
 
 ### 이메일 전체를 읽나요?
 
@@ -76,7 +76,7 @@ Claude 줄을 `~/bin/mail-summary.sh`에 저장하고 실행 권한을 준 뒤, 
 ## 관련 문서
 
 - [Claude Code·Codex Gmail 연동](/guides/claude-code-gmail)
-- [Claude Code·Codex Telegram 연동](/guides/claude-code-telegram)
-- [co gmail 레퍼런스](/cli/gmail)
+- [Claude Code·Codex용 Telegram 봇](/guides/claude-code-telegram)
+- [Gmail CLI](/cli/gmail)
 
 2026-12-23 업데이트. Claude와 Codex 명령은 가상의 이메일로, 받은편지함 명령은 실제 계정으로 실행했습니다. cron 줄은 실행해 보지 않았습니다.

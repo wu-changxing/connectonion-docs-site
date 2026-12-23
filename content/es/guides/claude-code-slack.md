@@ -1,10 +1,10 @@
 ---
-title: "Conectar Claude Code o Codex con Slack | ConnectOnion"
+title: "Conectar Claude Code o Codex con Slack sin servidor MCP | ConnectOnion"
 description: "Crea una app de Slack propia con co auth slack y deja que Claude Code o Codex lea el historial de los canales, busque mensajes y responda en hilos. Sin URL pública."
-heading: "Cómo conectar Claude Code o Codex con Slack"
+heading: "Conectar Claude Code o Codex con Slack sin servidor MCP"
 lead: "Crea una app de Slack propia con co auth slack y deja que Claude Code o Codex lea el historial de los canales, busque mensajes y responda en hilos. Sin URL pública."
-source: "c0f62043998b"
-anchors: ["install-connectonion","create-the-slack-app-and-paste-its-tokens","invite-the-bot-and-check-it","read-and-search","ask-your-agent","reply-to-a-message","faq","how-is-this-different-from-the-slack-mcp-server","can-the-bot-read-every-channel","can-it-edit-or-delete-messages-or-send-files","can-claude-answer-slack-messages-on-its-own","related"]
+source: "a8d8d02fc648"
+anchors: ["install-connectonion","create-the-slack-app-and-paste-its-tokens","invite-the-bot-and-check-it","read-and-search","ask-your-agent","reply-to-a-message","faq","how-is-this-different-from-the-slack-mcp-server","can-the-bot-read-every-channel","can-it-edit-or-delete-messages-or-send-files","can-claude-answer-slack-messages-on-its-own","is-there-a-skill-for-slack","related"]
 ---
 
 Ejecuta `co auth slack`. Imprime un enlace que crea una app de Slack en tu espacio de trabajo con los ajustes ya rellenados, y luego te pide que pegues sus tokens. Invita al bot a un canal, y Claude Code o Codex podrá leer el historial, buscar y responder con `co slack`. La conexión sale de tu equipo, así que no necesitas URL pública ni servidor. `co slack` es experimental: pruébalo primero en un canal con poco movimiento.
@@ -80,10 +80,14 @@ Todavía no. Los comandos para editar, eliminar y reaccionar dan error y no env�
 
 Sí. `co slack consume -- claude -p` ejecuta Claude para cada mensaje dirigido al bot y publica lo que imprime. Eso significa que cualquiera que pueda escribirle al bot puede darle instrucciones, así que dale a ese proceso solo el acceso que necesita.
 
+### ¿Hay una skill para Slack?
+
+Sí, `co-slack`. Ejecuta `co skills link` para añadirla a Claude Code y Codex, así sabrán cuándo usar `co slack`. Es opcional: un agente también puede ejecutar el comando cuando se lo pidas.
+
 ## Relacionado
 
-- [Referencia de co slack](/cli/slack)
-- [Conectar un agente de IA con otras apps de chat](/guides/ai-agent-chat-apps)
+- [CLI de Slack](/cli/slack)
+- [Conectar un agente de IA con Telegram, Discord, Feishu o SMS](/guides/ai-agent-chat-apps)
 - [CLI vs MCP](/guides/cli-vs-mcp)
 
 Actualizado el 2026-12-22. Comandos comprobados con el texto de ayuda de ConnectOnion 1.9.8.

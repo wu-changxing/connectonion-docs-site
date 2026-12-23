@@ -3,7 +3,7 @@ title: "ConnectOnion vs CrewAI | ConnectOnion"
 description: "CrewAI modelliert Arbeit als Crew aus rollenbasierten Agenten und Aufgaben. ConnectOnion ist das CLI-Harness co plus ein Python-Agent, dessen Tools normale Funktionen sind. Wann du was nimmst."
 heading: "ConnectOnion vs CrewAI"
 lead: "CrewAI modelliert Arbeit als Crew aus rollenbasierten Agenten und Aufgaben. ConnectOnion ist das CLI-Harness co plus ein Python-Agent, dessen Tools normale Funktionen sind. Wann du was nimmst."
-source: "e9412d42299d"
+source: "ed4b173b6e1f"
 anchors: ["what-crewai-asks-you-to-write","what-connectonion-asks-you-to-run","a-connectonion-agent-is-not-a-crew","when-connectonion-does-use-more-than-one-agent","choose-by-the-thing-you-want-to-maintain","faq","is-a-connectonion-sub-agent-the-same-as-a-crewai-agent","does-connectonion-assign-tasks-sequentially-or-hierarchically","which-one-should-a-coding-agent-use-to-reach-gmail","are-there-benchmark-numbers-on-this-page","related"]
 ---
 
@@ -41,7 +41,7 @@ agent = Agent("helper", tools=[search])
 
 ## 4. Wann ConnectOnion mehr als einen Agenten nutzt
 
-Diese Doku beschreibt drei Mechanismen, und keiner davon ist eine CrewAI-Crew. Mit dem Plugin [subagents](/useful-plugins/subagents) ruft ein übergeordneter Agent `task(prompt, agent_type)` auf und bekommt ein Ergebnis von einem Agenten mit eigenen Tools, eigenem Modell und eigenem System-Prompt zurück. [connect()](/connect) erzeugt einen Proxy zu einem entfernten Agenten. [host()](/host) entscheidet mit [Trust](/features/trust) (`open`, `careful` oder `strict`), wer den Agenten aufrufen darf, den du veröffentlicht hast. `co call` führt einen Befehl auf einem entfernten Agenten aus.
+Diese Doku beschreibt vier Mechanismen, und keiner davon ist eine CrewAI-Crew. Mit dem Plugin [subagents](/useful-plugins/subagents) ruft ein übergeordneter Agent `task(prompt, agent_type)` auf und bekommt ein Ergebnis von einem Agenten mit eigenen Tools, eigenem Modell und eigenem System-Prompt zurück. [connect()](/connect) erzeugt einen Proxy zu einem entfernten Agenten. [host()](/host) entscheidet mit [Trust](/features/trust) (`open`, `careful` oder `strict`), wer den Agenten aufrufen darf, den du veröffentlicht hast. `co call` führt einen Befehl auf einem entfernten Agenten aus.
 
 ## 5. Entscheide danach, was du pflegen willst
 

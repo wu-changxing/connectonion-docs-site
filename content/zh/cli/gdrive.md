@@ -1,12 +1,14 @@
 ---
-title: "Google 云端硬盘 CLI（co gdrive） | ConnectOnion"
-description: "用 co gdrive 在终端里搜索、下载和上传 Google 云端硬盘文件。把 Google 文档导出为 Markdown，把表格导出为 CSV，不需要 Google Cloud 项目。"
+title: "Google Drive 命令行工具：用 gdrive CLI 传大文件 | ConnectOnion"
+description: "用来上传和下载大文件的 Google Drive CLI，也就是 gdrive CLI。co gdrive get 中断后可以续传。文件留在磁盘上，不经过 MCP 载荷，也不进入模型的上下文窗口。"
 heading: "Google 云端硬盘 CLI（`co gdrive`）"
-source: "44e6c72cd405"
-anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","see-also"]
+source: "f96251547b1e"
+anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-在终端里列出、搜索、下载和上传云端硬盘文件。智能体通过 [GDrive 工具](../useful_tools/gdrive.md)获得的云端硬盘访问能力，在这里以命令的形式提供。
+`co gdrive` 是 Google Drive（云端硬盘）的命令行工具，也叫 gdrive CLI：在终端里列出、搜索、下载和上传云端硬盘文件。智能体通过 [GDrive 工具](../useful_tools/gdrive.md)获得的云端硬盘访问能力，在这里以命令的形式提供。
+
+这个 CLI 直接读写本地文件，所以上传或下载大文件时，不受 MCP 载荷或模型上下文窗口的限制。`co gdrive get` 把文件边下载边写入磁盘，中断后可以续传。`co gdrive put` 从本地文件上传，使用云端硬盘的可续传上传协议。
 
 1.8.4 的实现默认使用全局设置。要选择某个项目，请用 `co --env-file /absolute/project/.env gdrive list`；见[选择环境](environment.md)。
 
@@ -147,7 +149,7 @@ co gdrive put report.pdf
 co gdrive put ./out/report.pdf --name "Q3 Report.pdf"
 ```
 
-上传到你云端硬盘的根目录，并打印链接。
+上传到你云端硬盘的根目录，并打印链接。命令会读取本地文件，用云端硬盘的可续传上传协议发送，所以上传大文件时不受 MCP 载荷或模型上下文窗口的限制。
 
 ### `co gdrive rm <#>`：移到回收站
 
@@ -212,6 +214,20 @@ drive.upload("report.pdf")
 - **"Google Drive permission missing"** → 你的令牌早于云端硬盘支持；再运行一次 `co auth google` 重新授权。
 - **`No file #N in your last listing`** → 行号超出范围，或列表已经变了；运行 `co gdrive` 刷新编号。
 - **在云端硬盘里能看到，但搜索不到** → 云端硬盘匹配的是词的开头，不是任意一段文字。试试名称里某个词的开头。
+
+## 常见问题
+
+### `co gdrive` 是 Google Drive CLI 吗？
+
+是。`co gdrive` 就是 ConnectOnion 里的 Google Drive CLI，也叫 gdrive CLI。运行 `co auth google` 之后，你可以在终端里搜索、下载和上传，也可以让 Claude Code 或 Codex 运行同样的命令。
+
+### 这个 gdrive CLI 能上传和下载大文件吗？
+
+能。`co gdrive get` 把文件边下载边写入磁盘，先写成 `.part` 文件，中断后用 Range 续传，卡住时会重试，并在改名之前核对大小和 md5。`co gdrive put` 从本地文件上传，使用云端硬盘的可续传上传协议。
+
+### 为什么用 CLI，而不是把文件放进模型的上下文？
+
+CLI 读写的是本地文件。文件内容不必经过 MCP 载荷，也不必放进模型的上下文窗口，所以上传或下载大文件不受这些上限约束。
 
 ## 另请参阅
 

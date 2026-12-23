@@ -3,7 +3,7 @@ title: "Connecter WeChat à Codex, Claude Code, Hermes ou OpenClaw"
 description: "Deux façons de connecter WeChat à un agent IA : écrire à Codex, Claude Code, Hermes ou OpenClaw depuis WeChat, ou laisser l’agent lire vos discussions. Ce qu’il faut pour chacune."
 heading: "Comment connecter WeChat à Codex, Claude Code, Hermes ou OpenClaw"
 lead: "Deux façons de connecter WeChat à un agent IA : écrire à Codex, Claude Code, Hermes ou OpenClaw depuis WeChat, ou laisser l’agent lire vos discussions. Ce qu’il faut pour chacune."
-source: "19a717ecdc28"
+source: "95421fec2f00"
 anchors: ["pick-the-one-you-need","openclaw-message-it-from-wechat","hermes-message-it-from-wechat","codex-or-claude-code-add-a-bridge","let-codex-or-claude-code-read-your-wechat-history","need-it-in-a-group-use-feishu-or-lark","faq","can-i-message-connectonion-from-wechat","can-the-agent-join-a-wechat-group","can-my-wechat-account-be-banned","is-there-a-wechat-mcp-server-in-connectonion","can-doubao-read-my-wechat-chats-with-this","related"]
 ---
 
@@ -18,6 +18,7 @@ Il vous faut Python 3.11 ou une version plus récente ; `python3 --version` aff
 | Écrire à OpenClaw depuis WeChat | Le plugin OpenClaw de Tencent | Discussions directes uniquement, pas de groupes |
 | Écrire à Hermes depuis WeChat | L’option Weixin dans `hermes gateway setup` | WeChat personnel ; WeCom se configure à part |
 | Confier du travail à Codex ou Claude Code depuis WeChat | cc-connect ou une passerelle similaire | Discussions directes uniquement ; limitez qui peut l’utiliser |
+| [Laisser WorkBuddy lire votre historique WeChat](/guides/workbuddy-wechat) | `co wechat` sur un Mac, si WorkBuddy peut lancer des commandes locales (non testé) | Lecture seule |
 | Laisser Codex ou Claude Code lire votre historique WeChat | `co wechat` | Mac uniquement, lecture seule |
 | Mettre un agent dans une discussion de groupe | Un bot Feishu ou Lark | Fonctionne dans les groupes, sans adresse publique |
 

@@ -3,8 +3,8 @@ title: "Connecter Claude Code ou Codex à Outlook | ConnectOnion"
 description: "Connectez-vous avec co auth microsoft, puis laissez Claude Code ou Codex lire, chercher, rédiger et envoyer vos e-mails Outlook et consulter votre calendrier en ligne de commande."
 heading: "Comment connecter Claude Code ou Codex à Outlook"
 lead: "Connectez-vous avec co auth microsoft, puis laissez Claude Code ou Codex lire, chercher, rédiger et envoyer vos e-mails Outlook et consulter votre calendrier en ligne de commande."
-source: "daa1cc1fc0c7"
-anchors: ["install-connectonion-and-sign-in","connect-your-microsoft-account","read-one-message-yourself","link-the-skills-then-ask-your-agent","let-it-draft-and-send-it-yourself","schedule-a-message-or-cancel-it","use-the-calendar","faq","does-it-work-with-a-personal-outlookcom-account","my-company-blocks-new-apps-what-happens","can-i-stop-the-agent-from-sending-mail","where-is-the-sign-in-stored","related"]
+source: "9becb00c3a7b"
+anchors: ["install-connectonion-and-sign-in","connect-your-microsoft-account","read-one-message-yourself","link-the-skills-then-ask-your-agent","let-it-draft-and-send-it-yourself","schedule-a-message-or-cancel-it","use-the-calendar","faq","does-it-work-with-a-personal-outlookcom-account","my-company-blocks-new-apps-what-happens","can-i-stop-the-agent-from-sending-mail","where-is-the-sign-in-stored","how-is-this-different-from-outlook39s-mcp-server","is-there-a-skill-for-outlook","related"]
 ---
 
 Lancez `co auth microsoft` une fois et connectez-vous à votre compte Microsoft dans le navigateur. Claude Code ou Codex peut alors lancer `co outlook` pour lire et chercher des e-mails, enregistrer des brouillons que vous terminerez, envoyer ou programmer des messages et travailler avec votre calendrier. Vous n’enregistrez aucune application dans Azure. Commencez par des brouillons : `co outlook send --draft` enregistre le message dans Outlook et n’envoie rien.
@@ -91,9 +91,17 @@ Demandez-lui d’utiliser `--draft`, et laissez l’approbation des commandes ac
 
 Dans votre fichier env, sur votre propre ordinateur : `~/.co/keys.env`, sauf si vous en choisissez un autre avec `--env-file`.
 
+### Quelle différence avec le serveur MCP d’Outlook ?
+
+Un serveur MCP se configure dans chaque client. `co outlook` est une commande unique que tout agent doté d’un shell peut lancer. Voir [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe-t-il un skill pour Outlook ?
+
+Oui, `co-mail-and-drive`. Lancez `co skills link` pour l’ajouter à Claude Code et Codex : ils sauront ainsi quand utiliser `co outlook`. Il est facultatif : un agent peut aussi lancer la commande quand vous le lui demandez.
+
 ## À lire aussi
 
-- [Référence de co outlook](/cli/outlook)
+- [CLI Outlook](/cli/outlook)
 - [Connecter Claude Code ou Codex à Gmail](/guides/claude-code-gmail)
 - [Référence de co auth](/cli/auth)
 

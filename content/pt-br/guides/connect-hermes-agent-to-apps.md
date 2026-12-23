@@ -1,9 +1,9 @@
 ---
 title: "Conectar o Hermes Agent aos seus apps pela CLI | ConnectOnion"
-description: "Aponte o Hermes Agent para as skills do co com uma única configuração, e ele pode usar Gmail, Slack, Notion e mais pelo shell. Inclui a configuração segura para tarefas cron."
+description: "Aponte o Hermes Agent para as skills do co com uma única configuração, e ele pode usar Gmail, Slack, Notion e mais pelo shell. Inclui o que você precisa saber antes de executar tarefas cron."
 heading: "Como conectar o Hermes Agent ao Gmail, Slack, Notion e outros apps"
-lead: "Aponte o Hermes Agent para as skills do co com uma única configuração, e ele pode usar Gmail, Slack, Notion e mais pelo shell. Inclui a configuração segura para tarefas cron."
-source: "87d8575bd303"
+lead: "Aponte o Hermes Agent para as skills do co com uma única configuração, e ele pode usar Gmail, Slack, Notion e mais pelo shell. Inclui o que você precisa saber antes de executar tarefas cron."
+source: "b292777e4ad8"
 anchors: ["install-co-and-link-its-skills","tell-hermes-where-the-skills-are","check-that-they-appear","ask-for-something","keep-scheduled-jobs-careful","faq","can-hermes-change-the-co-skills","hermes-already-connects-to-whatsapp-and-slack-why-use-co","which-model-does-it-need","related"]
 ---
 
@@ -70,6 +70,10 @@ Qualquer modelo que você tenha configurado no Hermes e que consiga usar a ferra
 
 ## Veja também
 
+- [DeepSeek Harness com Telegram e GitHub](/guides/deepseek-harness-integrations)
+- [Conectar o Hermes Agent ao WeChat](/guides/hermes-agent-wechat)
+- [Conectar o Hermes Agent ao Feishu](/guides/hermes-agent-feishu)
+- [Conectar o Hermes Agent ao Gmail](/guides/hermes-agent-gmail)
 - [Conectar o OpenCode aos seus apps](/guides/connect-opencode-to-apps)
 - [Todos os guias de apps](/guides)
 - [O que é um kit de CLI para agentes?](/guides/what-is-an-agent-cli-harness)
