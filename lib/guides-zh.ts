@@ -72,7 +72,7 @@ export const GUIDES_ZH: Record<string, Guide> = {
     seoTitle: 'Codex、Claude Code 读取微信聊天记录：AI 总结和分析（Mac）| ConnectOnion',
     description: '在 Mac 上用 co wechat 命令，让 Codex、Claude Code 等 AI 读取微信聊天记录：总结群聊、搜索消息、整理待办。只读，不能发消息，附风险说明。',
     answer:
-      '在 Mac 上，`co wechat` 可以读取微信存在你电脑里的聊天记录。Claude Code、Codex 等智能体用它就能搜索消息、读某个群、整理待办。它**只能读，不能发消息，也不会替你回复**。第一次使用要开启「完全磁盘访问权限」，还要取一次数据库密钥。取密钥时会运行一个重新签名的微信副本，开始前请先看第 3 步的风险说明。',
+      '在 Mac 上，`co wechat` 可以读取微信存在你电脑里的聊天记录。Claude Code、Codex 等智能体用它就能搜索消息、读某个群、整理待办。它**只能读，不能发消息，也不能把微信接入成机器人或自动回复**。第一次使用要开启「完全磁盘访问权限」，还要取一次数据库密钥。取密钥时会运行一个重新签名的微信副本，开始前请先看第 3 步的风险说明。',
     steps: [
       { name: '安装 co', text: '电脑上要先装好微信 Mac 版并登录。', code: INSTALL, image: { src: '/guides-img/wechat.png', alt: 'co wechat 的帮助页：可以读取、搜索和查找联系人，并注明不会发送任何内容' } },
       { name: '给终端开权限', text: 'macOS 会保护微信的文件夹。打开「系统设置 → 隐私与安全性 → 完全磁盘访问权限」，勾选你用的终端。`doctor` 会告诉你还缺什么。', code: 'co wechat doctor' },

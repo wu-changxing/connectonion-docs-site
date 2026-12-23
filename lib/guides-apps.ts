@@ -61,9 +61,10 @@ export const APP_GUIDES: Guide[] = [
       ['My company blocks new apps. What happens?', 'Some Microsoft 365 tenants require an administrator to approve an app before anyone can sign in. If you see an approval screen, your administrator has to allow it first.'],
       ['Can I stop the agent from sending mail?', 'Ask it to use `--draft`, and keep command approval switched on in Claude Code or Codex so that you see each `co outlook send` before it runs.'],
       ['Where is the sign-in stored?', 'In your env file on your own computer, `~/.co/keys.env` unless you choose another one with `--env-file`.'],
+      ['How is this different from Outlook\'s MCP server?', 'An MCP server is set up in each client. `co outlook` is one command that any agent with a shell can run. See [CLI vs MCP](/guides/cli-vs-mcp).'],
     ],
     related: [
-      ['co outlook reference', '/cli/outlook'],
+      ['Outlook CLI', '/cli/outlook'],
       ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
       ['co auth reference', '/cli/auth'],
     ],
@@ -74,8 +75,8 @@ export const APP_GUIDES: Guide[] = [
 
   {
     slug: 'claude-code-slack',
-    title: 'How to connect Claude Code or Codex to Slack',
-    seoTitle: 'Connect Claude Code or Codex to Slack | ConnectOnion',
+    title: 'Connect Claude Code or Codex to Slack Without an MCP Server',
+    seoTitle: 'Connect Claude Code or Codex to Slack Without an MCP Server | ConnectOnion',
     description:
       'Create a Slack app you own with co auth slack, then let Claude Code or Codex read channel history, search messages and reply in threads. No public URL.',
     answer:
@@ -115,8 +116,8 @@ export const APP_GUIDES: Guide[] = [
       ['Can Claude answer Slack messages on its own?', 'Yes. `co slack consume -- claude -p` runs Claude for each message addressed to the bot and posts what it prints. Anyone who can message the bot can then prompt it, so give that process only the access it needs.'],
     ],
     related: [
-      ['co slack reference', '/cli/slack'],
-      ['Connect an AI agent to other chat apps', '/guides/ai-agent-chat-apps'],
+      ['Slack CLI', '/cli/slack'],
+      ['Connect an AI agent to Telegram, Discord, Feishu or SMS', '/guides/ai-agent-chat-apps'],
       ['CLI vs MCP', '/guides/cli-vs-mcp'],
     ],
     keywords: ['connect Claude Code to Slack', 'Codex Slack', 'Slack CLI for AI agents', 'Claude Code Slack without MCP', 'AI agent Slack bot'],
@@ -126,10 +127,10 @@ export const APP_GUIDES: Guide[] = [
 
   {
     slug: 'claude-code-telegram',
-    title: 'How to connect Claude Code or Codex to Telegram',
-    seoTitle: 'Connect Claude Code or Codex to Telegram | ConnectOnion',
+    title: 'Telegram Bot for Claude Code and Codex: Send Notifications and Answer Messages',
+    seoTitle: 'Telegram Bot for Claude Code and Codex: Send Notifications and Answer Messages | ConnectOnion',
     description:
-      'Create a bot with BotFather, save its token, and let Claude Code or Codex send Telegram messages or answer them from your computer with co telegram.',
+      'Create a Telegram bot with BotFather, save its token, and let Claude Code or Codex send notifications or answer messages from your computer with co telegram.',
     answer:
       'Create a bot with @BotFather in Telegram, put its token in `~/.co/keys.env` as `TELEGRAM_BOT_TOKEN`, and run `co telegram check`. Claude Code or Codex can then send messages with `co telegram send`. To have Claude answer people who message the bot, run `co telegram consume -- claude -p`. Sending is stable; receiving and replying are experimental.',
     steps: [
@@ -164,9 +165,9 @@ export const APP_GUIDES: Guide[] = [
       ['Is it safe to let Claude answer everyone?', 'Anyone who finds the bot can send it a prompt. Test with `--once`, and don\'t give the command access to files or accounts that a stranger shouldn\'t reach.'],
     ],
     related: [
-      ['co telegram reference', '/cli/telegram'],
+      ['Telegram CLI', '/cli/telegram'],
       ['Connect an AI agent to WhatsApp', '/guides/ai-agent-whatsapp'],
-      ['Connect an AI agent to other chat apps', '/guides/ai-agent-chat-apps'],
+      ['Connect an AI agent to Telegram, Discord, Feishu or SMS', '/guides/ai-agent-chat-apps'],
     ],
     keywords: ['connect Claude Code to Telegram', 'Codex Telegram', 'Telegram CLI for AI agents', 'Telegram bot Claude', 'AI agent Telegram bot'],
     updated: UPDATED,
@@ -175,8 +176,8 @@ export const APP_GUIDES: Guide[] = [
 
   {
     slug: 'claude-code-discord',
-    title: 'How to connect Claude Code or Codex to Discord',
-    seoTitle: 'Connect Claude Code or Codex to Discord | ConnectOnion',
+    title: 'Discord Bot for Claude Code and Codex: Read Channels, Post and Manage a Server',
+    seoTitle: 'Discord Bot for Claude Code and Codex: Read Channels, Post and Manage a Server | ConnectOnion',
     description:
       'Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Changes preview until you confirm.',
     answer:
@@ -216,9 +217,9 @@ export const APP_GUIDES: Guide[] = [
       ['Does it need a public address?', 'No. The bot connects out to Discord from your computer.'],
     ],
     related: [
-      ['co discord reference', '/cli/discord'],
-      ['Connect Claude Code or Codex to Slack', '/guides/claude-code-slack'],
-      ['Connect an AI agent to other chat apps', '/guides/ai-agent-chat-apps'],
+      ['Discord CLI', '/cli/discord'],
+      ['Connect Claude Code or Codex to Slack Without an MCP Server', '/guides/claude-code-slack'],
+      ['Connect an AI agent to Telegram, Discord, Feishu or SMS', '/guides/ai-agent-chat-apps'],
     ],
     keywords: ['connect Claude Code to Discord', 'Codex Discord', 'Discord CLI for AI agents', 'Discord bot Claude', 'AI agent Discord server management'],
     updated: UPDATED,
@@ -262,11 +263,12 @@ export const APP_GUIDES: Guide[] = [
       ['Can ChatGPT use this too?', 'Codex can, because it runs commands on your computer. ChatGPT in a browser cannot run `co`; use its own Google Drive connection there.'],
       ['Can the agent delete my files?', '`co gdrive rm` moves a file to the Drive trash at once, and Drive deletes it after 30 days. Keep command approval on if you don\'t want that to run without you.'],
       ['Can it edit a cell in a Google Sheet?', 'Not with `co gdrive`, which works with whole files. [co gsheet](/guides/claude-code-google-sheets), in the 1.9.9 preview, reads and writes rows.'],
+      ['How is this different from Google Drive\'s MCP server?', 'An MCP server is set up in each client. `co gdrive` is one command that any agent with a shell can run. See [CLI vs MCP](/guides/cli-vs-mcp).'],
     ],
     related: [
-      ['co gdrive reference', '/cli/gdrive'],
+      ['Google Drive CLI', '/cli/gdrive'],
       ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],
-      ['Connect Claude Code or Codex to a Synology NAS', '/guides/claude-code-synology'],
+      ['Let Claude Code or Codex search, download and upload Synology NAS files', '/guides/claude-code-synology'],
     ],
     keywords: ['connect Claude Code to Google Drive', 'Codex Google Drive', 'Google Drive CLI for AI agents', 'AI agent read Google Docs', 'Google Docs to Markdown CLI'],
     updated: UPDATED,
@@ -275,12 +277,12 @@ export const APP_GUIDES: Guide[] = [
 
   {
     slug: 'claude-code-synology',
-    title: 'How to connect Claude Code or Codex to a Synology NAS',
-    seoTitle: 'Connect Claude Code or Codex to a Synology NAS | ConnectOnion',
+    title: 'Let Claude Code or Codex Search, Download and Upload Synology NAS Files',
+    seoTitle: 'Let Claude Code or Codex Search, Download and Upload Synology NAS Files | ConnectOnion',
     description:
-      'Sign in to your Synology NAS over HTTPS or QuickConnect, then let Claude Code or Codex search, download, upload and share files with co syno.',
+      'Let Claude Code or Codex search, download and upload Synology NAS files over HTTPS or QuickConnect with co syno. This is file access from your computer, not installing Claude Code on the NAS.',
     answer:
-      'Run `co syno login` with your NAS address or QuickConnect ID and a DSM account. Claude Code or Codex can then list folders, search by file name, download, upload and create expiring share links with `co syno`. Nothing is installed on the NAS and you don\'t need SSH. Create a separate DSM user that can open only the folders the agent needs.',
+      'Run `co syno login` with your NAS address or QuickConnect ID and a DSM account. Claude Code or Codex can then list folders, search by file name, download, upload and create expiring share links with `co syno`. Nothing is installed on the NAS and you don\'t need SSH. This page is about reaching NAS files from Claude Code or Codex on your computer. It does not install or run Claude Code on the Synology itself. Create a separate DSM user that can open only the folders the agent needs.',
     steps: [
       {
         name: 'Install ConnectOnion with the Synology extra',
@@ -318,13 +320,14 @@ export const APP_GUIDES: Guide[] = [
       ['My NAS uses its own certificate. Can I skip the check?', 'No. Certificates are always verified. For a private certificate authority, pass its file with `--ca-cert`.'],
       ['Can the agent see disk health and storage?', 'Yes, after you set up monitoring. `co syno storage` and `co syno network` need SNMP, and `co syno service list` needs SSH. Both are optional and neither is switched on for you.'],
       ['Do my files pass through OpenOnion?', 'No. Your computer talks to the NAS directly, or through Synology\'s own relay when you use QuickConnect. Whatever the agent reads goes to the AI model you use with it.'],
+      ['Can I run Claude Code on a Synology NAS?', 'This guide does not cover that. `co syno` lets Claude Code or Codex on your computer search, download and upload files on the NAS. Nothing is installed on the NAS.'],
     ],
     related: [
-      ['co syno reference', '/cli/synology'],
+      ['Synology NAS CLI', '/cli/synology'],
       ['Connect Claude Code or Codex to Google Drive', '/guides/claude-code-google-drive'],
       ['Give an AI agent a logged-in browser', '/guides/ai-agent-browser'],
     ],
-    keywords: ['connect Claude Code to Synology', 'Synology NAS AI agent', 'Synology CLI', 'Codex Synology NAS', 'QuickConnect CLI'],
+    keywords: ['Claude Code Synology NAS files', 'search Synology NAS with Claude Code', 'Codex Synology download upload', 'Synology NAS AI agent files', 'QuickConnect CLI'],
     updated: UPDATED,
     checked: CHECKED,
   },

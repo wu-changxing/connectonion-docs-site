@@ -150,6 +150,7 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
     ],
     related: [
       ['English version', '/guides/claude-code-gmail'],
+      ['Gmail CLI', '/cli/gmail'],
       ['每天自动总结邮件', '/zh/guides/daily-email-summary-claude-code'],
       ['把 Outlook 接入 Claude Code 或 Codex', '/zh/guides/claude-code-outlook'],
     ],
@@ -206,8 +207,9 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
     ],
     related: [
       ['English version', '/guides/ai-agent-whatsapp'],
+      ['WhatsApp CLI', '/cli/whatsapp'],
       ['把 Telegram 接入 Claude Code 或 Codex', '/zh/guides/claude-code-telegram'],
-      ['把飞书接入 Claude Code 或 Codex', '/zh/guides/claude-code-feishu'],
+      ['飞书接入 Claude Code 或 Codex', '/zh/guides/claude-code-feishu'],
     ],
     keywords: ['WhatsApp 接入 AI', 'WhatsApp 机器人', 'WhatsApp 接入 Claude', 'WhatsApp 命令行', 'WhatsApp 自动回复 AI'],
     updated: UPDATED,
@@ -264,7 +266,7 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
     ],
     related: [
       ['English version', '/guides/claude-code-slack'],
-      ['把飞书接入 Claude Code 或 Codex', '/zh/guides/claude-code-feishu'],
+      ['飞书接入 Claude Code 或 Codex', '/zh/guides/claude-code-feishu'],
       ['CLI 与 MCP 对比', '/zh/guides/cli-vs-mcp'],
     ],
     keywords: ['Slack 接入 Claude Code', 'Slack 接入 Codex', 'Slack 命令行', 'Slack 机器人 AI', 'Slack 不用 MCP'],
@@ -321,7 +323,7 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
     related: [
       ['English version', '/guides/claude-code-google-drive'],
       ['把 Google Sheets 接入 Claude Code 或 Codex', '/zh/guides/claude-code-google-sheets'],
-      ['把群晖 NAS 接入 Claude Code 或 Codex', '/zh/guides/claude-code-synology'],
+      ['让 Claude Code 或 Codex 查找、下载和上传群晖 NAS 文件', '/zh/guides/claude-code-synology'],
     ],
     keywords: ['Google Drive 接入 Claude Code', 'Google Drive 接入 Codex', 'Google Drive 命令行', 'Google 文档转 Markdown', 'AI 读取 Google 文档'],
     updated: UPDATED,
@@ -497,11 +499,11 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
   },
   'claude-code-synology': {
     slug: 'claude-code-synology',
-    title: '把群晖 NAS 接入 Claude Code 或 Codex',
-    seoTitle: '把群晖 NAS 接入 Claude Code 或 Codex | ConnectOnion',
-    description: '通过 HTTPS 或 QuickConnect 登录群晖，让 Claude Code 或 Codex 查找、下载、上传和分享 NAS 文件。不用开 SSH。',
+    title: '让 Claude Code 或 Codex 查找、下载和上传群晖 NAS 文件',
+    seoTitle: '让 Claude Code 或 Codex 查找、下载和上传群晖 NAS 文件 | ConnectOnion',
+    description: '让 Claude Code 或 Codex 通过 HTTPS 或 QuickConnect 查找、下载和上传群晖 NAS 文件。这是在你的电脑上访问 NAS 文件，不是把 Claude Code 装到群晖上。',
     answer:
-      '运行 `co syno login`，填 NAS 地址或 QuickConnect ID，再用一个 DSM 账号登录。之后 Claude Code 或 Codex 就能用 `co syno` 列文件夹、按文件名搜索、下载、上传，以及创建会过期的分享链接。NAS 上不用装东西，也不用开 SSH。建议单独建一个 DSM 用户，只开放 AI 需要的文件夹。',
+      '运行 `co syno login`，填 NAS 地址或 QuickConnect ID，再用一个 DSM 账号登录。之后 Claude Code 或 Codex 就能用 `co syno` 列文件夹、按文件名搜索、下载、上传，以及创建会过期的分享链接。NAS 上不用装东西，也不用开 SSH。这一页讲的是让电脑上的 Claude Code 或 Codex 访问 NAS 文件，不是在群晖上安装或运行 Claude Code。建议单独建一个 DSM 用户，只开放 AI 需要的文件夹。',
     steps: [
       { name: '安装群晖扩展', text: '只用文件功能的话，不装扩展也行。它会加上系统钥匙串和可选的监控功能。', code: "pip install 'connectonion[synology]'\nco skills link" },
       { name: '给 AI 单独建一个用户', text: '在 DSM 打开「控制面板 → 用户与群组」，新建用户，只给 File Station 和指定的共享文件夹。AI 能访问的范围不会超过这个用户。' },
@@ -515,13 +517,14 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
       ['出门在外能用吗？', '能，用 QuickConnect 或者外网能访问的 HTTPS 地址。只写家里的局域网地址，出门就连不上。'],
       ['自签名证书能跳过检查吗？', '不能。如果用自己的证书机构，用 `--ca-cert` 指定证书文件。'],
       ['文件会经过 OpenOnion 吗？', '不会。你的电脑直接连接 NAS，用 QuickConnect 时可能经过群晖自己的中转。AI 读到的内容会发给它使用的模型。'],
+      ['能在群晖 NAS 上运行 Claude Code 吗？', '这一页不讲这件事。`co syno` 是让你电脑上的 Claude Code 或 Codex 查找、下载和上传 NAS 文件。NAS 上不用安装任何东西。'],
     ],
     related: [
       ['English version', '/guides/claude-code-synology'],
       ['把 Google Drive 接入 Claude Code 或 Codex', '/zh/guides/claude-code-google-drive'],
       ['让 Claude Code 连接你的应用', '/zh/guides/connect-claude-code-to-apps'],
     ],
-    keywords: ['群晖接入 Claude Code', '群晖 AI', '群晖命令行', '群晖 NAS Codex', 'QuickConnect 命令行'],
+    keywords: ['Claude Code 群晖 NAS 文件', '群晖查找下载上传', 'Codex 群晖 NAS', '群晖命令行', 'QuickConnect 命令行'],
     updated: UPDATED,
     checked: CHECKED,
   },
