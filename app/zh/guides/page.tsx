@@ -8,7 +8,7 @@ import { translatedDocFromPath, translatedGuideMetadata } from '../../../lib/tra
 export const metadata: Metadata = translatedGuideMetadata(
   translatedDocFromPath('/zh/guides')!,
   '把 Claude Code、Codex 接入微信、飞书、Gmail 等应用 | ConnectOnion',
-  '中文教程：让 Claude Code、Codex、OpenCode 和 Hermes 使用微信、飞书、Gmail、Notion、Obsidian、群晖 NAS 等应用。每篇都有可以直接复制的命令。',
+  '中文教程：让 Claude Code、Codex、OpenCode 和 Hermes 使用微信、飞书、Gmail、Notion、Obsidian、群晖 NAS 等应用。按应用查看授权步骤、命令示例和使用限制。',
 )
 
 const GUIDES = [...Object.values(GUIDES_ZH), ...Object.values(GUIDES_ZH_SEARCH), CLI_VS_MCP_I18N.zh]
@@ -19,7 +19,7 @@ export default function GuidesZhPage() {
       <div className="max-w-4xl mx-auto min-w-0">
         <h1 className="heading-1 mb-4">把 AI 智能体接入你的应用</h1>
         <p className="mb-10 text-lg text-gray-600">
-          每篇教程都从安装开始，带你跑通第一条命令。<Link href="/guides" className="underline">English guides</Link>
+          想查微信聊天记录、接入飞书机器人，或让智能体整理邮件？按应用和任务选一篇指南。<Link href="/guides" className="underline">English guides</Link>
         </p>
         <div className="space-y-4">
           {GUIDES.map((g) => (
