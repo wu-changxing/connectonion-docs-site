@@ -19,7 +19,7 @@ export function ContentNavigation() {
   const pathname = usePathname()
   const currentDoc = translatedDocFromPath(pathname)
   const currentPage = getPageByHref(currentDoc?.englishPath ?? pathname)
-  const isZh = currentDoc?.locale === 'zh'
+  const labels = currentDoc?.locale === 'zh' ? ['上一篇', '下一篇'] : currentDoc?.locale === 'ja' ? ['前のページ', '次のページ'] : ['Previous', 'Next']
 
   if (!currentPage) return null
 
@@ -39,7 +39,7 @@ export function ContentNavigation() {
           >
             <div className="flex items-center gap-1.5 text-gray-500 group-hover:text-gray-600 transition-colors">
               <HiOutlineArrowLeft className="w-3.5 h-3.5" />
-              <span className="text-[13px] font-semibold">{isZh ? '上一篇' : 'Previous'}</span>
+              <span className="text-[13px] font-semibold">{labels[0]}</span>
             </div>
             {prevPage?.section && (
               <div className="text-[11px] text-gray-500 font-mono">{prevPage.section}</div>
@@ -57,7 +57,7 @@ export function ContentNavigation() {
           >
             <div className="flex items-center gap-1.5 text-gray-500 group-hover:text-gray-600 transition-colors sm:flex-row-reverse">
               <HiOutlineArrowRight className="w-3.5 h-3.5" />
-              <span className="text-[13px] font-semibold">{isZh ? '下一篇' : 'Next'}</span>
+              <span className="text-[13px] font-semibold">{labels[1]}</span>
             </div>
             {nextPage?.section && (
               <div className="text-[11px] text-gray-500 font-mono">{nextPage.section}</div>

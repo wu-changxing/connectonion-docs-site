@@ -179,7 +179,7 @@ export const APP_GUIDES: Guide[] = [
     title: 'Discord Bot for Claude Code and Codex: Read Channels, Post and Manage a Server',
     seoTitle: 'Discord Bot for Claude Code and Codex: Read Channels, Post and Manage a Server | ConnectOnion',
     description:
-      'Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Changes preview until you confirm.',
+      'Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Server changes preview until you confirm.',
     answer:
       'Create a bot in the Discord Developer Portal, run `co discord setup --yes` and paste its token, then open the install link to add the bot to your server. Claude Code or Codex can read channels and, with your confirmation, post messages and manage channels, roles and members. Server changes show a preview until you add `--yes`. `co discord` is experimental.',
     steps: [

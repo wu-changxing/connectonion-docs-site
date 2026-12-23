@@ -561,7 +561,7 @@
   },
   "/guides/claude-code-discord": {
     "title": "Discord Bot for Claude Code and Codex: Read Channels, Post and Manage a Server | ConnectOnion",
-    "description": "Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Changes preview until you confirm.",
+    "description": "Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Server changes preview until you confirm.",
     "path": "/guides/claude-code-discord"
   },
   "/guides/claude-code-google-drive": {
@@ -591,7 +591,7 @@
   },
   "/guides/connect-hermes-agent-to-apps": {
     "title": "Connect Hermes Agent to your apps from the CLI | ConnectOnion",
-    "description": "Point Hermes Agent at the co skills with one setting, so it can use Gmail, Slack, Notion and more from its shell. Includes the safe setting for cron jobs.",
+    "description": "Point Hermes Agent at the co skills with one setting, so it can use Gmail, Slack, Notion and more from its shell. Includes what to know before running cron jobs.",
     "path": "/guides/connect-hermes-agent-to-apps"
   },
   "/guides/wechat-ai-agent": {
@@ -831,7 +831,7 @@
   },
   "/guides/daily-email-summary-claude-code": {
     "title": "Daily email summary with Claude Code or Codex | ConnectOnion",
-    "description": "Pipe your inbox into claude -p or codex exec and get a short list of emails that need a reply. The AI gets no tools, so it cannot send anything.",
+    "description": "Pipe your inbox into claude -p or codex exec and get a short list of emails that need a reply. Claude runs with no tools and Codex in a read-only sandbox.",
     "path": "/guides/daily-email-summary-claude-code"
   },
   "/guides/meeting-notes-to-linear-issues": {
@@ -936,7 +936,297 @@
   },
   "/zh/guides/daily-email-summary-claude-code": {
     "title": "用 Claude Code 或 Codex 每天自动总结邮件 | ConnectOnion",
-    "description": "把收件箱直接交给 claude -p 或 codex exec，每天得到一份需要回复的邮件清单。AI 没有任何工具，所以发不了邮件。",
+    "description": "把收件箱直接交给 claude -p 或 codex exec，每天得到一份需要回复的邮件清单。Claude 不带任何工具，Codex 在只读沙箱里运行。",
     "path": "/zh/guides/daily-email-summary-claude-code"
+  },
+  "/zh/guides/what-is-an-agent-cli-harness": {
+    "title": "agent CLI harness 是什么？ | ConnectOnion",
+    "description": "agent CLI harness 是一套给 AI 智能体运行的命令行工具，用来操作邮件、聊天应用、浏览器、文件和服务器。这里讲它怎么工作，以及 ConnectOnion 包含什么。",
+    "path": "/zh/guides/what-is-an-agent-cli-harness"
+  },
+  "/zh/guides/ai-agent-gmail": {
+    "title": "AI 智能体接入 Gmail 和 Outlook | ConnectOnion",
+    "description": "用 co auth google 连接 Gmail，用 co auth microsoft 连接 Outlook，不用自己注册 OAuth 应用。智能体通过 co gmail 和 co outlook 读取、搜索、发送和回复邮件。",
+    "path": "/zh/guides/ai-agent-gmail"
+  },
+  "/zh/guides/ai-agent-email-address": {
+    "title": "给 AI 智能体一个自己的邮箱地址 | ConnectOnion",
+    "description": "co init 会给 AI 智能体开一个 0x…@mail.openonion.ai 邮箱，不用配 DNS，也不用找邮件服务商。用 co email send 发信，用 co email inbox 收信，还能换成好记的名字。",
+    "path": "/zh/guides/ai-agent-email-address"
+  },
+  "/zh/guides/ai-agent-browser": {
+    "title": "AI 智能体操作已登录的浏览器 | ConnectOnion",
+    "description": "co browser 让一个真实的 Chrome 在多条命令之间一直开着。手动登录一次（包括两步验证），之后的每条命令和用引号交代的任务都在这个登录状态里运行，不用写 Playwright 脚本。",
+    "path": "/zh/guides/ai-agent-browser"
+  },
+  "/zh/guides/ai-agent-chat-apps": {
+    "title": "AI 智能体接入 Telegram、Discord、飞书、短信 | ConnectOnion",
+    "description": "每个聊天应用都变成一个文件收件箱：智能体用 receive 读，用 reply 回。支持 co telegram、co discord、co feishu、co lark 和 co sms。监听由本机主动连出去，不需要公网 webhook。",
+    "path": "/zh/guides/ai-agent-chat-apps"
+  },
+  "/zh/guides/claude-code-jira": {
+    "title": "把 Jira 接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "让 Claude Code 或 Codex 在终端里读 Jira Cloud 的 issue、评论和最近的变化。只读，用你自己创建的 API 令牌。",
+    "path": "/zh/guides/claude-code-jira"
+  },
+  "/zh/guides/claude-code-asana": {
+    "title": "把 Asana 接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "让 Claude Code 或 Codex 列出 Asana 项目和任务、读评论、改截止日期、把任务标为完成。每次改动都先显示预览。",
+    "path": "/zh/guides/claude-code-asana"
+  },
+  "/zh/guides/claude-code-onedrive": {
+    "title": "把 OneDrive、SharePoint 接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "给 Claude Code 或 Codex 一个 OneDrive 或 SharePoint 共享链接，它就能在终端里列出文件夹、下载文件、上传结果。",
+    "path": "/zh/guides/claude-code-onedrive"
+  },
+  "/zh/guides/claude-code-granola": {
+    "title": "把 Granola 会议笔记接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "让 Claude Code 或 Codex 在终端里读你的 Granola 会议总结。只读，只限个人文件夹，不返回逐字稿和参会人邮箱。",
+    "path": "/zh/guides/claude-code-granola"
+  },
+  "/zh/guides/claude-code-canny": {
+    "title": "把 Canny 用户反馈接入 Claude Code 或 Codex | ConnectOnion",
+    "description": "让 Claude Code 或 Codex 在终端里读 Canny 上票数最高的需求、找出重复的帖子、回复用户、更新状态。改动前先预览。",
+    "path": "/zh/guides/claude-code-canny"
+  },
+  "/zh/guides/meeting-notes-to-linear-issues": {
+    "title": "用 AI 把会议笔记变成 Linear 任务 | ConnectOnion",
+    "description": "从 Obsidian 或 Granola 读会议笔记，让 Claude Code 起草任务，检查预览，再创建到 Linear。附命令。",
+    "path": "/zh/guides/meeting-notes-to-linear-issues"
+  },
+  "/zh/guides/cli-for-ai-agents": {
+    "title": "你的 CLI 适合 AI 智能体吗？用 co audit 检查 | ConnectOnion",
+    "description": "AI 智能体只能看到 CLI 打印出来的内容。co audit 会运行一个命令和所有子命令的 --help 页面并打分：能打印、不卡住、不写文件、有用法、有示例、参数有说明。",
+    "path": "/zh/guides/cli-for-ai-agents"
+  },
+  "/zh/guides/connectonion-vs-langchain": {
+    "title": "ConnectOnion 与 LangChain 对比 | ConnectOnion",
+    "description": "ConnectOnion 是给智能体运行的 co 这套 CLI harness。LangChain 是用来构建智能体的 Python 框架，工作流是有状态的图时可以用 LangGraph。什么时候选哪个。",
+    "path": "/zh/guides/connectonion-vs-langchain"
+  },
+  "/zh/guides/connectonion-vs-crewai": {
+    "title": "ConnectOnion 与 CrewAI 对比 | ConnectOnion",
+    "description": "CrewAI 把工作组织成一个 crew：按角色划分的智能体，加上任务。ConnectOnion 是 co 这套 CLI harness，外加一个用普通函数当工具的 Python Agent。什么时候选哪个。",
+    "path": "/zh/guides/connectonion-vs-crewai"
+  },
+  "/zh/guides/connectonion-vs-pydantic-ai": {
+    "title": "ConnectOnion 与 PydanticAI 对比 | ConnectOnion",
+    "description": "PydanticAI 是带类型的 Python 智能体循环，有结构化输出和依赖注入。ConnectOnion 是 co 这套 CLI harness，它的 SDK 能把普通函数变成工具。什么时候选哪个。",
+    "path": "/zh/guides/connectonion-vs-pydantic-ai"
+  },
+  "/zh/guides/connectonion-vs-openai-agents-sdk": {
+    "title": "ConnectOnion 与 OpenAI Agents SDK 对比 | ConnectOnion",
+    "description": "OpenAI Agents SDK 是带 handoff、guardrail 和 tracing 的 Python 运行时。ConnectOnion 是 co 这套 CLI harness，外加一个用普通函数当工具的 Python Agent。什么时候选哪个。",
+    "path": "/zh/guides/connectonion-vs-openai-agents-sdk"
+  },
+  "/ja/guides/what-is-an-agent-cli-harness": {
+    "title": "agent CLI harness とは？仕組みと使い方 | ConnectOnion",
+    "description": "agent CLI harness は、AI エージェントがメール、チャットアプリ、ブラウザ、ファイル、サーバーを使うために実行するコマンドラインツール群です。その仕組みと、ConnectOnion に含まれるものを説明します。",
+    "path": "/ja/guides/what-is-an-agent-cli-harness"
+  },
+  "/ja/guides/claude-code-gmail": {
+    "title": "Claude Code・Codex を Gmail に接続 | ConnectOnion",
+    "description": "ConnectOnion をインストールしてサインインし、Google を認可して Gmail の Skill をリンクします。まず自分で 1 通読んでから、Claude Code や Codex に受信トレイを使わせます。",
+    "path": "/ja/guides/claude-code-gmail"
+  },
+  "/ja/guides/ai-agent-gmail": {
+    "title": "AI エージェントを Gmail・Outlook に接続 | ConnectOnion",
+    "description": "AI エージェントを、co auth google で Gmail に、co auth microsoft で Outlook に接続します。OAuth アプリの登録は不要です。エージェントは co gmail と co outlook でメールを読み、検索し、送信し、返信します。",
+    "path": "/ja/guides/ai-agent-gmail"
+  },
+  "/ja/guides/ai-agent-email-address": {
+    "title": "AI エージェントに専用メールアドレスを | ConnectOnion",
+    "description": "co init を実行すると、AI エージェントに 0x…@mail.openonion.ai の専用メールボックスができます。DNS レコードもメールプロバイダーも不要です。co email send で送信し、co email inbox で受信を確認します。読みやすい名前も取得できます。",
+    "path": "/ja/guides/ai-agent-email-address"
+  },
+  "/ja/guides/ai-agent-browser": {
+    "title": "AI エージェントにログイン済みブラウザを | ConnectOnion",
+    "description": "co browser は、コマンドの間も 1 つの実際の Chrome を開いたままにします。2FA を含めて一度手でログインすれば、以降のコマンドも、引用符で渡す co browser のタスクも、そのセッションで動きます。Playwright スクリプトは不要です。",
+    "path": "/ja/guides/ai-agent-browser"
+  },
+  "/ja/guides/ai-agent-whatsapp": {
+    "title": "Codex・Claude Code を WhatsApp に QR で接続 | ConnectOnion",
+    "description": "co whatsapp は QR コードで番号をリンク済みデバイスとして接続し、すべてのメッセージを ~/.co/inbox/whatsapp/ に書き込みます。エージェントはコマンドラインから受信、返信、送信ができます。",
+    "path": "/ja/guides/ai-agent-whatsapp"
+  },
+  "/ja/guides/ai-agent-chat-apps": {
+    "title": "AI エージェントを Telegram・Discord・SMS に接続 | ConnectOnion",
+    "description": "各チャットアプリがファイルの受信トレイになり、エージェントは receive で読み、reply で返信します。使うのは co telegram、co discord、co feishu、co lark、co sms です。リスナーは外向きに接続するので、公開 webhook は不要です。",
+    "path": "/ja/guides/ai-agent-chat-apps"
+  },
+  "/ja/guides/claude-code-outlook": {
+    "title": "Claude Code・Codex を Outlook に接続 | ConnectOnion",
+    "description": "co auth microsoft でサインインすると、Claude Code や Codex がコマンドラインから Outlook メールの閲覧、検索、下書き、送信と、予定表の確認ができるようになります。",
+    "path": "/ja/guides/claude-code-outlook"
+  },
+  "/ja/guides/claude-code-slack": {
+    "title": "Claude Code・Codex を Slack に接続 | ConnectOnion",
+    "description": "co auth slack で自分の Slack アプリを作ると、Claude Code や Codex がチャンネルの履歴を読み、メッセージを検索し、スレッドに返信できます。公開 URL は不要です。",
+    "path": "/ja/guides/claude-code-slack"
+  },
+  "/ja/guides/claude-code-telegram": {
+    "title": "Claude Code・Codex を Telegram に接続 | ConnectOnion",
+    "description": "BotFather でボットを作ってトークンを保存すると、Claude Code や Codex が co telegram で自分のコンピュータから Telegram のメッセージを送ったり、返信したりできます。",
+    "path": "/ja/guides/claude-code-telegram"
+  },
+  "/ja/guides/claude-code-discord": {
+    "title": "Claude Code・Codex を Discord に接続 | ConnectOnion",
+    "description": "co discord setup で Discord ボットを設定すると、Claude Code や Codex がチャンネルを読み、投稿し、サーバーを管理できます。サーバーへの変更は確認するまでプレビューのままです。",
+    "path": "/ja/guides/claude-code-discord"
+  },
+  "/ja/guides/claude-code-google-drive": {
+    "title": "Claude Code・Codex を Google Drive に接続 | ConnectOnion",
+    "description": "Claude Code や Codex に Google Drive のファイルを検索、ダウンロード、アップロードさせます。Google ドキュメントは Markdown、スプレッドシートは CSV で届き、エージェントがそのまま読めます。",
+    "path": "/ja/guides/claude-code-google-drive"
+  },
+  "/ja/guides/claude-code-synology": {
+    "title": "Claude Code・Codex を Synology NAS に接続 | ConnectOnion",
+    "description": "Claude Code や Codex が co syno を使い、HTTPS または QuickConnect で Synology NAS のファイルを検索、ダウンロード、アップロードします。NAS に Claude Code を入れる方法ではありません。",
+    "path": "/ja/guides/claude-code-synology"
+  },
+  "/ja/guides/connect-claude-code-to-apps": {
+    "title": "Claude Code を CLI でアプリに接続 | ConnectOnion",
+    "description": "Claude Code から、Gmail、Slack、Notion、YouTube などを 1 つのコマンドラインで使えるようにします。co をインストールして Skill をリンクし、信頼できるコマンドだけを許可します。",
+    "path": "/ja/guides/connect-claude-code-to-apps"
+  },
+  "/ja/guides/connect-codex-to-apps": {
+    "title": "Codex を CLI でアプリに接続 | ConnectOnion",
+    "description": "Codex は co コマンドで Gmail、Slack、Notion、YouTube を使えますが、サンドボックスがネットワークを遮断します。範囲を絞ったルールを 1 つ加えれば解決します。実際に試した手順です。",
+    "path": "/ja/guides/connect-codex-to-apps"
+  },
+  "/ja/guides/connect-opencode-to-apps": {
+    "title": "OpenCode を CLI でアプリに接続 | ConnectOnion",
+    "description": "OpenCode は co の Skill を自分で見つけるので、プラグインも MCP サーバーもなしで Gmail、Slack、Notion、YouTube を使えます。無料モデルで動作を確認しました。",
+    "path": "/ja/guides/connect-opencode-to-apps"
+  },
+  "/ja/guides/connect-hermes-agent-to-apps": {
+    "title": "Hermes Agent を CLI でアプリに接続 | ConnectOnion",
+    "description": "設定を 1 つ加えて Hermes Agent に co の Skill の場所を教えると、シェルから Gmail、Slack、Notion などを使えます。cron ジョブを動かす前に知っておくことも説明します。",
+    "path": "/ja/guides/connect-hermes-agent-to-apps"
+  },
+  "/ja/guides/wechat-ai-agent": {
+    "title": "WeChat を Codex・Claude Code・Hermes・OpenClaw に接続",
+    "description": "WeChat と AI エージェントをつなぐ方法は 2 つあります。WeChat から Codex、Claude Code、Hermes、OpenClaw に話しかけるか、エージェントにチャットを読ませるかです。それぞれに必要なものを説明します。",
+    "path": "/ja/guides/wechat-ai-agent"
+  },
+  "/ja/guides/claude-code-wechat": {
+    "title": "WeChat CLI：Mac で Codex・Claude Code にチャットを読ませる",
+    "description": "Claude Code、Codex、OpenCode、Hermes で、自分の Mac 版 WeChat の履歴を検索し、要約します。読み取り専用でローカルに動き、リスクも明記しています。",
+    "path": "/ja/guides/claude-code-wechat"
+  },
+  "/ja/guides/claude-code-google-calendar": {
+    "title": "Claude Code・Codex を Google カレンダーに接続 | ConnectOnion",
+    "description": "Claude Code や Codex に Google カレンダーを読ませ、空き時間を探し、予定や Meet リンクを作らせます。変更はすべて、確認するまでプレビューのままです。",
+    "path": "/ja/guides/claude-code-google-calendar"
+  },
+  "/ja/guides/claude-code-youtube": {
+    "title": "Claude Code・Codex で YouTube にアップロード | ConnectOnion",
+    "description": "co youtube を使って、端末から動画をアップロードし、タイトルを編集し、チャンネルの数値を読みます。アップロードには毎回プレビューのコードが必要なので、誤ってアップロードされることはありません。",
+    "path": "/ja/guides/claude-code-youtube"
+  },
+  "/ja/guides/claude-code-notion": {
+    "title": "Claude Code・Codex を Notion に接続 | ConnectOnion",
+    "description": "エージェントに見せる Notion ページを選び、Claude Code や Codex に co notion で検索、閲覧、データベースの照会をさせます。MCP サーバーは不要です。",
+    "path": "/ja/guides/claude-code-notion"
+  },
+  "/ja/guides/claude-code-feishu": {
+    "title": "Claude Code・Codex を Lark・Feishu に接続 | ConnectOnion",
+    "description": "QR コードを 1 回読み取って Feishu または Lark のボットを作り、Claude Code や Codex に自分のコンピュータからメッセージの受信と返信をさせます。公開 URL は不要です。",
+    "path": "/ja/guides/claude-code-feishu"
+  },
+  "/ja/guides/codex-mcp-from-terminal": {
+    "title": "Codex の MCP をターミナルから呼ぶ | ConnectOnion",
+    "description": "Codex に設定済みの MCP サーバーや connector を、co mcp でどのシェル、スクリプト、エージェントからでも使えます。再ログインもモデルの呼び出しも不要です。",
+    "path": "/ja/guides/codex-mcp-from-terminal"
+  },
+  "/ja/guides/claude-code-obsidian": {
+    "title": "Claude Code・Codex と Obsidian の連携 | ConnectOnion",
+    "description": "Claude Code や Codex から、コマンドラインで Obsidian のノートを検索し、読み、追記できます。プラグインは不要で、オフラインで動き、対象は指定したフォルダだけです。",
+    "path": "/ja/guides/claude-code-obsidian"
+  },
+  "/ja/guides/claude-code-linear": {
+    "title": "Claude Code・Codex と Linear の連携 | ConnectOnion",
+    "description": "API キー 1 つで、Claude Code や Codex から Linear の Issue を扱えます。ターミナルで一覧、検索、作成、更新、コメントができ、変更の前には毎回プレビューが出ます。",
+    "path": "/ja/guides/claude-code-linear"
+  },
+  "/ja/guides/claude-code-jira": {
+    "title": "Claude Code・Codex と Jira の連携 | ConnectOnion",
+    "description": "Claude Code や Codex から、ターミナルで Jira Cloud の課題、コメント、最近の変更を読めます。読み取り専用で、自分で作った API トークンを使います。",
+    "path": "/ja/guides/claude-code-jira"
+  },
+  "/ja/guides/claude-code-asana": {
+    "title": "Claude Code・Codex と Asana の連携 | ConnectOnion",
+    "description": "Claude Code や Codex から、Asana のプロジェクトとタスクの一覧、コメントの確認、期日の変更、タスクの完了ができます。変更の前には必ずプレビューが出ます。",
+    "path": "/ja/guides/claude-code-asana"
+  },
+  "/ja/guides/claude-code-google-sheets": {
+    "title": "Claude Code・Codex と Google Sheets の連携 | ConnectOnion",
+    "description": "Claude Code や Codex から、ターミナルで Google Sheets の行を読み、行を追加し、セルを 1 つ変更できます。ファイルのダウンロードや再アップロードは不要です。",
+    "path": "/ja/guides/claude-code-google-sheets"
+  },
+  "/ja/guides/claude-code-microsoft-teams": {
+    "title": "Claude Code・Codex と Teams の連携 | ConnectOnion",
+    "description": "Claude Code や Codex から、ターミナルで Teams のチャットを読み、返信の下書きを作れます。職場または学校のアカウント専用で、チャネルのメッセージは対象外です。",
+    "path": "/ja/guides/claude-code-microsoft-teams"
+  },
+  "/ja/guides/claude-code-onedrive": {
+    "title": "Claude Code・Codex と OneDrive の連携 | ConnectOnion",
+    "description": "Claude Code や Codex に OneDrive や SharePoint の共有リンクを渡すと、ターミナルからフォルダを一覧し、ファイルをダウンロードし、結果をアップロードできます。",
+    "path": "/ja/guides/claude-code-onedrive"
+  },
+  "/ja/guides/claude-code-onenote": {
+    "title": "Claude Code・Codex と OneNote の連携 | ConnectOnion",
+    "description": "Claude Code や Codex から、ターミナルで OneNote のノートブックを一覧し、ページをプレーンテキストで読み、新しいページを作れます。既存のページは変更しません。",
+    "path": "/ja/guides/claude-code-onenote"
+  },
+  "/ja/guides/claude-code-granola": {
+    "title": "Claude Code・Codex と Granola の連携 | ConnectOnion",
+    "description": "Claude Code や Codex から、ターミナルで Granola の会議の要約を読めます。読み取り専用で、対象は個人フォルダだけです。文字起こしや参加者のメールアドレスは含みません。",
+    "path": "/ja/guides/claude-code-granola"
+  },
+  "/ja/guides/claude-code-canny": {
+    "title": "Claude Code・Codex と Canny の連携 | ConnectOnion",
+    "description": "Claude Code や Codex から、ターミナルで Canny の投票が多い要望を読み、重複を探し、返信し、ステータスを更新できます。変更の前にはプレビューが出ます。",
+    "path": "/ja/guides/claude-code-canny"
+  },
+  "/ja/guides/claude-code-tiktok": {
+    "title": "Claude Code・Codex の TikTok CLI でできること | ConnectOnion",
+    "description": "co tiktok は動画ファイルとキャプションを確認し、投稿プランを表示します。アップロードや公開はまだできません。今できることと、安全に投稿する方法を説明します。",
+    "path": "/ja/guides/claude-code-tiktok"
+  },
+  "/ja/guides/daily-email-summary-claude-code": {
+    "title": "Claude Code・Codex で毎日メールを要約 | ConnectOnion",
+    "description": "受信トレイを claude -p や codex exec にパイプすると、返信が必要なメールの短い一覧が得られます。Claude はツールなしで、Codex は読み取り専用のサンドボックスで動きます。",
+    "path": "/ja/guides/daily-email-summary-claude-code"
+  },
+  "/ja/guides/meeting-notes-to-linear-issues": {
+    "title": "会議メモを AI で Linear の Issue にする | ConnectOnion",
+    "description": "Obsidian や Granola の会議メモを読み、Claude Code に Issue の下書きを作らせ、プレビューを確認してから Linear に作成します。コマンドも載せています。",
+    "path": "/ja/guides/meeting-notes-to-linear-issues"
+  },
+  "/ja/guides/cli-for-ai-agents": {
+    "title": "AI エージェント向け CLI を co audit で診断 | ConnectOnion",
+    "description": "AI エージェントの手がかりは、CLI が出力する内容だけです。co audit は、すべてのサブコマンドを含めて --help ページを実行し、採点します。出力の有無、ハングしないこと、ファイルを書かないこと、usage、例、フラグの記載を調べます。",
+    "path": "/ja/guides/cli-for-ai-agents"
+  },
+  "/ja/guides/connectonion-vs-langchain": {
+    "title": "ConnectOnion と LangChain の違い | ConnectOnion",
+    "description": "ConnectOnion は、エージェントが実行する co CLI harness です。LangChain はエージェントを作るための Python フレームワークで、ワークフローが状態を持つグラフなら LangGraph を使います。それぞれを選ぶ場面を説明します。",
+    "path": "/ja/guides/connectonion-vs-langchain"
+  },
+  "/ja/guides/connectonion-vs-crewai": {
+    "title": "ConnectOnion と CrewAI の違い | ConnectOnion",
+    "description": "CrewAI は、仕事を、役割を持つエージェントとタスクからなるクルーとしてモデル化します。ConnectOnion は co CLI harness と、普通の関数をツールにする Python の Agent です。それぞれを選ぶ場面を説明します。",
+    "path": "/ja/guides/connectonion-vs-crewai"
+  },
+  "/ja/guides/connectonion-vs-pydantic-ai": {
+    "title": "ConnectOnion と PydanticAI の違い | ConnectOnion",
+    "description": "PydanticAI は、構造化出力と依存性注入を備えた、型付きの Python エージェントループです。ConnectOnion は co CLI harness で、SDK では普通の関数がツールになります。それぞれを選ぶ場面を説明します。",
+    "path": "/ja/guides/connectonion-vs-pydantic-ai"
+  },
+  "/ja/guides/connectonion-vs-openai-agents-sdk": {
+    "title": "ConnectOnion と OpenAI Agents SDK の違い | ConnectOnion",
+    "description": "OpenAI Agents SDK は、ハンドオフ、ガードレール、トレースを備えた Python ランタイムです。ConnectOnion は co CLI harness と、普通の関数をツールにする Python の Agent です。それぞれを選ぶ場面を説明します。",
+    "path": "/ja/guides/connectonion-vs-openai-agents-sdk"
   }
 }

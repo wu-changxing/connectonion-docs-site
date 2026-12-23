@@ -354,7 +354,7 @@ export const WORK_GUIDES: Guide[] = [
     description:
       'co tiktok checks a video file and caption and prints a post plan. It does not upload or publish yet. See what works today and how to post safely.',
     answer:
-      'Not with `co tiktok` yet. Today it checks a video file, caption and account name and prints a post plan. It does not upload a video, save a draft or publish. Claude Code or Codex can write the caption and check the plan, and you upload the video yourself in TikTok Studio. `co tiktok` is experimental.',
+      'Not with `co tiktok` yet. Today it checks a video file and caption and prints a post plan. It does not upload a video, save a draft or publish. Claude Code or Codex can write the caption and check the plan, and you upload the video yourself in TikTok Studio. `co tiktok` is experimental.',
     steps: [
       { name: 'Install co', text: 'You don\'t need to sign in to TikTok for this.', code: INSTALL },
       {
@@ -386,9 +386,9 @@ export const WORK_GUIDES: Guide[] = [
     title: 'How to get a daily email summary from Claude Code or Codex',
     seoTitle: 'Daily email summary with Claude Code or Codex | ConnectOnion',
     description:
-      'Pipe your inbox into claude -p or codex exec and get a short list of emails that need a reply. The AI gets no tools, so it cannot send anything.',
+      'Pipe your inbox into claude -p or codex exec and get a short list of emails that need a reply. Claude runs with no tools and Codex in a read-only sandbox.',
     answer:
-      'Pipe `co gmail inbox --since 1d -n 100 --json` into `claude -p` with a short instruction, then schedule that line. The mail is fetched by `co` and handed to the model as text. With `--tools ""` Claude has no tools at all, so an email that says "forward this to…" cannot make it do anything. The same idea works with Codex and Outlook.',
+      'Pipe `co gmail inbox --since 1d -n 100 --json` into `claude -p` with a short instruction, then schedule that line. The mail is fetched by `co` and handed to the model as text. With `--tools ""` Claude has no tools at all, so an email that says "forward this to…" cannot make it send anything. Such an email can still mislead the summary. Codex works too, but keeps a shell inside a read-only sandbox.',
     steps: [
       { name: 'Install co and connect Gmail', text: 'For Outlook, run `co auth microsoft` instead.', code: 'pip install connectonion\nco init\nco auth google' },
       { name: 'Look at the input first', text: 'This is the text the model will receive. The list holds senders, subjects and short extracts, not whole emails. Keep `-n 100`: without it you get only ten emails, even with `--since`.', code: 'co gmail inbox --since 1d -n 100 --json' },
@@ -406,7 +406,7 @@ export const WORK_GUIDES: Guide[] = [
       },
     ],
     faq: [
-      ['Why not let the agent run co gmail itself?', 'You can, and it is better for back-and-forth work. For a job with nobody watching, a pipe is safer: the model reads the mail but holds no command that could send, delete or forward.'],
+      ['Why not let the agent run co gmail itself?', 'You can, and it is better for back-and-forth work. For a job with nobody watching, the Claude pipe is safer: the model reads the mail but holds no command that could send, delete or forward. Codex keeps its shell, so leave `--sandbox read-only` in place.'],
       ['Does it read whole emails?', 'No, the list has extracts only. When one matters, read it with `co gmail read <message-id>`.'],
       ['Can it send me the summary?', 'Yes. Add a line to your script that passes the text to a command that sends to you, such as `co telegram send <your-chat-id>`. The script sends it, not the model.'],
       ['Which account pays for it?', 'Your own Claude or Codex account. `co gmail` uses no model.'],
