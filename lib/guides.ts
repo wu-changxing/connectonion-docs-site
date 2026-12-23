@@ -502,8 +502,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'ai-agent-whatsapp',
-    title: 'How to connect an AI agent to WhatsApp',
-    seoTitle: 'Connect an AI agent to WhatsApp: Claude Code, Codex | ConnectOnion',
+    title: 'How to connect Codex, Claude Code or any AI agent to WhatsApp',
+    seoTitle: 'Connect Codex or Claude Code to WhatsApp by QR code | ConnectOnion',
     description:
       'co whatsapp links a number as a companion device by QR, writes every message to ~/.co/inbox/whatsapp/, and lets an agent receive, reply and send from the command line.',
     answer:
@@ -513,7 +513,7 @@ export const GUIDES: Guide[] = [
       { name: 'Link the number', text: 'A QR code appears in the terminal. On the phone: Settings → Linked devices → Link a device. The pairing is stored in `~/.co/inbox/whatsapp/session.db`.', code: 'co whatsapp listen' },
       { name: 'Check the setup', text: '`check` names anything missing: the extra, an unlinked device, or the listener.', code: 'co whatsapp check' },
       { name: 'Receive and reply', text: '`receive` prints the next message as one JSON line and takes it off the queue.', code: 'co whatsapp receive\nco whatsapp reply <message-id> "On it."\nco whatsapp send <chat> "Deploy finished."' },
-      { name: 'Let an agent answer every message', text: '`consume` runs a command per message with the message on stdin and replies with its stdout.', code: 'co whatsapp consume -- claude -p' },
+      { name: 'Let an agent answer every message', text: '`consume` runs a command per message with the message on stdin and replies with its stdout.', code: 'co whatsapp consume -- claude -p\n# or with Codex\nco whatsapp consume -- codex exec -' },
     ],
     faq: [
       ['Does the agent answer in groups?', 'A group message counts as addressed when it @-mentions the linked number, replies to something it said, or contains its number. Set `mention_only` on the channel and the agent answers only those; leave it off and it answers everything in the group.'],
@@ -525,7 +525,8 @@ export const GUIDES: Guide[] = [
       ['co whatsapp reference', '/cli/whatsapp'],
       ['Telegram, Discord, Feishu and SMS', '/guides/ai-agent-chat-apps'],
     ],
-    keywords: ['AI agent WhatsApp', 'WhatsApp bot AI agent', 'connect Claude to WhatsApp', 'WhatsApp CLI', 'WhatsApp inbox agent'],
+    keywords: ['connect Codex to WhatsApp', 'Claude Code WhatsApp', 'AI agent WhatsApp', 'WhatsApp bot AI agent', 'WhatsApp CLI'],
+    updated: '2026-12-23',
   },
   {
     slug: 'ai-agent-chat-apps',
