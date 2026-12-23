@@ -252,7 +252,16 @@ export const navigation = [
     section: 'Guides',
     keywords: ["hermes", "agent", "apps"],
     prev: { href: '/guides/connect-opencode-to-apps', title: 'OpenCode + your apps' },
-    next: { href: '/guides/claude-code-wechat', title: 'Read and summarise WeChat history' }
+    next: { href: '/guides/wechat-ai-agent', title: 'WeChat + your AI agent' }
+  },
+  {
+    title: 'WeChat + your AI agent',
+    href: '/guides/wechat-ai-agent',
+    icon: VscComment,
+    section: 'Guides',
+    keywords: ["wechat", "codex", "claude", "hermes", "openclaw", "clawbot"],
+    prev: { href: '/guides/connect-hermes-agent-to-apps', title: 'Hermes Agent + your apps' },
+    next: { href: '/guides/claude-code-wechat', title: 'Claude Code or Codex + WeChat' }
   },
   {
     title: 'Read and summarise WeChat history',
@@ -260,7 +269,7 @@ export const navigation = [
     icon: VscComment,
     section: 'Guides',
     keywords: ["claude", "code", "codex", "wechat"],
-    prev: { href: '/guides/connect-hermes-agent-to-apps', title: 'Hermes Agent + your apps' },
+    prev: { href: '/guides/wechat-ai-agent', title: 'WeChat + your AI agent' },
     next: { href: '/guides/claude-code-google-calendar', title: 'Claude Code or Codex + Google Calendar' }
   },
   {

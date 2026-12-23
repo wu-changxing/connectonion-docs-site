@@ -535,7 +535,7 @@
     "path": "/guides/ai-agent-browser"
   },
   "/guides/ai-agent-whatsapp": {
-    "title": "Connect an AI agent to WhatsApp: Claude Code, Codex | ConnectOnion",
+    "title": "Connect Codex or Claude Code to WhatsApp by QR code | ConnectOnion",
     "description": "co whatsapp links a number as a companion device by QR, writes every message to ~/.co/inbox/whatsapp/, and lets an agent receive, reply and send from the command line.",
     "path": "/guides/ai-agent-whatsapp"
   },
@@ -594,9 +594,14 @@
     "description": "Point Hermes Agent at the co skills with one setting, so it can use Gmail, Slack, Notion and more from its shell. Includes the safe setting for cron jobs.",
     "path": "/guides/connect-hermes-agent-to-apps"
   },
+  "/guides/wechat-ai-agent": {
+    "title": "Connect WeChat to Codex, Claude Code, Hermes or OpenClaw",
+    "description": "Two ways to connect WeChat to an AI agent: message Codex, Claude Code, Hermes or OpenClaw from WeChat, or let the agent read your chats. What each needs.",
+    "path": "/guides/wechat-ai-agent"
+  },
   "/guides/claude-code-wechat": {
-    "title": "Read and Summarise WeChat Chat History with Claude Code or Codex (Mac) | ConnectOnion",
-    "description": "Read and summarise your own WeChat for Mac chat history with Claude Code, Codex, OpenCode or Hermes. Read-only on a Mac: it cannot send, reply, or act as a WeChat bot.",
+    "title": "WeChat CLI for Codex and Claude Code: read chats on a Mac",
+    "description": "Search and summarise your own WeChat for Mac history with Claude Code, Codex, OpenCode or Hermes. Read-only, local, and clear about the risks.",
     "path": "/guides/claude-code-wechat"
   },
   "/guides/claude-code-google-calendar": {
@@ -644,14 +649,19 @@
     "description": "比较 AI 智能体使用 shell 命令和 MCP 工具的差别。看工具发现如何影响上下文窗口，以及何时从 CLI 调用已有的 MCP server。",
     "path": "/zh/guides/cli-vs-mcp"
   },
+  "/zh/guides/wechat-ai-agent": {
+    "title": "微信接入 Codex、Claude Code、Hermes、OpenClaw：两种接法怎么选",
+    "description": "微信接入 AI 有两种：在微信里给 Codex、Claude Code、Hermes、OpenClaw 派活，或者让 AI 读微信聊天记录。每种要装什么、能不能进群、有什么风险，一页讲清。",
+    "path": "/zh/guides/wechat-ai-agent"
+  },
   "/zh/guides/claude-code-wechat": {
-    "title": "用 AI 读取和总结微信聊天记录：Claude Code、Codex（Mac）| ConnectOnion",
-    "description": "用 AI 在 Mac 上读取和总结自己的微信聊天记录，支持 Claude Code、Codex、OpenCode 和 Hermes。只读，不能接入微信机器人，也不能自动回复。",
+    "title": "Codex、Claude Code 读取微信聊天记录：AI 总结和分析（Mac）| ConnectOnion",
+    "description": "在 Mac 上用 co wechat 命令，让 Codex、Claude Code 等 AI 读取微信聊天记录：总结群聊、搜索消息、整理待办。只读，不能发消息，附风险说明。",
     "path": "/zh/guides/claude-code-wechat"
   },
   "/zh/guides/claude-code-feishu": {
-    "title": "飞书接入 Claude Code 或 Codex：扫码创建飞书机器人，收发消息 | ConnectOnion",
-    "description": "扫码创建飞书机器人，让 Claude Code 或 Codex 在你的电脑上收消息、回消息。不需要公网地址，也不用进开发者后台。",
+    "title": "Codex、Claude Code 接入飞书：扫码建机器人，不用公网地址 | ConnectOnion",
+    "description": "一条命令扫码创建飞书机器人，拉进群就能让你电脑上的 Codex 或 Claude Code 收消息、回消息。不需要公网地址，也不用进开发者后台。",
     "path": "/zh/guides/claude-code-feishu"
   },
   "/ja/guides/cli-vs-mcp": {
@@ -850,8 +860,8 @@
     "path": "/zh/guides/connect-hermes-agent-to-apps"
   },
   "/zh/guides/claude-code-gmail": {
-    "title": "把 Gmail 接入 Claude Code 或 Codex（命令行）| ConnectOnion",
-    "description": "四条命令让 Claude Code 或 Codex 读取、搜索和起草 Gmail。不用创建 Google Cloud 项目，凭据只存在你的电脑上。",
+    "title": "Codex、Claude Code 读取和处理邮件：接入 Gmail | ConnectOnion",
+    "description": "四条命令让 Codex 或 Claude Code 读取、搜索、整理 Gmail 邮件，也能起草回复。不用创建 Google Cloud 项目，凭据只存在你的电脑上。",
     "path": "/zh/guides/claude-code-gmail"
   },
   "/zh/guides/claude-code-outlook": {

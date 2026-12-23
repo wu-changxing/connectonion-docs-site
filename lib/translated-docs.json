@@ -19,6 +19,12 @@
   },
   {
     "locale": "zh",
+    "path": "/zh/guides/wechat-ai-agent",
+    "englishPath": "/guides/wechat-ai-agent",
+    "hreflang": "zh-CN"
+  },
+  {
+    "locale": "zh",
     "path": "/zh/guides/claude-code-wechat",
     "englishPath": "/guides/claude-code-wechat",
     "hreflang": "zh-CN"

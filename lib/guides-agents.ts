@@ -184,9 +184,65 @@ export const AGENT_GUIDES: Guide[] = [
   },
 
   {
+    slug: 'wechat-ai-agent',
+    title: 'How to connect WeChat to Codex, Claude Code, Hermes or OpenClaw',
+    seoTitle: 'Connect WeChat to Codex, Claude Code, Hermes or OpenClaw',
+    description:
+      'Two ways to connect WeChat to an AI agent: message Codex, Claude Code, Hermes or OpenClaw from WeChat, or let the agent read your chats. What each needs.',
+    answer:
+      'People mean two different things by this. **To message an agent from WeChat**, use WeChat\'s ClawBot channel, also called iLink. OpenClaw and Hermes connect to it with a QR code. Codex and Claude Code need an open-source bridge such as cc-connect. **To let an agent read your WeChat history**, use `co wechat` on a Mac. It is read-only. ConnectOnion does only the second one today: you can\'t talk to it from WeChat yet.',
+    steps: [
+      {
+        name: 'Pick the one you need',
+        text: '| You want to | Use | Good to know |\n| --- | --- | --- |\n| Message OpenClaw from WeChat | Tencent\'s OpenClaw plugin | Direct chats only, no groups |\n| Message Hermes from WeChat | The Weixin option in `hermes gateway setup` | Personal WeChat; WeCom is a separate setup |\n| Give Codex or Claude Code work from WeChat | cc-connect or a similar bridge | Direct chats only; limit who may use it |\n| Let Codex or Claude Code read your WeChat history | `co wechat` | Mac only, read-only |\n| Put an agent in a group chat | A Feishu or Lark bot | Works in groups, no public address |',
+      },
+      {
+        name: 'OpenClaw: message it from WeChat',
+        text: 'The plugin is maintained by Tencent\'s Weixin team. Run this on the machine where OpenClaw runs, then scan the code with WeChat. The [OpenClaw WeChat page](https://docs.openclaw.ai/channels/wechat) lists the version limits and explains who can reach your bot.',
+        code: 'npx -y @tencent-weixin/openclaw-weixin-cli install\nopenclaw channels login --channel openclaw-weixin',
+      },
+      {
+        name: 'Hermes: message it from WeChat',
+        text: 'Choose **Weixin** in the setup and scan the code. This is personal WeChat. See the [Hermes Weixin page](https://hermesagent.com/docs/user-guide/messaging/weixin).',
+        code: 'hermes gateway setup',
+      },
+      {
+        name: 'Codex or Claude Code: add a bridge',
+        text: 'Neither has a WeChat channel built in, so a program on your computer passes the messages along. [cc-connect](https://github.com/chenhg5/cc-connect) is one that supports both. Install it and set up a project for your agent, then link WeChat with the command below. Set `allow_from` to your own user ID: its [WeChat guide](https://github.com/chenhg5/cc-connect/blob/main/docs/weixin.md) says an empty value lets anyone in.',
+        code: 'cc-connect weixin setup --project my-project',
+      },
+      {
+        name: 'Let Codex or Claude Code read your WeChat history',
+        text: 'The bridges above only see messages sent to the bot. To search your own chats or summarise a group, use `co wechat` on a Mac. The first run asks for Full Disk Access and captures the database keys, which runs a re-signed copy of WeChat. Read [the risks and the full steps](/guides/claude-code-wechat) first.',
+        code: 'pip install connectonion\nco init\nco skills link\nco wechat',
+      },
+      {
+        name: 'Need it in a group? Use Feishu or Lark',
+        text: 'The WeChat channel has no way to add the bot to a group. `co feishu` creates a bot in your Feishu workspace that you can add to one, and Codex or Claude Code answers there. See the [Feishu guide](/guides/claude-code-feishu).',
+        code: 'co auth feishu\nco feishu consume --once -- codex exec -',
+      },
+    ],
+    faq: [
+      ['Can I message ConnectOnion from WeChat?', 'Not yet. `co wechat` only reads. The request is public in [issue #3266](https://github.com/openonion/connectonion/issues/3266), "talk to your ConnectOnion agent from WeChat through the ClawBot plugin".'],
+      ['Can the agent join a WeChat group?', 'Not through this channel. The OpenClaw and cc-connect docs both say it handles direct chats only.'],
+      ['Can my WeChat account be banned?', 'Nobody can promise it won\'t. ClawBot is WeChat\'s own channel. Tools that imitate the WeChat app are not. `co wechat` never sends anything, but its key step runs a re-signed copy of WeChat, which Tencent does not support.'],
+      ['Is there a WeChat MCP server in ConnectOnion?', 'No. `co wechat` is a command, so an agent with a shell can use it with no server to set up. See [CLI vs MCP](/guides/cli-vs-mcp).'],
+      ['Can Doubao read my WeChat chats with this?', 'We have not tested Doubao. `co wechat` works with an agent that can run commands on your Mac, such as Codex or Claude Code.'],
+    ],
+    related: [
+      ['中文版：微信怎么接入 Codex、Claude Code、Hermes 和 OpenClaw', '/zh/guides/wechat-ai-agent'],
+      ['Let Claude Code or Codex read your WeChat chats', '/guides/claude-code-wechat'],
+      ['Connect Claude Code or Codex to Feishu or Lark', '/guides/claude-code-feishu'],
+      ['Connect an AI agent to WhatsApp', '/guides/ai-agent-whatsapp'],
+    ],
+    keywords: ['connect WeChat to Codex', 'Claude Code WeChat', 'Codex WeChat channel', 'Hermes Agent WeChat', 'OpenClaw WeChat', 'WeChat ClawBot', 'WeChat AI agent'],
+    updated: '2026-12-23',
+    checked: 'The co commands were checked against the ConnectOnion 1.9.8 help. The OpenClaw, Hermes and cc-connect steps come from their public docs, and we have not run them ourselves.',
+  },
+  {
     slug: 'claude-code-wechat',
-    title: 'Read and Summarise WeChat Chat History with Claude Code or Codex (Mac)',
-    seoTitle: 'Read and Summarise WeChat Chat History with Claude Code or Codex (Mac) | ConnectOnion',
+    title: 'How to let Claude Code or Codex read your WeChat chats on a Mac',
+    seoTitle: 'WeChat CLI for Codex and Claude Code: read chats on a Mac',
     description:
       'Read and summarise your own WeChat for Mac chat history with Claude Code, Codex, OpenCode or Hermes. Read-only on a Mac: it cannot send, reply, or act as a WeChat bot.',
     answer:
@@ -204,14 +260,15 @@ export const AGENT_GUIDES: Guide[] = [
       { name: 'Summarise a group chat', text: 'Ask for a summary of one named chat, such as "summarise today\'s messages in Project Lantern and list the open questions." The agent reads that history with `co wechat` and writes the summary. It still cannot post the summary back into WeChat.' },
     ],
     faq: [
-      ['Can ConnectOnion connect WeChat as a bot, auto-reply, or control Claude Code from WeChat?', 'No. `co wechat` is read-only on a Mac. It cannot send a message, auto-reply, or let you chat with or control Claude Code from WeChat.'],
-      ['Can it reply to WeChat messages?', 'No. `co wechat` only reads.'],
+      ['Can I control Codex or Claude Code from WeChat with this?', 'No. `co wechat` only reads and never replies. To message an agent from WeChat, see [how to connect WeChat to Codex, Claude Code, Hermes or OpenClaw](/guides/wechat-ai-agent).'],
+      ['Can my account be banned for this?', 'We can\'t promise it won\'t. `co wechat` reads files on your Mac and sends nothing. The risk is the key capture, which runs a re-signed copy of WeChat that Tencent does not support.'],
       ['Does it work on Windows, iPhone or Android?', 'No. It reads the files of WeChat for Mac.'],
-      ['Why are some messages missing?', 'WeChat adds new databases, for example after you move history from your phone. The last line of the list says how many it could open. Run `co wechat key capture` again if one has no key.'],
+      ['Why are some messages missing?', '`co wechat` reads only the databases it has a key for, so a search can be incomplete. WeChat adds new databases, for example after you move history from your phone. The last line of the list says how many it could open. Run `co wechat key capture` again if one has no key.'],
       ['Do my chats go to OpenOnion?', 'The files are read on your Mac. The text your agent reads goes to that agent\'s AI model, which is OpenOnion\'s service only if you use a `co/` model.'],
     ],
     related: [
-      ['中文版：用 AI 读取和总结微信聊天记录', '/zh/guides/claude-code-wechat'],
+      ['中文版：让 Codex、Claude Code 读取微信聊天记录', '/zh/guides/claude-code-wechat'],
+      ['Connect WeChat to Codex, Claude Code, Hermes or OpenClaw', '/guides/wechat-ai-agent'],
       ['Connect an AI agent to WhatsApp', '/guides/ai-agent-whatsapp'],
       ['WeChat CLI', '/cli/wechat'],
     ],
@@ -346,7 +403,7 @@ export const AGENT_GUIDES: Guide[] = [
       ['Who can make the agent do things?', 'Anyone who can message the bot. Run `consume` with an agent that has only the access those people should have.'],
     ],
     related: [
-      ['中文版：飞书接入 Claude Code 或 Codex', '/zh/guides/claude-code-feishu'],
+      ['中文版：Codex、Claude Code 怎么接入飞书', '/zh/guides/claude-code-feishu'],
       ['co feishu and co lark reference', '/cli/feishu'],
       ['Connect Claude Code or Codex to Slack Without an MCP Server', '/guides/claude-code-slack'],
     ],
