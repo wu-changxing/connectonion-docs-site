@@ -10,6 +10,7 @@
  */
 'use client'
 
+import { trackCompanyEvent } from '../lib/companyAnalytics'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { HiOutlineBars3, HiOutlineXMark, HiOutlineArrowTopRightOnSquare, HiOutlineBolt, HiOutlineDocumentText, HiOutlineCommandLine, HiOutlineClipboard, HiOutlineCheck, HiOutlineArrowDownTray } from 'react-icons/hi2'
@@ -51,6 +52,7 @@ export default function Navigation({ markdownContent, markdownPath, filename = '
     
     try {
       await navigator.clipboard.writeText(content)
+      trackCompanyEvent('copy_docs_for_ai', { location: 'nav' })
       setCopied(true)
       
       // Haptic feedback for mobile

@@ -702,7 +702,7 @@ const MARKDOWN_HEADINGS = {
 } as const
 
 /** The same guide as Markdown, for the Copy button and anyone who wants it. */
-export function guideMarkdown(g: Guide, lang: keyof typeof MARKDOWN_HEADINGS = 'en'): string {
+export function guideMarkdownParts(g: Guide, lang: keyof typeof MARKDOWN_HEADINGS = 'en') {
   const headings = MARKDOWN_HEADINGS[lang]
   const out = [`# ${g.title}`, '', g.answer, '']
   if (g.steps.some((s) => s.code?.includes('pip install'))) out.push(headings.python, '')
@@ -713,7 +713,7 @@ export function guideMarkdown(g: Guide, lang: keyof typeof MARKDOWN_HEADINGS = '
   })
   out.push(`## ${headings.faq}`, '')
   for (const [q, a] of g.faq) out.push(`### ${q}`, '', a, '')
-  out.push(`## ${headings.related}`, '')
-  for (const [t, h] of g.related) out.push(`- [${t}](https://docs.connectonion.com${h})`)
-  return out.join('\n') + '\n'
+  const related = [`## ${headings.related}`, '']
+  for (const [t, h] of g.related) related.push(`- [${t}](https://docs.connectonion.com${h})`)
+  return { body: out.join('\n') + '\n', related: related.join('\n') + '\n' }
 }

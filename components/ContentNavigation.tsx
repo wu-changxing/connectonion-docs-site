@@ -9,6 +9,7 @@
  */
 'use client'
 
+import { InstallConnectOnion } from './InstallConnectOnion'
 import Link from 'next/link'
 import { HiOutlineArrowLeft, HiOutlineArrowRight } from 'react-icons/hi2'
 import { usePathname } from 'next/navigation'
@@ -17,8 +18,20 @@ import { translatedDocFromPath } from '../lib/translated-docs'
 
 export function ContentNavigation() {
   const pathname = usePathname()
-  const currentPage = getPageByHref(translatedDocFromPath(pathname)?.englishPath ?? pathname)
+  const path = translatedDocFromPath(pathname)?.englishPath ?? pathname
+  // GuideArticle renders its localized install section before related links.
+  const section = path.split('/')[1]
+  const showInstall = !['guides', 'blog', 'links', 'roadmap', 'releases', 'threat-model'].includes(section)
+  return (
+    <>
+      {showInstall && <InstallConnectOnion />}
+      <PageLinks path={path} />
+    </>
+  )
+}
 
+function PageLinks({ path }: { path: string }) {
+  const currentPage = getPageByHref(path)
   if (!currentPage) return null
 
   const { prev, next } = currentPage

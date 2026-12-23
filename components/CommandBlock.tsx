@@ -32,6 +32,7 @@
 
 'use client'
 
+import { trackInstallCopy } from '../lib/companyAnalytics'
 import { useState } from 'react'
 import { HiOutlineClipboard, HiOutlineCheck } from 'react-icons/hi2'
 
@@ -44,8 +45,10 @@ interface CommandBlockProps {
 export function CommandBlock({ title, commands, id }: CommandBlockProps) {
   const [copied, setCopied] = useState(false)
   
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(commands.join('\n'))
+  const copyToClipboard = async () => {
+    const text = commands.join('\n')
+    await navigator.clipboard.writeText(text)
+    trackInstallCopy(text)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }

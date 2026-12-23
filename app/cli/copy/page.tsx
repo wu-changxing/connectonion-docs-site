@@ -5,6 +5,7 @@
 
 'use client'
 
+import { InstallConnectOnion } from '../../../components/InstallConnectOnion'
 import Link from 'next/link'
 import {
   HiOutlineDocumentDuplicate,
@@ -517,6 +518,7 @@ co copy re_act
           </div>
         </section>
 
+        <InstallConnectOnion />
         {/* Inline Prev/Next Navigation */}
         <div className="mt-20 pt-10 border-t border-gray-100">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

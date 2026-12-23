@@ -10,6 +10,7 @@
  */
 'use client'
 
+import { trackCompanyEvent } from '../lib/companyAnalytics'
 import { useState, useEffect } from 'react'
 import { HiOutlineClipboard, HiOutlineCheck, HiOutlineArrowDownTray, HiOutlineArrowPath } from 'react-icons/hi2'
 
@@ -78,6 +79,7 @@ export function CopyMarkdownButton({
     
     try {
       await navigator.clipboard.writeText(content)
+      trackCompanyEvent('copy_docs_for_ai', { location: 'page' })
       setCopied(true)
       
       // Haptic feedback for mobile (if supported)

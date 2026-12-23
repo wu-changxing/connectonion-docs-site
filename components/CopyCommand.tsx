@@ -1,5 +1,6 @@
 'use client'
 
+import { trackInstallCopy } from '../lib/companyAnalytics'
 import { useState } from 'react'
 import { HiOutlineCheck, HiOutlineClipboard } from 'react-icons/hi2'
 import type { Locale } from '../lib/i18n'
@@ -26,11 +27,13 @@ export function CopyCommand({
   size = 'md',
   lang = 'en',
   className = '',
+  location = 'hero',
 }: {
   cmd: string
   size?: 'md' | 'lg'
   lang?: Locale
   className?: string
+  location?: string
 }) {
   const [done, setDone] = useState(false)
   const t = COPY[lang] ?? COPY.en
@@ -42,6 +45,7 @@ export function CopyCommand({
       onClick={() => {
         navigator.clipboard?.writeText(cmd).then(
           () => {
+            trackInstallCopy(cmd, location)
             setDone(true)
             setTimeout(() => setDone(false), 1600)
           },
@@ -49,12 +53,12 @@ export function CopyCommand({
         )
       }}
       aria-label={`${t.copy}${cmd}`}
-      className={`group inline-flex max-w-full items-center rounded-full border border-[var(--oo-grey-800)] bg-[var(--oo-ink)] text-left font-mono text-[var(--oo-grey-50)] transition-transform active:scale-[0.98] ${
+      className={`group inline-flex max-w-full items-center rounded-full border border-[var(--oo-grey-800)] bg-[var(--oo-ink)] text-left font-mono text-[var(--oo-grey-50)] transition-transform motion-safe:active:scale-[0.98] ${
         lg ? 'min-h-14 gap-3 pl-6 pr-2 text-[15px]' : 'min-h-11 gap-2.5 pl-4 pr-1.5 text-[13px]'
       } ${className}`}
     >
       <span className="text-[var(--oo-green)]" aria-hidden="true">$</span>
-      <span className="min-w-0 truncate">{cmd}</span>
+      <span className="min-w-0 break-words">{cmd}</span>
       <span
         aria-hidden="true"
         className={`ml-auto grid shrink-0 place-items-center rounded-full transition-colors ${lg ? 'h-10 w-10' : 'h-8 w-8'} ${
