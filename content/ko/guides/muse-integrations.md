@@ -3,8 +3,8 @@ title: "Muse 연동: 앱별 CLI 명령어 | ConnectOnion"
 description: "위챗(WeChat), 왓츠앱(WhatsApp), Gmail, Outlook, Slack, Telegram, Feishu 또는 Lark, Google Drive에 쓸 ConnectOnion 명령어를 찾으세요. 각 명령을 어디서 실행할 수 있는지도 확인할 수 있습니다."
 heading: "Muse와 ConnectOnion으로 어떤 앱을 쓸 수 있나요?"
 lead: "WeChat, WhatsApp, Gmail, Outlook, Slack, Telegram, Feishu 또는 Lark, Google Drive에 쓸 ConnectOnion 명령어를 찾으세요. 각 명령을 어디서 실행할 수 있는지도 확인할 수 있습니다."
-source: "86cc5fe387a6"
-anchors: ["check-where-the-command-will-run","choose-a-chat-account","find-mail-or-files","check-a-team-inbox","do-i-need-a-muse-mcp-server-or-skill","faq","does-installing-co-give-muse-access-to-my-accounts","can-a-cloud-agent-read-my-macs-wechat-history","related"]
+source: "3e937684db7a"
+anchors: ["check-where-the-command-will-run","choose-a-chat-account","find-mail-or-files","check-a-team-inbox","do-i-need-a-muse-mcp-server-or-skill","choose-an-app","linux-and-muse-skills","faq","does-installing-co-give-muse-access-to-my-accounts","can-a-cloud-agent-read-my-macs-wechat-history","related"]
 ---
 
 Muse 연동을 하려면 먼저 앱에 접근할 수 있는 컴퓨터에서 에이전트가 터미널 명령을 실행할 수 있는지 확인하세요. Muse에서 셸을 쓸 수 있는지는 확인하지 못했습니다. 아래 명령은 ConnectOnion에서 실행되며, Muse에 기본 커넥터를 추가하지 않습니다.
@@ -39,6 +39,20 @@ co commands
 
 필요한 앱의 CLI부터 시작하세요. 셸을 쓸 수 있는 에이전트는 CLI를 직접 실행할 수 있습니다. `co skills link`는 ConnectOnion의 번들 스킬을 Claude Code와 Codex에 링크합니다. Muse를 설정하지는 않습니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
 
+## 6. 앱별 연동 방법
+
+[Feishu/Lark](/guides/muse-feishu) · [Google Drive](/guides/muse-google-drive) · [Gmail](/guides/muse-gmail) · [브라우저](/guides/muse-browser) · [Google Calendar](/guides/muse-google-calendar) · [Outlook](/guides/muse-outlook) · [Telegram](/guides/muse-telegram) · [Slack](/guides/muse-slack) · [Notion](/guides/muse-notion)
+
+## 7. Linux에서 Muse 스킬 준비하기
+
+Linux에서는 터미널 작업을 맡길 PC에 co를 설치하세요. Muse와 Muse Code용 스킬은 아래처럼 복사하거나 Muse 채팅에 스킬 폴더 링크를 붙여 넣고 설치를 요청하세요. 셸 권한은 별개입니다.
+
+```bash
+git clone https://github.com/openonion/connectonion.git
+mkdir -p ~/.muse/skills
+cp -R connectonion/skills/connectonion-cli ~/.muse/skills/
+```
+
 ## 자주 묻는 질문
 
 ### co를 설치하면 Muse가 내 계정에 접근할 수 있나요?
@@ -55,4 +69,4 @@ co commands
 - [Muse와 WeChat](/guides/muse-wechat)
 - [Grok Bot과 Muse 비교](/guides/grok-bot-vs-muse)
 
-2026-12-23 업데이트. 명령어는 ConnectOnion CLI 도움말과 앱 가이드를 기준으로 확인했습니다. Muse에서 co를 실행하는 것은 테스트하지 않았습니다.
+2026-12-24 업데이트. 명령어는 ConnectOnion CLI 도움말과 앱 가이드를 기준으로 확인했습니다. Muse에서 co를 실행하는 것은 테스트하지 않았습니다.
