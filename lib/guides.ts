@@ -769,6 +769,30 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     ],
     faq: [
       [
+        'What is the difference between MCP and CLI for AI agents?',
+        'A Model Context Protocol (MCP) client discovers tools on a server and calls them with structured arguments. With a command-line interface (CLI), the agent runs a shell command and reads its output.',
+      ],
+      [
+        'How many tokens does MCP use vs CLI?',
+        'For Gmail and Google Calendar, ConnectOnion counted 59,157 / 61,281 tokens for all MCP tool definitions in compact JSON (`cl100k_base` / `o200k_base`). The full CLI path (root help, command index, group help and relevant subcommand help) took 16,386 / 16,240 tokens. Reading only the relevant subcommand `--help` pages took 598 / 559 tokens. The benchmark counted text along alternative discovery paths without running a model.',
+      ],
+      [
+        'Why does MCP token overhead vary?',
+        'Tool descriptions and input schemas take up context when the client sends them to the model. Clients can cache schemas and defer loading tools until needed. Some show only selected tools, while a CLI user who knows the command can skip help entirely. In the browser benchmark, reading the command index along with CLI help took more tokens than all Playwright MCP definitions, but reading only `co fetch --help` took fewer.',
+      ],
+      [
+        'When should you use a CLI instead of MCP?',
+        'Use a CLI when the agent has shell access and you want to rerun its work in a terminal or script. For example, you can test a Gmail search in your terminal and reuse the same command in a daily report.',
+      ],
+      [
+        'When does MCP still make sense?',
+        'Use MCP when your client loads MCP servers and the server you need is already connected. If you also need terminal access, `co mcp call` can run a tool on an MCP server configured in Codex.',
+      ],
+      [
+        'Can Claude Code or Codex use a CLI harness instead of MCP?',
+        'Yes, if the agent can run shell commands and the CLI is installed. With Gmail connected to ConnectOnion, ask the agent to read `co gmail search --help` and then run `co gmail search "subject:invoice"`.',
+      ],
+      [
         'Claude Code GUI vs terminal, or Codex app vs CLI — what affects token use?',
         'Separate where you review the work from how the agent does it. A desktop app can display the result of a shell command. In that case the agent gets text, just as it would in a terminal. Screenshots add to the input only when the agent actually receives them.',
       ],
