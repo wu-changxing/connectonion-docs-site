@@ -6,7 +6,7 @@ source: "0defe3aa7781"
 anchors: ["quick-start","setup","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions-184-candidate","human-output","using-it-from-an-agent","troubleshooting","see-also"]
 ---
 
-直接在终端里用你的 Gmail 账号收发邮件。它和 [Gmail 工具](../useful_tools/gmail.md)给智能体用的是同样的 Gmail API 权限，只是做成了命令。
+直接在终端里用你的 Gmail 账号收发邮件。它和 [Gmail 工具](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md)给智能体用的是同样的 Gmail API 权限，只是做成了命令。
 
 ## 快速开始
 
@@ -192,7 +192,7 @@ unanswered 会按服务商的时间戳，选出会话里最新的一封非草稿
 
 收到的附件包括嵌套的命名文件，以及明确标为内嵌的部分。服务商的附件 ID 和内嵌部分的 `part:<partId>` 标识，在同一封邮件内是固定的。作为附件的邮件会下载成一个文件；如果服务商把其中的嵌套内容作为 MIME 部分给出，也会一并列出。下载时目标目录必须已经存在，并且只能用一种选择方式：`--all` 或 `--attachment ID`。文件名会经过清理，重名时会加后缀。绝不会覆盖已有的文件和符号链接。私有的临时文件，只有通过 base64 和大小检查之后才会显示出来。限制：每个文件 25 MB，每次调用 100 MB，100 个附件，MIME 深度 30、节点 1,000 个，每次流式 API 响应 40 MB。文件系统如果不支持原子硬链接，会报告失败。部分成功时会保留已完成的文件，并列出每个路径、哈希或错误；重试之前请先检查。
 
-操作类命令需要 `gmail.modify` 或完整邮件权限。读取、列出和下载需要 Gmail 读取权限。没有增加创建标签、自动回复、云端硬盘共享或定时发送。传输和分页方面的决定记录在 [DD-068](../design-decisions/068-gmail-mailbox-pages-and-downloads.md)。
+操作类命令需要 `gmail.modify` 或完整邮件权限。读取、列出和下载需要 Gmail 读取权限。没有增加创建标签、自动回复、云端硬盘共享或定时发送。传输和分页方面的决定记录在 [DD-068](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/068-gmail-mailbox-pages-and-downloads.md)。
 
 ### 给人看的输出
 
@@ -256,4 +256,8 @@ gmail.get_draft(draft["id"])
 
 - [`co outlook`](outlook.md)：Outlook 邮箱的同一套命令
 - [`co email`](email.md)：智能体自己的地址，不需要 OAuth
-- [Gmail 工具](../useful_tools/gmail.md)：给智能体用的完整方法列表
+- [Gmail 工具](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md)：给智能体用的完整方法列表
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

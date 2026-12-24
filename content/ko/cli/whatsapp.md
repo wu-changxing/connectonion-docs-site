@@ -2,11 +2,15 @@
 title: "WhatsApp CLI: 받기, 답장, 보내기(co whatsapp) | ConnectOnion"
 description: "QR 코드로 연결하는 왓츠앱(WhatsApp) CLI입니다. 터미널에서 메시지를 JSON으로 받고, 답장하고, 파일을 보내고, 그룹을 관리하세요."
 heading: "WhatsApp CLI(`co whatsapp`)"
-source: "2ba2d910eb77"
-anchors: ["read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment"]
+source: "30f9aed75d81"
+anchors: ["whatsapp-cli-quick-start","read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment","use-from-an-ai-agent"]
 ---
 
 WhatsApp 번호를 파일 디렉터리로 바꿉니다. 사람이 만들어 이 번호를 추가한 그룹까지 포함해, 번호가 받는 모든 메시지는 로그의 한 줄이자 대기열의 파일 하나가 됩니다. 파일을 읽을 수 있는 것이라면 무엇이든 답할 수 있습니다. 플랫폼만 다를 뿐 `co feishu`와 같은 동사 아홉 개를 씁니다.
+
+## WhatsApp CLI 빠른 시작
+
+전용 번호를 쓰세요. `co whatsapp listen`을 실행하고 연결된 기기 메뉴에서 QR 코드를 스캔하세요. 실행 상태를 유지하고 다른 터미널에서 `co whatsapp receive`를 실행하세요.
 
 ```bash
 pip install 'connectonion[whatsapp]'
@@ -17,7 +21,7 @@ echo "on it" | co whatsapp reply 3EB0A1
 co whatsapp consume -- claude -p       # one command per message, stdout is the reply
 ```
 
-`.co/host.yaml`이 있는 프로젝트에서 `consume`은 `trust:`가 허용하는 발신자에게만 답하고, 발신자가 누구인지 명령에 알려 줍니다(`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). 사람을 추가하려면 `co trust add whatsapp:+<phone>`을 쓰세요. [누가 무엇을 할 수 있나](../network/who-may-do-what.md)를 참고하세요.
+`.co/host.yaml`이 있는 프로젝트에서 `consume`은 `trust:`가 허용하는 발신자에게만 답하고, 발신자가 누구인지 명령에 알려 줍니다(`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). 사람을 추가하려면 `co trust add whatsapp:+<phone>`을 쓰세요. [누가 무엇을 할 수 있나](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md)를 참고하세요.
 
 ## 번호를 연결하기 전에 읽어 주세요
 
@@ -86,7 +90,7 @@ co whatsapp check                # says what is missing, if anything
 └── log
 ```
 
-다른 모든 서비스와 똑같습니다. 인터페이스는 [DD-063](../design-decisions/063-one-directory-three-verbs.md)에, 동사 전체는 [feishu.md](feishu.md)에 설명되어 있으며, 여기서도 똑같이 동작합니다.
+다른 모든 서비스와 똑같습니다. 인터페이스는 [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md)에, 동사 전체는 [feishu.md](feishu.md)에 설명되어 있으며, 여기서도 똑같이 동작합니다.
 
 `chat`은 그룹 메시지이면 그룹 JID(`1203630000000@g.us`)이고, 다이렉트 메시지이면 상대의 JID(`447700900123@s.whatsapp.net`)입니다. 그래서 `reply`는 어느 쪽이든 질문이 나온 곳에 도착합니다.
 
@@ -273,3 +277,12 @@ co whatsapp reply 3EB0C127D8F1A2B4E5F6 --image ./map.png "Here it is"
 | --- | --- | --- |
 | `WHATSAPP_SESSION` | `~/.co/inbox/whatsapp/session.db` | 연결된 기기를 저장하는 위치 |
 | `CO_INBOX_HOME` | `~/.co/inbox` | 모든 서비스를 포함해 인박스 루트 전체를 옮김 |
+
+## AI 에이전트에서 사용하기
+
+답장 초안을 요청하고 대화 상대와 내용을 확인한 뒤 전송을 승인하세요.
+
+- [AI × WhatsApp](/guides/ai-agent-whatsapp)
+- [Codex × WhatsApp](/guides/codex-whatsapp)
+- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
+- [OpenCode × WhatsApp](/guides/opencode-whatsapp)

@@ -2,11 +2,15 @@
 title: "CLI do WhatsApp: receba, responda e envie (co whatsapp) | ConnectOnion"
 description: "Uma CLI do WhatsApp que se vincula por QR code. Receba mensagens em JSON, responda, envie arquivos e gerencie grupos pelo terminal."
 heading: "CLI do WhatsApp (`co whatsapp`)"
-source: "2ba2d910eb77"
-anchors: ["read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment"]
+source: "30f9aed75d81"
+anchors: ["whatsapp-cli-quick-start","read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment","use-from-an-ai-agent"]
 ---
 
 Transforme um número do WhatsApp em um diretório de arquivos. Cada mensagem que o número recebe, inclusive em grupos que uma pessoa criou e em que o adicionou, vira uma linha em um log e um arquivo em uma fila; qualquer coisa capaz de ler um arquivo pode responder. São os mesmos nove verbos do `co feishu`, em outra plataforma.
+
+## Início rápido da WhatsApp CLI
+
+Use um número exclusivo. Execute `co whatsapp listen` e escaneie o QR code em Dispositivos conectados. Deixe o processo ativo e execute `co whatsapp receive` em outro terminal.
 
 ```bash
 pip install 'connectonion[whatsapp]'
@@ -17,7 +21,7 @@ echo "on it" | co whatsapp reply 3EB0A1
 co whatsapp consume -- claude -p       # one command per message, stdout is the reply
 ```
 
-Em um projeto com `.co/host.yaml`, `consume` responde somente aos remetentes que o `trust:` dele admite e informa ao comando quem é o remetente (`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). Adicione pessoas com `co trust add whatsapp:+<phone>`; veja [Quem pode fazer o quê](../network/who-may-do-what.md).
+Em um projeto com `.co/host.yaml`, `consume` responde somente aos remetentes que o `trust:` dele admite e informa ao comando quem é o remetente (`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). Adicione pessoas com `co trust add whatsapp:+<phone>`; veja [Quem pode fazer o quê](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md).
 
 ## Leia isto antes de vincular um número
 
@@ -86,7 +90,7 @@ co whatsapp check                # says what is missing, if anything
 └── log
 ```
 
-Idêntico ao de todos os outros provedores: a [DD-063](../design-decisions/063-one-directory-three-verbs.md) descreve a interface, e [feishu.md](feishu.md) documenta os verbos por completo, porque aqui eles se comportam do mesmo jeito.
+Idêntico ao de todos os outros provedores: a [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md) descreve a interface, e [feishu.md](feishu.md) documenta os verbos por completo, porque aqui eles se comportam do mesmo jeito.
 
 `chat` é o JID do grupo (`1203630000000@g.us`) em uma mensagem de grupo e o JID da outra pessoa (`447700900123@s.whatsapp.net`) em uma direta, então, nos dois casos, `reply` chega aonde a pergunta foi feita.
 
@@ -273,3 +277,12 @@ Ele também pode ficar obsoleto mais rápido que isso. Em novembro de 2026, o Wh
 | --- | --- | --- |
 | `WHATSAPP_SESSION` | `~/.co/inbox/whatsapp/session.db` | Onde o dispositivo conectado fica guardado |
 | `CO_INBOX_HOME` | `~/.co/inbox` | Move a raiz inteira da caixa de entrada, com todos os provedores |
+
+## Como usar com um agente de IA
+
+Peça um rascunho de resposta. Confira a conversa e o texto antes de autorizar o envio.
+
+- [AI × WhatsApp](/guides/ai-agent-whatsapp)
+- [Codex × WhatsApp](/guides/codex-whatsapp)
+- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
+- [OpenCode × WhatsApp](/guides/opencode-whatsapp)

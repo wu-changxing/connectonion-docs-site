@@ -6,7 +6,7 @@ source: "f96251547b1e"
 anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-O `co gdrive` é uma CLI do Google Drive, também chamada de CLI gdrive: liste, busque, baixe e envie arquivos do Drive pelo terminal. É o mesmo acesso ao Drive que seus agentes têm com a [ferramenta GDrive](../useful_tools/gdrive.md), em forma de comando.
+O `co gdrive` é uma CLI do Google Drive, também chamada de CLI gdrive: liste, busque, baixe e envie arquivos do Drive pelo terminal. É o mesmo acesso ao Drive que seus agentes têm com a [ferramenta GDrive](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gdrive.md), em forma de comando.
 
 A CLI lê e grava o arquivo local diretamente, então um envio ou download grande não é limitado por um payload MCP nem pela janela de contexto de um modelo. `co gdrive get` grava o arquivo em disco à medida que ele chega e retoma após uma interrupção. `co gdrive put` envia a partir do arquivo local com o protocolo de upload retomável do Drive.
 
@@ -231,5 +231,8 @@ A CLI lê e grava o arquivo local. Os bytes do arquivo não precisam passar por 
 
 ## Veja também
 
-- [`co gmail`](gmail.md): o mesmo formato para a sua caixa de e-mail do Gmail
+- [`co gmail`](/cli/gmail): o mesmo formato para a sua caixa de e-mail do Gmail
 - [Integração com o Google](../integrations/google.md): os escopos OAuth pedidos
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

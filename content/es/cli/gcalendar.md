@@ -2,7 +2,8 @@
 title: "CLI de Google Calendar con enlaces de Meet (co gcalendar) | ConnectOnion"
 description: "Una CLI de Google Calendar para listar eventos, encontrar huecos libres y crear eventos o enlaces de Google Meet. Los cambios muestran una vista previa hasta que confirmas."
 heading: "CLI de Google Calendar (`co gcalendar`)"
-source: "b92f761f0ed0"
+source: "ad9df553268b"
+anchors: ["see-also"]
 ---
 
 Ejecuta `co auth google` y después `co gcalendar list`. Los ID de evento son identificadores estables, no números de fila.
@@ -24,3 +25,10 @@ Ejecuta `co auth google` y después `co gcalendar list`. Los ID de evento son id
 Los desfases horarios ISO se normalizan a UTC; las horas sin zona se interpretan como UTC. Solo se usa el calendario principal. Los huecos libres cubren de 09:00 a 17:00 UTC y tienen en cuenta todas las páginas de resultados y los eventos de día completo marcados como ocupado, pero no los calendarios de los demás asistentes. Las actualizaciones conservan los campos que omites; las cadenas vacías no borran campos.
 
 La salida 0 es una lectura, una vista previa o una escritura con respuesta correcta; 1 es un fallo de operación con indicaciones para resolverlo; 2 son argumentos no válidos. La salida termina siempre con un único comando siguiente, también cuando va por una tubería. Consulta [Autenticación de Google](../integrations/google.md).
+
+## Ver también
+
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Gmail CLI](/cli/gmail)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Sheets CLI](/cli/gsheet)

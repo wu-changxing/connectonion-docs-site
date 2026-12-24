@@ -2,11 +2,15 @@
 title: "WhatsApp-CLI: empfangen, antworten und senden (co whatsapp) | ConnectOnion"
 description: "Eine WhatsApp-CLI, die du per QR-Code verknüpfst. Empfange Nachrichten als JSON, antworte, sende Dateien und verwalte Gruppen im Terminal."
 heading: "WhatsApp-CLI (`co whatsapp`)"
-source: "2ba2d910eb77"
-anchors: ["read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment"]
+source: "30f9aed75d81"
+anchors: ["whatsapp-cli-quick-start","read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment","use-from-an-ai-agent"]
 ---
 
 Mach aus einer WhatsApp-Nummer ein Verzeichnis voller Dateien. Jede Nachricht, die die Nummer empfängt, wird zu einer Zeile in einem Log und einer Datei in einer Warteschlange, auch in Gruppen, die ein Mensch erstellt und zu denen er sie hinzugefügt hat. Antworten kann alles, was eine Datei lesen kann. Es sind dieselben neun Verben wie bei `co feishu`, nur für eine andere Plattform.
+
+## Schnellstart für die WhatsApp CLI
+
+Verwende eine eigene Nummer nur für den Agenten. Starte `co whatsapp listen` und scanne den QR-Code unter „Verknüpfte Geräte“. Lass den Prozess laufen und starte `co whatsapp receive` in einem zweiten Terminal.
 
 ```bash
 pip install 'connectonion[whatsapp]'
@@ -17,7 +21,7 @@ echo "on it" | co whatsapp reply 3EB0A1
 co whatsapp consume -- claude -p       # one command per message, stdout is the reply
 ```
 
-In einem Projekt mit `.co/host.yaml` beantwortet `consume` nur die Absender, die dessen `trust:` zulässt, und sagt dem Befehl, wer der Absender ist (`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). Leute fügst du mit `co trust add whatsapp:+<phone>` hinzu, siehe [Wer was darf](../network/who-may-do-what.md).
+In einem Projekt mit `.co/host.yaml` beantwortet `consume` nur die Absender, die dessen `trust:` zulässt, und sagt dem Befehl, wer der Absender ist (`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). Leute fügst du mit `co trust add whatsapp:+<phone>` hinzu, siehe [Wer was darf](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md).
 
 ## Lies das, bevor du eine Nummer verknüpfst
 
@@ -86,7 +90,7 @@ co whatsapp check                # says what is missing, if anything
 └── log
 ```
 
-Genauso wie bei jedem anderen Provider. [DD-063](../design-decisions/063-one-directory-three-verbs.md) beschreibt die Schnittstelle, und [feishu.md](feishu.md) erklärt die Verben vollständig, weil sie sich hier gleich verhalten.
+Genauso wie bei jedem anderen Provider. [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md) beschreibt die Schnittstelle, und [feishu.md](feishu.md) erklärt die Verben vollständig, weil sie sich hier gleich verhalten.
 
 `chat` ist bei einer Gruppennachricht die JID der Gruppe (`1203630000000@g.us`) und bei einer direkten die JID des Gegenübers (`447700900123@s.whatsapp.net`). `reply` landet also in beiden Fällen dort, wo gefragt wurde.
 
@@ -273,3 +277,12 @@ Er kann auch schneller veralten. Im November 2026 begann WhatsApp, neonize 0.4.3
 | --- | --- | --- |
 | `WHATSAPP_SESSION` | `~/.co/inbox/whatsapp/session.db` | Wo das verknüpfte Gerät gespeichert ist |
 | `CO_INBOX_HOME` | `~/.co/inbox` | Verschiebt das ganze Stammverzeichnis des Posteingangs, mit allen Providern darin |
+
+## Mit einem KI-Agenten arbeiten
+
+Lass den Agenten eine Antwort entwerfen. Prüfe den Chat und den Text, bevor du den Versand erlaubst.
+
+- [AI × WhatsApp](/guides/ai-agent-whatsapp)
+- [Codex × WhatsApp](/guides/codex-whatsapp)
+- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
+- [OpenCode × WhatsApp](/guides/opencode-whatsapp)

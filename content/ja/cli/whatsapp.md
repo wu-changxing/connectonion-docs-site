@@ -2,11 +2,15 @@
 title: "WhatsApp CLI：受信・返信・送信（co whatsapp）| ConnectOnion"
 description: "QR コードでリンクする WhatsApp CLI です。ターミナルから、メッセージを JSON で受信し、返信、ファイルの送信、グループの管理ができます。"
 heading: "WhatsApp CLI（`co whatsapp`）"
-source: "2ba2d910eb77"
-anchors: ["read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment"]
+source: "30f9aed75d81"
+anchors: ["whatsapp-cli-quick-start","read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment","use-from-an-ai-agent"]
 ---
 
 WhatsApp の電話番号を、ファイルのディレクトリに変えます。その番号に届くメッセージは、人が作ってその番号を追加したグループのものも含めて、ログの 1 行と、キューの 1 ファイルになります。ファイルを読めるものなら、何でも返信できます。9 つのサブコマンドは `co feishu` と同じで、対象のプラットフォームだけが違います。
+
+## WhatsApp CLI のクイックスタート
+
+専用の番号を使います。`co whatsapp listen` を実行し、「リンク済みデバイス」で QR コードを読み取ります。そのまま別の端末で `co whatsapp receive` を実行します。
 
 ```bash
 pip install 'connectonion[whatsapp]'
@@ -17,7 +21,7 @@ echo "on it" | co whatsapp reply 3EB0A1
 co whatsapp consume -- claude -p       # one command per message, stdout is the reply
 ```
 
-`.co/host.yaml` のあるプロジェクトでは、`consume` は `trust:` が認めた送信者にだけ答え、送信者が誰かをコマンドに伝えます（`CO_CALLER_ADDRESS`、`CO_CALLER_TRUST`）。人を追加するには `co trust add whatsapp:+<phone>` を使います。[誰が何をできるか](../network/who-may-do-what.md)を参照してください。
+`.co/host.yaml` のあるプロジェクトでは、`consume` は `trust:` が認めた送信者にだけ答え、送信者が誰かをコマンドに伝えます（`CO_CALLER_ADDRESS`、`CO_CALLER_TRUST`）。人を追加するには `co trust add whatsapp:+<phone>` を使います。[誰が何をできるか](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md)を参照してください。
 
 ## 番号をリンクする前に読んでください
 
@@ -86,7 +90,7 @@ co whatsapp check                # says what is missing, if anything
 └── log
 ```
 
-ほかのプロバイダーとまったく同じです。インターフェースは [DD-063](../design-decisions/063-one-directory-three-verbs.md) に、サブコマンドの詳しい説明は [feishu.md](feishu.md) にあります。ここでも動作は同じです。
+ほかのプロバイダーとまったく同じです。インターフェースは [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md) に、サブコマンドの詳しい説明は [feishu.md](feishu.md) にあります。ここでも動作は同じです。
 
 `chat` は、グループのメッセージではグループの JID（`1203630000000@g.us`）、ダイレクトメッセージでは相手の JID（`447700900123@s.whatsapp.net`）です。どちらの場合も、`reply` は質問された場所に届きます。
 
@@ -273,3 +277,12 @@ co whatsapp reply 3EB0C127D8F1A2B4E5F6 --image ./map.png "Here it is"
 | --- | --- | --- |
 | `WHATSAPP_SESSION` | `~/.co/inbox/whatsapp/session.db` | リンク済みデバイスの保存場所 |
 | `CO_INBOX_HOME` | `~/.co/inbox` | 受信トレイ全体の場所を変えます。すべてのプロバイダーが対象です |
+
+## AI エージェントから使う
+
+返信の下書きを頼み、宛先と本文を確認してから送信を許可します。
+
+- [AI × WhatsApp](/guides/ai-agent-whatsapp)
+- [Codex × WhatsApp](/guides/codex-whatsapp)
+- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
+- [OpenCode × WhatsApp](/guides/opencode-whatsapp)

@@ -2,11 +2,15 @@
 title: "WhatsApp CLI：接收、回复和发送消息（co whatsapp） | ConnectOnion"
 description: "扫二维码即可关联的 WhatsApp CLI。在终端里以 JSON 接收消息、回复、发送文件、管理群组。"
 heading: "WhatsApp CLI（`co whatsapp`）"
-source: "2ba2d910eb77"
-anchors: ["read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment"]
+source: "30f9aed75d81"
+anchors: ["whatsapp-cli-quick-start","read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment","use-from-an-ai-agent"]
 ---
 
 把一个 WhatsApp 号码变成由文件组成的目录。这个号码收到的每条消息，包括别人建好并把它拉进去的群里的消息，都会变成日志里的一行和队列里的一个文件；任何能读文件的程序都能回复它。九个子命令和 `co feishu` 一样，只是换了平台。
+
+## WhatsApp CLI 快速上手
+
+请用专用号码。运行 `co whatsapp listen`，在手机的“已关联设备”里扫码。保持监听，在另一个终端运行 `co whatsapp receive` 收消息。
 
 ```bash
 pip install 'connectonion[whatsapp]'
@@ -17,7 +21,7 @@ echo "on it" | co whatsapp reply 3EB0A1
 co whatsapp consume -- claude -p       # one command per message, stdout is the reply
 ```
 
-在带有 `.co/host.yaml` 的项目里，`consume` 只回复 `trust:` 允许的发送者，并告诉命令对方是谁（`CO_CALLER_ADDRESS`、`CO_CALLER_TRUST`）。用 `co trust add whatsapp:+<phone>` 可以添加人；见[谁可以做什么](../network/who-may-do-what.md)。
+在带有 `.co/host.yaml` 的项目里，`consume` 只回复 `trust:` 允许的发送者，并告诉命令对方是谁（`CO_CALLER_ADDRESS`、`CO_CALLER_TRUST`）。用 `co trust add whatsapp:+<phone>` 可以添加人；见[谁可以做什么](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md)。
 
 ## 关联号码之前请先读这一段
 
@@ -86,7 +90,7 @@ co whatsapp check                # says what is missing, if anything
 └── log
 ```
 
-和其他平台完全一样：接口定义见 [DD-063](../design-decisions/063-one-directory-three-verbs.md)，各个子命令的完整说明见 [feishu.md](feishu.md)，因为它们在这里的行为相同。
+和其他平台完全一样：接口定义见 [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md)，各个子命令的完整说明见 [feishu.md](feishu.md)，因为它们在这里的行为相同。
 
 `chat` 在群消息里是群的 JID（`1203630000000@g.us`），在私聊消息里是对方的 JID（`447700900123@s.whatsapp.net`），所以不管哪种情况，`reply` 都会回到提问的地方。
 
@@ -273,3 +277,12 @@ co whatsapp reply 3EB0C127D8F1A2B4E5F6 --image ./map.png "Here it is"
 | --- | --- | --- |
 | `WHATSAPP_SESSION` | `~/.co/inbox/whatsapp/session.db` | 关联设备的保存位置 |
 | `CO_INBOX_HOME` | `~/.co/inbox` | 移动整个收件箱根目录，包括其中的所有平台 |
+
+## 让 AI 智能体处理消息
+
+先让智能体拟一条回复，核对聊天对象和内容后再让它发送。
+
+- [AI × WhatsApp](/guides/ai-agent-whatsapp)
+- [Codex × WhatsApp](/guides/codex-whatsapp)
+- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
+- [OpenCode × WhatsApp](/guides/opencode-whatsapp)

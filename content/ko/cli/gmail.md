@@ -6,7 +6,7 @@ source: "0defe3aa7781"
 anchors: ["quick-start","setup","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions-184-candidate","human-output","using-it-from-an-agent","troubleshooting","see-also"]
 ---
 
-터미널에서 바로 내 Gmail 계정으로 이메일을 보내고 읽으세요. 에이전트가 [Gmail 도구](../useful_tools/gmail.md)로 쓰는 것과 같은 Gmail API 접근을 명령어로 제공합니다.
+터미널에서 바로 내 Gmail 계정으로 이메일을 보내고 읽으세요. 에이전트가 [Gmail 도구](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md)로 쓰는 것과 같은 Gmail API 접근을 명령어로 제공합니다.
 
 ## 빠른 시작
 
@@ -192,7 +192,7 @@ unanswered는 제공자 타임스탬프를 기준으로 초안이 아닌 가장 
 
 받은 첨부 파일에는 중첩된 이름 있는 파일과 명시적인 인라인 파트가 포함됩니다. 제공자 첨부 ID와 인라인 식별자 `part:<partId>`는 메시지 안에서 바뀌지 않습니다. 첨부된 메시지는 파일 하나로 다운로드되며, 제공자가 MIME 파트로 제공하면 그 안의 하위 항목도 나열됩니다. 다운로드하려면 이미 있는 대상 디렉터리와 선택 옵션 하나(`--all` 또는 `--attachment ID`)가 정확히 필요합니다. 파일 이름은 안전하게 정리되고, 겹치면 접미사가 붙습니다. 기존 파일과 심볼릭 링크는 절대 덮어쓰지 않습니다. 비공개 임시 파일은 base64와 크기 검사를 통과한 뒤에만 보이게 됩니다. 한도는 파일당 25 MB, 실행당 100 MB, 첨부 파일 100개, MIME 깊이 30/노드 1,000개, 스트리밍 API 응답당 40 MB입니다. 원자적 하드 링크 배치를 지원하지 않는 파일 시스템에서는 실패를 보고합니다. 일부만 성공하면 완료된 파일은 유지되고 경로, 해시 또는 오류가 각각 포함되므로, 재시도하기 전에 확인하세요.
 
-동작 명령에는 `gmail.modify`나 전체 메일 권한이 필요합니다. 읽기/나열/다운로드에는 Gmail 읽기 권한이 필요합니다. 라벨 생성, 자동 답장, Drive 공유, 예약 발송은 추가되지 않았습니다. 전송 방식과 페이지 나누기에 대한 결정은 [DD-068](../design-decisions/068-gmail-mailbox-pages-and-downloads.md)에 기록되어 있습니다.
+동작 명령에는 `gmail.modify`나 전체 메일 권한이 필요합니다. 읽기/나열/다운로드에는 Gmail 읽기 권한이 필요합니다. 라벨 생성, 자동 답장, Drive 공유, 예약 발송은 추가되지 않았습니다. 전송 방식과 페이지 나누기에 대한 결정은 [DD-068](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/068-gmail-mailbox-pages-and-downloads.md)에 기록되어 있습니다.
 
 ### 사람이 읽는 출력
 
@@ -256,4 +256,8 @@ gmail.get_draft(draft["id"])
 
 - [`co outlook`](outlook.md): Outlook 메일함용으로 같은 명령 구성
 - [`co email`](email.md): 에이전트 전용 주소, OAuth 불필요
-- [Gmail 도구](../useful_tools/gmail.md): 에이전트용 전체 메서드 목록
+- [Gmail 도구](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md): 에이전트용 전체 메서드 목록
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)
