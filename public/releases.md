@@ -29,11 +29,11 @@ Host that answers through Claude Code.
 
 ## Candidates for 1.9.9
 
-Preview **1.9.9a7** picks the newest compatible WTF Browser on each platform. A long first download gets its own time and macOS keeps both installed copies current.
-[Preview notes](releases/1.9.9a7.md).
+Preview **1.9.9a8** picks the newest compatible WTF Browser on each platform. A long first download gets its own time and macOS keeps both installed copies current.
+[Preview notes](releases/1.9.9a8.md).
 
 ```bash
-python -m pip install --upgrade 'connectonion==1.9.9a7'
+python -m pip install --upgrade 'connectonion==1.9.9a8'
 ```
 
 Preview **1.9.9a2** fixes `co browser` where it stalled or failed without saying why: sandboxed agents, named tabs
