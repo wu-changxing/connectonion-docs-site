@@ -39,6 +39,21 @@ const JA_NAMES: Record<string, string> = { 'Google Calendar': 'Google カレン�
 
 const zhName = (app: string) => ZH_NAMES[app] ?? ` ${app} `
 
+/** Reuse the guide's app for its CLI reference and agent-specific variants. */
+export function installationApp(path: string, lang: string) {
+  const [, section, slug] = path.split('/')
+  if (!slug) return
+  const entry = section === 'cli'
+    ? Object.values(APPS).find(({ command }) => command === 'co ' + slug)
+    : section === 'guides'
+      ? APPS[slug] ?? APPS[slug.replace(/^(codex|opencode|hermes-agent|grok-bot|muse|workbuddy|claude-duet)-/, 'claude-code-')]
+      : undefined
+  if (!entry) return
+  const { app, command } = entry
+  const name = lang === 'zh' ? zhName(app).trimEnd() : lang === 'ja' ? JA_NAMES[app] ?? app : app
+  return { app: name, command }
+}
+
 function mcpAnswer({ app, command }: AppCommand, lang: string): [string, string] {
   if (lang === 'zh') {
     return [

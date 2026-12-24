@@ -6,9 +6,11 @@ import { useState } from 'react'
 import { HiOutlineCheck, HiOutlineClipboard } from 'react-icons/hi2'
 import { VscVscode } from 'react-icons/vsc'
 import { trackCompanyEvent } from '../lib/companyAnalytics'
-import type { Locale } from '../lib/i18n'
+import { usePathname } from 'next/navigation'
+import { installationApp } from '../lib/guide-skills'
+import { englishPathOf, type Locale } from '../lib/i18n'
 import { localizeHref } from '../lib/translated-docs'
-import { ui } from '../lib/ui'
+import { fill, ui } from '../lib/ui'
 import { CopyCommand, copyManually } from './CopyCommand'
 
 const plugins = [
@@ -45,8 +47,10 @@ function Logo({ icon }: { icon: string }) {
 export function InstallConnectOnion({ lang = 'en', synology = false }: { lang?: Locale; synology?: boolean }) {
   const t = ui(lang)
   const [copied, setCopied] = useState(false)
-  const command = synology ? "pip install 'connectonion[synology]'" : 'pip install connectonion'
-  const prompt = [t.localOnly, t.installPrompt.replace('pip install connectonion', command), synology ? t.synologyPrompt : t.skillPrompt].join(' ')
+  const app = installationApp(englishPathOf(usePathname()), lang)
+  const setup = [t.localOnly, t.installPrompt, t.skillPrompt].join(' ')
+  const task = synology ? t.synologyPrompt : app ? fill(t.appPrompt, app) : t.examplePrompt
+  const prompt = [setup, task].join('\n\n')
 
   async function copyPrompt() {
     try {
@@ -72,7 +76,7 @@ export function InstallConnectOnion({ lang = 'en', synology = false }: { lang?: 
       <p className="mt-3">{t.pastePrompt}</p>
       <details className="mt-2 text-sm">
         <summary className="w-fit cursor-pointer font-semibold">{t.previewPrompt}</summary>
-        <p className="mt-2 select-all break-words rounded-lg bg-[var(--oo-surface-sunk)] px-4 py-3 leading-6">{prompt}</p>
+        <p className="mt-2 select-all whitespace-pre-line break-words rounded-lg bg-[var(--oo-surface-sunk)] px-4 py-3 leading-6">{prompt}</p>
       </details>
       <h3 className="mt-5 mb-2 text-sm font-semibold">{t.plugins}</h3>
       <ul className="flex list-none flex-wrap gap-x-5 gap-y-3 p-0 text-sm">
@@ -97,7 +101,7 @@ export function InstallConnectOnion({ lang = 'en', synology = false }: { lang?: 
       <details className="mt-4">
         <summary className="w-fit cursor-pointer text-sm font-semibold">{t.manualInstall}</summary>
         <p className="my-3">{t.installIntro} <Link className="underline" href={localizeHref('/quickstart', lang)}>{t.quickstart}</Link></p>
-        <CopyCommand cmd={command} lang={lang} location="guide_cta" />
+        <CopyCommand cmd="pip install connectonion && co skills link" lang={lang} location="guide_cta" />
       </details>
     </section>
   )
