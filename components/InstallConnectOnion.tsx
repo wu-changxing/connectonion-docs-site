@@ -47,15 +47,13 @@ function Logo({ icon }: { icon: string }) {
 export function InstallConnectOnion({ lang = 'en', synology = false }: { lang?: Locale; synology?: boolean }) {
   const t = ui(lang)
   const [copied, setCopied] = useState(false)
-  const path = englishPathOf(usePathname())
+  const pathname = usePathname()
+  const path = englishPathOf(pathname)
   const app = installationApp(synology ? '/guides/claude-code-synology' : path, lang)
   const quickstart = localizeHref('/quickstart', lang)
   const guide = app && localizeHref(app.guide, lang)
-  const setup = fill(t.installPrompt, { url: BASE_URL + quickstart })
-  const task = app && guide
-    ? fill(synology ? t.synologyPrompt : t.appPrompt, { ...app, url: BASE_URL + guide })
-    : t.examplePrompt
-  const prompt = [setup, task].join('\n\n')
+  // Keep the page language and route. Exclude query strings and fragments.
+  const prompt = fill(t.installPrompt, { url: BASE_URL + pathname })
 
   async function copyPrompt() {
     try {
@@ -110,7 +108,7 @@ export function InstallConnectOnion({ lang = 'en', synology = false }: { lang?: 
       <details className="mt-4">
         <summary className="w-fit cursor-pointer text-sm font-semibold">{t.manualInstall}</summary>
         <p className="my-3">{t.installIntro}</p>
-        <CopyCommand cmd="pip install connectonion && co skills link" lang={lang} location="guide_cta" />
+        <CopyCommand cmd="python -m pip install connectonion && co skills link --help" lang={lang} location="guide_cta" />
       </details>
     </section>
   )
