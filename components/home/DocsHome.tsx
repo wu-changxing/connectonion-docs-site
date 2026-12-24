@@ -19,6 +19,7 @@ import { SiClaude, SiGmail, SiGoogle, SiGooglechrome, SiWhatsapp } from 'react-i
 import { CopyCommand } from '../CopyCommand'
 import { STABLE_VERSION } from '../../lib/version'
 import { LOCALE_INFO, type Locale } from '../../lib/i18n'
+import { localizeHref } from '../../lib/translated-docs'
 
 const COMMANDS: { cmd: string; href: string; icon: IconType; label: Record<Locale, string> }[] = [
   {
@@ -79,7 +80,7 @@ const COMMANDS: { cmd: string; href: string; icon: IconType; label: Record<Local
   },
 ]
 
-const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Record<Locale, [string, string]> }[] = [
+const START: { href: string; text: Record<Locale, [string, string]> }[] = [
   {
     href: '/quickstart',
     text: {
@@ -98,7 +99,7 @@ const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Re
     text: {
       en: ['All co commands', 'Every command and its flags.'],
       zh: ['全部 co 命令', '每条命令和它的参数。'],
-      ja: ['co コマンド一覧', 'コマンドとオプションを英語で調べる。'],
+      ja: ['co コマンド一覧', 'コマンドとオプションを調べる。'],
       ko: ['전체 co 명령어', '모든 명령어와 플래그.'],
       es: ['Todos los comandos co', 'Cada comando con sus opciones.'],
       fr: ['Toutes les commandes co', 'Chaque commande et ses options.'],
@@ -108,7 +109,6 @@ const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Re
   },
   {
     href: '/guides',
-    hrefFor: { zh: '/zh/guides', ja: '/ja/guides' },
     text: {
       en: ['Guides', 'Gmail, WhatsApp, the browser, Claude Code.'],
       zh: ['指南', 'Gmail、WhatsApp、浏览器、Claude Code。'],
@@ -122,7 +122,6 @@ const START: { href: string; hrefFor?: Partial<Record<Locale, string>>; text: Re
   },
   {
     href: '/guides/cli-vs-mcp',
-    hrefFor: { zh: '/zh/guides/cli-vs-mcp', ja: '/ja/guides/cli-vs-mcp', ko: '/ko/guides/cli-vs-mcp' },
     text: {
       en: ['CLI vs MCP', 'When to use the co CLI, MCP, or both.'],
       zh: ['CLI 与 MCP', '何时用 co CLI、MCP，或两者一起用。'],
@@ -225,7 +224,7 @@ const T: Record<Locale, Strings> = {
     commands: 'コマンド一覧',
     pinNote: '安定版がインストールされます。プレビュー版には --pre かバージョンの指定が必要です。',
     startTitle: 'まずはここから',
-    cmdTitle: '主なコマンドと英語リファレンス',
+    cmdTitle: '主なコマンド',
     cmdMore: 'すべてのコマンドを見る',
     communityTitle: '質問・不具合の報告・開発への参加',
   },
@@ -306,7 +305,7 @@ export function DocsHome({ lang }: { lang: Locale }) {
         <div className="max-w-[880px]">
           <div className="mb-6 flex flex-wrap items-center gap-3">
             <span className="oo-eyebrow">{t.eyebrow}</span>
-            <Link href="/releases" className="oo-pill no-underline hover:border-[var(--oo-border-strong)]">
+            <Link href={localizeHref('/releases', lang)} className="oo-pill no-underline hover:border-[var(--oo-border-strong)]">
               <span className="oo-dot" aria-hidden="true" />
               {t.stable}
             </Link>
@@ -316,11 +315,11 @@ export function DocsHome({ lang }: { lang: Locale }) {
           <div className="mt-8 flex flex-col items-start gap-4">
             <CopyCommand cmd="pip install connectonion" size="lg" lang={lang} className="w-full sm:w-auto" />
             <div className="flex flex-wrap gap-3">
-              <Link href={lang === 'ja' ? '/ja/guides' : '/quickstart'} className="oo-btn oo-btn-accent">
+              <Link href={lang === 'ja' ? '/ja/guides' : localizeHref('/quickstart', lang)} className="oo-btn oo-btn-accent">
                 {t.quickstart}
                 <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/cli" className="oo-btn oo-btn-secondary">
+              <Link href={localizeHref('/cli', lang)} className="oo-btn oo-btn-secondary">
                 {t.commands}
               </Link>
             </div>
@@ -333,12 +332,11 @@ export function DocsHome({ lang }: { lang: Locale }) {
       <section className="mx-auto w-full max-w-[1232px] pb-16 md:pb-24" aria-labelledby="start-here">
         <h2 id="start-here" className="heading-2">{t.startTitle}</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {START.map(({ href, hrefFor, text }) => {
+          {START.map(({ href, text }) => {
             const [title, sub] = text[lang]
-            const target = hrefFor?.[lang] ?? href
             return (
               <li key={href}>
-                <Link href={target} className="oo-card oo-card-link group flex h-full items-center justify-between gap-4 p-6 no-underline sm:p-7">
+                <Link href={localizeHref(href, lang)} className="oo-card oo-card-link group flex h-full items-center justify-between gap-4 p-6 no-underline sm:p-7">
                   <span className="min-w-0">
                     <span className="block text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-[var(--oo-text)] [font-family:var(--oo-font-display)] [font-stretch:85%]">{title}</span>
                     <span className="mt-2 block text-[15px] text-[var(--oo-text-muted)]">{sub}</span>
@@ -355,7 +353,7 @@ export function DocsHome({ lang }: { lang: Locale }) {
       <section className="mx-auto w-full max-w-[1232px] pb-16 md:pb-24" aria-labelledby="key-commands">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <h2 id="key-commands" className="heading-2 !mb-0">{t.cmdTitle}</h2>
-          <Link href="/cli" className="inline-flex min-h-10 items-center gap-2 text-[15px] font-semibold text-[var(--oo-text)] underline decoration-[var(--oo-border)] underline-offset-4 hover:text-[var(--oo-link-hover)]">
+          <Link href={localizeHref('/cli', lang)} className="inline-flex min-h-10 items-center gap-2 text-[15px] font-semibold text-[var(--oo-text)] underline decoration-[var(--oo-border)] underline-offset-4 hover:text-[var(--oo-link-hover)]">
             {t.cmdMore}
             <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -363,7 +361,7 @@ export function DocsHome({ lang }: { lang: Locale }) {
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {COMMANDS.map(({ cmd, href, icon: Icon, label }) => (
             <li key={cmd} className="oo-card flex flex-col gap-4 p-6">
-              <Link href={href} className="group flex items-center gap-3 no-underline">
+              <Link href={localizeHref(href, lang)} className="group flex items-center gap-3 no-underline">
                 <span
                   aria-hidden="true"
                   className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[var(--oo-surface-sunk)] text-[var(--oo-text)]"

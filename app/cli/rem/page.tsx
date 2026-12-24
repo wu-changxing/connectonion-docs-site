@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  title: 'co rem commands for sources, status and notebook review | ConnectOnion',
+  title: 'co rem: Personal AI Notebook Commands | ConnectOnion',
   description: 'Choose sources, check notebook coverage with co rem status, open local notes and configure scheduled updates. Includes recovery steps for interrupted runs.',
   alternates: { canonical: '/cli/rem' },
 }

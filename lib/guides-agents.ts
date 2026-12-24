@@ -279,6 +279,7 @@ export const AGENT_GUIDES: Guide[] = [
     ],
     related: [
       ['中文版：让 Codex、Claude Code 读取微信聊天记录', '/zh/guides/claude-code-wechat'],
+      ['Choosing an agent framework for forward deployed engineers', '/guides/fde-agent-framework'],
       ['Claude Code and Codex session handoff', '/guides/claude-code-codex-handoff'],
       ['WorkBuddy and WeChat history', '/guides/workbuddy-wechat'],
       ['Connect WeChat to Codex, Claude Code, Hermes or OpenClaw', '/guides/wechat-ai-agent'],

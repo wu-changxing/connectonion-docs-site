@@ -22,7 +22,7 @@ export const pageSEO: Record<string, PageSEO> = {
   },
   '/quickstart': {
     title: 'Install ConnectOnion and run your first co commands | ConnectOnion',
-    description: 'Install the Python package, run co init and connect your AI agent to Gmail, a browser or chat apps. Check the setup from your terminal.',
+    description: 'ConnectOnion quickstart: pip install connectonion, run co init, and connect Claude Code, Codex or your AI agent to Gmail, a browser or chat apps.',
     path: '/quickstart',
     section: 'Getting Started',
   },

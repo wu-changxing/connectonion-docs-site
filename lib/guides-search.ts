@@ -1,4 +1,5 @@
 import { caseStudies } from './guides-case-studies'
+import { fdeGuide } from './guides-fde'
 import { MUSE_GUIDES } from './guides-muse'
 import type { Guide } from './guides'
 
@@ -21,6 +22,7 @@ const WECHAT_LIMIT =
 
 export const SEARCH_GUIDES: Guide[] = [
   caseStudies,
+  fdeGuide,
   ...MUSE_GUIDES,
   {
     slug: 'grok-bot-vs-muse',

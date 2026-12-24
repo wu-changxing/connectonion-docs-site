@@ -1,4 +1,5 @@
 import { caseStudiesZh } from './guides-case-studies'
+import { fdeGuideZh } from './guides-fde'
 import { MUSE_GUIDES_ZH } from './guides-muse'
 import type { Guide } from './guides'
 
@@ -13,6 +14,7 @@ const GROK = '按 [Grok Bot 的说明](https://docs.grok.com/grok-bot/faq)，在
 
 export const GUIDES_ZH_SEARCH: Record<string, Guide> = {
   'case-studies': caseStudiesZh,
+  [fdeGuideZh.slug]: fdeGuideZh,
   ...MUSE_GUIDES_ZH,
   'grok-bot-vs-muse': {
     slug: 'grok-bot-vs-muse',

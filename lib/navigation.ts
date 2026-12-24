@@ -99,6 +99,15 @@ export const navigation = [
     section: 'Guides',
     keywords: ['Sage ERP', 'WeChat', 'handoff'],
     prev: { href: '/guides/headless-agents', title: 'Headless agents' },
+    next: { href: '/guides/fde-agent-framework', title: 'Agent frameworks for FDEs' }
+  },
+  {
+    title: 'Agent frameworks for FDEs',
+    href: '/guides/fde-agent-framework',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['forward deployed engineers', 'FDE', 'Sage ERP', 'enterprise internal tools'],
+    prev: { href: '/guides/case-studies', title: 'Case studies' },
     next: { href: '/guides/connectonion-vs-langchain', title: 'ConnectOnion vs LangChain' }
   },
   {
@@ -107,7 +116,7 @@ export const navigation = [
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
     keywords: ['langchain', 'langgraph', 'comparison', 'alternative', 'framework'],
-    prev: { href: '/guides/case-studies', title: 'Case studies' },
+    prev: { href: '/guides/fde-agent-framework', title: 'Agent frameworks for FDEs' },
     next: { href: '/guides/connectonion-vs-crewai', title: 'ConnectOnion vs CrewAI' }
   },
   {

@@ -25,6 +25,7 @@ export type Guide = {
   title: string
   /** <title> and og:title. Keyword-first, under ~60 characters. */
   seoTitle: string
+  seoDescription?: string
   description: string
   /** The direct answer. First paragraph on the page; quoted by assistants. */
   answer: string
@@ -295,7 +296,9 @@ export const GUIDES: Guide[] = [
   {
     slug: 'what-is-an-agent-cli-harness',
     title: 'What is an agent CLI harness?',
-    seoTitle: 'What is an agent CLI harness? | ConnectOnion',
+    seoTitle: 'CLI Harness for AI Agents: What It Is | ConnectOnion',
+    seoDescription:
+      'A CLI harness gives an AI agent command-line tools for email, chat apps, a browser, files and servers. How it works, CLI harness vs MCP, and what ConnectOnion includes.',
     description:
       'An agent CLI harness is a set of command-line tools an AI agent runs to reach email, chat apps, a browser, files and servers. How it works, and what ConnectOnion includes.',
     answer:
@@ -447,6 +450,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
       ['ConnectOnion case studies', '/guides/case-studies'],
       ['CLI vs MCP', '/guides/cli-vs-mcp'],
       ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
+      ['Choosing a framework for FDE deployments', '/guides/fde-agent-framework'],
       ['Headless does not mean unconfigured', '/blog/headless-does-not-mean-unconfigured'],
     ],
     keywords: ['headless agents', 'headless software', 'enterprise AI agents', 'FDE deployments', 'Sage ERP CLI', 'Salesforce Headless 360'],
@@ -456,7 +460,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   {
     slug: 'claude-code-gmail',
     title: 'How to connect Claude Code or Codex to Gmail',
-    seoTitle: 'Connect Claude Code or Codex to Gmail | ConnectOnion',
+    seoTitle: 'Connect Claude Code or Codex to Gmail via CLI | ConnectOnion',
     description: 'Install ConnectOnion, sign in, authorize Google and link the Gmail skill. Read one message yourself first, then let Claude Code or Codex use your inbox.',
     answer:
       'On a fresh install it takes four commands: `pip install connectonion`, `co init` to sign in to OpenOnion, `co auth google` to connect your Google account, and `co skills link` to link ConnectOnion\'s bundled skills, including co-google, into Claude Code and Codex. Then read one message yourself with `co gmail inbox` and `co gmail read`, so you know the connection works before an agent uses it. You don\'t create a Google Cloud project, and the credentials are saved only on your computer.',
@@ -610,7 +614,9 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   {
     slug: 'ai-agent-whatsapp',
     title: 'How to connect Codex, Claude Code or any AI agent to WhatsApp',
-    seoTitle: 'Connect Codex or Claude Code to WhatsApp by QR code | ConnectOnion',
+    seoTitle: 'Connect an AI Agent to WhatsApp by QR Code | ConnectOnion',
+    seoDescription:
+      'Connect an AI agent to WhatsApp: co whatsapp links a number by QR code, saves each message locally, and lets Codex or Claude Code receive, reply and send.',
     description:
       'co whatsapp links a number as a companion device by QR, writes every message to ~/.co/inbox/whatsapp/, and lets an agent receive, reply and send from the command line.',
     answer:
@@ -732,7 +738,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   {
     slug: 'cli-vs-mcp',
     title: 'ConnectOnion vs MCP',
-    seoTitle: 'CLI vs MCP for AI agents | Tool discovery and context cost | ConnectOnion',
+    seoTitle: 'CLI vs MCP for AI Agents: Which to Use | ConnectOnion',
     description: 'Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.',
     answer:
       'Choose a CLI when your agent can run a shell command and you want a workflow you can repeat in a terminal. Choose MCP when a client needs to discover tools from a server through a shared protocol. You can combine them with `co mcp`. The context cost depends on which tool definitions the client loads before a task and which it fetches on demand.',
@@ -771,6 +777,30 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
       },
     ],
     faq: [
+      [
+        'What is the difference between MCP and CLI for AI agents?',
+        'A Model Context Protocol (MCP) client discovers tools on a server and calls them with structured arguments. With a command-line interface (CLI), the agent runs a shell command and reads its output.',
+      ],
+      [
+        'How many tokens does MCP use vs CLI?',
+        'For Gmail and Google Calendar, ConnectOnion counted 59,157 / 61,281 tokens for all MCP tool definitions in compact JSON (`cl100k_base` / `o200k_base`). The full CLI path (root help, command index, group help and relevant subcommand help) took 16,386 / 16,240 tokens. Reading only the relevant subcommand `--help` pages took 598 / 559 tokens. The benchmark counted text along alternative discovery paths without running a model.',
+      ],
+      [
+        'Why does MCP token overhead vary?',
+        'Tool descriptions and input schemas take up context when the client sends them to the model. Clients can cache schemas and defer loading tools until needed. Some show only selected tools, while a CLI user who knows the command can skip help entirely. In the browser benchmark, reading the command index along with CLI help took more tokens than all Playwright MCP definitions, but reading only `co fetch --help` took fewer.',
+      ],
+      [
+        'When should you use a CLI instead of MCP?',
+        'Use a CLI when the agent has shell access and you want to rerun its work in a terminal or script. For example, you can test a Gmail search in your terminal and reuse the same command in a daily report.',
+      ],
+      [
+        'When does MCP still make sense?',
+        'Use MCP when your client loads MCP servers and the server you need is already connected. If you also need terminal access, `co mcp call` can run a tool on an MCP server configured in Codex.',
+      ],
+      [
+        'Can Claude Code or Codex use a CLI harness instead of MCP?',
+        'Yes, if the agent can run shell commands and the CLI is installed. With Gmail connected to ConnectOnion, ask the agent to read `co gmail search --help` and then run `co gmail search "subject:invoice"`.',
+      ],
       [
         'Claude Code GUI vs terminal, or Codex app vs CLI — what affects token use?',
         'Separate where you review the work from how the agent does it. A desktop app can display the result of a shell command. In that case the agent gets text, just as it would in a terminal. Screenshots add to the input only when the agent actually receives them.',
