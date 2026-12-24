@@ -25,6 +25,7 @@ export type Guide = {
   title: string
   /** <title> and og:title. Keyword-first, under ~60 characters. */
   seoTitle: string
+  seoDescription?: string
   description: string
   /** The direct answer. First paragraph on the page; quoted by assistants. */
   answer: string
@@ -293,7 +294,9 @@ export const GUIDES: Guide[] = [
   {
     slug: 'what-is-an-agent-cli-harness',
     title: 'What is an agent CLI harness?',
-    seoTitle: 'What is an agent CLI harness? | ConnectOnion',
+    seoTitle: 'CLI Harness for AI Agents: What It Is | ConnectOnion',
+    seoDescription:
+      'A CLI harness gives an AI agent command-line tools for email, chat apps, a browser, files and servers. How it works, CLI harness vs MCP, and what ConnectOnion includes.',
     description:
       'An agent CLI harness is a set of command-line tools an AI agent runs to reach email, chat apps, a browser, files and servers. How it works, and what ConnectOnion includes.',
     answer:
@@ -453,7 +456,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   {
     slug: 'claude-code-gmail',
     title: 'How to connect Claude Code or Codex to Gmail',
-    seoTitle: 'Connect Claude Code or Codex to Gmail | ConnectOnion',
+    seoTitle: 'Connect Claude Code or Codex to Gmail via CLI | ConnectOnion',
     description: 'Install ConnectOnion, sign in, authorize Google and link the Gmail skill. Read one message yourself first, then let Claude Code or Codex use your inbox.',
     answer:
       'On a fresh install it takes four commands: `pip install connectonion`, `co init` to sign in to OpenOnion, `co auth google` to connect your Google account, and `co skills link` to link ConnectOnion\'s bundled skills, including co-google, into Claude Code and Codex. Then read one message yourself with `co gmail inbox` and `co gmail read`, so you know the connection works before an agent uses it. You don\'t create a Google Cloud project, and the credentials are saved only on your computer.',
@@ -607,7 +610,9 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   {
     slug: 'ai-agent-whatsapp',
     title: 'How to connect Codex, Claude Code or any AI agent to WhatsApp',
-    seoTitle: 'Connect Codex or Claude Code to WhatsApp by QR code | ConnectOnion',
+    seoTitle: 'Connect an AI Agent to WhatsApp by QR Code | ConnectOnion',
+    seoDescription:
+      'Connect an AI agent to WhatsApp: co whatsapp links a number by QR code, saves each message locally, and lets Codex or Claude Code receive, reply and send.',
     description:
       'co whatsapp links a number as a companion device by QR, writes every message to ~/.co/inbox/whatsapp/, and lets an agent receive, reply and send from the command line.',
     answer:
@@ -729,7 +734,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   {
     slug: 'cli-vs-mcp',
     title: 'ConnectOnion vs MCP',
-    seoTitle: 'CLI vs MCP for AI agents | Tool discovery and context cost | ConnectOnion',
+    seoTitle: 'CLI vs MCP for AI Agents: Which to Use | ConnectOnion',
     description: 'Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.',
     answer:
       'Choose a CLI when your agent can run a shell command and you want a workflow you can repeat in a terminal. Choose MCP when a client needs to discover tools from a server through a shared protocol. You can combine them with `co mcp`. The context cost depends on which tool definitions the client loads before a task and which it fetches on demand.',
