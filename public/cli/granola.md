@@ -1,4 +1,4 @@
-# Granola CLI (`co granola`)
+# Granola Meeting Summaries (`co granola`)
 
 `co granola` reads generated meeting summaries from your personal Granola
 folders over Granola's public API v1. Every command is strictly read-only:

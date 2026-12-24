@@ -1,4 +1,4 @@
-# Web search CLI (`co search`, `co fetch`)
+# co search and co fetch
 
 The `co ai` web tools as commands. Any skill that shells out to "search the
 web" has something to run, and you can see exactly what the agent saw.

@@ -1,4 +1,4 @@
-# OneNote CLI (`co onenote`)
+# co onenote
 
 Your OneNote notebooks from the terminal, and the same access for agents through
 `OneNote()` (#1887). It needs `Notes.ReadWrite`, which `co auth microsoft`
