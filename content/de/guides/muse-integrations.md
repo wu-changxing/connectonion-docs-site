@@ -3,8 +3,8 @@ title: "Muse mit Apps verbinden: CLI-Befehle je App | ConnectOnion"
 description: "Finde den ConnectOnion-Befehl für WeChat, WhatsApp, Gmail, Outlook, Slack, Telegram, Feishu oder Lark und Google Drive. Prüf, wo jeder Befehl laufen kann."
 heading: "Welche Apps kann ich mit Muse und ConnectOnion nutzen?"
 lead: "Finde den ConnectOnion-Befehl für WeChat, WhatsApp, Gmail, Outlook, Slack, Telegram, Feishu oder Lark und Google Drive. Prüf, wo jeder Befehl laufen kann."
-source: "86cc5fe387a6"
-anchors: ["check-where-the-command-will-run","choose-a-chat-account","find-mail-or-files","check-a-team-inbox","do-i-need-a-muse-mcp-server-or-skill","faq","does-installing-co-give-muse-access-to-my-accounts","can-a-cloud-agent-read-my-macs-wechat-history","related"]
+source: "3e937684db7a"
+anchors: ["check-where-the-command-will-run","choose-a-chat-account","find-mail-or-files","check-a-team-inbox","do-i-need-a-muse-mcp-server-or-skill","choose-an-app","linux-and-muse-skills","faq","does-installing-co-give-muse-access-to-my-accounts","can-a-cloud-agent-read-my-macs-wechat-history","related"]
 ---
 
 Wenn du Muse mit Apps verbinden willst, prüf zuerst, ob dein Agent auf dem Computer mit Zugriff auf die App einen Terminalbefehl ausführen kann. Ob Muse Zugriff auf eine Shell hat, haben wir nicht geprüft. Die Befehle unten laufen in ConnectOnion und fügen Muse keine nativen Konnektoren hinzu.
@@ -39,6 +39,20 @@ Wenn der Bot eingerichtet ist, listest du ungelesene Nachrichten mit [Slack](/cl
 
 Fang mit der CLI für die App an, die du brauchst. Ein Agent mit Shell-Zugriff kann sie direkt ausführen. `co skills link` verlinkt die mitgelieferten Skills von ConnectOnion in Claude Code und Codex. Muse richtet der Befehl nicht ein. Siehe [CLI vs MCP](/guides/cli-vs-mcp).
 
+## 6. Anleitungen nach App
+
+[Feishu/Lark](/guides/muse-feishu) · [Google Drive](/guides/muse-google-drive) · [Gmail](/guides/muse-gmail) · [Browser](/guides/muse-browser) · [Google Calendar](/guides/muse-google-calendar) · [Outlook](/guides/muse-outlook) · [Telegram](/guides/muse-telegram) · [Slack](/guides/muse-slack) · [Notion](/guides/muse-notion)
+
+## 7. Linux und Muse-Skills
+
+Installiere co unter Linux auf dem Rechner, auf dem die Befehle laufen. Kopiere für Muse und Muse Code den Skill wie unten gezeigt oder schicke Muse den Ordnerlink im Chat mit der Bitte um Installation. Shell-Zugriff entsteht dadurch nicht.
+
+```bash
+git clone https://github.com/openonion/connectonion.git
+mkdir -p ~/.muse/skills
+cp -R connectonion/skills/connectonion-cli ~/.muse/skills/
+```
+
 ## Häufige Fragen
 
 ### Bekommt Muse durch die Installation von co Zugriff auf meine Konten?
@@ -55,4 +69,4 @@ Nur wenn er den Befehl auf dem angemeldeten Mac ausführen kann. co auf einem Cl
 - [Muse und WeChat](/guides/muse-wechat)
 - [Grok Bot vs Muse](/guides/grok-bot-vs-muse)
 
-Aktualisiert am 23.12.2026. Befehle mit der Hilfe der ConnectOnion-CLI und den App-Anleitungen abgeglichen. Ob sich co aus Muse ausführen lässt, haben wir nicht getestet.
+Aktualisiert am 24.12.2026. Befehle mit der Hilfe der ConnectOnion-CLI und den App-Anleitungen abgeglichen. Ob sich co aus Muse ausführen lässt, haben wir nicht getestet.
