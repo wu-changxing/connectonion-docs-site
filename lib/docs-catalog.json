@@ -135,13 +135,13 @@
     "path": "/cli/copy"
   },
   "/cli/create": {
-    "title": "co create | ConnectOnion",
-    "description": "Scaffold a new ConnectOnion agent project with intelligent defaults — identity, API keys, and a runnable agent in one command.",
+    "title": "co create: start an agent project with complete local setup | ConnectOnion",
+    "description": "Create a hosted agent project and prepare local identity, profile, bundled skills and coding-agent command indexes in the same command.",
     "path": "/cli/create"
   },
   "/cli/email": {
-    "title": "An email address for your AI agent (co email) | ConnectOnion",
-    "description": "Every agent gets its own address at 0x…@mail.openonion.ai. Send and read from it in the terminal, with no DNS records and no Gmail OAuth.",
+    "title": "co email CLI reference | ConnectOnion",
+    "description": "Account mailbox commands, explicit send budgets, status recovery and address management.",
     "path": "/cli/email"
   },
   "/cli/gdrive": {
@@ -155,7 +155,7 @@
     "path": "/cli/schedule"
   },
   "/cli/gmail": {
-    "title": "Gmail CLI for Claude Code, Codex and scripts (co gmail) | ConnectOnion",
+    "title": "Gmail CLI: Read, Search, Send from Terminal | ConnectOnion",
     "description": "A Gmail CLI with no Google Cloud project to set up. Read, search, draft, send and reply from the terminal, or let Claude Code or Codex do it.",
     "path": "/cli/gmail"
   },
@@ -165,18 +165,18 @@
     "path": "/cli/onenote"
   },
   "/cli/init": {
-    "title": "co init | ConnectOnion",
-    "description": "Add ConnectOnion to an existing folder safely. Preserves your code and .env, appends only what's missing, refreshes docs to the latest version.",
+    "title": "co init: complete local setup or initialize a project | ConnectOnion",
+    "description": "Initialize identity, a local profile, bundled skill links and command indexes. Re-run local or project setup to repair missing integration while preserving your edits.",
     "path": "/cli/init"
   },
   "/cli/setup": {
-    "title": "co setup | ConnectOnion",
-    "description": "One command to set up everything in ~/.co/ that you need to publish an agent: identity keypair, agent.json profile, and a populated skill library scanned from every coding agent on your machine.",
+    "title": "co setup: customize your profile and import skills | ConnectOnion",
+    "description": "Customize the profile created by co init, import your skill library, and repair local coding-agent integration without replacing your own skills.",
     "path": "/cli/setup"
   },
   "/cli/skills": {
-    "title": "Claude Code and Codex skills for ConnectOnion (co skills) | ConnectOnion",
-    "description": "co skills link puts ConnectOnion's bundled skills into Claude Code and Codex; co skills discover finds SKILL.md files from Claude Code, Codex, Cursor and Kiro.",
+    "title": "co skills: discover, import and link agent skills | ConnectOnion",
+    "description": "Discover and import your skill library, link bundled skills to coding agents, and inspect the command index that initialization maintains.",
     "path": "/cli/skills"
   },
   "/cli/sub": {
@@ -450,8 +450,8 @@
     "path": "/cli/telegram"
   },
   "/cli/feishu": {
-    "title": "Feishu CLI and Lark CLI for bots (co feishu, co lark) | ConnectOnion",
-    "description": "A Feishu and Lark CLI: create a bot by QR code, receive messages as JSON and reply from the terminal. Works with Claude Code and Codex.",
+    "title": "Feishu CLI & Lark CLI: Bot Messages in Terminal | ConnectOnion",
+    "description": "Feishu CLI and Lark CLI for your bots: scan a QR code to create the bot, read incoming messages as JSON and reply from the terminal or an AI agent.",
     "path": "/cli/feishu"
   },
   "/cli/sms": {
@@ -475,8 +475,8 @@
     "path": "/cli/youtube"
   },
   "/cli/discord": {
-    "title": "Discord CLI: read channels and manage a server (co discord) | ConnectOnion",
-    "description": "An experimental Discord CLI for a bot you own: read channels, post messages and manage roles and members. Server changes preview first.",
+    "title": "Discord CLI: Read, Post, Manage a Server | ConnectOnion",
+    "description": "Discord CLI (co discord) for a bot you own: read channels, post messages, and manage roles and members from the terminal. Server changes show a preview first.",
     "path": "/cli/discord"
   },
   "/rem": {
@@ -490,7 +490,7 @@
     "path": "/rem/demo"
   },
   "/cli/rem": {
-    "title": "co rem commands for sources, status and notebook review | ConnectOnion",
+    "title": "co rem: Personal AI Notebook Commands | ConnectOnion",
     "description": "Choose sources, check notebook coverage with co rem status, open local notes and configure scheduled updates. Includes recovery steps for interrupted runs.",
     "path": "/cli/rem"
   },
@@ -509,6 +509,16 @@
     "description": "Answers to the questions people ask about giving an AI agent real access: Gmail, Outlook, an email address, a browser, WhatsApp, Telegram, Discord, Feishu and SMS.",
     "path": "/guides"
   },
+  "/guides/case-studies": {
+    "title": "ConnectOnion Case Studies | Sage ERP, WeChat and Handoff",
+    "description": "See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.",
+    "path": "/guides/case-studies"
+  },
+  "/guides/fde-agent-framework": {
+    "title": "Agent Framework for Forward Deployed Engineers (FDE)",
+    "description": "Choose an FDE AI agent framework for enterprise internal tools. Compare CLI and MCP for deploying AI agents on legacy ERP with a read-only Sage invoice lookup.",
+    "path": "/guides/fde-agent-framework"
+  },
   "/guides/headless-agents": {
     "title": "Headless agents and headless software | ConnectOnion",
     "description": "See how a forward deployed engineer can turn a Sage ERP invoice lookup into a read-only CLI command and give a ConnectOnion agent access to it.",
@@ -520,12 +530,14 @@
     "path": "/guides/skydive-vs-cli"
   },
   "/guides/what-is-an-agent-cli-harness": {
-    "title": "What is an agent CLI harness? | ConnectOnion",
-    "description": "An agent CLI harness is a set of command-line tools an AI agent runs to reach email, chat apps, a browser, files and servers. How it works, and what ConnectOnion includes.",
+    "linkTitle": "What is an agent CLI harness?",
+    "title": "CLI Harness for AI Agents: What It Is | ConnectOnion",
+    "description": "A CLI harness gives an AI agent command-line tools for email, chat apps, a browser, files and servers. How it works, CLI harness vs MCP, and what ConnectOnion includes.",
     "path": "/guides/what-is-an-agent-cli-harness"
   },
   "/guides/claude-code-gmail": {
-    "title": "Connect Claude Code or Codex to Gmail | ConnectOnion",
+    "linkTitle": "Connect Claude Code or Codex to Gmail",
+    "title": "Connect Claude Code or Codex to Gmail via CLI | ConnectOnion",
     "description": "Install ConnectOnion, sign in, authorize Google and link the Gmail skill. Read one message yourself first, then let Claude Code or Codex use your inbox.",
     "path": "/guides/claude-code-gmail"
   },
@@ -545,8 +557,8 @@
     "path": "/guides/ai-agent-browser"
   },
   "/guides/ai-agent-whatsapp": {
-    "title": "Connect Codex or Claude Code to WhatsApp by QR code | ConnectOnion",
-    "description": "co whatsapp links a number as a companion device by QR, writes every message to ~/.co/inbox/whatsapp/, and lets an agent receive, reply and send from the command line.",
+    "title": "Connect an AI Agent to WhatsApp by QR Code | ConnectOnion",
+    "description": "Connect an AI agent to WhatsApp: co whatsapp links a number by QR code, saves each message locally, and lets Codex or Claude Code receive, reply and send.",
     "path": "/guides/ai-agent-whatsapp"
   },
   "/guides/ai-agent-chat-apps": {
@@ -650,9 +662,20 @@
     "path": "/guides/cli-for-ai-agents"
   },
   "/guides/cli-vs-mcp": {
-    "title": "CLI vs MCP for AI agents | Tool discovery and context cost | ConnectOnion",
+    "linkTitle": "CLI vs MCP for AI agents | Tool discovery and context cost",
+    "title": "CLI vs MCP for AI Agents: Which to Use | ConnectOnion",
     "description": "Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.",
     "path": "/guides/cli-vs-mcp"
+  },
+  "/zh/guides/case-studies": {
+    "title": "ConnectOnion 实战案例｜Sage ERP 查账、微信群摘要与编程会话交接",
+    "description": "用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。",
+    "path": "/zh/guides/case-studies"
+  },
+  "/zh/guides/fde-agent-framework": {
+    "title": "FDE 适合的 Agent 框架｜前线部署工程师的企业交付指南",
+    "description": "企业内部交付用什么 AI Agent 框架？从 Sage 发票查款入手，比较老旧 ERP 接入 AI Agent 方案，看看客户已有的 MCP 服务何时能直接用，何时值得写一条只读命令。",
+    "path": "/zh/guides/fde-agent-framework"
   },
   "/zh/guides/cli-vs-mcp": {
     "title": "CLI vs MCP：智能体如何发现工具 | ConnectOnion",
@@ -745,8 +768,8 @@
     "path": "/cli/onedrive"
   },
   "/cli/synology": {
-    "title": "Synology NAS CLI: search, transfer, share (co syno) | ConnectOnion",
-    "description": "A Synology NAS CLI over HTTPS or QuickConnect, with no SSH needed. Search, download and upload files, and create share links that expire.",
+    "title": "Synology CLI & NAS CLI: Search, Transfer, Share | ConnectOnion",
+    "description": "Synology CLI for your NAS (co syno): connect over HTTPS or QuickConnect without SSH, search, download and upload files, and create share links that expire.",
     "path": "/cli/synology"
   },
   "/cli/linear": {

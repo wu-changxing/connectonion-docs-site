@@ -4,10 +4,9 @@
  * @llm-note Design system recipe (openonion/design SKILL.md "Nav"): sticky
  *   floating pill 16px from the top, 64px tall, container width, glass
  *   surface with the raised shadow. Official logo left, at most five links,
- *   one primary button right; links hide below 760px. The language menu
- *   (LanguageSwitcher) keeps the reader on the same page when it is
- *   translated; most docs are English, so the nav speaks another language only on
- *   a home page or a translated doc.
+ *   one primary button right; links hide below 760px. The nav speaks the
+ *   page's language and links to that language's pages where they exist. The
+ *   language menu (LanguageSwitcher) keeps the reader on the same page.
  */
 'use client'
 
@@ -15,7 +14,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { FaGithub } from 'react-icons/fa'
 import { HiOutlineBars3, HiOutlineXMark } from 'react-icons/hi2'
-import { LOCALE_INFO, localeFromPath, type Locale } from '../lib/i18n'
+import { LOCALE_INFO, englishPathOf, localeFromPath, type Locale } from '../lib/i18n'
+import { localizeHref } from '../lib/translated-docs'
+import { ui } from '../lib/ui'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
 const LINKS: { href: string; key: 'cli' | 'guides' | 'sdk' | 'rem' | 'blog'; prefixes: string[] }[] = [
@@ -60,6 +61,8 @@ export function SiteNav({
   const pathname = usePathname() || '/'
   const locale = localeFromPath(pathname)
   const t = NAV[locale]
+  const words = ui(locale)
+  const page = englishPathOf(pathname)
 
   const link =
     'inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-medium no-underline transition-colors'
@@ -76,7 +79,7 @@ export function SiteNav({
               type="button"
               onClick={onMenu}
               className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--oo-text)] hover:bg-[var(--oo-surface-sunk)] md:hidden"
-              aria-label={menuOpen ? 'Close documentation menu' : 'Open documentation menu'}
+              aria-label={menuOpen ? words.closeMenu : words.openMenu}
               aria-expanded={!!menuOpen}
               aria-controls="mobile-docs-menu"
             >
@@ -101,11 +104,11 @@ export function SiteNav({
         <div className="flex items-center gap-0.5">
           <div className="hidden items-center gap-0.5 lg:flex">
             {LINKS.map(({ href, key, prefixes }) => {
-              const active = prefixes.some((p) => pathname === p || pathname.startsWith(p + '/'))
+              const active = prefixes.some((p) => page === p || page.startsWith(p + '/'))
               return (
                 <Link
                   key={href}
-                  href={href}
+                  href={localizeHref(href, locale)}
                   aria-current={active ? 'page' : undefined}
                   className={`${link} ${
                     active
@@ -128,7 +131,7 @@ export function SiteNav({
           >
             <FaGithub className="h-[18px] w-[18px]" />
           </a>
-          <Link href="/quickstart" className="oo-btn oo-btn-primary oo-btn-sm ml-1 hidden sm:inline-flex">
+          <Link href={localizeHref('/quickstart', locale)} className="oo-btn oo-btn-primary oo-btn-sm ml-1 hidden sm:inline-flex">
             {t.quickstart}
           </Link>
         </div>

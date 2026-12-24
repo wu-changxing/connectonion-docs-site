@@ -119,7 +119,7 @@ const routeToMarkdownMap: Record<string, string> = {
 
 // Guide Markdown is prerendered by route handlers alongside the HTML pages.
 export function isGuideRoute(path: string): boolean {
-  return path === '/guides' || path === '/zh/guides' || path === '/ja/guides' ||
+  return path === '/guides' || path === '/zh/guides' || path === '/ja/guides' || path === '/ko/guides' ||
     /^\/(?:(?:zh|ja|ko)\/)?guides\/[a-z0-9-]+$/.test(path)
 }
 

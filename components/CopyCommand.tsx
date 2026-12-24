@@ -3,7 +3,8 @@
 import { trackInstallCopy } from '../lib/companyAnalytics'
 import { useEffect, useRef, useState } from 'react'
 import { HiOutlineCheck, HiOutlineClipboard } from 'react-icons/hi2'
-import type { Locale } from '../lib/i18n'
+import { localeFromPath, type Locale } from '../lib/i18n'
+import { ui } from '../lib/ui'
 
 /** The button's label ("Copy: <cmd>") and the "Copied" announcement. */
 const COPY: Record<Locale, { copy: string; copied: string }> = {
@@ -19,11 +20,12 @@ const COPY: Record<Locale, { copy: string; copied: string }> = {
 
 /** A textarea preserves line breaks when the clipboard is unavailable. */
 export function copyManually(value: string) {
+  const t = ui(localeFromPath(window.location.pathname))
   const dialog = document.createElement('dialog')
   dialog.className = 'manual m-auto'
-  dialog.setAttribute('aria-label', 'Copy manually')
+  dialog.setAttribute('aria-label', t.copyManually)
   const label = document.createElement('label')
-  label.textContent = 'Clipboard unavailable. Select and copy the text.'
+  label.textContent = t.clipboardUnavailable
   const field = document.createElement('textarea')
   field.readOnly = true
   field.value = value
@@ -31,7 +33,7 @@ export function copyManually(value: string) {
   const close = document.createElement('button')
   close.type = 'button'
   close.className = 'oo-btn oo-btn-primary'
-  close.textContent = 'Close'
+  close.textContent = t.close
   close.onclick = () => dialog.close()
   dialog.append(label, close)
   dialog.onclose = () => dialog.remove()

@@ -9,16 +9,17 @@ export function guideMetadata(slug: string): Metadata {
 
 /** Same metadata as `guideMetadata`, for a guide that lives outside `GUIDES`. */
 export function guideMetadataFor(g: Guide): Metadata {
+  const description = g.seoDescription ?? g.description
   const url = `https://docs.connectonion.com/guides/${g.slug}`
   const image = 'https://docs.connectonion.com/og-image.png'
   return {
     title: { absolute: g.seoTitle },
-    description: g.description,
+    description,
     keywords: g.keywords,
     alternates: { canonical: url, languages: docLanguages(`/guides/${g.slug}`) ?? undefined },
     openGraph: {
       title: g.seoTitle,
-      description: g.description,
+      description,
       url,
       siteName: 'ConnectOnion Docs',
       locale: 'en_US',
@@ -27,7 +28,7 @@ export function guideMetadataFor(g: Guide): Metadata {
     },
     twitter: twitterMeta({
       title: g.seoTitle,
-      description: g.description,
+      description,
       images: [image],
     }),
   }

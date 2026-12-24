@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "Discord CLI: read channels and manage a server (co discord) | ConnectOnion",
-  "description": "An experimental Discord CLI for a bot you own: read channels, post messages and manage roles and members. Server changes preview first.",
+  "title": "Discord CLI: Read, Post, Manage a Server | ConnectOnion",
+  "description": "Discord CLI (co discord) for a bot you own: read channels, post messages, and manage roles and members from the terminal. Server changes show a preview first.",
   "alternates": {
     "canonical": "/cli/discord"
   }

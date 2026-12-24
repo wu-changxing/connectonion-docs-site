@@ -90,6 +90,18 @@ const stateInEffectBaseline = [
   "components/OnThisPage.tsx",
 ];
 
+// app/[lang]/[...slug] made the rule see these plain links between docs pages.
+const htmlLinkBaseline = [
+  "app/cli/auth/page.tsx",
+  "app/cli/call/page.tsx",
+  "app/cli/sub/page.tsx",
+  "app/connect/page.tsx",
+  "app/examples/browser/page.tsx",
+  "app/models/page.tsx",
+  "app/models/pricing/page.tsx",
+  "app/useful-tools/bash/page.tsx",
+];
+
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
@@ -104,6 +116,10 @@ export default defineConfig([
   {
     files: stateInEffectBaseline,
     rules: { "react-hooks/set-state-in-effect": "off" },
+  },
+  {
+    files: htmlLinkBaseline,
+    rules: { "@next/next/no-html-link-for-pages": "off" },
   },
   {
     files: ["app/threat-model/page.tsx", "components/DocsSidebar.tsx"],

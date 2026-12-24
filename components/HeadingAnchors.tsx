@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
+import { localeFromPath } from '../lib/i18n'
+import { fill, ui } from '../lib/ui'
 
 // Injects copyable # anchor links into all h2/h3 headings that have IDs.
 // The anchor appears on parent hover via .heading-anchor CSS in globals.css.
@@ -16,7 +18,7 @@ export function HeadingAnchors() {
         const a = document.createElement('a')
         a.href = `#${el.id}`
         a.className = 'heading-anchor'
-        a.setAttribute('aria-label', `Link to section: ${el.textContent?.replace('#', '').trim()}`)
+        a.setAttribute('aria-label', fill(ui(localeFromPath(pathname)).linkToSection, { title: el.textContent?.replace('#', '').trim() ?? '' }))
         a.textContent = '#'
         el.appendChild(a)
       })

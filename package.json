@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/i18n/sync.mjs && next dev",
     "build": "node scripts/build.mjs",
     "start": "next start",
     "lint": "eslint .",
+    "i18n:status": "node scripts/i18n/status.mjs",
+    "test:i18n": "node scripts/i18n/check-redirect.mjs",
     "test:blog": "node scripts/check-blog.mjs",
     "test:blog:build": "node scripts/check-blog-build.mjs",
     "build:pages": "CF_PAGES=1 node scripts/build.mjs --webpack && node scripts/pages-output.mjs"
