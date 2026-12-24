@@ -67,6 +67,12 @@
 - [How to connect Claude Code or Codex to Google Calendar](https://docs.connectonion.com/guides/claude-code-google-calendar): Let Claude Code or Codex read your Google Calendar, find free time and create events or Meet links. Every change shows a preview until you confirm it.
 - [How to upload to YouTube with Claude Code or Codex](https://docs.connectonion.com/guides/claude-code-youtube): Use co youtube to upload videos, edit titles and read channel numbers from the terminal. Each upload needs a preview code, so nothing goes out by accident.
 - [Connect Claude Code or Codex to Notion Without an MCP Server](https://docs.connectonion.com/guides/claude-code-notion): Choose which Notion pages your agent may see, then let Claude Code or Codex search, read and query databases with co notion. No MCP server needed.
+- [Connect Cursor to Notion with the CLI](https://docs.connectonion.com/guides/cursor-notion): Run co auth notion to choose which pages Cursor can read. Search titles, open a roadmap and inspect a task database from the terminal.
+- [Connect Windsurf to Notion with the CLI](https://docs.connectonion.com/guides/windsurf-notion): Run co auth notion to choose which pages Windsurf can read. Search titles, open a roadmap and inspect a task database from the terminal.
+- [Connect OpenClaw to Notion with the CLI](https://docs.connectonion.com/guides/openclaw-notion): Run co auth notion to choose which pages OpenClaw can read. Search titles, open a roadmap and inspect a task database from the terminal.
+- [Connect Grok Bot to Notion with the CLI](https://docs.connectonion.com/guides/grok-bot-notion): Run co auth notion to choose which pages Grok Bot can read. Search titles, open a roadmap and inspect a task database from the terminal.
+- [Connect Gemini CLI to Notion with the CLI](https://docs.connectonion.com/guides/gemini-cli-notion): Run co auth notion to choose which pages Gemini CLI can read. Search titles, open a roadmap and inspect a task database from the terminal.
+- [Connect Cline to Notion with the CLI](https://docs.connectonion.com/guides/cline-notion): Run co auth notion to choose which pages Cline can read. Search titles, open a roadmap and inspect a task database from the terminal.
 - [How to connect Claude Code or Codex to Feishu or Lark](https://docs.connectonion.com/guides/claude-code-feishu): Scan one QR code to create a Feishu or Lark bot, then let Claude Code or Codex receive and answer its messages from your computer. No public URL.
 - [How to call your Codex MCP servers from the terminal](https://docs.connectonion.com/guides/codex-mcp-from-terminal): Use the MCP servers and connectors you already have in Codex from any shell, script or agent with co mcp. No second login and no model call.
 - [How to connect Claude Code or Codex to Obsidian](https://docs.connectonion.com/guides/claude-code-obsidian): Let Claude Code or Codex search, read and add to your Obsidian notes from the command line. No plugin, works offline, and only in the folders you name.
@@ -102,6 +108,12 @@
 - [用 Claude Code 或 Codex 上传 YouTube 视频](https://docs.connectonion.com/zh/guides/claude-code-youtube): 用 co youtube 在命令行上传视频、修改标题和简介、查看频道数据。上传前必须先预览并填确认码，不会误发。
 - [Claude Code 或 Codex 能自动发布 TikTok 吗？](https://docs.connectonion.com/zh/guides/claude-code-tiktok): 跨境运营交稿前，用 co tiktok 核对视频文件和文案。它只生成本地计划，不上传、不存草稿，也不支持抖音发布。
 - [把 Notion 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-notion): 自己选择 AI 能看到哪些 Notion 页面，再让 Claude Code 或 Codex 搜索、阅读页面和查询数据库。不需要 MCP 服务器。
+- [用命令行把 Cursor 接入 Notion](https://docs.connectonion.com/zh/guides/cursor-notion): 运行 co auth notion，选好让 Cursor 读取的 Notion 页面。按标题查找路线图，再核对任务数据库的列名和记录。
+- [用命令行把 Windsurf 接入 Notion](https://docs.connectonion.com/zh/guides/windsurf-notion): 运行 co auth notion，选好让 Windsurf 读取的 Notion 页面。按标题查找路线图，再核对任务数据库的列名和记录。
+- [用命令行把 OpenClaw 接入 Notion](https://docs.connectonion.com/zh/guides/openclaw-notion): 运行 co auth notion，选好让 OpenClaw 读取的 Notion 页面。按标题查找路线图，再核对任务数据库的列名和记录。
+- [用命令行把 Grok Bot 接入 Notion](https://docs.connectonion.com/zh/guides/grok-bot-notion): 运行 co auth notion，选好让 Grok Bot 读取的 Notion 页面。按标题查找路线图，再核对任务数据库的列名和记录。
+- [用命令行把 Gemini CLI 接入 Notion](https://docs.connectonion.com/zh/guides/gemini-cli-notion): 运行 co auth notion，选好让 Gemini CLI 读取的 Notion 页面。按标题查找路线图，再核对任务数据库的列名和记录。
+- [用命令行把 Cline 接入 Notion](https://docs.connectonion.com/zh/guides/cline-notion): 运行 co auth notion，选好让 Cline 读取的 Notion 页面。按标题查找路线图，再核对任务数据库的列名和记录。
 - [Obsidian 接入 Claude Code 或 Codex，怎么只查项目笔记？](https://docs.connectonion.com/zh/guides/claude-code-obsidian): 个人日记和项目笔记共用一个库时，限定 co obsidian 的搜索目录，提取未完成任务，预览后再追加记录。
 - [群晖 NAS 接入 Claude Code 或 Codex，怎么只开放交付目录？](https://docs.connectonion.com/zh/guides/claude-code-synology): 用独立 DSM 账号限定访问范围，通过 HTTPS 或 QuickConnect 查找项目样稿，预演上传并设置分享期限。
 - [在终端里直接调用 Codex 的 MCP 服务器](https://docs.connectonion.com/zh/guides/codex-mcp-from-terminal): 用 co mcp 在任何终端、脚本或智能体里调用 Codex 已配置好的 MCP 服务器和连接器。不用再登录，也不调用模型。
@@ -144,6 +156,12 @@
 - [Claude Code や Codex を Google カレンダーに接続する方法](https://docs.connectonion.com/ja/guides/claude-code-google-calendar): Claude Code や Codex に Google カレンダーを読ませ、空き時間を探し、予定や Meet リンクを作らせます。変更はすべて、確認するまでプレビューのままです。
 - [Claude Code や Codex で YouTube に動画をアップロードする方法](https://docs.connectonion.com/ja/guides/claude-code-youtube): co youtube を使って、端末から動画をアップロードし、タイトルを編集し、チャンネルの数値を読みます。アップロードには毎回プレビューのコードが必要なので、誤ってアップロードされることはありません。
 - [Claude Code や Codex を Notion に接続する方法](https://docs.connectonion.com/ja/guides/claude-code-notion): エージェントに見せる Notion ページを選び、Claude Code や Codex に co notion で検索、閲覧、データベースの照会をさせます。MCP サーバーは不要です。
+- [CLI で Cursor を Notion に接続する方法](https://docs.connectonion.com/ja/guides/cursor-notion): co auth notion で Cursor に公開するページを選びます。Notion のタイトル検索でロードマップを開き、タスクのデータベースで列名と行を確認します。
+- [CLI で Windsurf を Notion に接続する方法](https://docs.connectonion.com/ja/guides/windsurf-notion): co auth notion で Windsurf に公開するページを選びます。Notion のタイトル検索でロードマップを開き、タスクのデータベースで列名と行を確認します。
+- [CLI で OpenClaw を Notion に接続する方法](https://docs.connectonion.com/ja/guides/openclaw-notion): co auth notion で OpenClaw に公開するページを選びます。Notion のタイトル検索でロードマップを開き、タスクのデータベースで列名と行を確認します。
+- [CLI で Grok Bot を Notion に接続する方法](https://docs.connectonion.com/ja/guides/grok-bot-notion): co auth notion で Grok Bot に公開するページを選びます。Notion のタイトル検索でロードマップを開き、タスクのデータベースで列名と行を確認します。
+- [CLI で Gemini CLI を Notion に接続する方法](https://docs.connectonion.com/ja/guides/gemini-cli-notion): co auth notion で Gemini CLI に公開するページを選びます。Notion のタイトル検索でロードマップを開き、タスクのデータベースで列名と行を確認します。
+- [CLI で Cline を Notion に接続する方法](https://docs.connectonion.com/ja/guides/cline-notion): co auth notion で Cline に公開するページを選びます。Notion のタイトル検索でロードマップを開き、タスクのデータベースで列名と行を確認します。
 - [Claude Code や Codex を Feishu または Lark に接続する方法](https://docs.connectonion.com/ja/guides/claude-code-feishu): QR コードを 1 回読み取って Feishu または Lark のボットを作り、Claude Code や Codex に自分のコンピュータからメッセージの受信と返信をさせます。公開 URL は不要です。
 - [Codex の MCP サーバーをターミナルから呼び出す方法](https://docs.connectonion.com/ja/guides/codex-mcp-from-terminal): Codex に設定済みの MCP サーバーや connector を、co mcp でどのシェル、スクリプト、エージェントからでも使えます。再ログインもモデルの呼び出しも不要です。
 - [Claude Code や Codex を Obsidian につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-obsidian): Claude Code や Codex から、コマンドラインで Obsidian のノートを検索し、読み、追記できます。プラグインは不要で、オフラインで動き、対象は指定したフォルダだけです。
