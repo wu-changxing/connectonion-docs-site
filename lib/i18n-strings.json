@@ -58,7 +58,7 @@
    "assistants": "Other assistants and editors",
    "terminalNote": "If your assistant can’t open the link, paste the relevant steps from the tutorial.",
    "manualInstall": "Install manually",
-   "installPrompt": "Check which environment and skills directory you use. Install ConnectOnion here if needed. Link all bundled skills to this assistant only, preserve existing settings and verify you can use the skills.\n\nAsk me first if the target is unclear, the environment is temporary or other assistants would be affected. If you can’t install directly, walk me through it.\n\nI want to do what this tutorial describes. Read the page and guide me through it once. Let me handle sign-in. Finish with a prompt I can reuse next time.\n\n{url}",
+   "installPrompt": "I’m not technical. Complete the task in the tutorial below for me without asking at each step. You may go online to read docs, download dependencies, run pip install connectonion in the current environment if needed, and link all bundled skills to this assistant only.\n\nKeep existing settings and troubleshoot issues yourself. Only interrupt me when I must sign in, verify my identity or grant access. Tell me exactly what to click.\n\nVerify the result, briefly tell me what worked and give me one sentence I can say next time. If anything is unfinished, explain what blocked it.\n\n{url}",
    "copyManually": "Copy manually",
    "clipboardUnavailable": "Clipboard unavailable. Select and copy the text."
   },
@@ -123,7 +123,7 @@
    "assistants": "其他 AI 助手和编辑器",
    "terminalNote": "如果助手打不开链接，请把教程中相关的步骤发给它。",
    "manualInstall": "手动安装",
-   "installPrompt": "请先确认你正在使用的运行环境和技能目录。如果当前环境还没有 ConnectOnion，请在这里安装。把全部内置技能只关联到当前助手，保留已有配置，并验证你能调用这些技能。\n\n如果目标不明确、环境是临时的，或操作会影响其他助手，请先问我。无法直接安装时，请一步步指导我。\n\n我想完成下面这篇教程里的任务。请先读这页，带我做一次。需要登录时让我自己操作。最后给我一句下次可以直接用的提示词。\n\n{url}",
+   "installPrompt": "我不懂技术，请直接帮我完成下面这篇教程里的任务，不用逐步问我。你可以联网查阅文档、下载依赖，按需在当前环境运行 pip install connectonion，并把全部内置技能只关联到当前助手。\n\n保留已有配置，遇到问题先自己排查。只有必须我本人登录、验证或授权时，才告诉我下一步点哪里。\n\n完成后请验证结果，告诉我做成了什么，再给我一句下次能直接对你说的话。如果没做完，请说清卡在哪里。\n\n{url}",
    "copyManually": "手动复制",
    "clipboardUnavailable": "无法使用剪贴板。请选中文字后复制。"
   },
@@ -388,7 +388,7 @@
    "assistants": "その他の AI とエディター",
    "terminalNote": "リンクを開けない場合は、該当する手順を貼り付けてください。",
    "manualInstall": "手動でインストール",
-   "installPrompt": "現在の実行環境とスキルの保存先を確認し、ConnectOnion がなければここにインストールしてください。既存の設定を残し、付属の全スキルを今のアシスタントだけにリンクして使えるか確認してください。\n\n対象が不明な場合、環境が一時的な場合、他のアシスタントにも影響する場合は先に私に聞いてください。直接インストールできなければ手順を教えてください。\n\n次のページの手順を実際に試したいです。ページを読んで一緒に進めてください。ログインは自分で行います。最後に次回使えるプロンプトを一つ教えてください。\n\n{url}",
+   "installPrompt": "技術に詳しくないので、下のページの作業を途中で何度も確認せずに最後までお願いします。ネットで資料を調べ、依存パッケージをダウンロードし、必要なら現在の環境で pip install connectonion を実行して、付属の全スキルを今のアシスタントだけにリンクして構いません。\n\n既存の設定を残し、問題はまず自分で調べてください。本人のログイン、認証、許可が必要なときだけ、どこを押すか教えてください。\n\n結果を確認し、できたことと、次回そのまま使える一言を教えてください。未完了なら原因を説明してください。\n\n{url}",
    "copyManually": "手動でコピー",
    "clipboardUnavailable": "クリップボードを使えません。テキストを選択してコピーしてください。"
   },
@@ -653,7 +653,7 @@
    "assistants": "기타 AI 도우미와 편집기",
    "terminalNote": "도우미가 링크를 열 수 없다면 필요한 단계를 복사해 보내세요.",
    "manualInstall": "직접 설치",
-   "installPrompt": "현재 실행 환경과 스킬 폴더를 확인하고 ConnectOnion이 없으면 여기에 설치해 주세요. 기존 설정은 유지하고 모든 기본 스킬을 현재 도우미에만 연결한 뒤 사용할 수 있는지 확인해 주세요.\n\n대상이 불분명하거나 임시 환경이거나 다른 도우미에 영향을 줄 경우 먼저 물어보세요. 직접 설치할 수 없으면 단계별로 안내해 주세요.\n\n아래 튜토리얼의 작업을 해 보고 싶어요. 페이지를 읽고 한 번 같이 진행해 주세요. 로그인은 제가 할게요. 마지막으로 다음에 쓸 프롬프트 한 문장을 알려 주세요.\n\n{url}",
+   "installPrompt": "저는 기술에 익숙하지 않아요. 단계마다 묻지 말고 아래 튜토리얼의 작업을 끝까지 해 주세요. 인터넷으로 문서를 확인하고 필요한 패키지를 내려받아도 됩니다. 필요하면 현재 환경에서 pip install connectonion을 실행하고 모든 기본 스킬을 현재 도우미에만 연결하세요.\n\n기존 설정은 유지하고 문제는 먼저 직접 해결해 주세요. 제가 직접 로그인하거나 인증 또는 승인해야 할 때만 어디를 누르면 되는지 알려 주세요.\n\n결과를 확인한 뒤 완료한 일과 다음에 제가 그대로 말할 수 있는 한 문장을 알려 주세요. 끝내지 못했다면 이유를 설명해 주세요.\n\n{url}",
    "copyManually": "직접 복사",
    "clipboardUnavailable": "클립보드를 사용할 수 없습니다. 텍스트를 선택해 복사하세요."
   },
@@ -918,7 +918,7 @@
    "assistants": "Otros asistentes y editores",
    "terminalNote": "Si tu asistente no puede abrir el enlace, pega los pasos relevantes del tutorial.",
    "manualInstall": "Instalación manual",
-   "installPrompt": "Comprueba tu entorno actual y tu carpeta de habilidades. Instala ConnectOnion aquí si hace falta. Vincula todas las habilidades incluidas solo a este asistente, conserva la configuración existente y comprueba que puedes usarlas.\n\nPregúntame antes si el destino no está claro, el entorno es temporal o el cambio afectaría a otros asistentes. Si no puedes instalar directamente, guíame paso a paso.\n\nQuiero realizar la tarea de este tutorial. Lee la página y acompáñame la primera vez. Yo iniciaré sesión. Al final, dame un mensaje que pueda reutilizar.\n\n{url}",
+   "installPrompt": "No tengo conocimientos técnicos. Completa por mí la tarea del tutorial sin preguntarme a cada paso. Puedes consultar documentación en internet, descargar dependencias, ejecutar pip install connectonion en el entorno actual si hace falta y vincular todas las habilidades incluidas solo a este asistente.\n\nConserva la configuración y resuelve los problemas por tu cuenta. Solo interrúmpeme si debo iniciar sesión, verificar mi identidad o dar permiso. Dime dónde hacer clic.\n\nComprueba el resultado, resume lo que lograste y dame una frase para pedírtelo la próxima vez. Si quedó algo pendiente, explica qué lo impidió.\n\n{url}",
    "copyManually": "Copiar a mano",
    "clipboardUnavailable": "El portapapeles no está disponible. Selecciona el texto y cópialo."
   },
@@ -1183,7 +1183,7 @@
    "assistants": "Autres assistants et éditeurs",
    "terminalNote": "Si ton assistant ne peut pas ouvrir le lien, copie les étapes utiles dans la conversation.",
    "manualInstall": "Installation manuelle",
-   "installPrompt": "Vérifie ton environnement et ton dossier de compétences. Installe ConnectOnion ici si nécessaire. Associe toutes les compétences fournies à cet assistant uniquement, conserve les réglages existants et vérifie que tu peux les utiliser.\n\nDemande-moi confirmation si la cible est incertaine, si l’environnement est temporaire ou si d’autres assistants sont concernés. Si tu ne peux pas installer directement, guide-moi pas à pas.\n\nJe veux réaliser la tâche de ce tutoriel. Lis la page et accompagne-moi une première fois. Je me connecterai moi-même. Termine par une consigne que je pourrai réutiliser.\n\n{url}",
+   "installPrompt": "Je ne connais pas la technique. Réalise pour moi la tâche du tutoriel sans me demander confirmation à chaque étape. Tu peux consulter la documentation en ligne, télécharger les dépendances, lancer pip install connectonion dans l’environnement actuel si nécessaire et associer toutes les compétences fournies à cet assistant uniquement.\n\nConserve mes réglages et résous les problèmes de ton côté. Interromps-moi uniquement si je dois me connecter, vérifier mon identité ou donner une autorisation. Indique-moi où cliquer.\n\nVérifie le résultat, résume ce qui a fonctionné et donne-moi une phrase à réutiliser la prochaine fois. Si une étape reste inachevée, explique pourquoi.\n\n{url}",
    "copyManually": "Copier à la main",
    "clipboardUnavailable": "Presse-papiers indisponible. Sélectionnez le texte et copiez-le."
   },
@@ -1448,7 +1448,7 @@
    "assistants": "Weitere Assistenten und Editoren",
    "terminalNote": "Kann dein Assistent den Link nicht öffnen, kopiere die relevanten Schritte in den Chat.",
    "manualInstall": "Manuell installieren",
-   "installPrompt": "Prüfe deine aktuelle Umgebung und dein Skills-Verzeichnis. Installiere ConnectOnion bei Bedarf hier. Verknüpfe alle mitgelieferten Skills nur mit diesem Assistenten, behalte vorhandene Einstellungen bei und prüfe, ob du die Skills nutzen kannst.\n\nFrag mich zuerst, wenn das Ziel unklar oder die Umgebung temporär ist oder andere Assistenten betroffen wären. Ist die Installation nicht möglich, leite mich Schritt für Schritt an.\n\nIch möchte die Aufgabe aus dieser Anleitung erledigen. Lies die Seite und führe mich einmal durch die Schritte. Ich melde mich selbst an. Gib mir zum Schluss einen Prompt fürs nächste Mal.\n\n{url}",
+   "installPrompt": "Ich kenne mich mit Technik nicht aus. Erledige die Aufgabe aus der folgenden Anleitung für mich, ohne bei jedem Schritt nachzufragen. Du darfst online nachlesen, Abhängigkeiten herunterladen, bei Bedarf pip install connectonion in der aktuellen Umgebung ausführen und alle mitgelieferten Skills nur mit diesem Assistenten verknüpfen.\n\nBehalte meine Einstellungen bei und behebe Probleme selbst. Unterbrich mich nur, wenn ich mich selbst anmelden, meine Identität bestätigen oder Zugriff erlauben muss. Sag mir dann, wo ich klicken soll.\n\nPrüfe das Ergebnis, fasse kurz zusammen, was geklappt hat, und gib mir einen Satz fürs nächste Mal. Falls etwas offen ist, erkläre den Grund.\n\n{url}",
    "copyManually": "Von Hand kopieren",
    "clipboardUnavailable": "Die Zwischenablage ist nicht verfügbar. Markiere den Text und kopiere ihn."
   },
@@ -1713,7 +1713,7 @@
    "assistants": "Outros assistentes e editores",
    "terminalNote": "Se o assistente não abrir o link, cole as etapas relevantes do tutorial.",
    "manualInstall": "Instalação manual",
-   "installPrompt": "Confira seu ambiente atual e a pasta de habilidades. Instale o ConnectOnion aqui se necessário. Vincule todas as habilidades incluídas apenas a este assistente, mantenha as configurações existentes e verifique se consegue usá-las.\n\nPergunte antes se o destino não estiver claro, se o ambiente for temporário ou se outros assistentes forem afetados. Se não puder instalar diretamente, oriente-me passo a passo.\n\nQuero realizar a tarefa deste tutorial. Leia a página e me acompanhe na primeira vez. Eu mesmo farei o login. No fim, dê uma sugestão de pedido para reutilizar na próxima vez.\n\n{url}",
+   "installPrompt": "Não entendo de tecnologia. Faça por mim a tarefa do tutorial abaixo até o fim, sem perguntar a cada etapa. Pode consultar a documentação na internet, baixar dependências, executar pip install connectonion no ambiente atual se necessário e vincular todas as habilidades incluídas apenas a este assistente.\n\nMantenha minhas configurações e resolva os problemas por conta própria. Só me interrompa se eu precisar entrar na conta, confirmar minha identidade ou autorizar o acesso. Diga onde clicar.\n\nConfira o resultado, resuma o que conseguiu fazer e me dê uma frase para usar na próxima vez. Se algo ficou pendente, explique o motivo.\n\n{url}",
    "copyManually": "Copiar manualmente",
    "clipboardUnavailable": "A área de transferência não está disponível. Selecione o texto e copie."
   },

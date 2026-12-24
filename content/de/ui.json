@@ -56,7 +56,7 @@
  "assistants": "Weitere Assistenten und Editoren",
  "terminalNote": "Kann dein Assistent den Link nicht öffnen, kopiere die relevanten Schritte in den Chat.",
  "manualInstall": "Manuell installieren",
- "installPrompt": "Prüfe deine aktuelle Umgebung und dein Skills-Verzeichnis. Installiere ConnectOnion bei Bedarf hier. Verknüpfe alle mitgelieferten Skills nur mit diesem Assistenten, behalte vorhandene Einstellungen bei und prüfe, ob du die Skills nutzen kannst.\n\nFrag mich zuerst, wenn das Ziel unklar oder die Umgebung temporär ist oder andere Assistenten betroffen wären. Ist die Installation nicht möglich, leite mich Schritt für Schritt an.\n\nIch möchte die Aufgabe aus dieser Anleitung erledigen. Lies die Seite und führe mich einmal durch die Schritte. Ich melde mich selbst an. Gib mir zum Schluss einen Prompt fürs nächste Mal.\n\n{url}",
+ "installPrompt": "Ich kenne mich mit Technik nicht aus. Erledige die Aufgabe aus der folgenden Anleitung für mich, ohne bei jedem Schritt nachzufragen. Du darfst online nachlesen, Abhängigkeiten herunterladen, bei Bedarf pip install connectonion in der aktuellen Umgebung ausführen und alle mitgelieferten Skills nur mit diesem Assistenten verknüpfen.\n\nBehalte meine Einstellungen bei und behebe Probleme selbst. Unterbrich mich nur, wenn ich mich selbst anmelden, meine Identität bestätigen oder Zugriff erlauben muss. Sag mir dann, wo ich klicken soll.\n\nPrüfe das Ergebnis, fasse kurz zusammen, was geklappt hat, und gib mir einen Satz fürs nächste Mal. Falls etwas offen ist, erkläre den Grund.\n\n{url}",
  "copyManually": "Von Hand kopieren",
  "clipboardUnavailable": "Die Zwischenablage ist nicht verfügbar. Markiere den Text und kopiere ihn."
 }

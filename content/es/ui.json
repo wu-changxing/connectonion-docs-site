@@ -56,7 +56,7 @@
  "assistants": "Otros asistentes y editores",
  "terminalNote": "Si tu asistente no puede abrir el enlace, pega los pasos relevantes del tutorial.",
  "manualInstall": "Instalación manual",
- "installPrompt": "Comprueba tu entorno actual y tu carpeta de habilidades. Instala ConnectOnion aquí si hace falta. Vincula todas las habilidades incluidas solo a este asistente, conserva la configuración existente y comprueba que puedes usarlas.\n\nPregúntame antes si el destino no está claro, el entorno es temporal o el cambio afectaría a otros asistentes. Si no puedes instalar directamente, guíame paso a paso.\n\nQuiero realizar la tarea de este tutorial. Lee la página y acompáñame la primera vez. Yo iniciaré sesión. Al final, dame un mensaje que pueda reutilizar.\n\n{url}",
+ "installPrompt": "No tengo conocimientos técnicos. Completa por mí la tarea del tutorial sin preguntarme a cada paso. Puedes consultar documentación en internet, descargar dependencias, ejecutar pip install connectonion en el entorno actual si hace falta y vincular todas las habilidades incluidas solo a este asistente.\n\nConserva la configuración y resuelve los problemas por tu cuenta. Solo interrúmpeme si debo iniciar sesión, verificar mi identidad o dar permiso. Dime dónde hacer clic.\n\nComprueba el resultado, resume lo que lograste y dame una frase para pedírtelo la próxima vez. Si quedó algo pendiente, explica qué lo impidió.\n\n{url}",
  "copyManually": "Copiar a mano",
  "clipboardUnavailable": "El portapapeles no está disponible. Selecciona el texto y cópialo."
 }
