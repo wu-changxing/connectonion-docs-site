@@ -3,7 +3,7 @@ title: "Conectar o Claude Code aos seus apps pela CLI | ConnectOnion"
 description: "Dê ao Claude Code uma só linha de comando para Gmail, Slack, Notion, YouTube e mais. Instale o co, vincule as skills e permita apenas os comandos em que você confia."
 heading: "Como conectar o Claude Code ao Gmail, Slack, Notion e outros apps"
 lead: "Dê ao Claude Code uma só linha de comando para Gmail, Slack, Notion, YouTube e mais. Instale o co, vincule as skills e permita apenas os comandos em que você confia."
-source: "6bc881ae4871"
+source: "709505c05595"
 anchors: ["install-co-and-link-its-skills","connect-an-app","ask-in-plain-words","allow-reading-keep-approval-for-sending","run-it-without-a-person","faq","do-i-need-an-mcp-server","can-claude-code-send-email-without-asking-me","does-this-use-my-claude-subscription","does-it-work-in-the-claude-app-or-on-claudeai","related"]
 ---
 
@@ -76,7 +76,7 @@ Não. É preciso um agente que possa executar comandos no seu computador.
 ## Veja também
 
 - [Conectar o Claude Code ou o Codex ao Gmail](/guides/claude-code-gmail)
-- [Conectar o Claude Code ou o Codex ao Slack](/guides/claude-code-slack)
+- [Conectar o Claude Code ou o Codex ao Slack sem servidor MCP](/guides/claude-code-slack)
 - [Conectar o Codex aos seus apps](/guides/connect-codex-to-apps)
 
 Atualizado em 2026-12-22. As capturas de tela são do ConnectOnion 1.9.9a5 em um Mac. Os comandos foram verificados na ajuda da versão estável 1.9.8.

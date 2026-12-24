@@ -3,8 +3,8 @@ title: "Connecter Claude Code ou Codex aux notes Granola | ConnectOnion"
 description: "Claude Code ou Codex lit vos résumés de réunion Granola depuis le terminal. Lecture seule, dossiers personnels uniquement, sans transcription ni e-mail des participants."
 heading: "Comment connecter Claude Code ou Codex à Granola"
 lead: "Claude Code ou Codex lit vos résumés de réunion Granola depuis le terminal. Lecture seule, dossiers personnels uniquement, sans transcription ni e-mail des participants."
-source: "24a4769ce474"
-anchors: ["install-co","save-your-api-key","find-a-folder-and-its-notes","read-one-summary","ask-your-agent","faq","can-it-read-the-full-transcript","why-is-a-folder-missing","can-it-get-only-new-notes","can-it-write-back-to-granola","related"]
+source: "1daa4ea4d58e"
+anchors: ["install-co","save-your-api-key","find-a-folder-and-its-notes","read-one-summary","ask-your-agent","faq","can-it-read-the-full-transcript","why-is-a-folder-missing","can-it-get-only-new-notes","can-it-write-back-to-granola","do-i-need-a-granola-mcp-server","is-there-a-skill-for-granola","related"]
 ---
 
 Créez une clé d’API personnelle dans les réglages de Granola et enregistrez-la avec `co env set GRANOLA_API_KEY`. Claude Code ou Codex peut alors utiliser `co granola` pour lister vos dossiers personnels et lire vos résumés de réunion. L’accès est en lecture seule. La commande ne renvoie jamais les transcriptions, les notes brutes privées, les e-mails des participants, ni les dossiers des espaces partagés.
@@ -71,10 +71,18 @@ Oui. `co granola changes --since 2026-12-21T00:00:00Z --folder <folder-id>` list
 
 Non. Envoyez le résultat ailleurs, par exemple dans [Linear](/guides/meeting-notes-to-linear-issues) ou [Obsidian](/guides/claude-code-obsidian).
 
+### Me faut-il un serveur MCP Granola ?
+
+Non. `co granola` est une commande ordinaire. `co granola --help` l’explique, et tout agent doté d’un shell peut la lancer. Si vous utilisez déjà un serveur MCP, vous pouvez le garder. Voir [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe-t-il un skill pour Granola ?
+
+Oui, `co-granola`. Lancez `co skills link` pour l’ajouter à Claude Code et Codex : ils sauront ainsi quand utiliser `co granola`. Il est facultatif : un agent peut aussi lancer la commande quand vous le lui demandez.
+
 ## À lire aussi
 
 - [Référence de co granola](/cli/granola)
 - [Transformer des notes de réunion en tickets Linear](/guides/meeting-notes-to-linear-issues)
-- [Connecter Claude Code ou Codex à Notion](/guides/claude-code-notion)
+- [Connecter Claude Code ou Codex à Notion sans serveur MCP](/guides/claude-code-notion)
 
 Mis à jour le 23 décembre 2026. Nous avons vérifié chaque commande dans l’aide de ConnectOnion 1.9.8 et 1.9.9a5. Nous n’avons pas encore suivi cette page avec un compte réel.

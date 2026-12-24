@@ -1,12 +1,14 @@
 ---
-title: "Google-Drive-CLI (co gdrive) | ConnectOnion"
-description: "Durchsuche Google Drive im Terminal und lade Dateien mit co gdrive herunter und hoch. Google Docs als Markdown, Sheets als CSV, ohne eigenes Google-Cloud-Projekt."
+title: "Google-Drive-CLI: gdrive-CLI für große Dateien | ConnectOnion"
+description: "Eine Google-Drive-CLI (gdrive-CLI) zum Hoch- und Herunterladen großer Dateien. co gdrive get macht nach einer Unterbrechung weiter. Dateien bleiben auf der Festplatte, außerhalb von MCP-Payload und Kontextfenster."
 heading: "Google-Drive-CLI (`co gdrive`)"
-source: "44e6c72cd405"
-anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","see-also"]
+source: "f96251547b1e"
+anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-Drive-Dateien im Terminal auflisten, durchsuchen, herunter- und hochladen: derselbe Zugriff auf Drive, den deine Agenten über das [GDrive-Tool](../useful_tools/gdrive.md) bekommen, als Befehl.
+`co gdrive` ist eine Google-Drive-CLI, auch gdrive-CLI genannt: Damit kannst du Drive-Dateien im Terminal auflisten, durchsuchen, herunter- und hochladen. Es ist derselbe Zugriff auf Drive, den deine Agenten über das [GDrive-Tool](../useful_tools/gdrive.md) bekommen, als Befehl.
+
+Die CLI liest und schreibt die lokale Datei direkt. Große Uploads und Downloads sind deshalb weder durch eine MCP-Payload noch durch das Kontextfenster eines Modells begrenzt. `co gdrive get` schreibt die Datei schon während der Übertragung auf die Festplatte und macht nach einer Unterbrechung weiter. `co gdrive put` lädt die lokale Datei über das Protokoll von Drive für fortsetzbare Uploads hoch.
 
 Seit 1.8.4 gelten standardmäßig die globalen Einstellungen. Ein Projekt wählst du mit `co --env-file /absolute/project/.env gdrive list` aus, siehe [Umgebung auswählen](environment.md).
 
@@ -147,7 +149,7 @@ co gdrive put report.pdf
 co gdrive put ./out/report.pdf --name "Q3 Report.pdf"
 ```
 
-Lädt in die oberste Ebene deines Drive hoch und gibt den Link aus.
+Lädt in die oberste Ebene deines Drive hoch und gibt den Link aus. Der Befehl liest die lokale Datei und sendet sie über das Protokoll von Drive für fortsetzbare Uploads. Ein großer Upload ist deshalb weder durch eine MCP-Payload noch durch das Kontextfenster eines Modells begrenzt.
 
 ### `co gdrive rm <#>`: in den Papierkorb
 
@@ -212,6 +214,20 @@ Fehlertexte des Anbieters werden weggelassen. Geht die Antwort auf einen Upload 
 - **"Google Drive permission missing"** → dein Token ist älter als die Drive-Unterstützung. Führ `co auth google` noch einmal aus, um neu zuzustimmen.
 - **`No file #N in your last listing`** → die Nummer gibt es nicht oder die Liste hat sich geändert. Führ `co gdrive` aus, um neue Nummern zu bekommen.
 - **Eine Suche findet nicht, was du in Drive siehst** → Drive findet Wortanfänge, keine Teilstrings. Versuch es mit dem Anfang eines Worts aus dem Namen.
+
+## Häufige Fragen
+
+### Ist `co gdrive` eine Google-Drive-CLI?
+
+Ja. `co gdrive` ist die Google-Drive-CLI (oder gdrive-CLI) in ConnectOnion. Nach `co auth google` kannst du im Terminal suchen, herunterladen und hochladen oder Claude Code oder Codex dieselben Befehle ausführen lassen.
+
+### Kann diese gdrive-CLI große Dateien hoch- und herunterladen?
+
+Ja. `co gdrive get` schreibt eine Datei schon während der Übertragung auf die Festplatte, zuerst als `.part`-Datei, macht nach einer Unterbrechung mit Range weiter, versucht es bei Stillstand erneut und prüft vor dem Umbenennen Größe und md5. `co gdrive put` lädt die lokale Datei über das Protokoll von Drive für fortsetzbare Uploads hoch.
+
+### Warum die CLI nutzen, statt die Datei in den Modellkontext zu legen?
+
+Die CLI liest und schreibt die lokale Datei. Die Bytes der Datei müssen weder durch eine MCP-Payload laufen noch im Kontextfenster eines Modells liegen. Für große Uploads und Downloads gelten diese Grenzen also nicht.
 
 ## Siehe auch
 

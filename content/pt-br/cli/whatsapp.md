@@ -1,8 +1,8 @@
 ---
 title: "CLI do WhatsApp: receba, responda e envie (co whatsapp) | ConnectOnion"
-description: "Uma CLI do WhatsApp que se vincula por QR code. Receba mensagens em JSON, responda, envie arquivos e gerencie grupos ou conecte um agente de IA ao WhatsApp."
+description: "Uma CLI do WhatsApp que se vincula por QR code. Receba mensagens em JSON, responda, envie arquivos e gerencie grupos pelo terminal."
 heading: "CLI do WhatsApp (`co whatsapp`)"
-source: "a3269ba9784d"
+source: "2ba2d910eb77"
 anchors: ["read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment"]
 ---
 

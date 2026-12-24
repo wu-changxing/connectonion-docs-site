@@ -3,8 +3,8 @@ title: "Claude Code·Codex OneDrive·SharePoint 연동 | ConnectOnion"
 description: "Claude Code나 Codex에 OneDrive 또는 SharePoint 공유 링크를 주세요. 터미널에서 폴더를 나열하고, 파일을 다운로드하고, 결과를 업로드할 수 있습니다."
 heading: "Claude Code나 Codex를 OneDrive와 SharePoint에 연결하는 방법"
 lead: "Claude Code나 Codex에 OneDrive 또는 SharePoint 공유 링크를 주세요. 터미널에서 폴더를 나열하고, 파일을 다운로드하고, 결과를 업로드할 수 있습니다."
-source: "77533ad2f6ae"
-anchors: ["install-the-preview-and-sign-in","copy-a-sharing-link","list-and-download","upload-a-file","ask-your-agent","faq","does-a-personal-microsoft-account-work","why-do-i-get-a-404-or-403-error","can-it-delete-files","can-it-search-my-whole-onedrive","related"]
+source: "5acaa7428b84"
+anchors: ["install-the-preview-and-sign-in","copy-a-sharing-link","list-and-download","upload-a-file","ask-your-agent","faq","does-a-personal-microsoft-account-work","why-do-i-get-a-404-or-403-error","can-it-delete-files","can-it-search-my-whole-onedrive","do-i-need-a-onedrive-mcp-server","is-there-a-skill-for-onedrive","related"]
 ---
 
 `co auth microsoft`를 실행한 다음 공유 링크를 `co onedrive`에 넘기세요. Claude Code나 Codex가 폴더 내용을 나열하고, 파일을 다운로드하고, 새 파일을 업로드할 수 있습니다. 링크를 기준으로 동작하므로 공유된 폴더에만 접근하고 드라이브 전체를 둘러보지는 않습니다. `co onedrive`는 1.9.9 프리뷰에 있으며 아직 안정 버전에는 없습니다.
@@ -66,6 +66,14 @@ co onedrive put summary.pdf --to "<share-link>"
 ### 내 OneDrive 전체를 검색할 수 있나요?
 
 아니요. 링크가 가리키는 폴더나 파일에서만 동작합니다.
+
+### OneDrive MCP 서버가 필요한가요?
+
+아니요. `co onedrive`는 평범한 명령어입니다. 사용법은 `co onedrive --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### OneDrive용 스킬이 있나요?
+
+아직 없습니다. 에이전트에게 `co onedrive --help`를 읽으라고 하세요. 모든 옵션이 설명되어 있습니다.
 
 ## 관련 문서
 

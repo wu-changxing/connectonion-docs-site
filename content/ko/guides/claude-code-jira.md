@@ -3,8 +3,8 @@ title: "Claude Code·Codex Jira 연동 방법 | ConnectOnion"
 description: "Claude Code나 Codex가 터미널에서 Jira Cloud 이슈, 댓글, 최근 변경 사항을 읽게 하세요. 읽기 전용이며, 직접 만든 API 토큰을 사용합니다."
 heading: "Claude Code나 Codex를 Jira에 연결하는 방법"
 lead: "Claude Code나 Codex가 터미널에서 Jira Cloud 이슈, 댓글, 최근 변경 사항을 읽게 하세요. 읽기 전용이며, 직접 만든 API 토큰을 사용합니다."
-source: "bb829f65ed55"
-anchors: ["install-the-preview","save-your-site-and-token","check-the-connection","read-what-changed","ask-your-agent","faq","can-it-create-or-update-jira-issues","does-it-work-with-jira-server-or-data-center","why-is-an-issue-missing","does-it-read-attachments","related"]
+source: "5acd87f5dcbd"
+anchors: ["install-the-preview","save-your-site-and-token","check-the-connection","read-what-changed","ask-your-agent","faq","can-it-create-or-update-jira-issues","does-it-work-with-jira-server-or-data-center","why-is-an-issue-missing","does-it-read-attachments","how-is-this-different-from-jira39s-mcp-server","is-there-a-skill-for-jira","related"]
 ---
 
 Atlassian API 토큰을 만들고, 사이트 주소와 이메일, 토큰을 `co env set`으로 저장한 뒤 `co jira verify`를 실행하세요. 그러면 Claude Code나 Codex가 이슈와 댓글, 특정 날짜 이후의 모든 변경 사항을 읽을 수 있습니다. `co jira`는 읽기 전용입니다. 이슈를 만들거나 수정하거나 옮길 수 없습니다. 1.9.9 프리뷰에 있으며 아직 안정 버전에는 없습니다.
@@ -75,10 +75,18 @@ co jira show ALPHA-1
 
 아니요. 필드, 설명, 댓글을 읽습니다.
 
+### Jira의 MCP 서버와 무엇이 다른가요?
+
+MCP 서버는 클라이언트마다 설정합니다. `co jira`는 셸이 있는 에이전트라면 무엇이든 실행할 수 있는 읽기 전용 명령어 하나입니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Jira용 스킬이 있나요?
+
+네, `co-jira`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co jira`를 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
-- [co jira 레퍼런스](/cli/jira)
-- [Claude Code·Codex Linear 연동](/guides/claude-code-linear)
+- [Jira CLI](/cli/jira)
+- [MCP 서버 없이 Claude Code·Codex Linear 연동하기](/guides/claude-code-linear)
 - [Claude Code·Codex Asana 연동](/guides/claude-code-asana)
 
 2026-12-23 업데이트. 모든 명령어를 ConnectOnion 1.9.9a5의 도움말과 대조해 확인했습니다. 실제 계정으로 이 페이지를 따라 해 보지는 않았습니다.

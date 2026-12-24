@@ -3,8 +3,8 @@ title: "Claude Code·Codex로 YouTube 업로드하는 방법 | ConnectOnion"
 description: "co youtube로 터미널에서 동영상을 업로드하고, 제목을 수정하고, 채널 수치를 읽으세요. 업로드할 때마다 미리보기 코드가 필요하므로 실수로 올라가는 일이 없습니다."
 heading: "Claude Code나 Codex로 YouTube에 업로드하는 방법"
 lead: "co youtube로 터미널에서 동영상을 업로드하고, 제목을 수정하고, 채널 수치를 읽으세요. 업로드할 때마다 미리보기 코드가 필요하므로 실수로 올라가는 일이 없습니다."
-source: "7af59b53ad23"
-anchors: ["install-co-and-connect-google","find-your-channel-id","preview-the-upload","upload-it","ask-your-agent","faq","can-it-publish-a-video-as-public","can-it-upload-shorts","can-it-upload-to-tiktok-as-well","can-it-read-another-channel","related"]
+source: "e5315cad9f0b"
+anchors: ["install-co-and-connect-google","find-your-channel-id","preview-the-upload","upload-it","ask-your-agent","faq","can-it-publish-a-video-as-public","can-it-upload-shorts","can-it-upload-to-tiktok-as-well","can-it-read-another-channel","do-i-need-a-youtube-mcp-server","is-there-a-skill-for-youtube","related"]
 ---
 
 `co auth google`을 실행한 다음, Claude Code나 Codex에게 `co youtube put --dry-run`으로 업로드를 준비해 달라고 하세요. 정확한 계획과 확인 코드를 출력합니다. 업로드는 그 코드를 넣어 명령을 다시 실행해야만 이루어지며, 새 동영상은 기본적으로 비공개입니다. 같은 명령어로 채널 정보를 읽고 제목과 설명도 수정할 수 있습니다.
@@ -65,6 +65,14 @@ co youtube put clip.mp4 --title "Demo" --channel UCxxxxxxxxxxxxxxxxxxxxxx --dry-
 ### 다른 채널을 읽을 수 있나요?
 
 네, 공개 정보와 최근 업로드를 읽을 수 있습니다. `co youtube list @YouTube`를 쓰세요.
+
+### YouTube MCP 서버가 필요한가요?
+
+아니요. `co youtube`는 평범한 명령어입니다. 사용법은 `co youtube --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### YouTube용 스킬이 있나요?
+
+네, `co-google`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co youtube`를 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
 
 ## 관련 문서
 

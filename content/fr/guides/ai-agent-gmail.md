@@ -3,7 +3,7 @@ title: "Connecter un agent IA à Gmail et Outlook | ConnectOnion"
 description: "Connectez un agent IA à Gmail avec co auth google ou à Outlook avec co auth microsoft. Aucune application OAuth à enregistrer : l’agent lit, cherche, envoie et répond avec co gmail et co outlook."
 heading: "Comment connecter un agent IA à Gmail et Outlook"
 lead: "Connectez un agent IA à Gmail avec co auth google ou à Outlook avec co auth microsoft. Aucune application OAuth à enregistrer : l’agent lit, cherche, envoie et répond avec co gmail et co outlook."
-source: "f1b79e9ab246"
+source: "57f577cceb24"
 anchors: ["install-and-sign-in","connect-the-account","read-and-search-mail","send-and-reply","use-the-calendar","faq","do-i-need-to-register-an-oauth-app","can-the-agent-draft-without-sending","how-does-an-agent-written-in-python-use-it","can-i-use-more-than-one-google-account","related"]
 ---
 
@@ -81,9 +81,9 @@ Oui. Les identifiants sont enregistrés dans le fichier env sélectionné. Place
 
 ## À lire aussi
 
-- [Référence de co gmail](/cli/gmail)
-- [Référence de co outlook](/cli/outlook)
-- [Référence de co gcalendar](/cli/gcalendar)
-- [Donner à Claude Code l’accès à Gmail](/guides/claude-code-gmail)
+- [CLI Gmail](/cli/gmail)
+- [CLI Outlook](/cli/outlook)
+- [CLI Google Agenda](/cli/gcalendar)
+- [Connecter Claude Code ou Codex à Gmail](/guides/claude-code-gmail)
 
 Mis à jour le 26 septembre 2026. Commandes vérifiées avec ConnectOnion 1.8.8.

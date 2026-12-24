@@ -3,8 +3,8 @@ title: "Connecter Claude Code ou Codex à Jira | ConnectOnion"
 description: "Claude Code ou Codex lit les tickets Jira Cloud, leurs commentaires et les changements récents depuis le terminal. Lecture seule, avec un jeton d’API que vous créez vous-même."
 heading: "Comment connecter Claude Code ou Codex à Jira"
 lead: "Claude Code ou Codex lit les tickets Jira Cloud, leurs commentaires et les changements récents depuis le terminal. Lecture seule, avec un jeton d’API que vous créez vous-même."
-source: "bb829f65ed55"
-anchors: ["install-the-preview","save-your-site-and-token","check-the-connection","read-what-changed","ask-your-agent","faq","can-it-create-or-update-jira-issues","does-it-work-with-jira-server-or-data-center","why-is-an-issue-missing","does-it-read-attachments","related"]
+source: "5acd87f5dcbd"
+anchors: ["install-the-preview","save-your-site-and-token","check-the-connection","read-what-changed","ask-your-agent","faq","can-it-create-or-update-jira-issues","does-it-work-with-jira-server-or-data-center","why-is-an-issue-missing","does-it-read-attachments","how-is-this-different-from-jira39s-mcp-server","is-there-a-skill-for-jira","related"]
 ---
 
 Créez un jeton d’API Atlassian, enregistrez l’adresse de votre site, votre e-mail et le jeton avec `co env set`, puis lancez `co jira verify`. Claude Code ou Codex peut alors lire les tickets, leurs commentaires et tout ce qui a changé depuis une date. `co jira` est en lecture seule : la commande ne peut ni créer, ni modifier, ni déplacer un ticket. Elle fait partie de la préversion 1.9.9, pas encore de la version stable.
@@ -75,10 +75,18 @@ Le jeton voit ce que voit votre compte. Les tickets supprimés et ceux que vous 
 
 Non. Il lit les champs, la description et les commentaires.
 
+### Quelle différence avec le serveur MCP de Jira ?
+
+Un serveur MCP se configure dans chaque client. `co jira` est une commande unique en lecture seule que tout agent doté d’un shell peut lancer. Voir [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe-t-il un skill pour Jira ?
+
+Oui, `co-jira`. Lancez `co skills link` pour l’ajouter à Claude Code et Codex : ils sauront ainsi quand utiliser `co jira`. Il est facultatif : un agent peut aussi lancer la commande quand vous le lui demandez.
+
 ## À lire aussi
 
-- [Référence de co jira](/cli/jira)
-- [Connecter Claude Code ou Codex à Linear](/guides/claude-code-linear)
+- [CLI Jira](/cli/jira)
+- [Connecter Claude Code ou Codex à Linear sans serveur MCP](/guides/claude-code-linear)
 - [Connecter Claude Code ou Codex à Asana](/guides/claude-code-asana)
 
 Mis à jour le 23 décembre 2026. Nous avons vérifié chaque commande dans l’aide de ConnectOnion 1.9.9a5. Nous n’avons pas encore suivi cette page avec un compte réel.

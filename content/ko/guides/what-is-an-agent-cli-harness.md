@@ -3,8 +3,8 @@ title: "에이전트 CLI 하네스란? | ConnectOnion"
 description: "에이전트 CLI 하네스는 AI 에이전트가 이메일, 채팅 앱, 브라우저, 파일, 서버에 접근하려고 실행하는 명령줄 도구 모음입니다. 작동 방식과 ConnectOnion에 포함된 것을 설명합니다."
 heading: "에이전트 CLI 하네스란?"
 lead: "에이전트 CLI 하네스는 AI 에이전트가 이메일, 채팅 앱, 브라우저, 파일, 서버에 접근하려고 실행하는 명령줄 도구 모음입니다. 작동 방식과 ConnectOnion에 포함된 것을 설명합니다."
-source: "61e2eb76c50e"
-anchors: ["install-the-harness","give-the-agent-an-identity","connect-the-services-it-needs","hand-it-to-your-coding-agent","see-everything-it-can-do","faq","why-commands-instead-of-an-sdk","which-agents-can-use-an-agent-cli-harness","what-does-the-connectonion-harness-connect-to","is-connectonion-open-source","related"]
+source: "8eafe194e25c"
+anchors: ["install-the-harness","give-the-agent-an-identity","connect-the-services-it-needs","hand-it-to-your-coding-agent","see-everything-it-can-do","what-is-harness-engineering","faq","harness-vs-mcp","harness-vs-skills","why-commands-instead-of-an-sdk","which-agents-can-use-an-agent-cli-harness","what-does-the-connectonion-harness-connect-to","is-connectonion-open-source","related"]
 ---
 
 에이전트 CLI 하네스는 AI 에이전트가 이메일, 채팅 앱, 브라우저, 파일, 서버 같은 실제 서비스에 접근하려고 실행하는 명령줄 도구 모음입니다. 각 기능은 평범한 셸 명령이므로 Claude Code, Codex, 직접 만든 에이전트를 포함해 셸을 실행할 수 있는 에이전트라면 무엇이든 쓸 수 있습니다. 사람도 같은 명령을 실행해 에이전트가 보는 것을 그대로 볼 수 있습니다. ConnectOnion은 오픈소스 에이전트 CLI 하네스이며, 명령어는 모두 `co`로 시작합니다.
@@ -53,7 +53,21 @@ co skills link
 co commands
 ```
 
+## 6. 하네스 엔지니어링이란?
+
+하네스 엔지니어링은 에이전트가 행동하고 그 결과를 확인하는 환경을 설계하는 일입니다. 다음에 무엇을 할지는 에이전트가 정합니다. 하네스는 도구를 주고, 한계를 정하고, 피드백을 돌려줍니다. 코딩 에이전트에 적용한 예는 [OpenAI의 설명](https://openai.com/index/harness-engineering/)에서 볼 수 있습니다.
+
+받은편지함을 요약하게 하려면 에이전트에 `co gmail inbox --unread` 같은 읽기 전용 명령을 주고, 메일 보내기는 권한에서 제외하고, 빈 받은편지함과 로그인 실패를 구별할 수 있는지 테스트하세요.
+
 ## 자주 묻는 질문
+
+### 하네스와 MCP의 차이
+
+[MCP](https://modelcontextprotocol.io/specification/latest/server/tools)를 쓰면 클라이언트가 서버의 도구를 찾아 호출할 수 있습니다. CLI 하네스는 그 연결 대신 작업마다 실행 가능한 명령을 하나씩 둡니다. Gmail이 연결되어 있고 셸을 쓸 수 있으면 에이전트가 `co gmail inbox --unread`를 직접 실행할 수 있습니다. 같은 명령을 터미널에서 다시 실행하거나 스크립트에 넣을 수도 있습니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### 하네스와 스킬의 차이
+
+[에이전트 스킬](https://agentskills.io/home)은 작업에 필요한 지침과 선택적인 스크립트를 한데 묶은 것입니다. 도구 호출 방법만 설명하는 스킬이라면 CLI 하네스로 대신할 수 있습니다. 도움말이 프롬프트 역할을 합니다. `co gmail inbox --help`를 실행해 옵션을 확인한 다음, 명령을 실행해 메일을 가져오세요. 아침 요약에 어떤 메시지를 넣을지처럼 팀이 정한 기준은 여전히 스킬에 적을 수 있습니다.
 
 ### 왜 SDK가 아니라 명령어인가요?
 
@@ -79,4 +93,4 @@ Gmail, Google Calendar, Meet, Drive, YouTube, Outlook 메일·연락처·캘린�
 - [Claude Code·Codex Gmail 연동](/guides/claude-code-gmail)
 - [Claude Code·Codex Outlook 연동](/guides/claude-code-outlook)
 
-2026-09-26 업데이트. 명령어는 ConnectOnion 1.8.8에서 확인했습니다.
+2026-12-23 업데이트. 명령어는 ConnectOnion 1.9.8 문서와 대조해 확인했습니다.

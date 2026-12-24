@@ -3,7 +3,7 @@ title: "AI로 회의록을 Linear 이슈로 바꾸기 | ConnectOnion"
 description: "Obsidian이나 Granola에서 회의록을 읽고, Claude Code가 이슈 초안을 쓰게 하고, 미리보기를 확인한 뒤 Linear에 만드세요. 명령어도 함께 제공합니다."
 heading: "Claude Code로 회의록을 Linear 이슈로 바꾸는 방법"
 lead: "Obsidian이나 Granola에서 회의록을 읽고, Claude Code가 이슈 초안을 쓰게 하고, 미리보기를 확인한 뒤 Linear에 만드세요. 명령어도 함께 제공합니다."
-source: "da11dba484b4"
+source: "2d078386fb07"
 anchors: ["install-co-and-connect-linear","read-the-note","let-the-agent-draft-without-creating","check-the-list-then-create","faq","can-this-run-without-me","does-it-work-with-notion-or-google-docs-notes","can-i-use-jira-or-asana","how-do-i-avoid-duplicates-next-week","related"]
 ---
 
@@ -75,7 +75,7 @@ co linear create "Send pricing to the team" --team ENG --assignee sam@example.co
 
 ## 관련 문서
 
-- [Claude Code·Codex Linear 연동](/guides/claude-code-linear)
+- [MCP 서버 없이 Claude Code·Codex Linear 연동하기](/guides/claude-code-linear)
 - [Claude Code·Codex Granola 연동](/guides/claude-code-granola)
 - [Claude Code·Codex Obsidian 연동](/guides/claude-code-obsidian)
 

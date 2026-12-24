@@ -3,8 +3,8 @@ title: "Conectar Claude Code o Codex con Jira | ConnectOnion"
 description: "Deja que Claude Code o Codex lea issues, comentarios y cambios recientes de Jira Cloud desde la terminal. Solo lectura, con un token de API que creas tú."
 heading: "Cómo conectar Claude Code o Codex con Jira"
 lead: "Deja que Claude Code o Codex lea issues, comentarios y cambios recientes de Jira Cloud desde la terminal. Solo lectura, con un token de API que creas tú."
-source: "bb829f65ed55"
-anchors: ["install-the-preview","save-your-site-and-token","check-the-connection","read-what-changed","ask-your-agent","faq","can-it-create-or-update-jira-issues","does-it-work-with-jira-server-or-data-center","why-is-an-issue-missing","does-it-read-attachments","related"]
+source: "5acd87f5dcbd"
+anchors: ["install-the-preview","save-your-site-and-token","check-the-connection","read-what-changed","ask-your-agent","faq","can-it-create-or-update-jira-issues","does-it-work-with-jira-server-or-data-center","why-is-an-issue-missing","does-it-read-attachments","how-is-this-different-from-jira39s-mcp-server","is-there-a-skill-for-jira","related"]
 ---
 
 Crea un token de API de Atlassian, guarda la dirección de tu sitio, tu correo y el token con `co env set`, y ejecuta `co jira verify`. Claude Code o Codex puede entonces leer issues, sus comentarios y todo lo que cambió desde una fecha. `co jira` es de solo lectura: no puede crear, editar ni mover un issue. Está en la preview 1.9.9, todavía no en la versión estable.
@@ -75,10 +75,18 @@ El token ve lo mismo que tu cuenta. Los issues eliminados y los que no puedes ab
 
 No. Lee los campos, la descripción y los comentarios.
 
+### ¿En qué se diferencia del servidor MCP de Jira?
+
+Un servidor MCP se configura en cada cliente. `co jira` es un solo comando de solo lectura que puede ejecutar cualquier agente con un shell. Consulta [CLI vs MCP](/guides/cli-vs-mcp).
+
+### ¿Hay una skill para Jira?
+
+Sí, `co-jira`. Ejecuta `co skills link` para añadirla a Claude Code y Codex, así sabrán cuándo usar `co jira`. Es opcional: un agente también puede ejecutar el comando cuando se lo pidas.
+
 ## Relacionado
 
-- [Referencia de co jira](/cli/jira)
-- [Conectar Claude Code o Codex con Linear](/guides/claude-code-linear)
+- [CLI de Jira](/cli/jira)
+- [Conectar Claude Code o Codex con Linear sin servidor MCP](/guides/claude-code-linear)
 - [Conectar Claude Code o Codex con Asana](/guides/claude-code-asana)
 
 Actualizado el 2026-12-23. Comprobamos todos los comandos con el texto de ayuda de ConnectOnion 1.9.9a5. Todavía no hemos seguido esta página con una cuenta real.

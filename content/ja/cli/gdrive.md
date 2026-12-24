@@ -1,12 +1,14 @@
 ---
-title: "Google ドライブ CLI：検索とダウンロード（co gdrive）| ConnectOnion"
-description: "co gdrive で、Google ドライブのファイルをターミナルから検索、ダウンロード、アップロードできます。ドキュメントは Markdown、スプレッドシートは CSV で書き出せます。Google Cloud のプロジェクトは要りません。"
+title: "Google ドライブ CLI：大容量ファイル対応の gdrive CLI | ConnectOnion"
+description: "大容量ファイルをアップロード、ダウンロードできる Google ドライブ CLI（gdrive CLI）です。co gdrive get は中断しても続きから再開します。ファイルはディスク上に置かれ、MCP のペイロードやモデルのコンテキストウィンドウには入りません。"
 heading: "Google ドライブ CLI（`co gdrive`）"
-source: "44e6c72cd405"
-anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","see-also"]
+source: "f96251547b1e"
+anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-ターミナルから、ドライブのファイルを一覧、検索、ダウンロード、アップロードできます。エージェントが [GDrive ツール](../useful_tools/gdrive.md) で得るのと同じドライブへのアクセスを、コマンドにしたものです。
+`co gdrive` は Google ドライブ CLI で、gdrive CLI とも呼ばれます。ターミナルから、ドライブのファイルを一覧、検索、ダウンロード、アップロードできます。エージェントが [GDrive ツール](../useful_tools/gdrive.md) で得るのと同じドライブへのアクセスを、コマンドにしたものです。
+
+CLI はローカルのファイルを直接読み書きします。そのため、大容量のアップロードやダウンロードが、MCP のペイロードやモデルのコンテキストウィンドウに制限されることはありません。`co gdrive get` はファイルを届いた分から順にディスクへ書き込み、中断しても続きから再開します。`co gdrive put` は、ドライブの再開可能なアップロードプロトコルを使って、ローカルのファイルからアップロードします。
 
 1.8.4 の実装では、標準でグローバルの設定を使います。プロジェクトを選ぶには `co --env-file /absolute/project/.env gdrive list` のように指定します。[環境の選び方](environment.md) をご覧ください。
 
@@ -147,7 +149,7 @@ co gdrive put report.pdf
 co gdrive put ./out/report.pdf --name "Q3 Report.pdf"
 ```
 
-マイドライブの直下にアップロードし、リンクを表示します。
+マイドライブの直下にアップロードし、リンクを表示します。このコマンドはローカルのファイルを読み、ドライブの再開可能なアップロードプロトコルで送ります。そのため、大容量のアップロードが、MCP のペイロードやモデルのコンテキストウィンドウに制限されることはありません。
 
 ### `co gdrive rm <#>`：ゴミ箱に入れる
 
@@ -212,6 +214,20 @@ drive.upload("report.pdf")
 - **「Google Drive permission missing」** → トークンがドライブに対応する前のものです。もう一度 `co auth google` を実行し、同意し直してください。
 - **`No file #N in your last listing`** → 番号が範囲外か、一覧が変わっています。`co gdrive` を実行して番号を更新してください。
 - **ドライブでは見えるファイルが検索で見つからない** → ドライブは単語の先頭部分で照合し、部分文字列では照合しません。名前に含まれる単語の先頭で試してください。
+
+## よくある質問
+
+### `co gdrive` は Google ドライブ CLI ですか？
+
+はい。`co gdrive` は、ConnectOnion に含まれる Google ドライブ CLI（gdrive CLI）です。`co auth google` を実行した後は、ターミナルから検索、ダウンロード、アップロードができます。Claude Code や Codex に同じコマンドを実行させることもできます。
+
+### この gdrive CLI で大容量ファイルをアップロード、ダウンロードできますか？
+
+はい。`co gdrive get` は、ファイルを届いた分から順にディスクへ書き込みます。書き込み先は `.part` ファイルで、中断した後は Range を使って再開し、データが止まれば再試行し、改名する前にサイズと md5 を確認します。`co gdrive put` は、ドライブの再開可能なアップロードプロトコルを使って、ローカルのファイルからアップロードします。
+
+### ファイルをモデルのコンテキストに入れず、CLI を使うのはなぜですか？
+
+CLI はローカルのファイルを読み書きします。ファイルのデータを MCP のペイロードに通したり、モデルのコンテキストウィンドウに置いたりする必要がないので、大容量のアップロードやダウンロードがそれらの上限に縛られません。
 
 ## 関連項目
 

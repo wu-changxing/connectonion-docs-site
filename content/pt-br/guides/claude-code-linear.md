@@ -1,10 +1,10 @@
 ---
-title: "Conectar o Claude Code ou o Codex ao Linear | ConnectOnion"
+title: "Conectar o Claude Code ou o Codex ao Linear sem servidor MCP | ConnectOnion"
 description: "Dê ao Claude Code ou ao Codex acesso às suas issues do Linear com uma única chave de API. Liste, busque, crie, atualize e comente pelo terminal, com uma prévia antes de cada alteração."
-heading: "Como conectar o Claude Code ou o Codex ao Linear"
+heading: "Conectar o Claude Code ou o Codex ao Linear sem servidor MCP"
 lead: "Dê ao Claude Code ou ao Codex acesso às suas issues do Linear com uma única chave de API. Liste, busque, crie, atualize e comente pelo terminal, com uma prévia antes de cada alteração."
-source: "63752d1b071a"
-anchors: ["install-co","save-a-linear-api-key","read-your-issues","preview-an-issue-then-create-it","ask-your-agent","faq","how-is-this-different-from-linear39s-mcp-server","can-it-act-as-a-bot-user","will-teammates-be-notified","can-it-close-an-issue","related"]
+source: "ab407cd54627"
+anchors: ["install-co","save-a-linear-api-key","read-your-issues","preview-an-issue-then-create-it","ask-your-agent","faq","how-is-this-different-from-linear39s-mcp-server","can-it-act-as-a-bot-user","will-teammates-be-notified","can-it-close-an-issue","is-there-a-skill-for-linear","related"]
 ---
 
 Crie uma chave de API pessoal no Linear e salve-a com `co env set LINEAR_API_KEY`. Depois disso, o Claude Code ou o Codex pode usar o `co linear` para listar suas issues, ler uma delas com os comentários, buscar, criar, atualizar e comentar. Criar, atualizar e comentar mostram apenas uma prévia até o comando incluir `--yes`. Tudo o que ele faz aparece no Linear em seu nome.
@@ -73,9 +73,13 @@ Sim. O Linear avisa os inscritos de uma issue sobre comentários e mudanças, co
 
 Sim: `co linear update ENG-123 --state Done --yes`. Os nomes dos estados variam entre equipes; `co linear states --team ENG` lista os da sua.
 
+### Existe uma skill para o Linear?
+
+Sim, a `co-linear`. Execute `co skills link` para adicioná-la ao Claude Code e ao Codex, para que eles saibam quando usar o `co linear`. Ela é opcional: um agente também pode executar o comando quando você pedir.
+
 ## Veja também
 
-- [Referência do co linear](/cli/linear)
+- [CLI do Linear](/cli/linear)
 - [Transformar notas de reunião em issues do Linear](/guides/meeting-notes-to-linear-issues)
 - [Conectar o Claude Code ou o Codex ao Jira](/guides/claude-code-jira)
 

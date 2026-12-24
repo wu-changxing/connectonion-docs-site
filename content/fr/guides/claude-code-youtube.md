@@ -3,8 +3,8 @@ title: "Publier sur YouTube avec Claude Code ou Codex | ConnectOnion"
 description: "Avec co youtube, mettez des vidéos en ligne, modifiez les titres et lisez les chiffres d’une chaîne depuis le terminal. Chaque envoi exige un code d’aperçu : rien ne part par accident."
 heading: "Comment mettre une vidéo en ligne sur YouTube avec Claude Code ou Codex"
 lead: "Avec co youtube, mettez des vidéos en ligne, modifiez les titres et lisez les chiffres d’une chaîne depuis le terminal. Chaque envoi exige un code d’aperçu : rien ne part par accident."
-source: "7af59b53ad23"
-anchors: ["install-co-and-connect-google","find-your-channel-id","preview-the-upload","upload-it","ask-your-agent","faq","can-it-publish-a-video-as-public","can-it-upload-shorts","can-it-upload-to-tiktok-as-well","can-it-read-another-channel","related"]
+source: "e5315cad9f0b"
+anchors: ["install-co-and-connect-google","find-your-channel-id","preview-the-upload","upload-it","ask-your-agent","faq","can-it-publish-a-video-as-public","can-it-upload-shorts","can-it-upload-to-tiktok-as-well","can-it-read-another-channel","do-i-need-a-youtube-mcp-server","is-there-a-skill-for-youtube","related"]
 ---
 
 Lancez `co auth google`, puis demandez à Claude Code ou Codex de préparer un envoi avec `co youtube put --dry-run`. La commande affiche le plan exact et un code de confirmation. La vidéo n’est mise en ligne que si la commande est relancée avec ce code, et les nouvelles vidéos sont privées par défaut. La même commande lit les informations d’une chaîne et modifie les titres et les descriptions.
@@ -65,6 +65,14 @@ Non. [co tiktok](/cli/tiktok) peut vérifier un plan de publication, mais ne met
 ### Peut-il lire une autre chaîne ?
 
 Oui, ses informations publiques et ses vidéos récentes : `co youtube list @YouTube`.
+
+### Me faut-il un serveur MCP YouTube ?
+
+Non. `co youtube` est une commande ordinaire. `co youtube --help` l’explique, et tout agent doté d’un shell peut la lancer. Si vous utilisez déjà un serveur MCP, vous pouvez le garder. Voir [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe-t-il un skill pour YouTube ?
+
+Oui, `co-google`. Lancez `co skills link` pour l’ajouter à Claude Code et Codex : ils sauront ainsi quand utiliser `co youtube`. Il est facultatif : un agent peut aussi lancer la commande quand vous le lui demandez.
 
 ## À lire aussi
 

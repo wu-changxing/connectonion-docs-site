@@ -1,8 +1,8 @@
 ---
 title: "WhatsApp CLI: 받기, 답장, 보내기(co whatsapp) | ConnectOnion"
-description: "QR 코드로 연결하는 왓츠앱(WhatsApp) CLI입니다. 메시지를 JSON으로 받고, 답장하고, 파일을 보내고, 그룹을 관리하거나 AI 에이전트를 WhatsApp에 연동하세요."
+description: "QR 코드로 연결하는 왓츠앱(WhatsApp) CLI입니다. 터미널에서 메시지를 JSON으로 받고, 답장하고, 파일을 보내고, 그룹을 관리하세요."
 heading: "WhatsApp CLI(`co whatsapp`)"
-source: "a3269ba9784d"
+source: "2ba2d910eb77"
 anchors: ["read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment"]
 ---
 

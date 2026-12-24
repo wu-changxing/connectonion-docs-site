@@ -3,8 +3,8 @@ title: "Claude Code·Codex Asana 연동 방법 | ConnectOnion"
 description: "Claude Code나 Codex로 Asana 프로젝트와 작업을 나열하고, 댓글을 읽고, 마감일을 바꾸고, 완료 처리하세요. 모든 변경은 먼저 미리보기를 보여 줍니다."
 heading: "Claude Code나 Codex를 Asana에 연결하는 방법"
 lead: "Claude Code나 Codex로 Asana 프로젝트와 작업을 나열하고, 댓글을 읽고, 마감일을 바꾸고, 완료 처리하세요. 모든 변경은 먼저 미리보기를 보여 줍니다."
-source: "752e3fb4cdf8"
-anchors: ["install-co","connect-asana","list-projects-and-tasks","change-a-task","ask-your-agent","faq","can-it-create-tasks","why-does-it-refuse-to-change-a-due-day","will-followers-be-notified","i-have-several-workspaces-how-do-i-choose","related"]
+source: "587b4a97c3e5"
+anchors: ["install-co","connect-asana","list-projects-and-tasks","change-a-task","ask-your-agent","faq","can-it-create-tasks","why-does-it-refuse-to-change-a-due-day","will-followers-be-notified","i-have-several-workspaces-how-do-i-choose","do-i-need-a-asana-mcp-server","is-there-a-skill-for-asana","related"]
 ---
 
 `co auth asana`를 실행해 개인 액세스 토큰을 저장하세요. 그러면 Claude Code나 Codex가 `co asana`로 프로젝트와 작업을 나열하고, 작업을 댓글과 함께 읽고, 바뀐 내용을 확인하고, 마감일을 옮기고, 작업을 완료 처리하고, 댓글을 달 수 있습니다. 명령에 `--yes`를 넣기 전까지 변경은 미리보기만 보여 줍니다. 새 작업을 만들 수는 없습니다.
@@ -73,10 +73,18 @@ co asana update 1209876543210987 --due-on 2027-01-20 --yes
 
 `co asana check`가 출력하는 이름이나 ID를 `--workspace`에 넣으세요.
 
+### Asana MCP 서버가 필요한가요?
+
+아니요. `co asana`는 평범한 명령어입니다. 사용법은 `co asana --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Asana용 스킬이 있나요?
+
+네, `co-asana`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co asana`를 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
 - [co asana 레퍼런스](/cli/asana)
-- [Claude Code·Codex Linear 연동](/guides/claude-code-linear)
-- [Claude Code·Codex Notion 연동](/guides/claude-code-notion)
+- [MCP 서버 없이 Claude Code·Codex Linear 연동하기](/guides/claude-code-linear)
+- [MCP 서버 없이 Claude Code·Codex Notion 연동하기](/guides/claude-code-notion)
 
 2026-12-23 업데이트. 모든 명령어를 ConnectOnion 1.9.8과 1.9.9a5의 도움말과 대조해 확인했습니다. 실제 계정으로 이 페이지를 따라 해 보지는 않았습니다.
