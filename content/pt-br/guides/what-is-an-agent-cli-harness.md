@@ -3,8 +3,8 @@ title: "O que é um kit de CLI para agentes (CLI harness)? | ConnectOnion"
 description: "Um kit de CLI para agentes (agent CLI harness) é um conjunto de ferramentas de linha de comando que um agente de IA executa para usar e-mail, apps de chat, um navegador, arquivos e servidores. Como funciona e o que o ConnectOnion inclui."
 heading: "O que é um kit de CLI para agentes?"
 lead: "Um kit de CLI para agentes (agent CLI harness) é um conjunto de ferramentas de linha de comando que um agente de IA executa para usar e-mail, apps de chat, um navegador, arquivos e servidores. Como funciona e o que o ConnectOnion inclui."
-source: "61e2eb76c50e"
-anchors: ["install-the-harness","give-the-agent-an-identity","connect-the-services-it-needs","hand-it-to-your-coding-agent","see-everything-it-can-do","faq","why-commands-instead-of-an-sdk","which-agents-can-use-an-agent-cli-harness","what-does-the-connectonion-harness-connect-to","is-connectonion-open-source","related"]
+source: "8eafe194e25c"
+anchors: ["install-the-harness","give-the-agent-an-identity","connect-the-services-it-needs","hand-it-to-your-coding-agent","see-everything-it-can-do","what-is-harness-engineering","faq","harness-vs-mcp","harness-vs-skills","why-commands-instead-of-an-sdk","which-agents-can-use-an-agent-cli-harness","what-does-the-connectonion-harness-connect-to","is-connectonion-open-source","related"]
 ---
 
 Um kit de CLI para agentes (em inglês, agent CLI harness) é um conjunto de ferramentas de linha de comando que um agente de IA executa para usar serviços reais: e-mail, apps de chat, um navegador, arquivos e servidores. Cada capacidade é um comando comum de shell, então qualquer agente que consiga usar um shell pode aproveitá-la, incluindo o Claude Code, o Codex e os agentes que você mesmo constrói. Uma pessoa pode executar o mesmo comando para ver exatamente o que o agente vê. O ConnectOnion é um kit de CLI para agentes de código aberto, e todos os comandos dele começam com `co`.
@@ -53,7 +53,21 @@ co skills link
 co commands
 ```
 
+## 6. O que é harness engineering?
+
+Harness engineering é o trabalho de projetar o ambiente que um agente usa para agir e conferir os próprios resultados. O agente decide o que fazer em seguida. O harness, o kit ao redor dele, dá ferramentas, impõe limites e devolve um retorno. [A OpenAI descreve essa abordagem](https://openai.com/index/harness-engineering/) para agentes de código.
+
+Para um resumo da caixa de entrada, dê ao agente um comando somente leitura, como `co gmail inbox --unread`, deixe o envio fora das permissões dele e teste se ele sabe diferenciar uma caixa vazia de um login que falhou.
+
 ## Perguntas frequentes
+
+### Harness vs MCP
+
+O [MCP](https://modelcontextprotocol.io/specification/latest/server/tools) permite que um cliente descubra e chame ferramentas em um servidor. Um kit de CLI troca essa conexão por um comando executável para cada operação. Com o Gmail conectado e acesso ao shell, o agente pode executar `co gmail inbox --unread` diretamente. Você pode repetir o comando em um terminal ou colocá-lo em um script. Veja [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Harness vs skills
+
+As [skills de agentes](https://agentskills.io/home) reúnem instruções e scripts opcionais para uma tarefa. Um kit de CLI pode substituir uma skill cuja única função é explicar como chamar uma ferramenta. O texto de ajuda faz o papel do prompt. Execute `co gmail inbox --help` para ver as opções e depois execute o comando para buscar os e-mails. Uma skill ainda pode descrever decisões da equipe, como quais mensagens merecem um lugar no resumo da manhã.
 
 ### Por que comandos em vez de um SDK?
 
@@ -79,4 +93,4 @@ Sim. A licença é Apache-2.0. O código-fonte está em github.com/openonion/con
 - [Conectar o Claude Code ou o Codex ao Gmail](/guides/claude-code-gmail)
 - [Conectar o Claude Code ou o Codex ao Outlook](/guides/claude-code-outlook)
 
-Atualizado em 2026-09-26. Comandos verificados no ConnectOnion 1.8.8.
+Atualizado em 2026-12-23. Comandos verificados na documentação do ConnectOnion 1.9.8.

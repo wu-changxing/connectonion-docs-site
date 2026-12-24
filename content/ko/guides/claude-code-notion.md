@@ -1,10 +1,10 @@
 ---
-title: "Claude Code·Codex Notion 연동 방법 | ConnectOnion"
+title: "Claude Code·Codex Notion 연동: MCP 서버 없이 연결하기 | ConnectOnion"
 description: "클로드 코드(Claude Code)나 Codex를 노션(Notion)에 연동하는 방법입니다. 에이전트가 볼 수 있는 페이지를 고른 뒤 co notion으로 검색하고, 읽고, 데이터베이스를 조회하게 하세요. MCP 서버는 필요 없습니다."
-heading: "Claude Code나 Codex를 Notion에 연결하는 방법"
+heading: "MCP 서버 없이 Claude Code나 Codex를 Notion에 연결하기"
 lead: "에이전트가 볼 수 있는 Notion 페이지를 고른 뒤, Claude Code나 Codex가 co notion으로 검색하고, 읽고, 데이터베이스를 조회하게 하세요. MCP 서버는 필요 없습니다."
-source: "be41a0be28a7"
-anchors: ["install-co-and-choose-pages","check-what-it-can-see","search-and-read","query-a-database","ask-your-agent","faq","can-it-search-inside-pages","can-it-write-to-notion","i-would-rather-paste-a-token-can-i","how-is-this-different-from-notion39s-mcp-server","related"]
+source: "3e22540740db"
+anchors: ["install-co-and-choose-pages","check-what-it-can-see","search-and-read","query-a-database","ask-your-agent","faq","can-it-search-inside-pages","can-it-write-to-notion","i-would-rather-paste-a-token-can-i","how-is-this-different-from-notion39s-mcp-server","is-there-a-skill-for-notion","related"]
 ---
 
 `co auth notion`을 실행하고 공유할 페이지를 고르세요. 그러면 Claude Code나 Codex가 `co notion`으로 페이지 제목을 검색하고, 페이지를 읽고, 데이터베이스를 조회할 수 있습니다. 내가 선택한 페이지와 그 하위 페이지만 볼 수 있습니다. 안정 버전은 Notion을 읽기만 하며, 페이지를 만들고 수정하는 기능은 1.9.9 프리뷰에 있습니다.
@@ -74,9 +74,13 @@ co notion db 1
 
 MCP 서버는 클라이언트마다 설정합니다. `co notion`은 셸이 있는 에이전트라면 무엇이든 실행할 수 있는 명령어 하나입니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
 
+### Notion용 스킬이 있나요?
+
+네, `co-notion`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co notion`을 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
-- [co notion 레퍼런스](/cli/notion)
+- [Notion CLI](/cli/notion)
 - [CLI와 MCP 비교](/guides/cli-vs-mcp)
 - [Claude Code에 앱 연결하기](/guides/connect-claude-code-to-apps)
 

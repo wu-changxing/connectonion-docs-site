@@ -1,10 +1,10 @@
 ---
-title: "Claude Code·Codex Slack 연동 방법 | ConnectOnion"
+title: "Claude Code·Codex Slack 연동: MCP 서버 없이 연결하기 | ConnectOnion"
 description: "클로드 코드(Claude Code)나 Codex를 슬랙(Slack)에 연동하는 방법입니다. co auth slack으로 내 Slack 앱을 만들고, 에이전트가 채널 기록을 읽고, 메시지를 검색하고, 스레드에 답장하게 하세요. 공개 URL이 필요 없습니다."
-heading: "Claude Code나 Codex를 Slack에 연결하는 방법"
+heading: "MCP 서버 없이 Claude Code나 Codex를 Slack에 연결하기"
 lead: "co auth slack으로 내가 소유하는 Slack 앱을 만들고, Claude Code나 Codex가 채널 기록을 읽고, 메시지를 검색하고, 스레드에 답장하게 하세요. 공개 URL이 필요 없습니다."
-source: "c0f62043998b"
-anchors: ["install-connectonion","create-the-slack-app-and-paste-its-tokens","invite-the-bot-and-check-it","read-and-search","ask-your-agent","reply-to-a-message","faq","how-is-this-different-from-the-slack-mcp-server","can-the-bot-read-every-channel","can-it-edit-or-delete-messages-or-send-files","can-claude-answer-slack-messages-on-its-own","related"]
+source: "a8d8d02fc648"
+anchors: ["install-connectonion","create-the-slack-app-and-paste-its-tokens","invite-the-bot-and-check-it","read-and-search","ask-your-agent","reply-to-a-message","faq","how-is-this-different-from-the-slack-mcp-server","can-the-bot-read-every-channel","can-it-edit-or-delete-messages-or-send-files","can-claude-answer-slack-messages-on-its-own","is-there-a-skill-for-slack","related"]
 ---
 
 `co auth slack`을 실행하세요. 설정이 채워진 Slack 앱을 내 워크스페이스에 만드는 링크를 출력한 다음, 앱의 토큰을 붙여 넣으라고 합니다. 봇을 채널에 초대하면 Claude Code나 Codex가 `co slack`으로 기록을 읽고, 검색하고, 답장할 수 있습니다. 내 컴퓨터에서 밖으로 연결하므로 공개 URL이나 서버가 필요 없습니다. `co slack`은 실험 기능이니 먼저 조용한 채널에서 테스트하세요.
@@ -80,10 +80,14 @@ Slack이 직접 제공하는 MCP 서버는 MCP 클라이언트를 통해 연결�
 
 네. `co slack consume -- claude -p`는 봇에게 온 메시지마다 Claude를 실행하고 그 출력을 게시합니다. 이때 봇에게 메시지를 보낼 수 있는 사람은 누구나 Claude에 프롬프트를 넣을 수 있으므로, 그 프로세스에는 필요한 권한만 주세요.
 
+### Slack용 스킬이 있나요?
+
+네, `co-slack`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co slack`을 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
-- [co slack 레퍼런스](/cli/slack)
-- [AI 에이전트를 다른 채팅 앱에 연결하기](/guides/ai-agent-chat-apps)
+- [Slack CLI](/cli/slack)
+- [AI 에이전트 Telegram·Discord·Feishu·SMS 연동](/guides/ai-agent-chat-apps)
 - [CLI와 MCP 비교](/guides/cli-vs-mcp)
 
 2026-12-22 업데이트. 명령어는 ConnectOnion 1.9.8의 도움말과 대조해 확인했습니다.

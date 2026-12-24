@@ -3,8 +3,8 @@ title: "Claude Code·Codex OneNote 연동 방법 | ConnectOnion"
 description: "Claude Code나 Codex가 터미널에서 OneNote 전자 필기장을 나열하고, 페이지를 일반 텍스트로 읽고, 새 페이지를 만들게 하세요. 기존 페이지는 절대 바꾸지 않습니다."
 heading: "Claude Code나 Codex를 OneNote에 연결하는 방법"
 lead: "Claude Code나 Codex가 터미널에서 OneNote 전자 필기장을 나열하고, 페이지를 일반 텍스트로 읽고, 새 페이지를 만들게 하세요. 기존 페이지는 절대 바꾸지 않습니다."
-source: "10c7cb24d369"
-anchors: ["install-co-and-sign-in","find-a-section","read-a-page","create-a-page","ask-your-agent","faq","can-it-edit-a-page","onenote-refuses-my-sign-in-what-should-i-do","how-does-an-agent-confirm-a-new-page","creating-a-page-timed-out-is-it-lost","related"]
+source: "d6a669739d73"
+anchors: ["install-co-and-sign-in","find-a-section","read-a-page","create-a-page","ask-your-agent","faq","can-it-edit-a-page","onenote-refuses-my-sign-in-what-should-i-do","how-does-an-agent-confirm-a-new-page","creating-a-page-timed-out-is-it-lost","do-i-need-a-onenote-mcp-server","is-there-a-skill-for-onenote","related"]
 ---
 
 `co auth microsoft`를 한 번 실행하세요. 그러면 Claude Code나 Codex가 `co onenote`로 전자 필기장과 섹션을 나열하고, 페이지를 일반 텍스트로 읽고, 새 페이지를 만들 수 있습니다. 이미 있는 페이지는 절대 바꾸지 않습니다. 개인 계정과 회사 계정 모두 쓸 수 있습니다. 페이지 안의 내용은 검색할 수 없으므로 에이전트에게 섹션을 알려 주세요.
@@ -70,6 +70,14 @@ co onenote create 2 "Week 5" "Results went here."
 ### 페이지를 만들다가 시간이 초과되었습니다. 사라진 건가요?
 
 다시 시도하기 전에 섹션을 먼저 확인하세요. Microsoft가 느릴 때가 있어서 페이지가 이미 만들어졌을 수 있습니다.
+
+### OneNote MCP 서버가 필요한가요?
+
+아니요. `co onenote`는 평범한 명령어입니다. 사용법은 `co onenote --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### OneNote용 스킬이 있나요?
+
+아직 없습니다. 에이전트에게 `co onenote --help`를 읽으라고 하세요. 모든 옵션이 설명되어 있습니다.
 
 ## 관련 문서
 

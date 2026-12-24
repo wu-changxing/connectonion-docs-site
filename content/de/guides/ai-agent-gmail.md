@@ -3,7 +3,7 @@ title: "KI-Agent mit Gmail und Outlook verbinden | ConnectOnion"
 description: "Verbinde einen KI-Agenten mit co auth google mit Gmail oder mit co auth microsoft mit Outlook. Du registrierst keine OAuth-App. Der Agent liest, sucht, sendet und antwortet mit co gmail und co outlook."
 heading: "So verbindest du einen KI-Agenten mit Gmail und Outlook"
 lead: "Verbinde einen KI-Agenten mit co auth google mit Gmail oder mit co auth microsoft mit Outlook. Du registrierst keine OAuth-App. Der Agent liest, sucht, sendet und antwortet mit co gmail und co outlook."
-source: "f1b79e9ab246"
+source: "57f577cceb24"
 anchors: ["install-and-sign-in","connect-the-account","read-and-search-mail","send-and-reply","use-the-calendar","faq","do-i-need-to-register-an-oauth-app","can-the-agent-draft-without-sending","how-does-an-agent-written-in-python-use-it","can-i-use-more-than-one-google-account","related"]
 ---
 
@@ -81,9 +81,9 @@ Ja. Die Zugangsdaten werden in der ausgewählten env-Datei gespeichert. Setz `--
 
 ## Verwandte Seiten
 
-- [Referenz zu co gmail](/cli/gmail)
-- [Referenz zu co outlook](/cli/outlook)
-- [Referenz zu co gcalendar](/cli/gcalendar)
-- [Claude Code Zugriff auf Gmail geben](/guides/claude-code-gmail)
+- [Gmail-CLI](/cli/gmail)
+- [Outlook-CLI](/cli/outlook)
+- [Google-Calendar-CLI](/cli/gcalendar)
+- [Claude Code oder Codex mit Gmail verbinden](/guides/claude-code-gmail)
 
 Aktualisiert am 26.09.2026. Befehle mit ConnectOnion 1.8.8 geprüft.

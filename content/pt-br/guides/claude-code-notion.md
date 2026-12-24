@@ -1,10 +1,10 @@
 ---
-title: "Conectar o Claude Code ou o Codex ao Notion | ConnectOnion"
+title: "Conectar o Claude Code ou o Codex ao Notion sem servidor MCP | ConnectOnion"
 description: "Escolha quais páginas do Notion seu agente pode ver e deixe o Claude Code ou o Codex buscar, ler e consultar bancos de dados com o co notion. Sem servidor MCP."
-heading: "Como conectar o Claude Code ou o Codex ao Notion"
+heading: "Conectar o Claude Code ou o Codex ao Notion sem servidor MCP"
 lead: "Escolha quais páginas do Notion seu agente pode ver e deixe o Claude Code ou o Codex buscar, ler e consultar bancos de dados com o co notion. Sem servidor MCP."
-source: "be41a0be28a7"
-anchors: ["install-co-and-choose-pages","check-what-it-can-see","search-and-read","query-a-database","ask-your-agent","faq","can-it-search-inside-pages","can-it-write-to-notion","i-would-rather-paste-a-token-can-i","how-is-this-different-from-notion39s-mcp-server","related"]
+source: "3e22540740db"
+anchors: ["install-co-and-choose-pages","check-what-it-can-see","search-and-read","query-a-database","ask-your-agent","faq","can-it-search-inside-pages","can-it-write-to-notion","i-would-rather-paste-a-token-can-i","how-is-this-different-from-notion39s-mcp-server","is-there-a-skill-for-notion","related"]
 ---
 
 Execute `co auth notion` e escolha as páginas que quer compartilhar. Depois disso, o Claude Code ou o Codex pode buscar títulos de páginas, ler páginas e consultar bancos de dados com o `co notion`. Ele vê apenas o que você selecionou e as páginas abaixo delas. A versão estável lê o Notion; criar e editar páginas está na versão prévia 1.9.9.
@@ -74,9 +74,13 @@ Sim. `co auth notion --paste` aceita um token de conexão interna. Uma conexão 
 
 Um servidor MCP é configurado em cada cliente. O `co notion` é um único comando que qualquer agente com shell pode executar. Veja [CLI vs MCP](/guides/cli-vs-mcp).
 
+### Existe uma skill para o Notion?
+
+Sim, a `co-notion`. Execute `co skills link` para adicioná-la ao Claude Code e ao Codex, para que eles saibam quando usar o `co notion`. Ela é opcional: um agente também pode executar o comando quando você pedir.
+
 ## Veja também
 
-- [Referência do co notion](/cli/notion)
+- [CLI do Notion](/cli/notion)
 - [CLI vs MCP](/guides/cli-vs-mcp)
 - [Conectar o Claude Code aos seus apps](/guides/connect-claude-code-to-apps)
 

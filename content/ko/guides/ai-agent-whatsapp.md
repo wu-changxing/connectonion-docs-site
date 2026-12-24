@@ -3,8 +3,8 @@ title: "Codex·Claude Code WhatsApp 연동: QR 코드로 연결 | ConnectOnion"
 description: "왓츠앱(WhatsApp) 번호에 QR 코드로 연결하는 방법입니다. co whatsapp은 내 번호의 연결된 기기로 등록되어 모든 메시지를 ~/.co/inbox/whatsapp/에 기록하며, 에이전트가 명령줄에서 메시지를 받고, 답장하고, 보내게 합니다."
 heading: "Codex, Claude Code 등 AI 에이전트를 WhatsApp에 연결하는 방법"
 lead: "co whatsapp은 QR 코드를 스캔해 내 번호의 연결된 기기로 등록되고, 모든 메시지를 ~/.co/inbox/whatsapp/에 기록하며, 에이전트가 명령줄에서 메시지를 받고, 답장하고, 보내게 합니다."
-source: "3b32a441e668"
-anchors: ["install-the-whatsapp-extra","link-the-number","check-the-setup","receive-and-reply","let-an-agent-answer-every-message","faq","does-the-agent-answer-in-groups","is-this-the-official-whatsapp-business-api","can-it-edit-or-delete-what-it-sent","can-it-create-groups","related"]
+source: "5444002be1e5"
+anchors: ["install-the-whatsapp-extra","link-the-number","check-the-setup","receive-and-reply","let-an-agent-answer-every-message","faq","does-the-agent-answer-in-groups","is-this-the-official-whatsapp-business-api","can-it-edit-or-delete-what-it-sent","can-it-create-groups","do-i-need-a-whatsapp-mcp-server","is-there-a-skill-for-whatsapp","related"]
 ---
 
 `pip install 'connectonion[whatsapp]'`으로 WhatsApp 추가 패키지를 설치한 다음, `co whatsapp listen`을 실행하고 WhatsApp에서 QR 코드를 스캔하세요(설정 → 연결된 기기 → 기기 연결). 모든 메시지는 `~/.co/inbox/whatsapp/`에 기록됩니다. 에이전트는 `co whatsapp receive`로 다음 메시지를 가져오고 `co whatsapp reply`로 답합니다. 연결된 기기는 그 번호의 모든 채팅을 볼 수 있으므로 에이전트 전용 번호를 쓰세요.
@@ -73,9 +73,17 @@ co whatsapp consume -- codex exec -
 
 네. `co whatsapp group create`는 지정한 사람들로 그룹을 만들고, `co whatsapp group add`는 이 계정이 관리자인 그룹에 사람을 추가합니다.
 
+### WhatsApp MCP 서버가 필요한가요?
+
+아니요. `co whatsapp`은 평범한 명령어입니다. 사용법은 `co whatsapp --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### WhatsApp용 스킬이 있나요?
+
+아직 없습니다. 에이전트에게 `co whatsapp --help`를 읽으라고 하세요. 모든 옵션이 설명되어 있습니다.
+
 ## 관련 문서
 
-- [co whatsapp 레퍼런스](/cli/whatsapp)
-- [Telegram, Discord, Feishu, SMS](/guides/ai-agent-chat-apps)
+- [WhatsApp CLI](/cli/whatsapp)
+- [AI 에이전트 Telegram·Discord·Feishu·SMS 연동](/guides/ai-agent-chat-apps)
 
 2026-12-23 업데이트. 명령어는 ConnectOnion 1.8.8에서 확인했습니다.

@@ -3,8 +3,8 @@ title: "Conectar Claude Code o Codex con WhatsApp por QR | ConnectOnion"
 description: "co whatsapp vincula un número como dispositivo adicional con un código QR, guarda cada mensaje en ~/.co/inbox/whatsapp/ y permite que un agente reciba, responda y envíe desde la terminal."
 heading: "Cómo conectar Codex, Claude Code o cualquier agente de IA con WhatsApp"
 lead: "co whatsapp vincula un número como dispositivo adicional con un código QR, guarda cada mensaje en ~/.co/inbox/whatsapp/ y permite que un agente reciba, responda y envíe desde la línea de comandos."
-source: "3b32a441e668"
-anchors: ["install-the-whatsapp-extra","link-the-number","check-the-setup","receive-and-reply","let-an-agent-answer-every-message","faq","does-the-agent-answer-in-groups","is-this-the-official-whatsapp-business-api","can-it-edit-or-delete-what-it-sent","can-it-create-groups","related"]
+source: "5444002be1e5"
+anchors: ["install-the-whatsapp-extra","link-the-number","check-the-setup","receive-and-reply","let-an-agent-answer-every-message","faq","does-the-agent-answer-in-groups","is-this-the-official-whatsapp-business-api","can-it-edit-or-delete-what-it-sent","can-it-create-groups","do-i-need-a-whatsapp-mcp-server","is-there-a-skill-for-whatsapp","related"]
 ---
 
 Instala el extra de WhatsApp con `pip install 'connectonion[whatsapp]'`, ejecuta `co whatsapp listen` y escanea el código QR desde WhatsApp (Ajustes → Dispositivos vinculados → Vincular un dispositivo). Cada mensaje se guarda en `~/.co/inbox/whatsapp/`. El agente toma el siguiente mensaje con `co whatsapp receive` y contesta con `co whatsapp reply`. El dispositivo vinculado ve todos los chats de ese número, así que usa uno destinado al agente.
@@ -73,9 +73,17 @@ Sí. `co whatsapp edit` sustituye el texto de un mensaje enviado por esta cuenta
 
 Sí. `co whatsapp group create` crea un grupo con las personas que indiques, y `co whatsapp group add` añade personas a un grupo que administra la cuenta.
 
+### ¿Necesito un servidor MCP de WhatsApp?
+
+No. `co whatsapp` es un comando normal. `co whatsapp --help` lo explica, y puede ejecutarlo cualquier agente con un shell. Si ya usas un servidor MCP, puedes conservarlo. Consulta [CLI vs MCP](/guides/cli-vs-mcp).
+
+### ¿Hay una skill para WhatsApp?
+
+Todavía no. Pídele a tu agente que lea `co whatsapp --help`, que explica todas las opciones.
+
 ## Relacionado
 
-- [Referencia de co whatsapp](/cli/whatsapp)
-- [Telegram, Discord, Feishu y SMS](/guides/ai-agent-chat-apps)
+- [CLI de WhatsApp](/cli/whatsapp)
+- [Conectar un agente de IA con Telegram, Discord, Feishu o SMS](/guides/ai-agent-chat-apps)
 
 Actualizado el 2026-12-23. Comandos comprobados con ConnectOnion 1.8.8.

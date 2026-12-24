@@ -1,10 +1,10 @@
 ---
-title: "Conectar Claude Code o Codex con Notion | ConnectOnion"
+title: "Conectar Claude Code o Codex con Notion sin servidor MCP | ConnectOnion"
 description: "Elige qué páginas de Notion puede ver tu agente y deja que Claude Code o Codex busque, lea y consulte bases de datos con co notion. Sin servidor MCP."
-heading: "Cómo conectar Claude Code o Codex con Notion"
+heading: "Conectar Claude Code o Codex con Notion sin servidor MCP"
 lead: "Elige qué páginas de Notion puede ver tu agente y deja que Claude Code o Codex busque, lea y consulte bases de datos con co notion. Sin servidor MCP."
-source: "be41a0be28a7"
-anchors: ["install-co-and-choose-pages","check-what-it-can-see","search-and-read","query-a-database","ask-your-agent","faq","can-it-search-inside-pages","can-it-write-to-notion","i-would-rather-paste-a-token-can-i","how-is-this-different-from-notion39s-mcp-server","related"]
+source: "3e22540740db"
+anchors: ["install-co-and-choose-pages","check-what-it-can-see","search-and-read","query-a-database","ask-your-agent","faq","can-it-search-inside-pages","can-it-write-to-notion","i-would-rather-paste-a-token-can-i","how-is-this-different-from-notion39s-mcp-server","is-there-a-skill-for-notion","related"]
 ---
 
 Ejecuta `co auth notion` y elige las páginas que quieres compartir. Claude Code o Codex puede entonces buscar por título, leer páginas y consultar bases de datos con `co notion`. Solo ve lo que seleccionaste y las páginas que cuelgan de ello. La versión estable lee Notion; crear y editar páginas está en la preview 1.9.9.
@@ -74,9 +74,13 @@ Sí. `co auth notion --paste` acepta el token de una conexión interna. Una cone
 
 Un servidor MCP se configura en cada cliente. `co notion` es un solo comando que puede ejecutar cualquier agente con un shell. Consulta [CLI vs MCP](/guides/cli-vs-mcp).
 
+### ¿Hay una skill para Notion?
+
+Sí, `co-notion`. Ejecuta `co skills link` para añadirla a Claude Code y Codex, así sabrán cuándo usar `co notion`. Es opcional: un agente también puede ejecutar el comando cuando se lo pidas.
+
 ## Relacionado
 
-- [Referencia de co notion](/cli/notion)
+- [CLI de Notion](/cli/notion)
 - [CLI vs MCP](/guides/cli-vs-mcp)
 - [Conectar Claude Code con tus apps](/guides/connect-claude-code-to-apps)
 

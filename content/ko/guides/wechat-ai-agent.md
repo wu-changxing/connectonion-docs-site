@@ -3,7 +3,7 @@ title: "WeChat을 Codex, Claude Code, Hermes, OpenClaw에 연동하는 방법"
 description: "위챗(WeChat)을 AI 에이전트에 연결하는 방법은 두 가지입니다. WeChat에서 Codex, Claude Code, Hermes, OpenClaw에 메시지를 보내거나, 에이전트가 내 채팅을 읽게 할 수 있습니다. 각각 무엇이 필요한지 정리했습니다."
 heading: "WeChat을 Codex, Claude Code, Hermes, OpenClaw에 연결하는 방법"
 lead: "WeChat을 AI 에이전트에 연결하는 방법은 두 가지입니다. WeChat에서 Codex, Claude Code, Hermes, OpenClaw에 메시지를 보내거나, 에이전트가 내 채팅을 읽게 할 수 있습니다. 각각 무엇이 필요한지 정리했습니다."
-source: "19a717ecdc28"
+source: "95421fec2f00"
 anchors: ["pick-the-one-you-need","openclaw-message-it-from-wechat","hermes-message-it-from-wechat","codex-or-claude-code-add-a-bridge","let-codex-or-claude-code-read-your-wechat-history","need-it-in-a-group-use-feishu-or-lark","faq","can-i-message-connectonion-from-wechat","can-the-agent-join-a-wechat-group","can-my-wechat-account-be-banned","is-there-a-wechat-mcp-server-in-connectonion","can-doubao-read-my-wechat-chats-with-this","related"]
 ---
 
@@ -18,6 +18,7 @@ Python 3.11 이상이 필요합니다. 설치된 버전은 `python3 --version`�
 | WeChat에서 OpenClaw에 메시지 보내기 | Tencent의 OpenClaw 플러그인 | 일대일 채팅만 가능, 그룹 불가 |
 | WeChat에서 Hermes에 메시지 보내기 | `hermes gateway setup`의 Weixin 옵션 | 개인용 WeChat. WeCom은 별도 설정 |
 | WeChat에서 Codex나 Claude Code에 일 시키기 | cc-connect 또는 비슷한 브리지 | 일대일 채팅만 가능. 사용할 수 있는 사람을 제한하세요 |
+| [WorkBuddy가 내 WeChat 기록을 읽게 하기](/guides/workbuddy-wechat) | WorkBuddy가 로컬 명령을 실행할 수 있다면 Mac에서 `co wechat`(테스트하지 않음) | 읽기 전용 |
 | Codex나 Claude Code가 내 WeChat 기록을 읽게 하기 | `co wechat` | Mac 전용, 읽기 전용 |
 | 그룹 채팅에 에이전트 넣기 | Feishu 또는 Lark 봇 | 그룹에서 동작, 공개 주소 불필요 |
 

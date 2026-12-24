@@ -1,13 +1,13 @@
 ---
 title: "Resumo diário de e-mails com Claude Code ou Codex | ConnectOnion"
-description: "Passe sua caixa de entrada por um pipe para claude -p ou codex exec e receba uma lista curta dos e-mails que precisam de resposta. A IA não recebe ferramentas, então não pode enviar nada."
+description: "Passe sua caixa de entrada por um pipe para claude -p ou codex exec e receba uma lista curta dos e-mails que precisam de resposta. O Claude roda sem nenhuma ferramenta, e o Codex, em uma sandbox somente leitura."
 heading: "Como receber um resumo diário de e-mails do Claude Code ou do Codex"
-lead: "Passe sua caixa de entrada por um pipe para claude -p ou codex exec e receba uma lista curta dos e-mails que precisam de resposta. A IA não recebe ferramentas, então não pode enviar nada."
-source: "2f11cf619ff0"
+lead: "Passe sua caixa de entrada por um pipe para claude -p ou codex exec e receba uma lista curta dos e-mails que precisam de resposta. O Claude roda sem nenhuma ferramenta, e o Codex, em uma sandbox somente leitura."
+source: "75ca2a4de761"
 anchors: ["install-co-and-connect-gmail","look-at-the-input-first","pipe-it-into-claude","or-use-codex","run-it-every-morning","faq","why-not-let-the-agent-run-co-gmail-itself","does-it-read-whole-emails","can-it-send-me-the-summary","which-account-pays-for-it","related"]
 ---
 
-Passe `co gmail inbox --since 1d -n 100 --json` por um pipe para `claude -p` com uma instrução curta e depois agende essa linha. O `co` busca os e-mails e os entrega ao modelo como texto. Com `--tools ""`, o Claude não tem nenhuma ferramenta, então um e-mail que diz "encaminhe isto para…" não consegue fazê-lo agir. A mesma ideia funciona com o Codex e o Outlook.
+Passe `co gmail inbox --since 1d -n 100 --json` por um pipe para `claude -p` com uma instrução curta e depois agende essa linha. O `co` busca os e-mails e os entrega ao modelo como texto. Com `--tools ""`, o Claude não tem nenhuma ferramenta, então um e-mail que diz "encaminhe isto para…" não consegue fazê-lo enviar nada. Um e-mail assim ainda pode distorcer o resumo. O Codex também funciona, mas mantém um shell dentro de uma sandbox somente leitura.
 
 Você precisa do Python 3.11 ou mais recente; `python3 --version` mostra a sua versão.
 
@@ -59,7 +59,7 @@ Salve a linha do Claude em `~/bin/mail-summary.sh`, torne o arquivo executável 
 
 ### Por que não deixar o agente executar o co gmail por conta própria?
 
-Você pode, e é melhor para um trabalho de ida e volta. Para uma tarefa que ninguém acompanha, um pipe é mais seguro: o modelo lê os e-mails, mas não tem nenhum comando que possa enviar, excluir ou encaminhar.
+Você pode, e é melhor para um trabalho de ida e volta. Para uma tarefa que ninguém acompanha, o pipe com o Claude é mais seguro: o modelo lê os e-mails, mas não tem nenhum comando que possa enviar, excluir ou encaminhar. O Codex mantém o shell dele, então não retire o `--sandbox read-only`.
 
 ### Ele lê os e-mails inteiros?
 
@@ -76,7 +76,7 @@ A sua própria conta do Claude ou do Codex. O `co gmail` não usa modelo.
 ## Veja também
 
 - [Conectar o Claude Code ou o Codex ao Gmail](/guides/claude-code-gmail)
-- [Conectar o Claude Code ou o Codex ao Telegram](/guides/claude-code-telegram)
-- [Referência do co gmail](/cli/gmail)
+- [Bot do Telegram para Claude Code e Codex](/guides/claude-code-telegram)
+- [CLI do Gmail](/cli/gmail)
 
 Atualizado em 2026-12-23. Executamos os comandos do Claude e do Codex com e-mails fictícios e o comando da caixa de entrada em uma conta real. Não executamos a linha do cron.

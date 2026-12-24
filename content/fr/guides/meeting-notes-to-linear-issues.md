@@ -3,7 +3,7 @@ title: "Transformer des notes de réunion en tickets Linear avec l’IA | Connec
 description: "Lisez une note de réunion dans Obsidian ou Granola, laissez Claude Code rédiger les tickets, vérifiez les aperçus, puis créez-les dans Linear. Commandes incluses."
 heading: "Comment transformer des notes de réunion en tickets Linear avec Claude Code"
 lead: "Lisez une note de réunion dans Obsidian ou Granola, laissez Claude Code rédiger les tickets, vérifiez les aperçus, puis créez-les dans Linear. Commandes incluses."
-source: "da11dba484b4"
+source: "2d078386fb07"
 anchors: ["install-co-and-connect-linear","read-the-note","let-the-agent-draft-without-creating","check-the-list-then-create","faq","can-this-run-without-me","does-it-work-with-notion-or-google-docs-notes","can-i-use-jira-or-asana","how-do-i-avoid-duplicates-next-week","related"]
 ---
 
@@ -75,7 +75,7 @@ Demandez à l’agent d’ajouter les noms des nouveaux tickets à la fin de la 
 
 ## À lire aussi
 
-- [Connecter Claude Code ou Codex à Linear](/guides/claude-code-linear)
+- [Connecter Claude Code ou Codex à Linear sans serveur MCP](/guides/claude-code-linear)
 - [Connecter Claude Code ou Codex à Granola](/guides/claude-code-granola)
 - [Connecter Claude Code ou Codex à Obsidian](/guides/claude-code-obsidian)
 

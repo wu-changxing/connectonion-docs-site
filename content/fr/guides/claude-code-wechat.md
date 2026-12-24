@@ -1,13 +1,13 @@
 ---
 title: "CLI WeChat pour Codex et Claude Code : lire ses chats sur Mac"
-description: "Cherchez et résumez votre propre historique WeChat pour Mac avec Claude Code, Codex, OpenCode ou Hermes. En lecture seule, en local, et avec les risques clairement expliqués."
+description: "Lisez et résumez votre propre historique de discussion WeChat pour Mac avec Claude Code, Codex, OpenCode ou Hermes. En lecture seule, sur un Mac : co wechat ne peut ni envoyer, ni répondre, ni servir de bot WeChat."
 heading: "Comment laisser Claude Code ou Codex lire vos discussions WeChat sur un Mac"
-lead: "Cherchez et résumez votre propre historique WeChat pour Mac avec Claude Code, Codex, OpenCode ou Hermes. En lecture seule, en local, et avec les risques clairement expliqués."
-source: "aecc4860add7"
-anchors: ["install-co","give-your-terminal-access","capture-the-database-keys","read-and-search-yourself-first","ask-your-agent","faq","can-i-control-codex-or-claude-code-from-wechat-with-this","can-my-account-be-banned-for-this","does-it-work-on-windows-iphone-or-android","why-are-some-messages-missing","do-my-chats-go-to-openonion","related"]
+lead: "Lisez et résumez votre propre historique de discussion WeChat pour Mac avec Claude Code, Codex, OpenCode ou Hermes. En lecture seule, sur un Mac : co wechat ne peut ni envoyer, ni répondre, ni servir de bot WeChat."
+source: "a181b58f3e34"
+anchors: ["install-co","give-your-terminal-access","capture-the-database-keys","read-and-search-yourself-first","ask-your-agent","summarise-a-group-chat","faq","can-i-control-codex-or-claude-code-from-wechat-with-this","can-my-account-be-banned-for-this","does-it-work-on-windows-iphone-or-android","why-are-some-messages-missing","do-my-chats-go-to-openonion","do-i-need-a-wechat-mcp-server","is-there-a-skill-for-wechat","related"]
 ---
 
-Sur un Mac, `co wechat` lit votre propre historique WeChat dans les fichiers que WeChat conserve sur votre ordinateur. Claude Code, Codex et d’autres agents peuvent alors y chercher, lire une discussion et la résumer. L’accès est en lecture seule : l’agent ne peut ni envoyer un message, ni répondre à votre place. L’installation demande l’accès complet au disque et une capture de clés, qui exécute une copie re-signée de WeChat : lisez cette étape avant de commencer.
+Sur un Mac, `co wechat` lit votre propre historique de discussion WeChat dans les fichiers que WeChat conserve sur votre ordinateur. Claude Code, Codex et d’autres agents peuvent alors y chercher, lire une discussion et la résumer. L’accès est en lecture seule : la commande ne peut ni envoyer un message, ni répondre automatiquement, ni vous laisser piloter Claude Code depuis WeChat. L’installation demande l’accès complet au disque et une capture de clés, qui exécute une copie re-signée de WeChat : lisez cette étape avant de commencer.
 
 Il vous faut Python 3.11 ou une version plus récente ; `python3 --version` affiche la vôtre.
 
@@ -53,6 +53,10 @@ co wechat search invoice
 
 Par exemple : « Utilise co wechat pour lire les 100 derniers messages du groupe Projet Lanterne et liste les tâches ouvertes. » Ce que lit l’agent est envoyé au modèle d’IA que vous utilisez : choisissez donc des discussions que vous avez le droit de partager.
 
+## 6. Résumez une discussion de groupe
+
+Demandez le résumé d’une discussion que vous nommez, par exemple : « résume les messages d’aujourd’hui dans Projet Lanterne et liste les questions en suspens ». L’agent lit cet historique avec `co wechat` et rédige le résumé. Il ne peut toujours pas publier ce résumé dans WeChat.
+
 ## FAQ
 
 ### Puis-je piloter Codex ou Claude Code depuis WeChat avec cet outil ?
@@ -75,11 +79,21 @@ Non. Il lit les fichiers de WeChat pour Mac.
 
 Les fichiers sont lus sur votre Mac. Le texte que lit votre agent est transmis au modèle d’IA de cet agent ; il ne s’agit du service d’OpenOnion que si vous utilisez un modèle `co/`.
 
+### Me faut-il un serveur MCP WeChat ?
+
+Non. `co wechat` est une commande ordinaire. `co wechat --help` l’explique, et tout agent doté d’un shell peut la lancer. Si vous utilisez déjà un serveur MCP, vous pouvez le garder. Voir [CLI vs MCP](/guides/cli-vs-mcp).
+
+### Existe-t-il un skill pour WeChat ?
+
+Pas encore. Demandez à votre agent de lire `co wechat --help`, qui explique toutes les options.
+
 ## À lire aussi
 
 - [中文版：让 Codex、Claude Code 读取微信聊天记录](/zh/guides/claude-code-wechat)
+- [Transférer une session entre Claude Code et Codex](/guides/claude-code-codex-handoff)
+- [WorkBuddy et l’historique WeChat](/guides/workbuddy-wechat)
 - [Connecter WeChat à Codex, Claude Code, Hermes ou OpenClaw](/guides/wechat-ai-agent)
 - [Connecter un agent IA à WhatsApp](/guides/ai-agent-whatsapp)
-- [Connecter Codex à vos applications](/guides/connect-codex-to-apps)
+- [CLI WeChat](/cli/wechat)
 
 Mis à jour le 22 décembre 2026. Les commandes et leurs effets ont été vérifiés dans l’aide de ConnectOnion 1.9.8 et 1.9.9a5. Nous n’avons pas refait la capture des clés pour cette page.

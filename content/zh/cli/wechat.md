@@ -2,13 +2,13 @@
 title: "Mac 微信 CLI：读取和搜索聊天记录（co wechat） | ConnectOnion"
 description: "只读的 Mac 微信命令行工具。在终端里列出最近的聊天、读取某个聊天、搜索消息、查找联系人。它不能发送消息。"
 heading: "微信 CLI（`co wechat`）"
-source: "fddcd90ce007"
+source: "c4084c054d56"
 anchors: ["quick-start","commands","before-you-capture-keys","privacy","missing-messages"]
 ---
 
 在终端里读取你自己 Mac 微信的聊天：列出最近的聊天，读取其中一个，跨聊天搜索，以及查找联系人。它是只读的，不能发送、回复或删除，而且只能在 macOS 上使用。
 
-第一次使用，想看配合 Claude Code 或 Codex 的完整步骤，见[用 Claude Code 或 Codex 读取微信](/guides/claude-code-wechat)（[中文](/zh/guides/claude-code-wechat)）。
+第一次使用，想看配合 Claude Code 或 Codex 的完整步骤，见[用 Claude Code 或 Codex 读取和总结微信聊天记录](/guides/claude-code-wechat)（[中文](/zh/guides/claude-code-wechat)）。
 
 ## 快速开始
 

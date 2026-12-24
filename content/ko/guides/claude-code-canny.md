@@ -3,8 +3,8 @@ title: "Claude Code·Codex Canny 피드백 연동 방법 | ConnectOnion"
 description: "Claude Code나 Codex가 터미널에서 투표가 가장 많은 Canny 요청을 읽고, 중복을 찾고, 답글을 달고, 상태를 바꾸게 하세요. 변경 전에는 미리보기를 보여 줍니다."
 heading: "Claude Code나 Codex를 Canny 피드백에 연결하는 방법"
 lead: "Claude Code나 Codex가 터미널에서 투표가 가장 많은 Canny 요청을 읽고, 중복을 찾고, 답글을 달고, 상태를 바꾸게 하세요. 변경 전에는 미리보기를 보여 줍니다."
-source: "d6fe42e8cac5"
-anchors: ["install-co","save-your-api-key","see-what-people-want-most","change-a-status","ask-your-agent","faq","will-it-email-my-customers-by-accident","can-it-reply-only-to-my-team","can-it-publish-a-changelog","what-can-someone-do-with-the-api-key","related"]
+source: "77814bc452e0"
+anchors: ["install-co","save-your-api-key","see-what-people-want-most","change-a-status","ask-your-agent","faq","will-it-email-my-customers-by-accident","can-it-reply-only-to-my-team","can-it-publish-a-changelog","what-can-someone-do-with-the-api-key","do-i-need-a-canny-mcp-server","is-there-a-skill-for-canny","related"]
 ---
 
 `co env set CANNY_API_KEY`로 Canny 비밀 API 키를 저장하세요. 그러면 Claude Code나 Codex가 `co canny`로 글을 투표순으로 나열하고, 댓글을 읽고, 중복을 찾고, 답글을 달고, 상태를 바꾸고, 변경 로그 초안을 쓸 수 있습니다. 명령에 `--yes`를 넣기 전까지 모든 변경은 미리보기만 보여 주며, 이메일을 받게 될 투표자 수도 알려 줍니다.
@@ -72,10 +72,18 @@ co canny status <post-id> planned --comment "On the roadmap for March" --notify
 
 내 Canny 계정의 비밀 키입니다. `--secret`으로 저장하고 채팅에 붙여 넣지 마세요.
 
+### Canny MCP 서버가 필요한가요?
+
+아니요. `co canny`는 평범한 명령어입니다. 사용법은 `co canny --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Canny용 스킬이 있나요?
+
+네, `co-canny`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co canny`를 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
 - [co canny 레퍼런스](/cli/canny)
-- [Claude Code·Codex Linear 연동](/guides/claude-code-linear)
-- [Claude Code·Codex Slack 연동](/guides/claude-code-slack)
+- [MCP 서버 없이 Claude Code·Codex Linear 연동하기](/guides/claude-code-linear)
+- [MCP 서버 없이 Claude Code·Codex Slack 연동하기](/guides/claude-code-slack)
 
 2026-12-23 업데이트. 연결 확인은 ConnectOnion 1.9.9a5로 실행했습니다. 나머지 명령어는 1.9.8과 1.9.9a5의 도움말과 대조해 확인했습니다.

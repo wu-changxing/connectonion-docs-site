@@ -2,13 +2,13 @@
 title: "WeChat-CLI für Mac: Chats lesen und suchen (co wechat) | ConnectOnion"
 description: "Eine rein lesende WeChat-CLI für den Mac. Liste im Terminal letzte Chats auf, lies einen, durchsuch deine Nachrichten und finde Kontakte. Senden kann sie nicht."
 heading: "WeChat-CLI (`co wechat`)"
-source: "fddcd90ce007"
+source: "c4084c054d56"
 anchors: ["quick-start","commands","before-you-capture-keys","privacy","missing-messages"]
 ---
 
 Lies deine eigenen Chats aus WeChat für Mac im Terminal: letzte Chats auflisten, einen lesen, alle durchsuchen und Kontakte nachschlagen. Der Befehl ist rein lesend. Er kann nicht senden, antworten oder löschen und funktioniert nur unter macOS.
 
-Eine Anleitung für den ersten Einsatz mit Claude Code oder Codex findest du unter [WeChat mit Claude Code oder Codex lesen](/guides/claude-code-wechat) ([中文](/zh/guides/claude-code-wechat)).
+Eine Anleitung für den ersten Einsatz mit Claude Code oder Codex findest du unter [WeChat-Chatverlauf mit Claude Code oder Codex lesen und zusammenfassen](/guides/claude-code-wechat) ([中文](/zh/guides/claude-code-wechat)).
 
 ## Schnellstart
 

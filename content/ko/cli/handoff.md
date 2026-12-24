@@ -3,13 +3,13 @@ title: "co handoff로 Codex·Claude Code 세션 공유하기 | ConnectOnion"
 description: "세션을 미리 보고, 가려진 내용을 확인한 뒤, 팀원이 Codex나 Claude Code에서 이어서 작업할 맥락을 보내세요. 상대가 받았는지 확인하고 대기 중인 핸드오프를 취소할 수 있습니다."
 heading: "co handoff"
 lead: "Codex나 Claude Code 세션을 팀원의 에이전트에게 넘기세요. 내가 쓴 모든 메시지, AI의 답변, 코드가 있는 위치까지 전달합니다. 먼저 민감한 내용을 가리고, 내 컴퓨터에서 암호화하고, 내가 승인해야만 보냅니다."
-source: "861f6d80ade3"
+source: "3b599e1ae7bd"
 anchors: ["quick-start","what-bob-gets","what-leaves-your-machine","encrypted-on-your-machine","commands","sending","receiving","questions","which-agents-work","what-if-bob-is-offline","can-i-send-one-session-to-several-people"]
 ---
 
-에이전트에게 “이 작업을 Bob에게 넘겨 줘”라고 말하세요. Bob이 자기 Codex나 Claude Code에 한 줄을 붙여 넣으면, 내가 멈춘 곳에서 이어서 작업합니다.
-
-[세션 핸드오프 살펴보기](https://handoff.openonion.ai/#how) 또는 [공유되는 내용 확인하기](https://handoff.openonion.ai/#privacy).
+- 에이전트에게 “이 작업을 Bob에게 넘겨 줘”라고 말하세요. Bob이 자기 Codex나 Claude Code에 한 줄을 붙여 넣으면, 내가 멈춘 곳에서 이어서 작업합니다.
+- [세션 핸드오프 살펴보기](https://handoff.openonion.ai/#how) 또는 [공유되는 내용 확인하기](https://handoff.openonion.ai/#privacy).
+- [Claude Code와 Codex 사이에서 세션 옮기기](/guides/claude-code-codex-handoff) · [中文指南](/zh/guides/claude-code-codex-handoff)
 
 ## 빠른 시작
 

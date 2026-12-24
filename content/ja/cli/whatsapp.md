@@ -1,8 +1,8 @@
 ---
 title: "WhatsApp CLI：受信・返信・送信（co whatsapp）| ConnectOnion"
-description: "QR コードでリンクする WhatsApp CLI です。メッセージを JSON で受信し、返信、ファイルの送信、グループの管理ができます。AI エージェントと WhatsApp の連携にも使えます。"
+description: "QR コードでリンクする WhatsApp CLI です。ターミナルから、メッセージを JSON で受信し、返信、ファイルの送信、グループの管理ができます。"
 heading: "WhatsApp CLI（`co whatsapp`）"
-source: "a3269ba9784d"
+source: "2ba2d910eb77"
 anchors: ["read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment"]
 ---
 

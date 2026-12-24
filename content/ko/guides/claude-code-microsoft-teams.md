@@ -3,8 +3,8 @@ title: "Claude Code·Codex Microsoft Teams 연동 방법 | ConnectOnion"
 description: "Claude Code나 Codex가 터미널에서 Teams 채팅을 읽고 답장 초안을 쓰게 하세요. 회사 또는 학교 계정만 지원하며, 채널 메시지는 포함되지 않습니다."
 heading: "Claude Code나 Codex를 Microsoft Teams에 연결하는 방법"
 lead: "Claude Code나 Codex가 터미널에서 Teams 채팅을 읽고 답장 초안을 쓰게 하세요. 회사 또는 학교 계정만 지원하며, 채널 메시지는 포함되지 않습니다."
-source: "4ecef5771139"
-anchors: ["install-co-and-sign-in","check-your-account","read-a-chat","reply-after-a-preview","ask-your-agent","faq","why-does-my-personal-account-fail","can-it-read-channel-posts","is-this-a-teams-bot","can-it-create-a-teams-meeting","related"]
+source: "308e5b0883b0"
+anchors: ["install-co-and-sign-in","check-your-account","read-a-chat","reply-after-a-preview","ask-your-agent","faq","why-does-my-personal-account-fail","can-it-read-channel-posts","is-this-a-teams-bot","can-it-create-a-teams-meeting","do-i-need-a-microsoft-teams-mcp-server","is-there-a-skill-for-microsoft-teams","related"]
 ---
 
 `co auth microsoft`로 회사 또는 학교 계정에 로그인한 뒤 `co teams check`를 실행하세요. Claude Code나 Codex는 일대일, 그룹, 회의 채팅을 읽고, 미리보기를 거쳐 내 이름으로 메시지를 보낼 수 있습니다. 중요한 제한이 두 가지 있습니다. 개인 Microsoft 계정은 쓸 수 없고, 팀 채널의 메시지는 읽을 수 없으며 채널 이름만 볼 수 있습니다.
@@ -71,6 +71,14 @@ Microsoft는 Teams API를 회사와 학교 계정에만 제공합니다. `co tea
 ### Teams 회의를 만들 수 있나요?
 
 네, `co outlook calendar teams`를 쓰세요. [Outlook 가이드](/guides/claude-code-outlook)를 참고하세요.
+
+### Microsoft Teams MCP 서버가 필요한가요?
+
+아니요. `co teams`는 평범한 명령어입니다. 사용법은 `co teams --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Microsoft Teams용 스킬이 있나요?
+
+아직 없습니다. 에이전트에게 `co teams --help`를 읽으라고 하세요. 모든 옵션이 설명되어 있습니다.
 
 ## 관련 문서
 

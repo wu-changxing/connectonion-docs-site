@@ -3,8 +3,8 @@ title: "Subir videos a YouTube con Claude Code o Codex | ConnectOnion"
 description: "Usa co youtube para subir videos, editar títulos y leer las cifras de un canal desde la terminal. Cada subida necesita el código de una vista previa, así que nada sale por accidente."
 heading: "Cómo subir videos a YouTube con Claude Code o Codex"
 lead: "Usa co youtube para subir videos, editar títulos y leer las cifras de un canal desde la terminal. Cada subida necesita el código de una vista previa, así que nada sale por accidente."
-source: "7af59b53ad23"
-anchors: ["install-co-and-connect-google","find-your-channel-id","preview-the-upload","upload-it","ask-your-agent","faq","can-it-publish-a-video-as-public","can-it-upload-shorts","can-it-upload-to-tiktok-as-well","can-it-read-another-channel","related"]
+source: "e5315cad9f0b"
+anchors: ["install-co-and-connect-google","find-your-channel-id","preview-the-upload","upload-it","ask-your-agent","faq","can-it-publish-a-video-as-public","can-it-upload-shorts","can-it-upload-to-tiktok-as-well","can-it-read-another-channel","do-i-need-a-youtube-mcp-server","is-there-a-skill-for-youtube","related"]
 ---
 
 Ejecuta `co auth google` y pídele a Claude Code o Codex que prepare una subida con `co youtube put --dry-run`. Imprime el plan exacto y un código de confirmación. La subida solo se hace cuando se repite el comando con ese código, y los videos nuevos son privados por defecto. El mismo comando lee los datos del canal y edita títulos y descripciones.
@@ -65,6 +65,14 @@ No. [co tiktok](/cli/tiktok) puede comprobar un plan de publicación, pero no su
 ### ¿Puede leer otro canal?
 
 Sí, los datos públicos y las subidas recientes: `co youtube list @YouTube`.
+
+### ¿Necesito un servidor MCP de YouTube?
+
+No. `co youtube` es un comando normal. `co youtube --help` lo explica, y puede ejecutarlo cualquier agente con un shell. Si ya usas un servidor MCP, puedes conservarlo. Consulta [CLI vs MCP](/guides/cli-vs-mcp).
+
+### ¿Hay una skill para YouTube?
+
+Sí, `co-google`. Ejecuta `co skills link` para añadirla a Claude Code y Codex, así sabrán cuándo usar `co youtube`. Es opcional: un agente también puede ejecutar el comando cuando se lo pidas.
 
 ## Relacionado
 

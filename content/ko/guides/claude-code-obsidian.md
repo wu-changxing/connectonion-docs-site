@@ -3,8 +3,8 @@ title: "Claude Code·Codex Obsidian 연동 방법 | ConnectOnion"
 description: "Claude Code나 Codex가 명령줄에서 옵시디언(Obsidian) 노트를 검색하고, 읽고, 내용을 추가하게 하세요. 플러그인이 필요 없고, 오프라인에서도 되며, 지정한 폴더에서만 동작합니다."
 heading: "Claude Code나 Codex를 Obsidian에 연결하는 방법"
 lead: "Claude Code나 Codex가 명령줄에서 Obsidian 노트를 검색하고, 읽고, 내용을 추가하게 하세요. 플러그인이 필요 없고, 오프라인에서도 되며, 지정한 폴더에서만 동작합니다."
-source: "078bec0bed5c"
-anchors: ["install-co","find-your-vault","search-the-folders-you-choose","preview-a-change-then-save-it","ask-your-agent","faq","claude-code-can-already-read-files-why-use-co-obsidian","does-it-work-with-icloud-or-obsidian-sync","can-it-edit-or-delete-existing-text","are-my-notes-uploaded","related"]
+source: "25cac606a6ef"
+anchors: ["install-co","find-your-vault","search-the-folders-you-choose","preview-a-change-then-save-it","ask-your-agent","faq","claude-code-can-already-read-files-why-use-co-obsidian","does-it-work-with-icloud-or-obsidian-sync","can-it-edit-or-delete-existing-text","are-my-notes-uploaded","do-i-need-a-obsidian-mcp-server","is-there-a-skill-for-obsidian","related"]
 ---
 
 ConnectOnion을 설치하고 `co obsidian`을 실행하세요. Obsidian이 알고 있는 보관함을 찾아 주므로 플러그인, API 키, 로그인이 필요 없습니다. 그러면 Claude Code나 Codex가 노트를 나열하고, 제목·본문·태그·링크를 검색하고, 노트를 읽을 수 있습니다. 노트에 내용을 추가하는 것은 두 단계입니다. 먼저 미리보기를 보고, 그 미리보기에 나온 코드로 두 번째 명령을 실행합니다.
@@ -75,10 +75,18 @@ claude -p "Use co obsidian with the vault Studio to find every open checkbox in 
 
 `co obsidian`은 오프라인에서 동작합니다. 에이전트가 읽은 텍스트는 그 에이전트가 쓰는 AI 모델로 전송됩니다.
 
+### Obsidian MCP 서버가 필요한가요?
+
+아니요. `co obsidian`은 평범한 명령어입니다. 사용법은 `co obsidian --help`에 나오고, 셸이 있는 에이전트라면 무엇이든 실행할 수 있습니다. 이미 MCP 서버를 쓰고 있다면 그대로 써도 됩니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Obsidian용 스킬이 있나요?
+
+네, `co-obsidian`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co obsidian`을 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
 - [co obsidian 레퍼런스](/cli/obsidian)
-- [Claude Code·Codex Notion 연동](/guides/claude-code-notion)
+- [MCP 서버 없이 Claude Code·Codex Notion 연동하기](/guides/claude-code-notion)
 - [회의록을 Linear 이슈로 바꾸기](/guides/meeting-notes-to-linear-issues)
 
 2026-12-23 업데이트. list, search, read, append 미리보기와 Claude Code 요청을 ConnectOnion 1.9.9a5로 테스트 보관함에서 실행했습니다.

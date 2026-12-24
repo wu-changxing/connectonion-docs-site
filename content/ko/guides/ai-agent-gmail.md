@@ -3,7 +3,7 @@ title: "AI 에이전트 Gmail·Outlook 연동 방법 | ConnectOnion"
 description: "co auth google로 Gmail을, co auth microsoft로 Outlook을 AI 에이전트에 연결하세요. OAuth 앱을 등록할 필요가 없으며, 에이전트는 co gmail과 co outlook으로 메일을 읽고, 검색하고, 보내고, 답장합니다."
 heading: "AI 에이전트를 Gmail과 Outlook에 연결하는 방법"
 lead: "co auth google로 Gmail을, co auth microsoft로 Outlook을 AI 에이전트에 연결하세요. OAuth 앱을 등록할 필요가 없으며, 에이전트는 co gmail과 co outlook으로 메일을 읽고, 검색하고, 보내고, 답장합니다."
-source: "f1b79e9ab246"
+source: "57f577cceb24"
 anchors: ["install-and-sign-in","connect-the-account","read-and-search-mail","send-and-reply","use-the-calendar","faq","do-i-need-to-register-an-oauth-app","can-the-agent-draft-without-sending","how-does-an-agent-written-in-python-use-it","can-i-use-more-than-one-google-account","related"]
 ---
 
@@ -81,9 +81,9 @@ co outlook calendar today
 
 ## 관련 문서
 
-- [co gmail 레퍼런스](/cli/gmail)
-- [co outlook 레퍼런스](/cli/outlook)
-- [co gcalendar 레퍼런스](/cli/gcalendar)
-- [Claude Code Gmail 연동](/guides/claude-code-gmail)
+- [Gmail CLI](/cli/gmail)
+- [Outlook CLI](/cli/outlook)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Claude Code·Codex Gmail 연동](/guides/claude-code-gmail)
 
 2026-09-26 업데이트. 명령어는 ConnectOnion 1.8.8에서 확인했습니다.

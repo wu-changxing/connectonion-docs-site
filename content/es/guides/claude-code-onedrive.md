@@ -3,8 +3,8 @@ title: "Conectar Claude Code o Codex con OneDrive o SharePoint | ConnectOnion"
 description: "Dale a Claude Code o Codex un enlace para compartir de OneDrive o SharePoint. Puede listar la carpeta, descargar un archivo y subir el resultado desde la terminal."
 heading: "Cómo conectar Claude Code o Codex con OneDrive y SharePoint"
 lead: "Dale a Claude Code o Codex un enlace para compartir de OneDrive o SharePoint. Puede listar la carpeta, descargar un archivo y subir el resultado desde la terminal."
-source: "77533ad2f6ae"
-anchors: ["install-the-preview-and-sign-in","copy-a-sharing-link","list-and-download","upload-a-file","ask-your-agent","faq","does-a-personal-microsoft-account-work","why-do-i-get-a-404-or-403-error","can-it-delete-files","can-it-search-my-whole-onedrive","related"]
+source: "5acaa7428b84"
+anchors: ["install-the-preview-and-sign-in","copy-a-sharing-link","list-and-download","upload-a-file","ask-your-agent","faq","does-a-personal-microsoft-account-work","why-do-i-get-a-404-or-403-error","can-it-delete-files","can-it-search-my-whole-onedrive","do-i-need-a-onedrive-mcp-server","is-there-a-skill-for-onedrive","related"]
 ---
 
 Ejecuta `co auth microsoft` y pasa un enlace para compartir a `co onedrive`. Claude Code o Codex puede listar lo que contiene la carpeta, descargar un archivo y subir uno nuevo. Trabaja a partir de un enlace, así que solo llega a la carpeta compartida y no recorre toda la unidad. `co onedrive` está en la preview 1.9.9, todavía no en la versión estable.
@@ -66,6 +66,14 @@ No. Para deshacer una subida, elimina el archivo en OneDrive o SharePoint.
 ### ¿Puede buscar en todo mi OneDrive?
 
 No. Trabaja con la carpeta o el archivo al que lleva un enlace.
+
+### ¿Necesito un servidor MCP de OneDrive?
+
+No. `co onedrive` es un comando normal. `co onedrive --help` lo explica, y puede ejecutarlo cualquier agente con un shell. Si ya usas un servidor MCP, puedes conservarlo. Consulta [CLI vs MCP](/guides/cli-vs-mcp).
+
+### ¿Hay una skill para OneDrive?
+
+Todavía no. Pídele a tu agente que lea `co onedrive --help`, que explica todas las opciones.
 
 ## Relacionado
 

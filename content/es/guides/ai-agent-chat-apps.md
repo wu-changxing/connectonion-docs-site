@@ -3,7 +3,7 @@ title: "Conectar un agente de IA con Telegram, Discord, Feishu o SMS | ConnectOn
 description: "Cada app de chat pasa a ser una bandeja de archivos que el agente lee con receive y contesta con reply: co telegram, co discord, co feishu, co lark y co sms. Las conexiones son salientes: sin webhook público."
 heading: "Cómo conectar un agente de IA con Telegram, Discord, Feishu o SMS"
 lead: "Cada app de chat pasa a ser una bandeja de archivos que el agente lee con receive y contesta con reply: co telegram, co discord, co feishu, co lark y co sms. Las conexiones son salientes, así que no hace falta un webhook público."
-source: "ff0999b8a61a"
+source: "c7bb41be0828"
 anchors: ["telegram","discord-experimental","feishu-or-lark","sms","answer-every-message-with-an-agent","faq","do-i-need-a-server-or-public-url","does-it-use-openonion-credits","which-verbs-are-the-same-across-apps","which-parts-are-experimental","related"]
 ---
 
@@ -79,11 +79,11 @@ Telegram, Discord y Feishu llaman directamente a la plataforma con tu propio bot
 
 ## Relacionado
 
-- [Conectar Claude Code o Codex con Telegram](/guides/claude-code-telegram)
-- [Conectar Claude Code o Codex con Discord](/guides/claude-code-discord)
-- [Conectar Claude Code o Codex con Slack](/guides/claude-code-slack)
-- [co feishu · co lark](/cli/feishu)
-- [co sms](/cli/sms)
+- [Bot de Telegram para Claude Code y Codex](/guides/claude-code-telegram)
+- [Bot de Discord para Claude Code y Codex](/guides/claude-code-discord)
+- [Conectar Claude Code o Codex con Slack sin servidor MCP](/guides/claude-code-slack)
+- [CLI de Feishu](/cli/feishu)
+- [CLI de SMS](/cli/sms)
 - [Conectar un agente de IA con WhatsApp](/guides/ai-agent-whatsapp)
 
 Actualizado el 2026-09-26. Comandos comprobados con ConnectOnion 1.8.8.

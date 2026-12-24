@@ -3,7 +3,7 @@ title: "Conectar Codex con tus apps desde la CLI | ConnectOnion"
 description: "Codex puede usar Gmail, Slack, Notion y YouTube con el comando co, pero su sandbox bloquea la red. Una regla concreta lo resuelve. Pasos probados."
 heading: "Cómo conectar Codex con Gmail, Slack, Notion y otras apps"
 lead: "Codex puede usar Gmail, Slack, Notion y YouTube con el comando co, pero su sandbox bloquea la red. Una regla concreta lo resuelve. Pasos probados."
-source: "b12944f53d37"
+source: "fa75bff5cd27"
 anchors: ["install-co-and-link-its-skills","recognise-the-sandbox-error","allow-the-commands-you-trust","check-a-rule-before-you-rely-on-it","ask-codex","faq","why-does-co-work-in-my-terminal-but-fail-in-codex","should-i-turn-the-sandbox-off-instead","can-chatgpt-in-a-browser-use-this","can-co-use-the-connectors-i-added-in-codex","related"]
 ---
 
@@ -75,6 +75,9 @@ Sí. [`co mcp`](/guides/codex-mcp-from-terminal) los llama desde cualquier termi
 
 ## Relacionado
 
+- [Conectar Codex con WeChat](/guides/codex-wechat)
+- [Conectar Codex con Feishu](/guides/codex-feishu)
+- [Conectar Codex con Gmail](/guides/codex-gmail)
 - [Usar tus servidores MCP de Codex desde la terminal](/guides/codex-mcp-from-terminal)
 - [Conectar Claude Code o Codex con Gmail](/guides/claude-code-gmail)
 - [Conectar Claude Code con tus apps](/guides/connect-claude-code-to-apps)

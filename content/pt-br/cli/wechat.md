@@ -2,13 +2,13 @@
 title: "CLI do WeChat para Mac: ler e buscar conversas (co wechat) | ConnectOnion"
 description: "Uma CLI somente leitura do WeChat para Mac. Liste as conversas recentes, leia uma, busque nas suas mensagens e encontre contatos pelo terminal. Ela não envia mensagens."
 heading: "CLI do WeChat (`co wechat`)"
-source: "fddcd90ce007"
+source: "c4084c054d56"
 anchors: ["quick-start","commands","before-you-capture-keys","privacy","missing-messages"]
 ---
 
 Leia pelo terminal suas próprias conversas do WeChat para Mac: liste as recentes, leia uma, busque em todas e procure contatos. O comando é somente leitura. Ele não envia, não responde e não exclui, e só funciona no macOS.
 
-Para um passo a passo do primeiro uso com o Claude Code ou o Codex, veja [Ler o WeChat com o Claude Code ou o Codex](/guides/claude-code-wechat) ([中文](/zh/guides/claude-code-wechat)).
+Para um passo a passo do primeiro uso com o Claude Code ou o Codex, veja [Ler e resumir o histórico de conversas do WeChat com o Claude Code ou o Codex](/guides/claude-code-wechat) ([中文](/zh/guides/claude-code-wechat)).
 
 ## Início rápido
 

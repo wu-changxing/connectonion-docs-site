@@ -3,8 +3,8 @@ title: "Claude Code·Codex Google Calendar 연동 방법 | ConnectOnion"
 description: "Claude Code나 Codex가 구글 캘린더(Google Calendar)를 읽고, 빈 시간을 찾고, 일정이나 Meet 링크를 만들게 하세요. 모든 변경은 확인하기 전까지 미리보기만 보여 줍니다."
 heading: "Claude Code나 Codex를 Google Calendar에 연결하는 방법"
 lead: "Claude Code나 Codex가 Google Calendar를 읽고, 빈 시간을 찾고, 일정이나 Meet 링크를 만들게 하세요. 모든 변경은 확인하기 전까지 미리보기만 보여 줍니다."
-source: "368b723dbcb6"
-anchors: ["install-co-and-connect-google","read-your-calendar","preview-an-event","create-it","ask-your-agent","faq","why-does-free-time-look-wrong","can-it-see-other-people39s-calendars","can-it-delete-events","does-it-support-outlook-calendars","related"]
+source: "781012be1678"
+anchors: ["install-co-and-connect-google","read-your-calendar","preview-an-event","create-it","ask-your-agent","faq","why-does-free-time-look-wrong","can-it-see-other-people39s-calendars","can-it-delete-events","does-it-support-outlook-calendars","how-is-this-different-from-google-calendar39s-mcp-server","is-there-a-skill-for-google-calendar","related"]
 ---
 
 `co auth google`을 한 번 실행하세요. 그러면 Claude Code나 Codex가 `co gcalendar`로 오늘 일정을 읽고, 빈 시간을 찾고, Google Meet 링크가 있는 일정을 만들 수 있습니다. 만들기, 변경, 삭제는 명령에 `--yes`를 넣기 전까지 미리보기만 보여 주므로 날짜와 시간대를 먼저 확인할 수 있습니다.
@@ -71,9 +71,17 @@ co gcalendar meet "Design review" 2027-01-12T11:00:00+11:00 2027-01-12T12:00:00+
 
 `co outlook calendar`를 쓰세요. [Outlook 가이드](/guides/claude-code-outlook)를 참고하세요.
 
+### Google Calendar의 MCP 서버와 무엇이 다른가요?
+
+MCP 서버는 클라이언트마다 설정합니다. `co gcalendar`는 셸이 있는 에이전트라면 무엇이든 실행할 수 있는 명령어 하나입니다. [CLI와 MCP 비교](/guides/cli-vs-mcp)를 참고하세요.
+
+### Google Calendar용 스킬이 있나요?
+
+네, `co-google`입니다. `co skills link`를 실행하면 이 스킬이 Claude Code와 Codex에 추가되어, 두 에이전트가 `co gcalendar`를 언제 써야 하는지 알게 됩니다. 선택 사항입니다. 스킬이 없어도 요청하면 에이전트가 이 명령어를 실행할 수 있습니다.
+
 ## 관련 문서
 
-- [co gcalendar 레퍼런스](/cli/gcalendar)
+- [Google Calendar CLI](/cli/gcalendar)
 - [Claude Code·Codex Gmail 연동](/guides/claude-code-gmail)
 - [Claude Code·Codex Outlook 연동](/guides/claude-code-outlook)
 
