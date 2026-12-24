@@ -3,7 +3,7 @@ title: "Claude Code·Codex로 Synology NAS 파일 검색·다운로드·업로�
 description: "co syno를 쓰면 Claude Code나 Codex가 HTTPS나 QuickConnect로 시놀로지(Synology) NAS 파일을 검색하고, 다운로드하고, 업로드할 수 있습니다. 내 컴퓨터에서 NAS 파일에 접근하는 방법이며, NAS에 Claude Code를 설치하는 것이 아닙니다."
 heading: "Claude Code나 Codex로 Synology NAS 파일을 검색, 다운로드, 업로드하기"
 lead: "co syno를 쓰면 Claude Code나 Codex가 HTTPS나 QuickConnect로 Synology NAS 파일을 검색하고, 다운로드하고, 업로드할 수 있습니다. 내 컴퓨터에서 NAS 파일에 접근하는 방법이며, NAS에 Claude Code를 설치하는 것이 아닙니다."
-source: "81f0049fd38b"
+source: "c7cd32235f6a"
 anchors: ["install-connectonion-with-the-synology-extra","make-a-dsm-user-for-the-agent","sign-in","list-and-search","copy-files-in-both-directions","ask-your-agent","create-a-share-link-that-expires","faq","does-it-work-away-from-home","my-nas-uses-its-own-certificate-can-i-skip-the-check","can-the-agent-see-disk-health-and-storage","do-my-files-pass-through-openonion","can-i-run-claude-code-on-a-synology-nas","do-i-need-a-synology-nas-mcp-server","is-there-a-skill-for-synology-nas","related"]
 ---
 
@@ -100,6 +100,10 @@ co syno share create /home/docs/report.pdf --expires 2027-01-31
 
 ## 관련 문서
 
+- [Synology MCP 서버와 CLI 중 무엇을 쓸까?](/guides/synology-mcp)
+- [SSH 없이 Synology NAS 파일 검색하고 전송하기](/guides/synology-without-ssh)
+- [Synology QuickConnect CLI 로그인과 연결 문제 해결](/guides/synology-quickconnect-cli)
+- [Codex로 Synology NAS의 교정본 검토하기](/guides/codex-synology)
 - [Synology NAS CLI](/cli/synology)
 - [Claude Code·Codex Google Drive 연동](/guides/claude-code-google-drive)
 - [AI 에이전트에 로그인된 브라우저 연결하기](/guides/ai-agent-browser)

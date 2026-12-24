@@ -44,6 +44,8 @@ export function TranslatedDoc({ doc }: { doc: Doc }) {
   const url = BASE_URL + path
   const nav = getPageByHref(englishPath)
   const home = LOCALE_INFO[locale].path
+  const synology = englishPath.includes('synology')
+  const installFirst = synology || englishPath === '/quickstart'
   const isGuide = englishPath.startsWith('/guides/')
   const middle = isGuide ? { label: t.guides, href: localizeHref('/guides', locale) } : nav && { label: navSection(locale, nav.section) }
   const crumbs = [{ label: t.docs, href: home }, ...(middle ? [middle] : []), { label: isGuide || !nav ? page.heading : navTitle(locale, englishPath, page.heading) }]
@@ -83,9 +85,10 @@ export function TranslatedDoc({ doc }: { doc: Doc }) {
           markdownFilename={`${englishPath.slice(1).replaceAll('/', '-')}.${locale}.md`}
         />
         <LanguageLinks englishPath={englishPath} current={locale} label={t.alsoIn} />
+        {installFirst && <InstallConnectOnion lang={locale} synology={synology} />}
         <CliGuideBody html={html} />
-        {isGuide && <InstallConnectOnion lang={locale} />}
-        <ContentNavigation />
+        {isGuide && !installFirst && <InstallConnectOnion lang={locale} />}
+        <ContentNavigation installShown={installFirst} />
       </div>
     </div>
   )

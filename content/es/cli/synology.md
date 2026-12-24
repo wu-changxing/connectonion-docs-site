@@ -1,10 +1,18 @@
 ---
-title: "CLI para NAS de Synology: busca y comparte (co syno) | ConnectOnion"
-description: "Una CLI para NAS de Synology por HTTPS o QuickConnect, sin necesidad de SSH. Busca, descarga y sube archivos, y crea enlaces para compartir que caducan."
+title: "Synology CLI: gestiona archivos del NAS sin SSH | ConnectOnion"
+description: "Busca, transfiere y comparte archivos con enlaces temporales mediante HTTPS o QuickConnect sin instalar paquetes en el NAS."
 heading: "CLI para NAS de Synology (`co syno`)"
-source: "20208657ba9a"
+source: "cebea9b193f1"
 anchors: ["quickconnect-connection","connection-and-monitoring","command-inventory","listings-and-search","transfers-and-ordinary-directories","copy-move-and-pending-operations","sharing","output-and-exits"]
 ---
+
+Entra con una cuenta de DSM que pueda abrir File Station y ejecuta `co syno ls --json` para ver las carpetas compartidas disponibles.
+
+- [¿Servidor MCP de Synology o CLI?](/guides/synology-mcp)
+- [Cómo transferir archivos de Synology NAS sin SSH](/guides/synology-without-ssh)
+- [Synology QuickConnect CLI: acceso y diagnóstico](/guides/synology-quickconnect-cli)
+- [Codex y Synology NAS: revisa un PDF antes de subirlo](/guides/codex-synology)
+- [Claude Code y Synology NAS](/guides/claude-code-synology)
 
 ConnectOnion 1.8.4 ofrece veinte comandos para el día a día con un NAS: perfiles de conexión, inspecciones de solo lectura, archivos normales y enlaces para compartir. Las pruebas de regresión y unos recorridos concretos en un NAS físico cubren las operaciones con archivos y el uso compartido. También se comprobó en un navegador el comportamiento de la contraseña, de un enlace ya caducado y de la revocación. Esto no implica que se haya probado una matriz de equipos ni el cambio de día a medianoche. Consulta las [notas de la versión](../releases/1.8.4.md) para ver las pruebas y los límites pendientes.
 

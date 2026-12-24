@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { QuickStartHeader } from './QuickStartHeader'
+import { InstallConnectOnion } from '../../components/InstallConnectOnion'
 import { ContentNavigation } from '../../components/ContentNavigation'
 import { renderBlogMarkdown } from '../../lib/blog-content.mjs'
 
@@ -23,8 +24,9 @@ export default function QuickStartPage() {
     <div className="px-4 md:px-8 py-16 md:py-24">
       <div className="max-w-4xl mx-auto min-w-0">
         <QuickStartHeader />
+        <InstallConnectOnion />
         <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(body) }} />
-        <ContentNavigation />
+        <ContentNavigation installShown />
       </div>
     </div>
   )

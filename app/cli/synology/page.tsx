@@ -1,8 +1,9 @@
+import Link from 'next/link'
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "Synology CLI & NAS CLI: Search, Transfer, Share | ConnectOnion",
-  "description": "Synology CLI for your NAS (co syno): connect over HTTPS or QuickConnect without SSH, search, download and upload files, and create share links that expire.",
+  "title": "Synology CLI: Manage NAS files without SSH | ConnectOnion",
+  "description": "Use co syno over HTTPS or QuickConnect to search, download, upload and share Synology NAS files from your terminal. No SSH login or NAS package required.",
   "alternates": {
     "canonical": "/cli/synology"
   }
@@ -12,7 +13,18 @@ export default function Page() {
   return (
     <ReleaseCliGuide
       name="synology"
-      intro={<p className="mb-6 leading-7">After signing in, run <code>co syno status --json</code> to check the active NAS profile. Use <code>co syno ls /home/docs --json</code> with a folder you can access, then copy the exact file path from the listing into your download command.</p>}
+      intro={
+        <div className="blog-prose mb-6">
+          <p>Manage Synology NAS files from your computer over HTTPS or QuickConnect. File transfers work without SSH. Sign in with a DSM account that can open File Station, then run <code>co syno ls --json</code> to see your shared folders.</p>
+          <ul>
+            <li><Link href="/guides/synology-mcp">Synology MCP server or CLI? Choosing a NAS connection</Link></li>
+            <li><Link href="/guides/synology-without-ssh">Synology NAS without SSH: Find and transfer files</Link></li>
+            <li><Link href="/guides/synology-quickconnect-cli">Synology QuickConnect CLI: Sign in and verify access</Link></li>
+            <li><Link href="/guides/codex-synology">Codex and Synology NAS: Review files before upload</Link></li>
+            <li><Link href="/guides/claude-code-synology">Claude Code and Synology NAS</Link></li>
+          </ul>
+        </div>
+      }
     />
   )
 }

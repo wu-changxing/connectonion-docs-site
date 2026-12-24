@@ -1,10 +1,18 @@
 ---
-title: "Synology-NAS-CLI: suchen, übertragen, teilen (co syno) | ConnectOnion"
-description: "Eine CLI für dein Synology NAS über HTTPS oder QuickConnect, ohne SSH. Dateien suchen, herunterladen und hochladen und Freigabelinks mit Ablaufdatum erstellen."
+title: "Synology CLI: NAS-Dateien ohne SSH verwalten | ConnectOnion"
+description: "Suche und übertrage Dateien per HTTPS oder QuickConnect und erstelle befristete Freigabelinks. Auf dem NAS brauchst du kein zusätzliches Paket."
 heading: "Synology-NAS-CLI (`co syno`)"
-source: "20208657ba9a"
+source: "cebea9b193f1"
 anchors: ["quickconnect-connection","connection-and-monitoring","command-inventory","listings-and-search","transfers-and-ordinary-directories","copy-move-and-pending-operations","sharing","output-and-exits"]
 ---
+
+Melde dich mit einem DSM-Konto mit Zugriff auf File Station an. Mit `co syno ls --json` siehst du die verfügbaren Freigaben.
+
+- [Synology MCP-Server oder CLI: Was passt besser?](/guides/synology-mcp)
+- [Synology NAS: Dateien ohne SSH finden und übertragen](/guides/synology-without-ssh)
+- [Synology QuickConnect per CLI: Anmeldung und Fehler](/guides/synology-quickconnect-cli)
+- [Codex und Synology NAS: PDF vor dem Upload prüfen](/guides/codex-synology)
+- [Claude Code und Synology NAS](/guides/claude-code-synology)
 
 ConnectOnion 1.8.4 bringt zwanzig alltägliche NAS-Befehle mit: Verbindungsprofile, rein lesende Prüfungen, gewöhnliche Dateien und Freigabelinks. Regressionstests und gezielte Abläufe auf einem echten NAS decken Dateiaktionen und Freigaben ab. Passwort, schon abgelaufene Links und Widerruf wurden auch im Browser geprüft. Das heißt nicht, dass viele Geräte getestet wurden oder der Wechsel um Mitternacht abgedeckt ist. Nachweise und verbleibende Grenzen stehen in den [Versionshinweisen](../releases/1.8.4.md).
 

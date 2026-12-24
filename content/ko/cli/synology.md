@@ -1,10 +1,18 @@
 ---
-title: "Synology NAS CLI: 검색, 전송, 공유(co syno) | ConnectOnion"
-description: "시놀로지(Synology) NAS를 HTTPS나 QuickConnect로 다루는 CLI입니다. SSH가 필요 없습니다. 파일을 검색하고, 다운로드하고, 업로드하고, 만료되는 공유 링크를 만드세요."
+title: "Synology CLI로 SSH 없이 NAS 파일 관리하기 | ConnectOnion"
+description: "HTTPS 또는 QuickConnect로 파일을 검색하고 전송한 뒤 만료일이 있는 공유 링크를 만드세요. NAS에 패키지를 설치할 필요가 없습니다."
 heading: "Synology NAS CLI(`co syno`)"
-source: "20208657ba9a"
+source: "cebea9b193f1"
 anchors: ["quickconnect-connection","connection-and-monitoring","command-inventory","listings-and-search","transfers-and-ordinary-directories","copy-move-and-pending-operations","sharing","output-and-exits"]
 ---
+
+File Station을 열 수 있는 DSM 계정으로 로그인한 다음 `co syno ls --json`으로 접근 가능한 공유 폴더를 확인하세요.
+
+- [Synology MCP 서버와 CLI 중 무엇을 쓸까?](/guides/synology-mcp)
+- [SSH 없이 Synology NAS 파일 검색하고 전송하기](/guides/synology-without-ssh)
+- [Synology QuickConnect CLI 로그인과 연결 문제 해결](/guides/synology-quickconnect-cli)
+- [Codex로 Synology NAS의 교정본 검토하기](/guides/codex-synology)
+- [Claude Code와 Synology NAS 연결](/guides/claude-code-synology)
 
 ConnectOnion 1.8.4는 일상적인 NAS 명령 20개를 제공합니다. 연결 프로필, 읽기 전용 점검, 일반 파일, 공유 링크를 다룹니다. 회귀 테스트와 실제 NAS 한 대에서 진행한 시나리오 테스트로 파일 작업과 공유를 검증했습니다. 비밀번호, 이미 만료된 링크, 공유 취소 동작은 브라우저에서도 확인했습니다. 여러 하드웨어 조합이나 자정 전환 시점까지 검증했다는 뜻은 아닙니다. 근거와 남은 제한은 [릴리스 노트](../releases/1.8.4.md)를 참고하세요.
 

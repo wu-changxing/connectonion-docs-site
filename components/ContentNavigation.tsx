@@ -18,14 +18,14 @@ import { englishPathOf, localeFromPath } from '../lib/i18n'
 import { localizeHref } from '../lib/translated-docs'
 import { navSection, navTitle, ui } from '../lib/ui'
 
-export function ContentNavigation() {
+export function ContentNavigation({ installShown = false }: { installShown?: boolean } = {}) {
   const pathname = usePathname()
   // Guides render their localized install section before related links.
   const section = englishPathOf(pathname).split('/')[1]
   const showInstall = !['guides', 'blog', 'links', 'roadmap', 'releases', 'threat-model'].includes(section)
   return (
     <>
-      {showInstall && <InstallConnectOnion lang={localeFromPath(pathname)} />}
+      {!installShown && showInstall && <InstallConnectOnion lang={localeFromPath(pathname)} />}
       <PageLinks pathname={pathname} />
     </>
   )

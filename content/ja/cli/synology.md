@@ -1,10 +1,18 @@
 ---
-title: "Synology NAS CLI：検索・転送・共有（co syno）| ConnectOnion"
-description: "HTTPS か QuickConnect で使う Synology NAS の CLI です。SSH は要りません。ファイルの検索、ダウンロード、アップロードと、期限付き共有リンクの作成ができます。"
+title: "Synology CLI で SSH を使わず NAS のファイルを管理 | ConnectOnion"
+description: "HTTPS または QuickConnect 経由でファイルを検索、転送し、期限付きリンクを作成します。NAS に追加パッケージは不要です。"
 heading: "Synology NAS CLI（`co syno`）"
-source: "20208657ba9a"
+source: "cebea9b193f1"
 anchors: ["quickconnect-connection","connection-and-monitoring","command-inventory","listings-and-search","transfers-and-ordinary-directories","copy-move-and-pending-operations","sharing","output-and-exits"]
 ---
+
+File Station を開ける DSM アカウントでログインし、`co syno ls --json` で使える共有フォルダーを確認します。
+
+- [Synology MCP サーバーと CLI の選び方](/guides/synology-mcp)
+- [SSH なしで Synology NAS のファイルを検索・転送する](/guides/synology-without-ssh)
+- [Synology QuickConnect CLI での接続とトラブル対処](/guides/synology-quickconnect-cli)
+- [Codex と Synology NAS で校正用 PDF を確認する](/guides/codex-synology)
+- [Claude Code と Synology NAS](/guides/claude-code-synology)
 
 ConnectOnion 1.8.4 には、日常的に使う NAS のコマンドが 20 個あります。接続プロファイル、読み取り専用の確認、通常のファイル操作、共有リンクです。ファイル操作と共有は、回帰テストと、実機の NAS 1 台での重点的な操作で確認しています。パスワード、すでに期限切れのリンク、取り消しの動作は、ブラウザでも確かめました。さまざまな機種での動作や、日付が変わる瞬間の動作まで確認したという意味ではありません。根拠と残っている制限については、[リリースノート](../releases/1.8.4.md)を参照してください。
 

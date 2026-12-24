@@ -596,6 +596,26 @@
     "description": "Let Claude Code or Codex search, download and upload Synology NAS files over HTTPS or QuickConnect with co syno. This is file access from your computer, not installing Claude Code on the NAS.",
     "path": "/guides/claude-code-synology"
   },
+  "/guides/synology-mcp": {
+    "title": "Synology MCP server or CLI? Choosing a NAS connection | ConnectOnion",
+    "description": "Compare a Synology MCP server with co syno for one task: listing shared folders. Check client support, tool permissions and the DSM account before connecting.",
+    "path": "/guides/synology-mcp"
+  },
+  "/guides/synology-without-ssh": {
+    "title": "Synology NAS without SSH: Find and transfer files | ConnectOnion",
+    "description": "Use File Station over HTTPS to find an invoice, download the PDF and preview an upload with the Synology CLI. SSH can stay disabled.",
+    "path": "/guides/synology-without-ssh"
+  },
+  "/guides/synology-quickconnect-cli": {
+    "title": "Synology QuickConnect CLI: Sign in and verify access | ConnectOnion",
+    "description": "Connect to a Synology NAS by QuickConnect ID, check the saved profile and diagnose an empty folder list or a connection timeout.",
+    "path": "/guides/synology-quickconnect-cli"
+  },
+  "/guides/codex-synology": {
+    "title": "Codex and Synology NAS: Review files before upload | ConnectOnion",
+    "description": "Give Codex access to one Synology project folder. Find a PDF, check the exact path and preview a revision before writing to the NAS.",
+    "path": "/guides/codex-synology"
+  },
   "/guides/connect-claude-code-to-apps": {
     "title": "Connect Claude Code to your apps from the CLI | ConnectOnion",
     "description": "Give Claude Code one command line for Gmail, Slack, Notion, YouTube and more. Install co, link its skills, then allow only the commands you trust.",
@@ -768,8 +788,8 @@
     "path": "/cli/onedrive"
   },
   "/cli/synology": {
-    "title": "Synology CLI & NAS CLI: Search, Transfer, Share | ConnectOnion",
-    "description": "Synology CLI for your NAS (co syno): connect over HTTPS or QuickConnect without SSH, search, download and upload files, and create share links that expire.",
+    "title": "Synology CLI: Manage NAS files without SSH | ConnectOnion",
+    "description": "Use co syno over HTTPS or QuickConnect to search, download, upload and share Synology NAS files from your terminal. No SSH login or NAS package required.",
     "path": "/cli/synology"
   },
   "/cli/linear": {
