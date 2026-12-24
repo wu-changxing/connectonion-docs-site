@@ -509,6 +509,11 @@
     "description": "Answers to the questions people ask about giving an AI agent real access: Gmail, Outlook, an email address, a browser, WhatsApp, Telegram, Discord, Feishu and SMS.",
     "path": "/guides"
   },
+  "/guides/fde-agent-framework": {
+    "title": "Agent Framework for Forward Deployed Engineers (FDE)",
+    "description": "Choose an FDE AI agent framework for enterprise internal tools. Compare CLI and MCP for deploying AI agents on legacy ERP with a read-only Sage invoice lookup.",
+    "path": "/guides/fde-agent-framework"
+  },
   "/guides/headless-agents": {
     "title": "Headless agents and headless software | ConnectOnion",
     "description": "See how a forward deployed engineer can turn a Sage ERP invoice lookup into a read-only CLI command and give a ConnectOnion agent access to it.",
@@ -656,6 +661,11 @@
     "title": "CLI vs MCP for AI Agents: Which to Use | ConnectOnion",
     "description": "Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.",
     "path": "/guides/cli-vs-mcp"
+  },
+  "/zh/guides/fde-agent-framework": {
+    "title": "FDE 适合的 Agent 框架｜前线部署工程师的企业交付指南",
+    "description": "企业内部交付用什么 AI Agent 框架？从 Sage 发票查款入手，比较老旧 ERP 接入 AI Agent 方案，看看客户已有的 MCP 服务何时能直接用，何时值得写一条只读命令。",
+    "path": "/zh/guides/fde-agent-framework"
   },
   "/zh/guides/cli-vs-mcp": {
     "title": "CLI vs MCP：智能体如何发现工具 | ConnectOnion",

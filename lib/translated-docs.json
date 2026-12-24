@@ -132,6 +132,7 @@
   "/guides/connectonion-vs-pydantic-ai": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/daily-email-summary-claude-code": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/deepseek-harness-integrations": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/fde-agent-framework": ["zh"],
   "/guides/grok-bot-feishu": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/grok-bot-gmail": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/grok-bot-google-drive": ["zh","ja","ko","es","fr","de","pt-br"],

@@ -19,6 +19,20 @@ export interface PageContent {
 // Page content database - comprehensive full-text search index
 export const pageContentIndex: PageContent[] = [
   {
+    title: 'Choosing an agent framework for forward deployed engineers',
+    href: '/guides/fde-agent-framework',
+    section: 'Guides',
+    keywords: ['agent framework for forward deployed engineers', 'FDE AI agent framework', 'forward deployed engineer AI stack', 'best AI agent framework for enterprise internal tools', 'deploying AI agents on legacy ERP', 'CLI agent vs MCP for enterprise deployment'],
+    content: 'Choose an FDE AI agent framework for enterprise internal tools. Compare CLI and MCP for deploying AI agents on legacy ERP with a read-only Sage invoice lookup.'
+  },
+  {
+    title: '前线部署工程师（FDE）到客户现场怎么选 Agent 框架？',
+    href: '/zh/guides/fde-agent-framework',
+    section: '指南',
+    keywords: ['FDE 适合的 Agent 框架', '前线部署工程师 Agent 框架', '企业内部交付用什么 AI Agent 框架', '老旧 ERP 接入 AI Agent 方案', '不用 MCP 做企业内部 AI 自动化', '替代 LangChain 的轻量企业 Agent 框架'],
+    content: '企业内部交付用什么 AI Agent 框架？从 Sage 发票查款入手，比较老旧 ERP 接入 AI Agent 方案，看看客户已有的 MCP 服务何时能直接用，何时值得写一条只读命令。'
+  },
+  {
     title: 'Move a session between Claude Code and Codex or share it with a teammate',
     href: '/guides/claude-code-codex-handoff',
     section: 'Guides',
