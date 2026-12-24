@@ -43,15 +43,15 @@ const zhName = (app: string) => ZH_NAMES[app] ?? ` ${app} `
 export function installationApp(path: string, lang: string) {
   const [, section, slug] = path.split('/')
   if (!slug) return
-  const entry = section === 'cli'
-    ? Object.values(APPS).find(({ command }) => command === 'co ' + slug)
+  const key = section === 'cli'
+    ? Object.keys(APPS).find((key) => APPS[key].command === 'co ' + slug)
     : section === 'guides'
-      ? APPS[slug] ?? APPS[slug.replace(/^(codex|opencode|hermes-agent|grok-bot|muse|workbuddy|claude-duet)-/, 'claude-code-')]
+      ? slug.replace(/^(codex|opencode|hermes-agent|grok-bot|muse|workbuddy|claude-duet)-/, 'claude-code-')
       : undefined
-  if (!entry) return
-  const { app, command } = entry
+  if (!key || !Object.hasOwn(APPS, key)) return
+  const { app, command } = APPS[key]
   const name = lang === 'zh' ? zhName(app).trimEnd() : lang === 'ja' ? JA_NAMES[app] ?? app : app
-  return { app: name, command }
+  return { app: name, command, guide: `/guides/${key}` }
 }
 
 function mcpAnswer({ app, command }: AppCommand, lang: string): [string, string] {

@@ -8,7 +8,7 @@ import { VscVscode } from 'react-icons/vsc'
 import { trackCompanyEvent } from '../lib/companyAnalytics'
 import { usePathname } from 'next/navigation'
 import { installationApp } from '../lib/guide-skills'
-import { englishPathOf, type Locale } from '../lib/i18n'
+import { BASE_URL, englishPathOf, type Locale } from '../lib/i18n'
 import { localizeHref } from '../lib/translated-docs'
 import { fill, ui } from '../lib/ui'
 import { CopyCommand, copyManually } from './CopyCommand'
@@ -47,9 +47,14 @@ function Logo({ icon }: { icon: string }) {
 export function InstallConnectOnion({ lang = 'en', synology = false }: { lang?: Locale; synology?: boolean }) {
   const t = ui(lang)
   const [copied, setCopied] = useState(false)
-  const app = installationApp(englishPathOf(usePathname()), lang)
-  const setup = [t.localOnly, t.installPrompt, t.skillPrompt].join(' ')
-  const task = synology ? t.synologyPrompt : app ? fill(t.appPrompt, app) : t.examplePrompt
+  const path = englishPathOf(usePathname())
+  const app = installationApp(synology ? '/guides/claude-code-synology' : path, lang)
+  const quickstart = localizeHref('/quickstart', lang)
+  const guide = app && localizeHref(app.guide, lang)
+  const setup = fill(t.installPrompt, { url: BASE_URL + quickstart })
+  const task = app && guide
+    ? fill(synology ? t.synologyPrompt : t.appPrompt, { ...app, url: BASE_URL + guide })
+    : t.examplePrompt
   const prompt = [setup, task].join('\n\n')
 
   async function copyPrompt() {
@@ -74,6 +79,10 @@ export function InstallConnectOnion({ lang = 'en', synology = false }: { lang?: 
         </button>
       </div>
       <p className="mt-3">{t.pastePrompt}</p>
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <Link className="underline" href={quickstart}>{t.quickstart}</Link>
+        {app && guide && <Link className="underline" href={guide}>{app.app} · {t.guides}</Link>}
+      </div>
       <details className="mt-2 text-sm">
         <summary className="w-fit cursor-pointer font-semibold">{t.previewPrompt}</summary>
         <p className="mt-2 select-all whitespace-pre-line break-words rounded-lg bg-[var(--oo-surface-sunk)] px-4 py-3 leading-6">{prompt}</p>
@@ -100,7 +109,7 @@ export function InstallConnectOnion({ lang = 'en', synology = false }: { lang?: 
       <p className="mt-3 text-sm text-[var(--oo-text-muted)]">{t.terminalNote}</p>
       <details className="mt-4">
         <summary className="w-fit cursor-pointer text-sm font-semibold">{t.manualInstall}</summary>
-        <p className="my-3">{t.installIntro} <Link className="underline" href={localizeHref('/quickstart', lang)}>{t.quickstart}</Link></p>
+        <p className="my-3">{t.installIntro}</p>
         <CopyCommand cmd="pip install connectonion && co skills link" lang={lang} location="guide_cta" />
       </details>
     </section>
