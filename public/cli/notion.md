@@ -1,4 +1,4 @@
-# Notion CLI (`co notion`)
+# Notion pages and databases: `co notion`
 
 List what your Notion key can read, search titles, read a page and
 query a database from the terminal; create a page, append to one, add a

@@ -29,6 +29,48 @@ Host that answers through Claude Code.
 
 ## Candidates for 1.9.9
 
+Preview **1.9.9a7** searches older WeChat messages on your Mac and reports unfinished REM tasks.
+The [preview notes](releases/1.9.9a7.md) explain where to find chat updates and how to resume a round.
+
+```bash
+python -m pip install --upgrade 'connectonion==1.9.9a7'
+```
+
+Preview **1.9.9a6** lets the calling agent write the handoff report, so `co handoff send` no longer waits on a managed
+model ([#4117](https://github.com/openonion/connectonion/pull/4117)). It also ships experimental connectors, `co gsc`,
+scheduled Gmail send, and the browser, mail and REM work merged since 1.9.9a5.
+[Preview notes](releases/1.9.9a6.md).
+
+```bash
+python -m pip install --upgrade 'connectonion==1.9.9a6'
+```
+
+Preview **1.9.9a5** fixes what a real-account test of 1.9.9a4 found: a WhatsApp send with no text says why, Outlook
+previews drop invisible padding and `--mailbox` keeps your sign-in, and `co rem doctor`, `status`, `sync --dry-run` and
+`sources` say what is true ([#3863](https://github.com/openonion/connectonion/pull/3863),
+[#3865](https://github.com/openonion/connectonion/pull/3865), [#3866](https://github.com/openonion/connectonion/pull/3866),
+[#3867](https://github.com/openonion/connectonion/pull/3867)). [Preview notes](releases/1.9.9a5.md).
+
+```bash
+python -m pip install --upgrade 'connectonion==1.9.9a5'
+```
+
+Preview **1.9.9a4** makes `co ai --harness antigravity` and REM's Antigravity runner accept a model and an effort
+that disagree, with the explicit effort winning, and lists each agy model once
+([#3809](https://github.com/openonion/connectonion/pull/3809)). [Preview notes](releases/1.9.9a4.md).
+
+```bash
+python -m pip install --upgrade 'connectonion==1.9.9a4'
+```
+
+Preview **1.9.9a3** makes `co auth microsoft --read-only` work without an app of your own: read-only mail scopes on
+sign-in and refresh, never wider, an admin link that approves reading mail only, and a sign-in you can finish over SSH
+([#3815](https://github.com/openonion/connectonion/pull/3815), [#3817](https://github.com/openonion/connectonion/pull/3817)). [Preview notes](releases/1.9.9a3.md).
+
+```bash
+python -m pip install --upgrade 'connectonion==1.9.9a3'
+```
+
 Preview **1.9.9a2** fixes `co browser` where it stalled or failed without saying why: sandboxed agents, named tabs
 in the WTF Browser, the macOS Keychain prompt, the first engine download and a browser left running from an older co ([#3812](https://github.com/openonion/connectonion/pull/3812)). [Preview notes](releases/1.9.9a2.md).
 

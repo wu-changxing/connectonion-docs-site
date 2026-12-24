@@ -1,4 +1,4 @@
-# Google Calendar CLI (`co gcalendar`)
+# co gcalendar
 
 Run `co auth google`, then `co gcalendar list`. Event IDs are stable IDs, not row numbers.
 

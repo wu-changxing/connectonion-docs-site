@@ -1,4 +1,4 @@
-# MCP CLI (`co mcp`)
+# co mcp
 
 > Experimental. Built on Codex's app-server protocol, which Codex itself marks experimental.
 

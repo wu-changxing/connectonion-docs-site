@@ -1,4 +1,4 @@
-# TikTok CLI (`co tiktok`)
+# co tiktok
 
 > **Experimental.** Nothing is uploaded or posted: `--confirm` checks the plan and then refuses.
 

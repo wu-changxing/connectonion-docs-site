@@ -1,4 +1,4 @@
-# Microsoft Teams CLI (`co teams`)
+# Microsoft Teams: `co teams`
 
 Read your Microsoft Teams 1:1, group and meeting chats from the terminal, send
 plain-text chat messages with a preview step, and list joined teams and their
