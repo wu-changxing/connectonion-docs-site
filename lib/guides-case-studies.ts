@@ -51,34 +51,34 @@ export const caseStudiesZh: Guide = {
   description: '用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。',
   updated: '2026-12-23',
   checked: '命令已对照本机 co 帮助和英文指南中的发票查询示例核对。',
-  answer: '财务催款前要查账，项目群里要找人跟进，换人排查故障时还得说清楚试过哪些办法。按手头的事选一个案例。\n\n- [这张发票还差款吗？](#sage-erp)\n- [群里定了什么，谁来跟进？](#mac)\n- [同事接手后，怎么接着查？](#claude-code-codex)',
+  answer: '催款前要核对到账情况，在项目群里得弄清谁来跟进，换人排查故障时还要交代试过哪些办法。你可以按手头的任务，直接跳到对应的案例。\n\n- [这张发票还差款吗？](#sage-erp)\n- [群里定了什么，谁来跟进？](#mac)\n- [同事接手后，怎么接着查？](#claude-code-codex)',
   steps: [
     {
       name: '在 Sage ERP 里查收款状态',
-      text: '一家企业原来靠浏览器截图定位字段，页面布局一变，自动点击就可能点错地方。后来，客户把这套 [Sage ERP 流程](https://github.com/wu-changxing/connectonion-docs-site/issues/388)改成了智能体能直接调用的命令。客户自己维护这层接口，也负责控制查账权限。ConnectOnion 没有内置 Sage 命令。\n\n**先用样例数据试一下。** 把[英文指南里的脚本](/guides/headless-agents)保存为 `invoice_status.py`。智能体看过 `--help` 就知道该传什么参数。每次只查一张发票，结果直接输出为文本，财务可以复查，工程师也能写测试。下面的 `INV-42` 返回 `part paid`（已收部分款项）。最后一条故意查一个不存在的编号，会报错。查不到就先核实，别直接催款。',
+      text: '一家企业原先靠浏览器截图定位字段，页面布局一变，自动化程序就可能点错地方。为此，客户把这套 [Sage ERP 流程](https://github.com/wu-changxing/connectonion-docs-site/issues/388)改写成智能体可以直接调用的命令。ConnectOnion 没有内置 Sage 命令，这层接口由客户自行维护，并由客户决定谁能查账。\n\n把[无头智能体指南里的脚本](/guides/headless-agents)保存为 `invoice_status.py`，就能用**样例数据**查询发票。智能体先读 `--help` 了解参数，每次传入一张发票的编号，得到的文本结果便于财务人员复查，也方便工程师编写测试。查询 `INV-42` 会返回 `part paid`（已收部分款项），最后一条命令则故意用一个不存在的编号演示报错。遇到查无记录的情况，先核实原因，别据此催款。',
       code: invoice,
     },
     {
       name: '在 Mac 上整理微信群待办',
-      text: '项目群里聊了半天，提议下周上线，最后有人拍板吗？让智能体把「已定事项」「负责人」「还要确认的问题」分开列，每条附上原消息时间。没人认领的事就标「待认领」。\n\n[co wechat](/cli/wechat) 仅支持 macOS，只读这台 Mac 上你自己的微信记录，不能往群里发消息。首次运行可能需要授权访问文件夹、获取数据库密钥。获取密钥时可能会退出微信并打开重新签名的副本，请先看[操作风险](/zh/guides/claude-code-wechat)。\n\n**先看列表末尾的覆盖情况。** 缺少密钥的数据库会逐个列出，做摘要时要注明记录有缺口。把最后一行的 `1` 换成目标群的序号，只让模型处理你有权分享的消息。',
+      text: '项目群里有人提议下周上线，大家讨论了半天。要查清上线日期是否已经敲定，可以让智能体把「已定事项」「负责人」「还要确认的问题」分开列出，每条附上原消息的时间，还没人接手的事标为「待认领」。\n\n[co wechat](/cli/wechat) 仅支持 macOS，只读这台 Mac 上你自己的微信记录，不能往群里发消息。首次运行时，程序可能需要你授权访问文件夹并获取数据库密钥。请先阅读[操作风险](/zh/guides/claude-code-wechat)，因为获取密钥时，程序可能会退出微信并打开重新签名的副本。\n\n列表末尾的**覆盖情况**会逐一列出缺少密钥的数据库，如果记录不全，请在摘要里注明缺口。把最后一行的 `1` 换成目标群的序号，只让模型处理你有权分享的消息。',
       code: wechat,
     },
     {
       name: '把 Claude Code 的排查记录交给用 Codex 的同事',
-      text: '登录测试一直没过。交班时，同事最需要知道哪些办法试过了、卡在哪一步。在项目目录里运行实验性命令 [co handoff](/cli/handoff)，把 `corin` 换成同事的联系人名称。\n\n**先看草稿。** `send` 默认只在本机生成并预览草稿。写了任务名，草稿里仍可能包含整段对话。逐项核对收件人、原话和代码，确认可以分享后，把预览里的编号填到 `DRAFT_ID`，再执行 `co handoff send corin --draft DRAFT_ID --yes`。交接内容在本机加密后才发出。同事在 Codex 里打开交接提示，接受后就能接着查。',
+      text: '登录测试一直没通过，交班时得让接手的同事知道你已经试过哪些办法，排查卡在了哪一步。在项目目录里运行实验性命令 [co handoff](/cli/handoff)，把 `corin` 换成同事的联系人名称。\n\n即使指定了任务名，草稿里仍可能包含整段对话，因此发送前务必**核对草稿**。`send` 默认只在本机生成并预览草稿，请逐项检查收件人、原话和代码，确认可以分享后，把预览里的编号填到 `DRAFT_ID`，再执行 `co handoff send corin --draft DRAFT_ID --yes`。交接内容在本机加密后才会发出，同事在 Codex 里打开并接受交接提示，便能接着排查。',
       code: 'co handoff send corin "排查登录测试失败的原因" --agent claude',
     },
   ],
   faq: [
-    ['只想交接排查结论，怎么避免带上整段对话？', '把结论写进 `notes.md`，用 `co handoff send corin --from-file notes.md --no-code` 预览。发之前再检查一遍文件里有没有敏感信息。'],
-    ['群摘要里没提到某件事，就说明没人讨论过吗？', '不能这么判断。示例只取最近 50 条可读消息。还要核对群号、消息时间和数据库覆盖情况。'],
+    ['只想交接排查结论，怎么避免带上整段对话？', '把结论写进 `notes.md`，用 `co handoff send corin --from-file notes.md --no-code` 预览，发送前再检查一遍文件中是否含有敏感信息。'],
+    ['群摘要里没提到某件事，就说明没人讨论过吗？', '示例只读取最近 50 条可读消息，单凭摘要无法判断群里是否讨论过这件事，还得核对群号、消息时间和数据库覆盖情况。'],
   ],
   related: [
-    ['Sage 发票查询脚本（英文）', '/guides/headless-agents'],
+    ['Sage 发票查询脚本', '/guides/headless-agents'],
     ['让 Codex 读取微信聊天记录', '/zh/guides/codex-wechat'],
-    ['微信命令与数据覆盖范围（英文）', '/cli/wechat'],
+    ['微信命令与数据覆盖范围', '/cli/wechat'],
     ['在 Claude Code 和 Codex 之间交接会话', '/zh/guides/claude-code-codex-handoff'],
-    ['会话交接与加密说明（英文）', '/cli/handoff'],
+    ['会话交接与加密说明', '/cli/handoff'],
   ],
   keywords: ['ConnectOnion 实战案例', 'Sage ERP', '微信群摘要', 'co wechat', '会话交接', 'co handoff', 'Claude Code', 'Codex'],
 }
