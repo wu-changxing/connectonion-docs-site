@@ -1,4 +1,4 @@
-# Obsidian CLI (`co obsidian`)
+# Obsidian notes from the terminal
 
 `co obsidian` discovers local vaults and lists, reads and searches Markdown
 notes in selected folders. `create` and `append` add explicit, preview-bound
