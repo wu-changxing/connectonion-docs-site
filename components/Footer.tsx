@@ -173,6 +173,15 @@ export default function Footer() {
               ConnectOnion
             </Link>
             <p className="mt-4 text-[15px] leading-relaxed text-[var(--oo-grey-400)]">{t.intro}</p>
+            <a
+              lang="en"
+              href="https://www.nvidia.com/en-us/startups/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex min-h-6 items-center rounded-full border px-2.5 text-xs font-semibold no-underline hover:underline border-[var(--oo-grey-800)] text-[var(--oo-grey-400)]"
+            >
+              Member of NVIDIA Inception
+            </a>
           </div>
           {t.cols.map((col) => (
             <div key={col.title}>
