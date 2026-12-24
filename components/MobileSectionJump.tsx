@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { localeFromPath } from '../lib/i18n'
+import { ui } from '../lib/ui'
 import { HiOutlineListBullet } from 'react-icons/hi2'
 
 interface Heading {
@@ -13,6 +15,7 @@ interface Heading {
 export function MobileSectionJump() {
   const [headings, setHeadings] = useState<Heading[]>([])
   const pathname = usePathname()
+  const t = ui(localeFromPath(pathname))
 
   useEffect(() => {
     setHeadings([])
@@ -60,9 +63,9 @@ export function MobileSectionJump() {
           onChange={handleChange}
           defaultValue=""
           className="min-w-0 w-full min-h-11 text-[14px] text-gray-900 font-medium bg-transparent appearance-none cursor-pointer pr-5"
-          aria-label="Jump to section"
+          aria-label={t.jumpToSection}
         >
-          <option value="" disabled className="text-gray-500">Jump to section…</option>
+          <option value="" disabled className="text-gray-500">{t.jumpToSection}…</option>
           {headings.map(h => (
             <option key={h.id} value={h.id} className="text-gray-900">
               {h.level === 3 ? '  · ' : ''}{h.text}

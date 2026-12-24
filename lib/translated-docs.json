@@ -1,1214 +1,248 @@
-[
-  {
-    "locale": "zh",
-    "path": "/zh/guides/cli-vs-mcp",
-    "englishPath": "/guides/cli-vs-mcp",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/cli-vs-mcp",
-    "englishPath": "/guides/cli-vs-mcp",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ko",
-    "path": "/ko/guides/cli-vs-mcp",
-    "englishPath": "/guides/cli-vs-mcp",
-    "hreflang": "ko"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/wechat-ai-agent",
-    "englishPath": "/guides/wechat-ai-agent",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-wechat",
-    "englishPath": "/guides/claude-code-wechat",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-feishu",
-    "englishPath": "/guides/claude-code-feishu",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides",
-    "englishPath": "/guides",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/connect-claude-code-to-apps",
-    "englishPath": "/guides/connect-claude-code-to-apps",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/connect-codex-to-apps",
-    "englishPath": "/guides/connect-codex-to-apps",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/connect-opencode-to-apps",
-    "englishPath": "/guides/connect-opencode-to-apps",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/connect-hermes-agent-to-apps",
-    "englishPath": "/guides/connect-hermes-agent-to-apps",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-gmail",
-    "englishPath": "/guides/claude-code-gmail",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-outlook",
-    "englishPath": "/guides/claude-code-outlook",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/ai-agent-whatsapp",
-    "englishPath": "/guides/ai-agent-whatsapp",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-telegram",
-    "englishPath": "/guides/claude-code-telegram",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-slack",
-    "englishPath": "/guides/claude-code-slack",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-discord",
-    "englishPath": "/guides/claude-code-discord",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-google-drive",
-    "englishPath": "/guides/claude-code-google-drive",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-google-sheets",
-    "englishPath": "/guides/claude-code-google-sheets",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-google-calendar",
-    "englishPath": "/guides/claude-code-google-calendar",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-youtube",
-    "englishPath": "/guides/claude-code-youtube",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-tiktok",
-    "englishPath": "/guides/claude-code-tiktok",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-notion",
-    "englishPath": "/guides/claude-code-notion",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-obsidian",
-    "englishPath": "/guides/claude-code-obsidian",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-synology",
-    "englishPath": "/guides/claude-code-synology",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-mcp-from-terminal",
-    "englishPath": "/guides/codex-mcp-from-terminal",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/daily-email-summary-claude-code",
-    "englishPath": "/guides/daily-email-summary-claude-code",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/what-is-an-agent-cli-harness",
-    "englishPath": "/guides/what-is-an-agent-cli-harness",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/ai-agent-gmail",
-    "englishPath": "/guides/ai-agent-gmail",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/ai-agent-email-address",
-    "englishPath": "/guides/ai-agent-email-address",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/ai-agent-browser",
-    "englishPath": "/guides/ai-agent-browser",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/ai-agent-chat-apps",
-    "englishPath": "/guides/ai-agent-chat-apps",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-jira",
-    "englishPath": "/guides/claude-code-jira",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-asana",
-    "englishPath": "/guides/claude-code-asana",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-onedrive",
-    "englishPath": "/guides/claude-code-onedrive",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-granola",
-    "englishPath": "/guides/claude-code-granola",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-canny",
-    "englishPath": "/guides/claude-code-canny",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/meeting-notes-to-linear-issues",
-    "englishPath": "/guides/meeting-notes-to-linear-issues",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/cli-for-ai-agents",
-    "englishPath": "/guides/cli-for-ai-agents",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/connectonion-vs-langchain",
-    "englishPath": "/guides/connectonion-vs-langchain",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/connectonion-vs-crewai",
-    "englishPath": "/guides/connectonion-vs-crewai",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/connectonion-vs-pydantic-ai",
-    "englishPath": "/guides/connectonion-vs-pydantic-ai",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/connectonion-vs-openai-agents-sdk",
-    "englishPath": "/guides/connectonion-vs-openai-agents-sdk",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides",
-    "englishPath": "/guides",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/what-is-an-agent-cli-harness",
-    "englishPath": "/guides/what-is-an-agent-cli-harness",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-gmail",
-    "englishPath": "/guides/claude-code-gmail",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/ai-agent-gmail",
-    "englishPath": "/guides/ai-agent-gmail",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/ai-agent-email-address",
-    "englishPath": "/guides/ai-agent-email-address",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/ai-agent-browser",
-    "englishPath": "/guides/ai-agent-browser",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/ai-agent-whatsapp",
-    "englishPath": "/guides/ai-agent-whatsapp",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/ai-agent-chat-apps",
-    "englishPath": "/guides/ai-agent-chat-apps",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-outlook",
-    "englishPath": "/guides/claude-code-outlook",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-slack",
-    "englishPath": "/guides/claude-code-slack",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-telegram",
-    "englishPath": "/guides/claude-code-telegram",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-discord",
-    "englishPath": "/guides/claude-code-discord",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-google-drive",
-    "englishPath": "/guides/claude-code-google-drive",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-synology",
-    "englishPath": "/guides/claude-code-synology",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/connect-claude-code-to-apps",
-    "englishPath": "/guides/connect-claude-code-to-apps",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/connect-codex-to-apps",
-    "englishPath": "/guides/connect-codex-to-apps",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/connect-opencode-to-apps",
-    "englishPath": "/guides/connect-opencode-to-apps",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/connect-hermes-agent-to-apps",
-    "englishPath": "/guides/connect-hermes-agent-to-apps",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/wechat-ai-agent",
-    "englishPath": "/guides/wechat-ai-agent",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-wechat",
-    "englishPath": "/guides/claude-code-wechat",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-google-calendar",
-    "englishPath": "/guides/claude-code-google-calendar",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-youtube",
-    "englishPath": "/guides/claude-code-youtube",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-notion",
-    "englishPath": "/guides/claude-code-notion",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-feishu",
-    "englishPath": "/guides/claude-code-feishu",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-mcp-from-terminal",
-    "englishPath": "/guides/codex-mcp-from-terminal",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-obsidian",
-    "englishPath": "/guides/claude-code-obsidian",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-linear",
-    "englishPath": "/guides/claude-code-linear",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-jira",
-    "englishPath": "/guides/claude-code-jira",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-asana",
-    "englishPath": "/guides/claude-code-asana",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-google-sheets",
-    "englishPath": "/guides/claude-code-google-sheets",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-microsoft-teams",
-    "englishPath": "/guides/claude-code-microsoft-teams",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-onedrive",
-    "englishPath": "/guides/claude-code-onedrive",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-onenote",
-    "englishPath": "/guides/claude-code-onenote",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-granola",
-    "englishPath": "/guides/claude-code-granola",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-canny",
-    "englishPath": "/guides/claude-code-canny",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/claude-code-tiktok",
-    "englishPath": "/guides/claude-code-tiktok",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/daily-email-summary-claude-code",
-    "englishPath": "/guides/daily-email-summary-claude-code",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/meeting-notes-to-linear-issues",
-    "englishPath": "/guides/meeting-notes-to-linear-issues",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/cli-for-ai-agents",
-    "englishPath": "/guides/cli-for-ai-agents",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/connectonion-vs-langchain",
-    "englishPath": "/guides/connectonion-vs-langchain",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/connectonion-vs-crewai",
-    "englishPath": "/guides/connectonion-vs-crewai",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/connectonion-vs-pydantic-ai",
-    "englishPath": "/guides/connectonion-vs-pydantic-ai",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/connectonion-vs-openai-agents-sdk",
-    "englishPath": "/guides/connectonion-vs-openai-agents-sdk",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog",
-    "englishPath": "/blog",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/topics/remote-browser",
-    "englishPath": "/blog/topics/remote-browser",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/topics/codex-and-claude-code",
-    "englishPath": "/blog/topics/codex-and-claude-code",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/topics/agent-permissions",
-    "englishPath": "/blog/topics/agent-permissions",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/topics/agent-memory",
-    "englishPath": "/blog/topics/agent-memory",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/topics/agent-email",
-    "englishPath": "/blog/topics/agent-email",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/topics/agent-cli-design",
-    "englishPath": "/blog/topics/agent-cli-design",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/topics/testing-ai-agents",
-    "englishPath": "/blog/topics/testing-ai-agents",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/a-memory-must-know-who-spoke",
-    "englishPath": "/blog/a-memory-must-know-who-spoke",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/authorise-in-advance-so-nobody-signs-at-3am",
-    "englishPath": "/blog/authorise-in-advance-so-nobody-signs-at-3am",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/every-test-was-green-and-it-had-never-worked",
-    "englishPath": "/blog/every-test-was-green-and-it-had-never-worked",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
-    "englishPath": "/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/the-cli-is-the-product",
-    "englishPath": "/blog/the-cli-is-the-product",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/blog/the-login-you-already-have",
-    "englishPath": "/blog/the-login-you-already-have",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog",
-    "englishPath": "/blog",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/topics/remote-browser",
-    "englishPath": "/blog/topics/remote-browser",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/topics/codex-and-claude-code",
-    "englishPath": "/blog/topics/codex-and-claude-code",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/topics/agent-permissions",
-    "englishPath": "/blog/topics/agent-permissions",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/topics/agent-memory",
-    "englishPath": "/blog/topics/agent-memory",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/topics/agent-email",
-    "englishPath": "/blog/topics/agent-email",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/topics/agent-cli-design",
-    "englishPath": "/blog/topics/agent-cli-design",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/topics/testing-ai-agents",
-    "englishPath": "/blog/topics/testing-ai-agents",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/a-memory-must-know-who-spoke",
-    "englishPath": "/blog/a-memory-must-know-who-spoke",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/authorise-in-advance-so-nobody-signs-at-3am",
-    "englishPath": "/blog/authorise-in-advance-so-nobody-signs-at-3am",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/every-test-was-green-and-it-had-never-worked",
-    "englishPath": "/blog/every-test-was-green-and-it-had-never-worked",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
-    "englishPath": "/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/the-cli-is-the-product",
-    "englishPath": "/blog/the-cli-is-the-product",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/blog/the-login-you-already-have",
-    "englishPath": "/blog/the-login-you-already-have",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/deepseek-harness-integrations",
-    "englishPath": "/guides/deepseek-harness-integrations",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/deepseek-harness-integrations",
-    "englishPath": "/guides/deepseek-harness-integrations",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-wechat",
-    "englishPath": "/guides/codex-wechat",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-wechat",
-    "englishPath": "/guides/codex-wechat",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-feishu",
-    "englishPath": "/guides/codex-feishu",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-feishu",
-    "englishPath": "/guides/codex-feishu",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-whatsapp",
-    "englishPath": "/guides/codex-whatsapp",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-whatsapp",
-    "englishPath": "/guides/codex-whatsapp",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-gmail",
-    "englishPath": "/guides/codex-gmail",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-gmail",
-    "englishPath": "/guides/codex-gmail",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-google-drive",
-    "englishPath": "/guides/codex-google-drive",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-google-drive",
-    "englishPath": "/guides/codex-google-drive",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-outlook",
-    "englishPath": "/guides/codex-outlook",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-outlook",
-    "englishPath": "/guides/codex-outlook",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-slack",
-    "englishPath": "/guides/codex-slack",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-slack",
-    "englishPath": "/guides/codex-slack",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-telegram",
-    "englishPath": "/guides/codex-telegram",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-telegram",
-    "englishPath": "/guides/codex-telegram",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-notion",
-    "englishPath": "/guides/codex-notion",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-notion",
-    "englishPath": "/guides/codex-notion",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-google-calendar",
-    "englishPath": "/guides/codex-google-calendar",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-google-calendar",
-    "englishPath": "/guides/codex-google-calendar",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/codex-youtube",
-    "englishPath": "/guides/codex-youtube",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/codex-youtube",
-    "englishPath": "/guides/codex-youtube",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-wechat",
-    "englishPath": "/guides/hermes-agent-wechat",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-wechat",
-    "englishPath": "/guides/hermes-agent-wechat",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-feishu",
-    "englishPath": "/guides/hermes-agent-feishu",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-feishu",
-    "englishPath": "/guides/hermes-agent-feishu",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-whatsapp",
-    "englishPath": "/guides/hermes-agent-whatsapp",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-whatsapp",
-    "englishPath": "/guides/hermes-agent-whatsapp",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-gmail",
-    "englishPath": "/guides/hermes-agent-gmail",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-gmail",
-    "englishPath": "/guides/hermes-agent-gmail",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-google-drive",
-    "englishPath": "/guides/hermes-agent-google-drive",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-google-drive",
-    "englishPath": "/guides/hermes-agent-google-drive",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-outlook",
-    "englishPath": "/guides/hermes-agent-outlook",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-outlook",
-    "englishPath": "/guides/hermes-agent-outlook",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-slack",
-    "englishPath": "/guides/hermes-agent-slack",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-slack",
-    "englishPath": "/guides/hermes-agent-slack",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-telegram",
-    "englishPath": "/guides/hermes-agent-telegram",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-telegram",
-    "englishPath": "/guides/hermes-agent-telegram",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-notion",
-    "englishPath": "/guides/hermes-agent-notion",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-notion",
-    "englishPath": "/guides/hermes-agent-notion",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-google-calendar",
-    "englishPath": "/guides/hermes-agent-google-calendar",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-google-calendar",
-    "englishPath": "/guides/hermes-agent-google-calendar",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/hermes-agent-youtube",
-    "englishPath": "/guides/hermes-agent-youtube",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/hermes-agent-youtube",
-    "englishPath": "/guides/hermes-agent-youtube",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-wechat",
-    "englishPath": "/guides/opencode-wechat",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-wechat",
-    "englishPath": "/guides/opencode-wechat",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-feishu",
-    "englishPath": "/guides/opencode-feishu",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-feishu",
-    "englishPath": "/guides/opencode-feishu",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-whatsapp",
-    "englishPath": "/guides/opencode-whatsapp",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-whatsapp",
-    "englishPath": "/guides/opencode-whatsapp",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-gmail",
-    "englishPath": "/guides/opencode-gmail",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-gmail",
-    "englishPath": "/guides/opencode-gmail",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-google-drive",
-    "englishPath": "/guides/opencode-google-drive",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-google-drive",
-    "englishPath": "/guides/opencode-google-drive",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-outlook",
-    "englishPath": "/guides/opencode-outlook",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-outlook",
-    "englishPath": "/guides/opencode-outlook",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-slack",
-    "englishPath": "/guides/opencode-slack",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-slack",
-    "englishPath": "/guides/opencode-slack",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-telegram",
-    "englishPath": "/guides/opencode-telegram",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-telegram",
-    "englishPath": "/guides/opencode-telegram",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-notion",
-    "englishPath": "/guides/opencode-notion",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-notion",
-    "englishPath": "/guides/opencode-notion",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-google-calendar",
-    "englishPath": "/guides/opencode-google-calendar",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-google-calendar",
-    "englishPath": "/guides/opencode-google-calendar",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/opencode-youtube",
-    "englishPath": "/guides/opencode-youtube",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/opencode-youtube",
-    "englishPath": "/guides/opencode-youtube",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/grok-bot-vs-muse",
-    "englishPath": "/guides/grok-bot-vs-muse",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/grok-bot-wechat",
-    "englishPath": "/guides/grok-bot-wechat",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/muse-wechat",
-    "englishPath": "/guides/muse-wechat",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-duet-wechat",
-    "englishPath": "/guides/claude-duet-wechat",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-codex-handoff",
-    "englishPath": "/guides/claude-code-codex-handoff",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/workbuddy-wechat",
-    "englishPath": "/guides/workbuddy-wechat",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/grok-bot-google-drive",
-    "englishPath": "/guides/grok-bot-google-drive",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/grok-bot-gmail",
-    "englishPath": "/guides/grok-bot-gmail",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/grok-bot-feishu",
-    "englishPath": "/guides/grok-bot-feishu",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/send-outlook-email-cli",
-    "englishPath": "/guides/send-outlook-email-cli",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/mistral-models",
-    "englishPath": "/guides/mistral-models",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/openrouter-models",
-    "englishPath": "/guides/openrouter-models",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-linear",
-    "englishPath": "/guides/claude-code-linear",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-microsoft-teams",
-    "englishPath": "/guides/claude-code-microsoft-teams",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/claude-code-onenote",
-    "englishPath": "/guides/claude-code-onenote",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/muse-integrations",
-    "englishPath": "/guides/muse-integrations",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "zh",
-    "path": "/zh/guides/muse-whatsapp",
-    "englishPath": "/guides/muse-whatsapp",
-    "hreflang": "zh-CN"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/muse-integrations",
-    "englishPath": "/guides/muse-integrations",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/muse-whatsapp",
-    "englishPath": "/guides/muse-whatsapp",
-    "hreflang": "ja"
-  },
-  {
-    "locale": "ja",
-    "path": "/ja/guides/muse-wechat",
-    "englishPath": "/guides/muse-wechat",
-    "hreflang": "ja"
-  }
-]
+{
+  "/agent": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/agent-emails": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/agent-emails/receive": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/agent-emails/send": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/auto-debug": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/auto-debug-exception": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/blog": ["zh","ja"],
+  "/blog/a-memory-must-know-who-spoke": ["zh","ja"],
+  "/blog/authorise-in-advance-so-nobody-signs-at-3am": ["zh","ja"],
+  "/blog/every-test-was-green-and-it-had-never-worked": ["zh","ja"],
+  "/blog/sharing-a-mailbox-is-not-the-same-as-giving-it-away": ["zh","ja"],
+  "/blog/the-cli-is-the-product": ["zh","ja"],
+  "/blog/the-login-you-already-have": ["zh","ja"],
+  "/blog/topics/agent-cli-design": ["zh","ja"],
+  "/blog/topics/agent-email": ["zh","ja"],
+  "/blog/topics/agent-memory": ["zh","ja"],
+  "/blog/topics/agent-permissions": ["zh","ja"],
+  "/blog/topics/codex-and-claude-code": ["zh","ja"],
+  "/blog/topics/remote-browser": ["zh","ja"],
+  "/blog/topics/testing-ai-agents": ["zh","ja"],
+  "/cli": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/ai": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/asana": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/audit": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/auth": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/benchmark": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/browser-command": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/call": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/canny": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/copy": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/create": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/discord": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/email": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/env": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/environment": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/feishu": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/gcalendar": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/gdrive": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/gmail": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/granola": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/gsheet": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/handoff": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/init": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/jira": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/linear": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/mcp": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/notion": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/obsidian": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/onedrive": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/onenote": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/outlook": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/proxy": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/schedule": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/search": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/server": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/setup": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/skills": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/slack": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/sms": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/sub": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/synology": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/teams": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/telegram": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/tiktok": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/wechat": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/whatsapp": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/cli/youtube": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/connect": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/deploy": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/examples": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/examples/browser": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/examples/calculator": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/features/permissions": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/features/skills": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/features/transcribe": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/features/trust": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/gmail": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/google-integration": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/ai-agent-browser": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/ai-agent-chat-apps": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/ai-agent-email-address": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/ai-agent-gmail": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/ai-agent-whatsapp": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/case-studies": ["zh"],
+  "/guides/claude-code-asana": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-canny": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-codex-handoff": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-discord": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-feishu": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-gmail": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-google-calendar": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-google-drive": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-google-sheets": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-granola": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-jira": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-linear": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-microsoft-teams": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-notion": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-obsidian": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-onedrive": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-onenote": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-outlook": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-slack": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-synology": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-telegram": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-tiktok": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-wechat": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-youtube": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-duet-wechat": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/cli-for-ai-agents": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/cli-vs-mcp": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-feishu": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-gmail": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-google-calendar": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-google-drive": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-mcp-from-terminal": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-notion": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-outlook": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-slack": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-telegram": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-wechat": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-whatsapp": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/codex-youtube": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/connect-claude-code-to-apps": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/connect-codex-to-apps": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/connect-hermes-agent-to-apps": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/connect-opencode-to-apps": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/connectonion-vs-crewai": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/connectonion-vs-langchain": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/connectonion-vs-openai-agents-sdk": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/connectonion-vs-pydantic-ai": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/daily-email-summary-claude-code": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/deepseek-harness-integrations": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/fde-agent-framework": ["zh"],
+  "/guides/grok-bot-feishu": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/grok-bot-gmail": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/grok-bot-google-drive": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/grok-bot-vs-muse": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/grok-bot-wechat": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/headless-agents": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-feishu": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-gmail": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-google-calendar": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-google-drive": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-notion": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-outlook": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-slack": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-telegram": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-wechat": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-whatsapp": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/hermes-agent-youtube": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/meeting-notes-to-linear-issues": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/mistral-models": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/muse-integrations": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/muse-wechat": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/muse-whatsapp": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-feishu": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-gmail": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-google-calendar": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-google-drive": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-notion": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-outlook": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-slack": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-telegram": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-wechat": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-whatsapp": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/opencode-youtube": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/openrouter-models": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/send-outlook-email-cli": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/skydive-vs-cli": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/wechat-ai-agent": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/what-is-an-agent-cli-harness": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/workbuddy-wechat": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/host": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/links": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/llm_do": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/logging": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/memory": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/microsoft-integration": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/models": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/models/pricing": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/on_events": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/outlook": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/plugin": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts/examples": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts/examples/business-strategist": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts/examples/code-reviewer": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts/examples/customer-support": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts/examples/data-analyst": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts/examples/friendly-assistant": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts/examples/math-tutor": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts/examples/security-analyst": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts/examples/technical-writer": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/prompts/formats": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/quickstart": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/releases": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/rem": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/session-reconnect": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/threat-model": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tools": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tools/browser": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui/chat": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui/divider": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui/dropdown": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui/footer": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui/fuzzy": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui/input": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui/keys": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui/pick": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui/providers": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/tui/status-bar": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/auto-compact": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/calendar-plugin": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/eval": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/gmail-plugin": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/image-result-formatter": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/prefer-write-tool": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/re-act": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/shell-approval": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/skills": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/subagents": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/system-reminder": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/tool-approval": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/ui-stream": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/ulw": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-plugins/watch-events": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools/bash": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools/browser-tools": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools/codex": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools/diff-writer": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools/file-tools": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools/read-file": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools/shell": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools/slash-command": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools/terminal": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/useful-tools/todo-list": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/vibe-coding": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/web-fetch": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/websocket-protocol": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/xray": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/xray/trace": ["zh","ja","ko","es","fr","de","pt-br"]
+}

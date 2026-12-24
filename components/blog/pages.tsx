@@ -91,8 +91,8 @@ const Heading = ({ children }: { children: string }) => <h2 className="mb-5 mt-1
 /** The guide in the reader's language when it exists, otherwise in English. */
 function GuideLink({ englishPath, lang }: { englishPath: string; lang: BlogLang }) {
   const href = translatedPathsFor(englishPath).find((doc) => doc.locale === lang)?.path ?? englishPath
-  const { title } = (docsCatalog as Record<string, { title: string }>)[href]
-  return <Link href={href} className="font-medium text-green-700 underline underline-offset-4">{title.replace(' | ConnectOnion', '')}</Link>
+  const { title, linkTitle } = (docsCatalog as Record<string, { title: string; linkTitle?: string }>)[href]
+  return <Link href={href} className="font-medium text-green-700 underline underline-offset-4">{linkTitle ?? title.replace(' | ConnectOnion', '')}</Link>
 }
 
 /** One topic: what goes wrong, the guide to follow, then the posts. Translated posts come first, English ones stay marked as English. */

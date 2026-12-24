@@ -1,17 +1,9 @@
-import type { Metadata } from 'next'
 import Script from 'next/script'
+import { makeMetadata } from '../metadata'
+import { pageSEO } from '../../lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Install ConnectOnion and run your first co commands | ConnectOnion',
-  description: 'Install the Python package, run co init and connect your AI agent to Gmail, a browser or chat apps. Check the setup from your terminal.',
-  alternates: { canonical: 'https://docs.connectonion.com/quickstart' },
-  openGraph: {
-    title: 'Install ConnectOnion and run your first co commands | ConnectOnion',
-    description: 'Install the Python package, run co init and connect your AI agent to Gmail, a browser or chat apps. Check the setup from your terminal.',
-    url: 'https://docs.connectonion.com/quickstart',
-    images: [{ url: 'https://docs.connectonion.com/og-image.png', width: 1200, height: 630, alt: 'Install ConnectOnion and run your first co commands | ConnectOnion' }],
-  },
-}
+const seo = pageSEO['/quickstart']
+export const metadata = makeMetadata(seo.title, seo.description, seo.path)
 
 const howToData = {
   "@context": "https://schema.org",

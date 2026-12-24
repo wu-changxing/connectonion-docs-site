@@ -1,13 +1,13 @@
 // The docs share one root layout, so Next prerenders every page as
-// <html lang="en">. Translated homes are only /zh, /ja, /ko, /es, /fr,
-// /de and /pt-br. Rewrite those static files so crawlers that read the
-// HTML (and the React flight data used for hydration) see the locale.
+// <html lang="en">. Rewrite the pages under a language prefix (/zh, /ja, …)
+// so crawlers that read the HTML (and the React flight data used for
+// hydration) see the locale.
 // headers() in the root layout would make the site dynamic and drop the
 // .html files the SEO gate requires.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { localeHomes } from './locale-homes.mjs'
-import { translatedLangs } from './translated-docs.mjs'
+import { translatedDocs, translatedLangs } from './translated-docs.mjs'
 
 const X_HANDLE = '@Aaron_OpenOnion'
 
@@ -93,9 +93,28 @@ for (const [routePath, hreflang] of Object.entries(homes)) {
     throw new Error(`${routePath} still contains <html lang="en">`)
   }
   stamped += 1
-  console.log(`html lang ${hreflang} → ${routePath}`)
 }
 console.log(`Stamped html lang on ${stamped} translated homes and docs`)
+
+// Every translated English page names its translations (hreflang). The guides say
+// so in their metadata; the other pages each write their own metadata, so the
+// links are added here and a new page needs nothing.
+const BASE_URL = 'https://docs.connectonion.com'
+const byEnglish = new Map()
+for (const doc of translatedDocs()) byEnglish.set(doc.englishPath, [...(byEnglish.get(doc.englishPath) ?? []), doc])
+let linked = 0
+for (const [englishPath, docs] of byEnglish) {
+  const file = join(ROOT, englishPath.slice(1) + '.html')
+  const text = readFileSync(file, 'utf8')
+  if (/<link rel="alternate" hrefLang=/i.test(text)) continue
+  const link = (lang, path) => `<link rel="alternate" hrefLang="${lang}" href="${BASE_URL}${path}"/>`
+  const links = [link('en', englishPath), ...docs.map((d) => link(d.hreflang, d.path)), link('x-default', englishPath)].join('')
+  const next = text.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, (tag) => tag + links)
+  if (next === text) throw new Error(`No canonical link to put hreflang after in ${file}`)
+  writeFileSync(file, next)
+  linked += 1
+}
+console.log(`Added hreflang to ${linked} English pages`)
 
 // Pages that export their own twitter object replace the root card, so site
 // and creator would otherwise be missing from the HTML X's crawler reads.

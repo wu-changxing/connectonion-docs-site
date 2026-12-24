@@ -21,12 +21,16 @@
 import { trackCompanyEvent } from '../lib/companyAnalytics'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
+import { englishPathOf, localeFromPath } from '../lib/i18n'
+import { fill, ui } from '../lib/ui'
 import { FaStar, FaTimes } from 'react-icons/fa'
 
 export default function GitHubStarBanner() {
   const pathname = usePathname()
-  const isReleasePage = pathname === '/releases' || pathname.startsWith('/releases/')
-  const isTrialPage = pathname === '/rem' || pathname.startsWith('/rem/')
+  const t = ui(localeFromPath(pathname))
+  const page = englishPathOf(pathname)
+  const isReleasePage = page === '/releases' || page.startsWith('/releases/')
+  const isTrialPage = page === '/rem' || page.startsWith('/rem/')
   const [isVisible, setIsVisible] = useState(false)
   const [starCount, setStarCount] = useState<number | null>(null)
   const [isDismissed, setIsDismissed] = useState(false)
@@ -93,7 +97,7 @@ export default function GitHubStarBanner() {
           <button
             onClick={handleDismiss}
             className="absolute top-1 right-1 min-h-[48px] min-w-[48px] flex items-center justify-center rounded-full text-gray-500 hover:text-gray-900 transition-colors"
-            aria-label="Close banner"
+            aria-label={t.close}
           >
             <FaTimes className="w-3 h-3" />
           </button>
@@ -103,10 +107,10 @@ export default function GitHubStarBanner() {
           </div>
 
           <h3 className="mb-1 text-xl font-extrabold text-gray-900">
-            Star us on GitHub
+            {t.starTitle}
           </h3>
           <p className="mb-4 text-sm leading-relaxed text-gray-600">
-            If ConnectOnion saves you time, a star goes a long way — and earns you a coffee chat with our founder.
+            {t.starText}
           </p>
 
           <button
@@ -114,9 +118,9 @@ export default function GitHubStarBanner() {
             className="oo-btn oo-btn-secondary w-full flex-wrap py-2 text-sm"
           >
             <FaStar className="w-3.5 h-3.5" />
-            <span>Star on GitHub</span>
+            <span>{t.starButton}</span>
             {starCount !== null && (
-              <span className="text-xs font-normal opacity-70">· {starCount.toLocaleString()} stars</span>
+              <span className="text-xs font-normal opacity-70">· {fill(t.starCount, { n: starCount.toLocaleString() })}</span>
             )}
           </button>
         </div>
@@ -125,8 +129,8 @@ export default function GitHubStarBanner() {
           type="button"
           onClick={() => setIsExpanded(true)}
           className="oo-glass flex h-12 w-12 items-center justify-center rounded-full text-gray-900"
-          aria-label="Show GitHub star options"
-          title="Star ConnectOnion on GitHub"
+          aria-label={t.starShow}
+          title={t.starHint}
         >
           <FaStar className="h-5 w-5" />
         </button>

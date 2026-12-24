@@ -19,6 +19,34 @@ export interface PageContent {
 // Page content database - comprehensive full-text search index
 export const pageContentIndex: PageContent[] = [
   {
+    title: 'ConnectOnion Case Studies',
+    href: '/guides/case-studies',
+    section: 'Guides',
+    keywords: ['ConnectOnion case studies', 'Sage ERP', 'co wechat', 'co handoff', 'Claude Code', 'Codex'],
+    content: 'See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.'
+  },
+  {
+    title: 'ConnectOnion 实战案例',
+    href: '/zh/guides/case-studies',
+    section: '指南',
+    keywords: ['ConnectOnion 实战案例', 'Sage ERP', '微信群摘要', 'co wechat', '会话交接', 'co handoff', 'Claude Code', 'Codex'],
+    content: '用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。'
+  },
+  {
+    title: 'Choosing an agent framework for forward deployed engineers',
+    href: '/guides/fde-agent-framework',
+    section: 'Guides',
+    keywords: ['agent framework for forward deployed engineers', 'FDE AI agent framework', 'forward deployed engineer AI stack', 'best AI agent framework for enterprise internal tools', 'deploying AI agents on legacy ERP', 'CLI agent vs MCP for enterprise deployment'],
+    content: 'Choose an FDE AI agent framework for enterprise internal tools. Compare CLI and MCP for deploying AI agents on legacy ERP with a read-only Sage invoice lookup.'
+  },
+  {
+    title: '前线部署工程师（FDE）到客户现场怎么选 Agent 框架？',
+    href: '/zh/guides/fde-agent-framework',
+    section: '指南',
+    keywords: ['FDE 适合的 Agent 框架', '前线部署工程师 Agent 框架', '企业内部交付用什么 AI Agent 框架', '老旧 ERP 接入 AI Agent 方案', '不用 MCP 做企业内部 AI 自动化', '替代 LangChain 的轻量企业 Agent 框架'],
+    content: '企业内部交付用什么 AI Agent 框架？从 Sage 发票查款入手，比较老旧 ERP 接入 AI Agent 方案，看看客户已有的 MCP 服务何时能直接用，何时值得写一条只读命令。'
+  },
+  {
     title: 'Move a session between Claude Code and Codex or share it with a teammate',
     href: '/guides/claude-code-codex-handoff',
     section: 'Guides',

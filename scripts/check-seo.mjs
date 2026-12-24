@@ -5,7 +5,9 @@ import { translatedDocs, translatedLangs } from './translated-docs.mjs'
 
 const BASE_URL = 'https://docs.connectonion.com'
 const homes = { ...localeHomes(), ...translatedLangs() }
-const allowedPrefixed = new Set(translatedDocs().flatMap(({ path }) => [path, path + '.md']))
+const docs = translatedDocs()
+const allowedPrefixed = new Set(docs.flatMap(({ path }) => [path, path + '.md']))
+const byRoute = new Map(docs.flatMap((doc) => [[doc.path, doc], [doc.englishPath, doc]]))
 const pageFile = (route) => (route === '/' ? 'app/page.tsx' : `app${route}/page.tsx`)
 const manifest = JSON.parse(readFileSync('.next/prerender-manifest.json', 'utf8'))
 // A [slug] page has no file of its own; the build's own list says whether it exists.
@@ -77,9 +79,15 @@ for (const route of routes) {
     const altRoute = new URL(alt[1], BASE_URL).pathname.replace(/\/$/, '') || '/'
     if (!pageExists(altRoute)) fail(route + ': hreflang points at a missing page: ' + alt[1])
   }
-  const englishPath = translatedDocs().find((doc) => doc.path === route)?.englishPath ?? route
-  for (const doc of translatedDocs().filter((doc) => doc.englishPath === englishPath)) {
-    for (const target of [doc.path, englishPath]) {
+  // Both ways: a page lists itself and every other language of the same page, and
+  // the English page and its translations carry the same list. So does the language menu.
+  const doc = byRoute.get(route)
+  if (doc) {
+    const same = docs.filter((d) => d.englishPath === doc.englishPath)
+    const listed = [...head.matchAll(/hrefLang="([^"]+)" href="([^"]+)"/g)].map(([, lang, href]) => lang + ' ' + href).sort().join()
+    const wanted = [`en ${BASE_URL}${doc.englishPath}`, `x-default ${BASE_URL}${doc.englishPath}`, ...same.map((d) => `${d.hreflang} ${BASE_URL}${d.path}`)].sort().join()
+    if (listed !== wanted) fail(route + ': hreflang is ' + (listed || 'missing') + ', expected ' + wanted)
+    for (const target of [doc.englishPath, ...same.map((d) => d.path)]) {
       if (!html.includes(`<a href="${target}" hrefLang=`)) fail(route + ': the language menu does not link to ' + target)
     }
   }

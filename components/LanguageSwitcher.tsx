@@ -5,14 +5,15 @@
  *   that language; pathInLocale picks the section index or the home when the
  *   page has no translation.
  * @llm-note A plain link list, not a select, so it works with any pointer and
- *   without script. Picking a language remembers it in localStorage, which
- *   stops LocaleRedirect from second-guessing the reader on /.
+ *   without script. The script in app/layout.tsx remembers a click on any link
+ *   with hreflang, so the browser's language never overrides the pick.
  */
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { HiOutlineCheck, HiOutlineChevronDown, HiOutlineLanguage } from 'react-icons/hi2'
-import { LOCALES, LOCALE_CHOICE_KEY, LOCALE_INFO, pathInLocale, type Locale } from '../lib/i18n'
+import { LOCALES, LOCALE_INFO, type Locale } from '../lib/i18n'
+import { pathInLocale } from '../lib/translated-docs'
 
 const LABEL: Record<Locale, string> = {
   en: 'Language',
@@ -45,12 +46,6 @@ export function LanguageSwitcher({ current, pathname }: { current: Locale; pathn
       document.removeEventListener('keydown', onKey)
     }
   }, [open])
-
-  const remember = (l: Locale) => {
-    try {
-      localStorage.setItem(LOCALE_CHOICE_KEY, l)
-    } catch {}
-  }
 
   return (
     <div ref={root} className="relative">
@@ -86,10 +81,7 @@ export function LanguageSwitcher({ current, pathname }: { current: Locale; pathn
                 hrefLang={LOCALE_INFO[l].hreflang}
                 lang={LOCALE_INFO[l].hreflang}
                 aria-current={active ? 'true' : undefined}
-                onClick={() => {
-                  remember(l)
-                  setOpen(false)
-                }}
+                onClick={() => setOpen(false)}
                 className={`flex min-h-11 items-center justify-between gap-3 rounded-full px-4 text-[15px] no-underline transition-colors hover:bg-[var(--oo-surface-sunk)] ${
                   active ? 'bg-[var(--oo-surface-sunk)] font-semibold text-[var(--oo-text)]' : 'font-medium text-[var(--oo-text)]'
                 }`}

@@ -1,41 +1,57 @@
 /**
- * Locale-prefixed docs that are real pages. Every other /<locale>/<doc>
- * still redirects to the English doc (next.config.ts and Pages _redirects).
+ * Which docs exist in which languages, and the links between them.
+ * lib/translated-docs.json is written by scripts/i18n/sync.mjs at every build:
+ * { "/quickstart": ["zh", "ja"], … }.
  */
 import type { Metadata } from 'next'
+import { BASE_URL, LOCALE_INFO, englishPathOf, localeFromPath, type Locale } from './i18n'
 import { twitterMeta } from './social'
 import translatedDocs from './translated-docs.json'
 
-const BASE_URL = 'https://docs.connectonion.com'
-const LOCALE_OG = { zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', 'pt-br': 'pt_BR' } as const
-type DocLocale = keyof typeof LOCALE_OG
-
 export type TranslatedDoc = {
-  locale: DocLocale
+  locale: Exclude<Locale, 'en'>
   path: string
   englishPath: string
   hreflang: string
 }
 
-export const TRANSLATED_DOCS = translatedDocs as TranslatedDoc[]
-
-const BY_PATH = new Map(TRANSLATED_DOCS.map((doc) => [doc.path, doc]))
-
-export function translatedDocFromPath(pathname: string | null | undefined): TranslatedDoc | undefined {
-  const path = (pathname || '/').split('?')[0].replace(/\/+$/, '') || '/'
-  return BY_PATH.get(path)
-}
+const PAGES = translatedDocs as Record<string, string[]>
+const hasTranslation = (englishPath: string, locale: Locale) => Object.hasOwn(PAGES, englishPath) && PAGES[englishPath].includes(locale)
 
 export function translatedPathsFor(englishPath: string): TranslatedDoc[] {
-  return TRANSLATED_DOCS.filter((doc) => doc.englishPath === englishPath)
+  if (!Object.hasOwn(PAGES, englishPath)) return []
+  return (PAGES[englishPath] as TranslatedDoc['locale'][]).map((locale) => ({
+    locale,
+    path: `/${locale}${englishPath}`,
+    englishPath,
+    hreflang: LOCALE_INFO[locale].hreflang,
+  }))
 }
 
-/** On a locale-prefixed page, send an English docs href to that locale when a translation exists. */
-export function localizedDocHref(pathname: string | null | undefined, href: string): string {
-  const current = translatedDocFromPath(pathname)
-  if (!current) return href
-  const translated = TRANSLATED_DOCS.find((doc) => doc.locale === current.locale && doc.englishPath === href)
-  return translated?.path ?? href
+export const TRANSLATED_DOCS: TranslatedDoc[] = Object.keys(PAGES).flatMap(translatedPathsFor)
+
+export function translatedDocFromPath(pathname: string | null | undefined): TranslatedDoc | undefined {
+  const locale = localeFromPath(pathname)
+  return translatedPathsFor(englishPathOf(pathname)).find((doc) => doc.locale === locale)
+}
+
+/** A link for a reader of this language: /quickstart → /ja/quickstart when that
+ *  page exists, else the English page. Other addresses stay as they are. */
+export function localizeHref(href: string, locale: Locale): string {
+  if (locale === 'en' || !href.startsWith('/')) return href
+  const [, path, rest] = href.match(/^([^?#]*)([^]*)$/)!
+  const clean = path.replace(/\/+$/, '') || '/'
+  if (clean === '/') return LOCALE_INFO[locale].path + rest
+  return hasTranslation(clean, locale) ? `/${locale}${clean}${rest}` : href
+}
+
+/** Where the language menu goes from this page: the same page in that language,
+ *  else that language's index of the section, else its home. */
+export function pathInLocale(pathname: string | null | undefined, target: Locale): string {
+  const english = englishPathOf(pathname)
+  if (target === 'en') return english
+  const page = [english, `/${english.split('/')[1]}`].find((path) => hasTranslation(path, target))
+  return page ? `/${target}${page}` : LOCALE_INFO[target].path
 }
 
 /** hreflang set for an English doc and its translations; null when it has none. */
@@ -62,7 +78,7 @@ export function translatedGuideMetadata(doc: TranslatedDoc, title: string, descr
       description,
       url,
       siteName: 'ConnectOnion Docs',
-      locale: LOCALE_OG[doc.locale],
+      locale: LOCALE_INFO[doc.locale].og,
       type: 'article',
       images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
