@@ -29,6 +29,8 @@ export type Guide = {
   description: string
   /** The direct answer. First paragraph on the page; quoted by assistants. */
   answer: string
+  /** Independent cases instead of sequential instructions. */
+  collection?: boolean
   steps: GuideStep[]
   faq: [string, string][]
   related: [string, string][]
@@ -445,6 +447,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
       ['Headless agents vs CLI', 'The agent decides what to check and interprets the answer. The CLI performs the operation. A finance analyst can run the same command independently to verify the result.'],
     ],
     related: [
+      ['ConnectOnion case studies', '/guides/case-studies'],
       ['CLI vs MCP', '/guides/cli-vs-mcp'],
       ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
       ['Choosing a framework for FDE deployments', '/guides/fde-agent-framework'],

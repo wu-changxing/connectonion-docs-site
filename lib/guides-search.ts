@@ -1,3 +1,4 @@
+import { caseStudies } from './guides-case-studies'
 import { fdeGuide } from './guides-fde'
 import { MUSE_GUIDES } from './guides-muse'
 import type { Guide } from './guides'
@@ -20,6 +21,7 @@ const WECHAT_LIMIT =
   '`co wechat` reads your own WeChat for Mac chats from the terminal: list, read, search and contacts. It is read-only. It cannot send, reply or delete, and it works only on macOS.'
 
 export const SEARCH_GUIDES: Guide[] = [
+  caseStudies,
   fdeGuide,
   ...MUSE_GUIDES,
   {
@@ -289,6 +291,7 @@ export const SEARCH_GUIDES: Guide[] = [
       ['Ways to connect WeChat to AI agents', '/guides/wechat-ai-agent'],
       ['Read WeChat with Claude Code or Codex', '/guides/claude-code-wechat'],
       ['REM command reference', '/cli/rem'],
+      ['WeChat group brief case study', '/guides/case-studies'],
     ],
     keywords: ['WorkBuddy WeChat', 'WeChat history', 'WorkBuddy Claw', 'co wechat', 'REM'],
     updated: UPDATED,

@@ -60,7 +60,15 @@ export function GuideArticle({
         about: { '@type': 'SoftwareApplication', name: 'ConnectOnion', url: 'https://www.connectonion.com' },
         publisher: { '@type': 'Organization', name: 'OpenOnion', url: 'https://openonion.ai' },
       },
-      {
+      g.collection ? {
+        '@type': 'ItemList',
+        name: g.title,
+        itemListElement: g.steps.map((s, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: s.name,
+        })),
+      } : {
         '@type': 'HowTo',
         '@id': `${url}#howto`,
         name: g.title,

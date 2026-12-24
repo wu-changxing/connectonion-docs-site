@@ -509,6 +509,11 @@
     "description": "Answers to the questions people ask about giving an AI agent real access: Gmail, Outlook, an email address, a browser, WhatsApp, Telegram, Discord, Feishu and SMS.",
     "path": "/guides"
   },
+  "/guides/case-studies": {
+    "title": "ConnectOnion Case Studies | Sage ERP, WeChat and Handoff",
+    "description": "See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.",
+    "path": "/guides/case-studies"
+  },
   "/guides/fde-agent-framework": {
     "title": "Agent Framework for Forward Deployed Engineers (FDE)",
     "description": "Choose an FDE AI agent framework for enterprise internal tools. Compare CLI and MCP for deploying AI agents on legacy ERP with a read-only Sage invoice lookup.",
@@ -661,6 +666,11 @@
     "title": "CLI vs MCP for AI Agents: Which to Use | ConnectOnion",
     "description": "Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.",
     "path": "/guides/cli-vs-mcp"
+  },
+  "/zh/guides/case-studies": {
+    "title": "ConnectOnion 实战案例｜Sage ERP 查账、微信群摘要与编程会话交接",
+    "description": "用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。",
+    "path": "/zh/guides/case-studies"
   },
   "/zh/guides/fde-agent-framework": {
     "title": "FDE 适合的 Agent 框架｜前线部署工程师的企业交付指南",

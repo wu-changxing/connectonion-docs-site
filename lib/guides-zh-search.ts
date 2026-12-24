@@ -1,3 +1,4 @@
+import { caseStudiesZh } from './guides-case-studies'
 import { fdeGuideZh } from './guides-fde'
 import { MUSE_GUIDES_ZH } from './guides-muse'
 import type { Guide } from './guides'
@@ -12,6 +13,7 @@ const PRIVACY = '智能体读取的文字会发给它使用的模型，只选你
 const GROK = '按 [Grok Bot 的说明](https://docs.grok.com/grok-bot/faq)，在你的电脑上执行命令需要你批准。'
 
 export const GUIDES_ZH_SEARCH: Record<string, Guide> = {
+  'case-studies': caseStudiesZh,
   [fdeGuideZh.slug]: fdeGuideZh,
   ...MUSE_GUIDES_ZH,
   'grok-bot-vs-muse': {
@@ -198,6 +200,7 @@ export const GUIDES_ZH_SEARCH: Record<string, Guide> = {
       ['微信接入 AI 的几种方式', '/zh/guides/wechat-ai-agent'],
       ['让 Codex、Claude Code 读取微信聊天记录', '/zh/guides/claude-code-wechat'],
       ['REM 命令参考', '/cli/rem'],
+      ['微信群待办实战案例', '/zh/guides/case-studies'],
     ],
     keywords: ['WorkBuddy 微信', 'WorkBuddy 接入微信', 'WorkBuddy 读取微信', 'WorkBuddy 微信聊天记录', 'WorkBuddy 总结微信群聊'],
     updated: UPDATED,

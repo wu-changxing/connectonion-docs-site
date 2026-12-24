@@ -5,6 +5,10 @@ Complete generated catalogs: https://docs.connectonion.com/docs-index.txt and ht
 This file contains comprehensive, citation-ready documentation for ConnectOnion.
 Source: https://docs.connectonion.com | Website: https://www.connectonion.com | GitHub: https://github.com/openonion/connectonion | PyPI: https://pypi.org/project/connectonion/
 
+- [ConnectOnion Case Studies](https://docs.connectonion.com/guides/case-studies) — See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.
+
+- [ConnectOnion 实战案例](https://docs.connectonion.com/zh/guides/case-studies) — 用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。
+
 [Agent framework for forward deployed engineers](https://docs.connectonion.com/guides/fde-agent-framework) ([中文指南](https://docs.connectonion.com/zh/guides/fde-agent-framework)) compares CLI, MCP, browser automation and orchestration for a read-only Sage ERP invoice lookup.
 
 [Claude Code and Codex session handoff](https://docs.connectonion.com/guides/claude-code-codex-handoff) ([中文指南](https://docs.connectonion.com/zh/guides/claude-code-codex-handoff)) explains how to preview, approve and resume an experimental co handoff. Even on one machine, send to your own address through the encrypted service.
