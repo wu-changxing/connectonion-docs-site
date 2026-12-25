@@ -1,3 +1,4 @@
+import { WORKSPACE_EN } from './guides-workspace'
 /**
  * Question-shaped guides: one page per thing people ask Google, Gemini or
  * ChatGPT about giving an agent real access. Each page answers in its first
@@ -677,6 +678,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   deepSeekEn,
   ...MATRIX_GUIDES,
   ...NOTION_EN,
+  ...WORKSPACE_EN,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
   {

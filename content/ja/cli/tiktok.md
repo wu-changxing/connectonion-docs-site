@@ -2,8 +2,8 @@
 title: "TikTok CLI：投稿プランを確認（co tiktok）| ConnectOnion"
 description: "実験的な TikTok CLI です。動画ファイル、キャプション、ログイン状態を確認し、投稿プランを表示します。TikTok へのアップロードや公開は、まだ行いません。"
 heading: "TikTok CLI（`co tiktok`）"
-source: "958de17063a6"
-anchors: ["status"]
+source: "fae219697e62"
+anchors: ["status","see-also"]
 ---
 
 > **実験的機能です。** 何もアップロードせず、投稿もしません。`--confirm` はプランを確認したうえで、実行を拒否します。
@@ -24,7 +24,7 @@ co tiktok --help
 
 2026-09-05 に確認した実際のページは、ログイン画面に転送されました。今後の実装に必要なものは次のとおりです。手動でログインし、同意を得たテスト用アカウント。保存したアップロード画面の状況。検証済みのアカウントの ID。意味に基づくファイル入力欄とキャプションのセレクター。公開範囲の選択。アップロード完了の証拠。そして、最後に 1 回だけ通れる公開の関門です。認証情報を調べたり、自動で扱ったりしてはいけません。ログインしているだけで、アップロードが許可されることはありません。ファイルを添付するだけでも、承認された範囲が必要な外部への操作です。
 
-[co-tiktok スキル](../../connectonion/useful_skills/co-tiktok/SKILL.md)に、使うスクリプトと証拠の扱い方が書かれています。未加工のスクリーンショットと DOM の記録は手元に置き、公開するのは、機密情報を取り除いたテストの証拠だけにしてください。ブラウザの本体に、TikTok 専用の動作は追加していません。
+[co-tiktok スキル](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-tiktok/SKILL.md)に、使うスクリプトと証拠の扱い方が書かれています。未加工のスクリーンショットと DOM の記録は手元に置き、公開するのは、機密情報を取り除いたテストの証拠だけにしてください。ブラウザの本体に、TikTok 専用の動作は追加していません。
 
 ブラウザを使う方式は [#262](https://github.com/openonion/connectonion/issues/262) に沿っています。公式の Content Posting API については、審査とクライアントの制限を別途検討する必要があり、この CLI はその API を呼び出しません。[#1426](https://github.com/openonion/connectonion/issues/1426) で提案されている、承認済みアプリの Display API によるプロフィールと動画の照会も実装していません。プラットフォーム全体の検索、コメント、個人メッセージ、下書き、分析も同じです。
 
@@ -33,3 +33,7 @@ co tiktok --help
 ## 状態
 
 このプレビュー版で提供しているのは、`post`（ローカルのプラン。確認しても送信は拒否します）と `inspect`（ログインの証拠だけ）です。未実装なのは、アップロード、下書き、公開、Content Posting API、そして実際の TikTok アカウントでの受け入れ確認です。
+
+## 関連ページ
+
+- [Claude Code × TikTok](/guides/claude-code-tiktok)

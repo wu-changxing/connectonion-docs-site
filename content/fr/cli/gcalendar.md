@@ -2,7 +2,8 @@
 title: "CLI Google Agenda avec liens Meet (co gcalendar) | ConnectOnion"
 description: "Une CLI Google Agenda pour lister les événements, trouver des créneaux libres et créer des événements ou des liens Google Meet. Les changements restent en aperçu jusqu’à votre confirmation."
 heading: "CLI Google Agenda (`co gcalendar`)"
-source: "b92f761f0ed0"
+source: "ad9df553268b"
+anchors: ["see-also"]
 ---
 
 Lancez `co auth google`, puis `co gcalendar list`. Les ID d’événement sont des ID stables, pas des numéros de ligne.
@@ -24,3 +25,10 @@ Lancez `co auth google`, puis `co gcalendar list`. Les ID d’événement sont d
 Les décalages ISO sont convertis en UTC ; une heure sans fuseau est comprise comme UTC. Seul l’agenda principal est pris en charge. Les créneaux libres couvrent 09:00–17:00 UTC, toutes les pages de résultats et les événements occupés sur la journée entière, mais pas les agendas des autres participants. Une mise à jour conserve les champs omis ; une chaîne vide n’efface pas un champ.
 
 Le code de sortie 0 correspond à une lecture, un aperçu ou une réponse d’écriture réussie ; 1 à un échec d’exécution, avec des conseils de reprise ; 2 à des arguments non valides. La sortie se termine par une seule commande suivante, même dans un pipe. Voir [l’authentification Google](../integrations/google.md).
+
+## Voir aussi
+
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Gmail CLI](/cli/gmail)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Sheets CLI](/cli/gsheet)

@@ -2,8 +2,8 @@
 title: "CLI TikTok : vérifier une publication avant l’envoi | ConnectOnion"
 description: "Une CLI TikTok expérimentale. co tiktok vérifie un fichier vidéo, sa légende et la connexion, puis affiche un plan de publication. Elle n’envoie et ne publie encore rien sur TikTok."
 heading: "CLI TikTok (`co tiktok`)"
-source: "958de17063a6"
-anchors: ["status"]
+source: "fae219697e62"
+anchors: ["status","see-also"]
 ---
 
 > **Expérimental.** Rien n’est envoyé ni publié : `--confirm` vérifie le plan, puis refuse.
@@ -24,7 +24,7 @@ La commande suivante proposée par l’aperçu, `co browser tab ls`, liste les o
 
 Le 2026-09-05, la page réelle redirigeait vers la connexion. Une implémentation future aura besoin d’un compte de test connecté à la main et utilisé avec consentement, du contexte enregistré du formulaire d’envoi, d’une identité de compte vérifiée, de sélecteurs sémantiques pour le champ de fichier et la légende, des choix de confidentialité, d’une preuve que l’envoi est terminé et d’un dernier verrou de publication à usage unique. Aucun identifiant ne doit être inspecté ni automatisé. Être connecté n’autorise jamais à lui seul un envoi ; même joindre un fichier est une action externe qui exige un périmètre approuvé.
 
-Le [skill co-tiktok](../../connectonion/useful_skills/co-tiktok/SKILL.md) nomme les scripts exacts et le protocole de preuve. Gardez en local les captures d’écran brutes et les captures du DOM ; ne publiez que des preuves de test nettoyées. Aucun comportement propre à TikTok n’a été ajouté au cœur du navigateur.
+Le [skill co-tiktok](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-tiktok/SKILL.md) nomme les scripts exacts et le protocole de preuve. Gardez en local les captures d’écran brutes et les captures du DOM ; ne publiez que des preuves de test nettoyées. Aucun comportement propre à TikTok n’a été ajouté au cœur du navigateur.
 
 L’approche par navigateur suit [#262](https://github.com/openonion/connectonion/issues/262). L’audit et les restrictions de client de la Content Posting API officielle restent à évaluer séparément ; cette CLI n’appelle pas cette API. Elle n’implémente pas non plus les requêtes de profil et de vidéos de la Display API pour applications approuvées proposées dans [#1426](https://github.com/openonion/connectonion/issues/1426), ni la recherche sur toute la plateforme, les commentaires, les messages privés, les brouillons ou les statistiques.
 
@@ -33,3 +33,7 @@ Le code de sortie 0 correspond à un aperçu local ; 1 à une entrée non valid
 ## État
 
 Livré dans cette préversion : `post` (plan local, la confirmation refuse de publier) et `inspect` (preuve de connexion uniquement). Non implémenté : l’envoi, le brouillon, la publication, la Content Posting API et tout test d’acceptation en conditions réelles sur un véritable compte TikTok.
+
+## Voir aussi
+
+- [Claude Code × TikTok](/guides/claude-code-tiktok)

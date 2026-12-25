@@ -2,8 +2,8 @@
 title: "CLI de TikTok: revisa el plan antes de subir (co tiktok) | ConnectOnion"
 description: "Una CLI de TikTok experimental. Comprueba un archivo de video, su descripción y el inicio de sesión, e imprime un plan de publicación. Todavía no sube ni publica en TikTok."
 heading: "CLI de TikTok (`co tiktok`)"
-source: "958de17063a6"
-anchors: ["status"]
+source: "fae219697e62"
+anchors: ["status","see-also"]
 ---
 
 > **Experimental.** No se sube ni se publica nada: `--confirm` comprueba el plan y después se niega.
@@ -24,7 +24,7 @@ El siguiente comando de la vista previa, `co browser tab ls`, lista las pestaña
 
 La página real redirigió al inicio de sesión el 2026-09-05. Una implementación futura necesita una cuenta de prueba con consentimiento y la sesión iniciada a mano, el contexto guardado del formulario de subida, la identidad de la cuenta verificada, selectores semánticos para el campo de archivo y la descripción, opciones de privacidad, pruebas de que la subida terminó y una barrera final de publicación de un solo uso. No se debe inspeccionar ni automatizar ninguna credencial. Iniciar sesión no autoriza por sí solo una subida; incluso adjuntar un archivo es una acción externa que requiere un alcance aprobado.
 
-La [skill co-tiktok](../../connectonion/useful_skills/co-tiktok/SKILL.md) nombra los scripts exactos y el protocolo de pruebas. Mantén en local las capturas de pantalla y del DOM sin procesar; publica solo pruebas depuradas. No se añadió al núcleo del navegador ningún comportamiento específico de TikTok.
+La [skill co-tiktok](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-tiktok/SKILL.md) nombra los scripts exactos y el protocolo de pruebas. Mantén en local las capturas de pantalla y del DOM sin procesar; publica solo pruebas depuradas. No se añadió al núcleo del navegador ningún comportamiento específico de TikTok.
 
 El enfoque con el navegador sigue [#262](https://github.com/openonion/connectonion/issues/262). La auditoría de la Content Posting API oficial y sus restricciones de cliente todavía requieren una evaluación aparte; esta CLI no llama a esa API. Tampoco implementa las consultas de perfil y videos de la Display API para apps aprobadas que se proponen en [#1426](https://github.com/openonion/connectonion/issues/1426), ni la búsqueda en toda la plataforma, los comentarios, los mensajes privados, los borradores o las analíticas.
 
@@ -33,3 +33,7 @@ La salida 0 significa una vista previa local; la 1, una entrada no válida, un e
 ## Estado
 
 Disponible en esta preview: `post` (plan local; la confirmación se niega a enviar) e `inspect` (solo pruebas del inicio de sesión). Sin implementar: subida, borrador, publicación, la Content Posting API y cualquier aceptación en vivo con una cuenta real de TikTok.
+
+## Ver también
+
+- [Claude Code × TikTok](/guides/claude-code-tiktok)

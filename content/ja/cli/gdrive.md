@@ -6,7 +6,7 @@ source: "f96251547b1e"
 anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-`co gdrive` は Google ドライブ CLI で、gdrive CLI とも呼ばれます。ターミナルから、ドライブのファイルを一覧、検索、ダウンロード、アップロードできます。エージェントが [GDrive ツール](../useful_tools/gdrive.md) で得るのと同じドライブへのアクセスを、コマンドにしたものです。
+`co gdrive` は Google ドライブ CLI で、gdrive CLI とも呼ばれます。ターミナルから、ドライブのファイルを一覧、検索、ダウンロード、アップロードできます。エージェントが [GDrive ツール](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gdrive.md) で得るのと同じドライブへのアクセスを、コマンドにしたものです。
 
 CLI はローカルのファイルを直接読み書きします。そのため、大容量のアップロードやダウンロードが、MCP のペイロードやモデルのコンテキストウィンドウに制限されることはありません。`co gdrive get` はファイルを届いた分から順にディスクへ書き込み、中断しても続きから再開します。`co gdrive put` は、ドライブの再開可能なアップロードプロトコルを使って、ローカルのファイルからアップロードします。
 
@@ -231,5 +231,8 @@ CLI はローカルのファイルを読み書きします。ファイルのデ�
 
 ## 関連項目
 
-- [`co gmail`](gmail.md)：Gmail のメールボックスを同じ形で操作
+- [`co gmail`](/cli/gmail)：Gmail のメールボックスを同じ形で操作
 - [Google 連携](../integrations/google.md)：要求する OAuth スコープ
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

@@ -115,7 +115,7 @@ Our documentation follows a logical learning path:
 - **Search**: Client-side full-text search
 - **Code Highlighting**: Prism.js
 - **Icons**: Lucide React
-- **Deployment**: Vercel
+- **Deployment**: Cloudflare Pages
 
 ### Directory Structure
 
@@ -307,7 +307,7 @@ The documentation site is live and production-ready:
 - **Main Site**: [connectonion.com](https://connectonion.com)
 - **Auto-Deploy**: Push to main branch triggers deployment
 - **Preview URLs**: Every PR gets a preview deployment
-- **Zero-Config**: Vercel handles everything automatically
+- **Cloudflare Pages build**: `npm run build:pages` exports the site to `out/`
 
 ### Package Distribution
 ConnectOnion is available for production use:

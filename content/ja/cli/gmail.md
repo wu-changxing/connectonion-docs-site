@@ -6,7 +6,7 @@ source: "0defe3aa7781"
 anchors: ["quick-start","setup","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions-184-candidate","human-output","using-it-from-an-agent","troubleshooting","see-also"]
 ---
 
-自分の Gmail アカウントのメールを、ターミナルから送受信します。エージェントが [Gmail ツール](../useful_tools/gmail.md)で使うのと同じ Gmail API へのアクセスを、コマンドとして使えます。
+自分の Gmail アカウントのメールを、ターミナルから送受信します。エージェントが [Gmail ツール](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md)で使うのと同じ Gmail API へのアクセスを、コマンドとして使えます。
 
 ## クイックスタート
 
@@ -192,7 +192,7 @@ unanswered は、プロバイダーのタイムスタンプで、下書き以外
 
 受信した添付ファイルには、入れ子になった名前付きファイルと、明示的にインライン指定された部分も含まれます。プロバイダーの添付 ID と、インライン用の識別子 `part:<partId>` は、メッセージの中では変わりません。添付されたメッセージは、1 つのファイルとしてダウンロードされます。プロバイダーが入れ子の要素を MIME パートとして渡す場合は、それらも一覧に出ます。ダウンロードには、既存の保存先ディレクトリと、`--all` か `--attachment ID` のどちらか 1 つだけが必要です。ファイル名は安全な形に直し、重複すれば末尾に文字を付けます。既存のファイルやシンボリックリンクを上書きすることはありません。非公開の一時ファイルは、base64 とサイズの確認に通ってから、初めて見えるようになります。上限は、1 ファイル 25 MB、1 回の実行で 100 MB、添付 100 個、MIME の深さ 30・1,000 ノード、ストリーミングする API 応答 1 件につき 40 MB です。ハードリンクによる不可分な配置ができないファイルシステムでは、失敗として報告します。部分的な結果では、完了したファイルを残し、それぞれのパス、ハッシュ、またはエラーを示します。再試行の前に確認してください。
 
-操作には `gmail.modify` か、メール全体への権限が必要です。閲覧、一覧、ダウンロードには、Gmail の読み取り権限が必要です。ラベルの作成、自動返信、Drive の共有、予約送信は追加されていません。通信とページ送りの設計判断は [DD-068](../design-decisions/068-gmail-mailbox-pages-and-downloads.md) に記録しています。
+操作には `gmail.modify` か、メール全体への権限が必要です。閲覧、一覧、ダウンロードには、Gmail の読み取り権限が必要です。ラベルの作成、自動返信、Drive の共有、予約送信は追加されていません。通信とページ送りの設計判断は [DD-068](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/068-gmail-mailbox-pages-and-downloads.md) に記録しています。
 
 ### 人向けの出力
 
@@ -256,4 +256,8 @@ gmail.get_draft(draft["id"])
 
 - [`co outlook`](outlook.md)：Outlook のメールボックスで同じ操作をする
 - [`co email`](email.md)：エージェント自身のアドレス。OAuth は不要
-- [Gmail ツール](../useful_tools/gmail.md)：エージェント向けの全メソッド一覧
+- [Gmail ツール](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md)：エージェント向けの全メソッド一覧
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

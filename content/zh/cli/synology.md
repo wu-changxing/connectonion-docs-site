@@ -61,7 +61,7 @@ SSH 使用指定的密钥和 known-host 文件，拒绝未知的主机密钥，�
 | `storage disks` | SNMPv3 的硬盘标识、使用状态、温度和可用的健康指标。使用状态正常，不代表缺少的健康信息也正常。完整的健康 OID 需要 DSM 7.1 或更新版本。 |
 | `service list` | 通过 SSH 实际列出服务，另有一份正在运行的列表。命令或授权不可用时会报错，不会用一串 API 名称来代替。 |
 
-结果包含 `checked_at`。目前所有检查都是实时的，所以加不加 `--refresh`，做的事都一样。还没有任何 NAS 型号或 DSM 版本通过这项任务的实机验收。File Station API 会协商所需的版本；实现以文档写明的 DSM 6.0+ File Station 行为为目标，额外的硬盘健康 OID 则需要 DSM 7.1+。见[数据来源与接入决定](../design-decisions/070-synology-inspections-and-durable-operations.md)。
+结果包含 `checked_at`。目前所有检查都是实时的，所以加不加 `--refresh`，做的事都一样。还没有任何 NAS 型号或 DSM 版本通过这项任务的实机验收。File Station API 会协商所需的版本；实现以文档写明的 DSM 6.0+ File Station 行为为目标，额外的硬盘健康 OID 则需要 DSM 7.1+。见[数据来源与接入决定](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/070-synology-inspections-and-durable-operations.md)。
 
 ## 命令清单
 

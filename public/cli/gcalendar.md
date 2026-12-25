@@ -27,3 +27,10 @@ not clear fields.
 Exit 0 is a read, preview or successful write response; 1 is an operational
 failure with recovery guidance; 2 is invalid arguments. Output ends in one next
 command, including when piped. See [Google auth](../integrations/google.md).
+
+## See also
+
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Gmail CLI](/cli/gmail)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Sheets CLI](/cli/gsheet)

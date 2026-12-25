@@ -177,9 +177,9 @@ export const WORK_GUIDES: Guide[] = [
       'Run `co auth google`, then use `co gsheet`. It reads a Sheet as one JSON object per row, using the first row as column names, so an agent can filter it easily. It can also add a row or change named cells while other people are editing. Adding and changing happen at once, with no preview. `co gsheet` is in the 1.9.9 preview, not the stable release yet.',
     steps: [
       { name: 'Install the preview and connect Google', text: '`--pre` lets pip install a preview version. The sign-in also covers Gmail, Drive, Calendar and YouTube.', code: PREVIEW + '\nco auth google' },
-      { name: 'Find the Sheet and read it', text: 'Use a link, an ID or the exact title. The first row must hold the column names.', code: 'co gsheet list\nco gsheet read "Video tracker" --tab Videos', image: img('google-sheets', 'co gsheet --help lists list and read as read-only, and append and update as writing to the Sheet at once') },
-      { name: 'Filter the rows', text: '`_row` in each result is the row number that `update` needs.', code: 'co gsheet read "Video tracker" --tab Videos --where status=filming' },
-      { name: 'Add a row or change a cell', text: 'An unknown column is refused and nothing is written. Try it on a copy of the Sheet first.', code: 'co gsheet append "Video tracker" --tab Videos --row \'{"topic":"Launch","status":"to film"}\'\nco gsheet update "Video tracker" --tab Videos --row 7 --set status=published' },
+      { name: 'Find the Sheet and read it', text: 'Use a link, an ID or the exact title. The first row must hold the column names.', code: 'co gsheet list\nco gsheet read "Video tracker"', image: img('google-sheets', 'co gsheet --help lists list and read as read-only, and append and update as writing to the Sheet at once') },
+      { name: 'Filter the rows', text: '`_row` in each result is the row number that `update` needs.', code: 'co gsheet read "Video tracker" --where status=filming' },
+      { name: 'Add a row or change a cell', text: 'An unknown column is refused and nothing is written. Try it on a copy of the Sheet first.', code: 'co gsheet append "Video tracker" --row \'{"topic":"Launch","status":"to film"}\'\nco gsheet update "Video tracker" --row 7 --set status=published' },
       { name: 'Ask your agent, and keep approval on for writes', text: 'With these two rules Claude Code reads on its own and still asks before it writes.', lang: 'json', code: '{\n  "permissions": {\n    "allow": ["Bash(co gsheet list *)", "Bash(co gsheet read *)"]\n  }\n}' },
     ],
     faq: [
@@ -189,6 +189,11 @@ export const WORK_GUIDES: Guide[] = [
       ['The stable release does not have it. What can I use?', '[co gdrive](/guides/claude-code-google-drive) downloads the first tab of a Sheet as CSV, which is enough for reading.'],
     ],
     related: [
+      ['Google Workspace CLI', '/guides/google-workspace-cli'],
+      ['Codex × Google Sheets', '/guides/codex-google-sheets'],
+      ['Hermes Agent × Google Sheets', '/guides/hermes-agent-google-sheets'],
+      ['OpenCode × Google Sheets', '/guides/opencode-google-sheets'],
+      ['Grok Bot × Google Sheets', '/guides/grok-bot-google-sheets'],
       ['co gsheet reference', '/cli/gsheet'],
       ['Connect Claude Code or Codex to Google Drive', '/guides/claude-code-google-drive'],
       ['Connect Claude Code or Codex to Gmail', '/guides/claude-code-gmail'],

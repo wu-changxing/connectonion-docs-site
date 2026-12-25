@@ -6,7 +6,7 @@ source: "0defe3aa7781"
 anchors: ["quick-start","setup","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions-184-candidate","human-output","using-it-from-an-agent","troubleshooting","see-also"]
 ---
 
-Sende und lies E-Mails aus deinem Gmail-Konto direkt im Terminal. Es ist derselbe Zugriff auf die Gmail-API, den deine Agenten über das [Gmail-Tool](../useful_tools/gmail.md) bekommen, nur als Befehl.
+Sende und lies E-Mails aus deinem Gmail-Konto direkt im Terminal. Es ist derselbe Zugriff auf die Gmail-API, den deine Agenten über das [Gmail-Tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md) bekommen, nur als Befehl.
 
 ## Schnellstart
 
@@ -192,7 +192,7 @@ unanswered nimmt die nach dem Zeitstempel des Providers neueste Nachricht, die k
 
 Eingehende Anhänge umfassen verschachtelte benannte Dateien und ausdrücklich eingebettete Teile. Die Anhang-IDs des Providers und die Kennungen `part:<partId>` für eingebettete Teile bleiben innerhalb der Nachricht gleich. Eine angehängte Nachricht wird als eine Datei heruntergeladen. Ihre verschachtelten Teile werden auch aufgelistet, wenn der Provider sie als MIME-Teile liefert. Downloads brauchen ein vorhandenes Zielverzeichnis und genau eine Auswahl: `--all` oder `--attachment ID`. Namen werden bereinigt, bei Überschneidungen kommt ein Zusatz dazu. Vorhandene Dateien und Symlinks werden nie überschrieben. Private temporäre Dateien werden erst sichtbar, wenn die Prüfungen von Base64 und Größe bestanden sind. Grenzen: 25 MB pro Datei, 100 MB pro Aufruf, 100 Anhänge, MIME-Tiefe 30 und 1.000 Knoten sowie 40 MB pro gestreamter API-Antwort. Dateisysteme, die Hardlinks nicht atomar anlegen können, melden einen Fehler. Bei einem Teilergebnis bleiben fertige Dateien erhalten, und jeder Pfad, Hash oder Fehler wird genannt. Sieh sie dir an, bevor du es wiederholst.
 
-Aktionen brauchen `gmail.modify` oder die Berechtigung für das ganze Postfach. Lesen, Auflisten und Herunterladen brauchen Lesezugriff auf Gmail. Labels anlegen, automatisch antworten, Drive-Dateien freigeben oder zeitversetzt senden kommt hier nicht dazu. [DD-068](../design-decisions/068-gmail-mailbox-pages-and-downloads.md) hält die Entscheidungen zu Übertragung und Blättern fest.
+Aktionen brauchen `gmail.modify` oder die Berechtigung für das ganze Postfach. Lesen, Auflisten und Herunterladen brauchen Lesezugriff auf Gmail. Labels anlegen, automatisch antworten, Drive-Dateien freigeben oder zeitversetzt senden kommt hier nicht dazu. [DD-068](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/068-gmail-mailbox-pages-and-downloads.md) hält die Entscheidungen zu Übertragung und Blättern fest.
 
 ### Ausgabe für Menschen
 
@@ -256,4 +256,8 @@ Lies die ausgegebene Ursache und den nächsten Befehl auch dann, wenn du die Aus
 
 - [`co outlook`](outlook.md): dieselben Befehle für ein Outlook-Postfach
 - [`co email`](email.md): die eigene Adresse deines Agenten, ohne OAuth
-- [Gmail-Tool](../useful_tools/gmail.md): die vollständige Methodenliste für Agenten
+- [Gmail-Tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md): die vollständige Methodenliste für Agenten
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

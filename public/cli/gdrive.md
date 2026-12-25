@@ -1,7 +1,7 @@
 # Google Drive CLI (co gdrive)
 
 List, search, download, and upload Drive files from the terminal — the same
-Drive access your agents get from the [GDrive tool](../useful_tools/gdrive.md),
+Drive access your agents get from the [GDrive tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gdrive.md),
 as a command.
 
 The 1.8.4 implementation uses global settings by default. Select a project with
@@ -267,5 +267,8 @@ avoid duplicates. The printed recovery command remains visible through pipes.
 
 ## See also
 
-- [`co gmail`](gmail.md) — the same shape for your Gmail mailbox
+- [`co gmail`](/cli/gmail) — the same shape for your Gmail mailbox
 - [Google Integration](../integrations/google.md) — the OAuth scopes requested
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

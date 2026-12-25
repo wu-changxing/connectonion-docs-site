@@ -2,8 +2,8 @@
 title: "TikTok CLI：上传前检查发布计划（co tiktok） | ConnectOnion"
 description: "实验性的 TikTok CLI。它会检查视频文件、文案和登录状态，并打印发布计划。目前还不会上传或发布到 TikTok。"
 heading: "TikTok CLI（`co tiktok`）"
-source: "958de17063a6"
-anchors: ["status"]
+source: "fae219697e62"
+anchors: ["status","see-also"]
 ---
 
 > **实验性功能。** 不会上传或发布任何内容：`--confirm` 检查完计划之后就会拒绝。
@@ -24,7 +24,7 @@ co tiktok --help
 
 2026-09-05 实际访问时，页面跳转到了登录页。将来要实现发布，需要一个手动登录、已获得同意的测试账号，保存下来的上传表单上下文，经过核实的账号身份，按语义定位的文件上传框和文案框，可见范围选项，上传完成的证据，以及一次性的最终发布关卡。不应查看凭据，也不应自动填写凭据。仅仅登录，绝不等于授权上传；哪怕只是附加一个文件，也是需要在获批范围内进行的外部操作。
 
-[co-tiktok 技能](../../connectonion/useful_skills/co-tiktok/SKILL.md)列出了具体的脚本和取证规则。原始截图和 DOM 记录请留在本地，只公开经过脱敏的测试证据。浏览器核心没有加入任何 TikTok 专用的行为。
+[co-tiktok 技能](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-tiktok/SKILL.md)列出了具体的脚本和取证规则。原始截图和 DOM 记录请留在本地，只公开经过脱敏的测试证据。浏览器核心没有加入任何 TikTok 专用的行为。
 
 这种基于浏览器的做法沿用 [#262](https://github.com/openonion/connectonion/issues/262)。官方 Content Posting API 的审核和客户端限制仍需另外评估，这个 CLI 不会调用那个 API。它也没有实现 [#1426](https://github.com/openonion/connectonion/issues/1426) 里提议的、通过获批应用使用 Display API 查询个人资料和视频，以及全平台搜索、评论、私信、草稿和数据分析。
 
@@ -33,3 +33,7 @@ co tiktok --help
 ## 状态
 
 这个预览版已经提供：`post`（本地计划，确认时会拒绝提交）和 `inspect`（只能确认是不是登录页）。尚未实现：上传、草稿、发布、Content Posting API，以及用真实 TikTok 账号做的任何验收测试。
+
+## 相关文档
+
+- [Claude Code × TikTok](/guides/claude-code-tiktok)

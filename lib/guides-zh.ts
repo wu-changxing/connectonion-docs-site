@@ -1,4 +1,5 @@
 import { NOTION_ZH } from './guides-notion-matrix'
+import { WORKSPACE_ZH } from './guides-workspace-zh'
 import { deepSeekZh } from './guides-deepseek'
 import type { Guide } from './guides'
 import { MATRIX_ZH } from './guides-matrix-zh'
@@ -11,6 +12,7 @@ const INSTALL = 'pip install connectonion\nco init\nco skills link'
 
 export const GUIDES_ZH: Record<string, Guide> = {
   ...NOTION_ZH,
+  ...WORKSPACE_ZH,
   [deepSeekZh.slug]: deepSeekZh,
   ...GUIDES_ZH_APPS,
   ...GUIDES_ZH_MORE,

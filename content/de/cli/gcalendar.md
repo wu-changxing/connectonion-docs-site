@@ -2,7 +2,8 @@
 title: "Google-Calendar-CLI mit Meet-Links (co gcalendar) | ConnectOnion"
 description: "Eine CLI für Google Calendar: Termine auflisten, freie Zeiten finden, Termine oder Google-Meet-Links erstellen. Änderungen zeigen eine Vorschau, bis du bestätigst."
 heading: "Google-Calendar-CLI (`co gcalendar`)"
-source: "b92f761f0ed0"
+source: "ad9df553268b"
+anchors: ["see-also"]
 ---
 
 Führ `co auth google` aus, dann `co gcalendar list`. Termin-IDs sind feste IDs, keine Zeilennummern.
@@ -24,3 +25,10 @@ Führ `co auth google` aus, dann `co gcalendar list`. Termin-IDs sind feste IDs,
 Zeiten mit ISO-Offset werden in UTC umgerechnet, Zeiten ohne Zeitzone gelten als UTC. Es geht nur um den Hauptkalender. Freie Zeiten werden von 09:00 bis 17:00 UTC gesucht, über alle Ergebnisseiten und mit ganztägigen Terminen als belegt, aber ohne die Kalender anderer Teilnehmender. Beim Ändern bleiben weggelassene Felder erhalten, und leere Zeichenketten löschen kein Feld.
 
 Exit-Code 0 bedeutet: gelesen, Vorschau gezeigt oder Änderung erfolgreich beantwortet. 1 ist ein Fehler im Betrieb, mit einem Hinweis zur Lösung, 2 sind ungültige Argumente. Die Ausgabe endet mit genau einem nächsten Befehl, auch in einer Pipe. Siehe [Google-Anmeldung](../integrations/google.md).
+
+## Siehe auch
+
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Gmail CLI](/cli/gmail)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Sheets CLI](/cli/gsheet)

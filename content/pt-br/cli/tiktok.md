@@ -2,8 +2,8 @@
 title: "CLI do TikTok: confira a publicação antes do envio (co tiktok) | ConnectOnion"
 description: "Uma CLI experimental do TikTok. Ela confere um arquivo de vídeo, a legenda e o login e imprime um plano de publicação. Ainda não envia nem publica no TikTok."
 heading: "CLI do TikTok (`co tiktok`)"
-source: "958de17063a6"
-anchors: ["status"]
+source: "fae219697e62"
+anchors: ["status","see-also"]
 ---
 
 > **Experimental.** Nada é enviado nem publicado: `--confirm` verifica o plano e depois recusa.
@@ -24,7 +24,7 @@ O próximo comando da prévia, `co browser tab ls`, lista as abas disponíveis. 
 
 A página real, em 2026-09-05, redirecionava para o login. Uma implementação futura precisa de uma conta de teste com consentimento e login feito à mão, do contexto salvo do formulário de envio, da identidade da conta verificada, de seletores semânticos para o campo de arquivo e a legenda, das opções de privacidade, de evidência de que o envio terminou e de uma barreira final de publicação de uso único. Nenhuma credencial deve ser inspecionada nem automatizada. O login sozinho nunca autoriza um envio; até anexar um arquivo é uma ação externa que exige um escopo aprovado.
 
-A [skill co-tiktok](../../connectonion/useful_skills/co-tiktok/SKILL.md) cita os scripts exatos e o protocolo de evidências. Mantenha as capturas de tela brutas e as capturas do DOM no seu computador; publique apenas evidências de teste sanitizadas. Nenhum comportamento específico do TikTok foi acrescentado ao núcleo do navegador.
+A [skill co-tiktok](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-tiktok/SKILL.md) cita os scripts exatos e o protocolo de evidências. Mantenha as capturas de tela brutas e as capturas do DOM no seu computador; publique apenas evidências de teste sanitizadas. Nenhum comportamento específico do TikTok foi acrescentado ao núcleo do navegador.
 
 A abordagem pelo navegador segue a [#262](https://github.com/openonion/connectonion/issues/262). A auditoria e as restrições de cliente da Content Posting API oficial ainda precisam de uma avaliação separada; esta CLI não chama essa API. Ela também não implementa as consultas de perfil e vídeo da Display API para apps aprovados, propostas na [#1426](https://github.com/openonion/connectonion/issues/1426), nem busca em toda a plataforma, comentários, mensagens privadas, rascunhos ou análises.
 
@@ -33,3 +33,7 @@ O código de saída 0 significa uma prévia local; o código 1 significa entrada
 ## Status
 
 Incluídos nesta versão prévia: `post` (plano local; a confirmação se recusa a submeter) e `inspect` (somente evidência de login). Não implementados: envio, rascunho, publicação, a Content Posting API e qualquer aceitação ao vivo com uma conta real do TikTok.
+
+## Veja também
+
+- [Claude Code × TikTok](/guides/claude-code-tiktok)

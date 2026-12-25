@@ -6,7 +6,7 @@ source: "f96251547b1e"
 anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-`co gdrive` 是 Google Drive（云端硬盘）的命令行工具，也叫 gdrive CLI：在终端里列出、搜索、下载和上传云端硬盘文件。智能体通过 [GDrive 工具](../useful_tools/gdrive.md)获得的云端硬盘访问能力，在这里以命令的形式提供。
+`co gdrive` 是 Google Drive（云端硬盘）的命令行工具，也叫 gdrive CLI：在终端里列出、搜索、下载和上传云端硬盘文件。智能体通过 [GDrive 工具](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gdrive.md)获得的云端硬盘访问能力，在这里以命令的形式提供。
 
 这个 CLI 直接读写本地文件，所以上传或下载大文件时，不受 MCP 载荷或模型上下文窗口的限制。`co gdrive get` 把文件边下载边写入磁盘，中断后可以续传。`co gdrive put` 从本地文件上传，使用云端硬盘的可续传上传协议。
 
@@ -231,5 +231,8 @@ CLI 读写的是本地文件。文件内容不必经过 MCP 载荷，也不必�
 
 ## 另请参阅
 
-- [`co gmail`](gmail.md)：用同样的方式操作你的 Gmail 邮箱
+- [`co gmail`](/cli/gmail)：用同样的方式操作你的 Gmail 邮箱
 - [Google 集成](../integrations/google.md)：申请了哪些 OAuth 权限
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)
