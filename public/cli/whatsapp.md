@@ -5,6 +5,10 @@ receives — including in groups a person created and added it to — becomes on
 line in a log and one file in a queue; anything that can read a file can answer
 it. The same nine verbs as `co feishu`, against a different platform.
 
+## WhatsApp CLI quick start
+
+Use a dedicated number. Run `co whatsapp listen` and scan the QR code under Linked Devices. Leave it running and open another terminal for `co whatsapp receive`.
+
 ```bash
 pip install 'connectonion[whatsapp]'
 brew install libmagic                  # a system library pip cannot supply; see Setup
@@ -17,7 +21,7 @@ co whatsapp consume -- claude -p       # one command per message, stdout is the 
 In a project with `.co/host.yaml`, `consume` answers only the senders that its
 `trust:` admits, and tells the command who the sender is (`CO_CALLER_ADDRESS`,
 `CO_CALLER_TRUST`). Add people with `co trust add whatsapp:+<phone>`; see
-[Who may do what](../network/who-may-do-what.md).
+[Who may do what](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md).
 
 ## Read this before you link a number
 
@@ -118,7 +122,7 @@ bundled protocol implementation old enough to start failing.
 └── log
 ```
 
-Identical to every other provider — [DD-063](../design-decisions/063-one-directory-three-verbs.md)
+Identical to every other provider — [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md)
 has the interface, and [feishu.md](feishu.md) documents the verbs in full,
 because they behave the same here.
 
@@ -487,3 +491,12 @@ session file carries over: a listener on 0.10.0 opens a session linked under
 |---|---|---|
 | `WHATSAPP_SESSION` | `~/.co/inbox/whatsapp/session.db` | Where the linked device is stored |
 | `CO_INBOX_HOME` | `~/.co/inbox` | Moves the whole inbox root, every provider with it |
+
+## Use from an AI agent
+
+Ask the agent to draft a reply. Check the chat and the text before you let it send.
+
+- [AI × WhatsApp](/guides/ai-agent-whatsapp)
+- [Codex × WhatsApp](/guides/codex-whatsapp)
+- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
+- [OpenCode × WhatsApp](/guides/opencode-whatsapp)

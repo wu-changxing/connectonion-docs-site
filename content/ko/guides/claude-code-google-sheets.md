@@ -3,7 +3,7 @@ title: "Claude Code·Codex Google Sheets 연동 방법 | ConnectOnion"
 description: "Claude Code나 Codex가 터미널에서 Google Sheets(구글 시트)의 행을 읽고, 행을 추가하고, 셀 하나를 바꾸게 하세요. 파일을 내려받아 다시 올릴 필요가 없습니다."
 heading: "Claude Code나 Codex를 Google Sheets에 연결하는 방법"
 lead: "Claude Code나 Codex가 터미널에서 Google 시트의 행을 읽고, 행을 추가하고, 셀 하나를 바꾸게 하세요. 파일을 내려받아 다시 올릴 필요가 없습니다."
-source: "da1013a7ee54"
+source: "dedad308f188"
 anchors: ["install-the-preview-and-connect-google","find-the-sheet-and-read-it","filter-the-rows","add-a-row-or-change-a-cell","ask-your-agent-and-keep-approval-on-for-writes","faq","can-i-undo-a-change","are-formulas-kept","can-it-create-a-new-sheet","the-stable-release-does-not-have-it-what-can-i-use","do-i-need-a-google-sheets-mcp-server","is-there-a-skill-for-google-sheets","related"]
 ---
 
@@ -28,7 +28,7 @@ co auth google
 
 ```bash
 co gsheet list
-co gsheet read "Video tracker" --tab Videos
+co gsheet read "Video tracker"
 ```
 
 ![list와 read는 읽기 전용, append와 update는 시트에 바로 쓴다고 안내하는 co gsheet --help](/guides-img/google-sheets.png)
@@ -38,7 +38,7 @@ co gsheet read "Video tracker" --tab Videos
 각 결과의 `_row`가 `update`에 필요한 행 번호입니다.
 
 ```bash
-co gsheet read "Video tracker" --tab Videos --where status=filming
+co gsheet read "Video tracker" --where status=filming
 ```
 
 ## 4. 행을 추가하거나 셀 바꾸기
@@ -46,8 +46,8 @@ co gsheet read "Video tracker" --tab Videos --where status=filming
 모르는 열이 있으면 거부하고 아무것도 쓰지 않습니다. 먼저 시트 사본에서 시험해 보세요.
 
 ```bash
-co gsheet append "Video tracker" --tab Videos --row '{"topic":"Launch","status":"to film"}'
-co gsheet update "Video tracker" --tab Videos --row 7 --set status=published
+co gsheet append "Video tracker" --row '{"topic":"Launch","status":"to film"}'
+co gsheet update "Video tracker" --row 7 --set status=published
 ```
 
 ## 5. 에이전트에게 요청하고, 쓰기에는 승인 유지하기
@@ -90,6 +90,11 @@ Google Sheets에서 파일 → 버전 기록을 쓰세요. `co gsheet`에는 실
 
 ## 관련 문서
 
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Codex × Google Sheets](/guides/codex-google-sheets)
+- [Hermes Agent × Google Sheets](/guides/hermes-agent-google-sheets)
+- [OpenCode × Google Sheets](/guides/opencode-google-sheets)
+- [Grok Bot × Google Sheets](/guides/grok-bot-google-sheets)
 - [co gsheet 레퍼런스](/cli/gsheet)
 - [Claude Code·Codex Google Drive 연동](/guides/claude-code-google-drive)
 - [Claude Code·Codex Gmail 연동](/guides/claude-code-gmail)

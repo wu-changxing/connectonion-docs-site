@@ -3,7 +3,7 @@ title: "Conectar Claude Code o Codex con Google Sheets | ConnectOnion"
 description: "Deja que Claude Code o Codex lea filas de una hoja de cálculo de Google, añada una fila o cambie una celda desde la terminal, sin descargar ni volver a subir el archivo."
 heading: "Cómo conectar Claude Code o Codex con Google Sheets"
 lead: "Deja que Claude Code o Codex lea filas de una hoja de cálculo de Google, añada una fila o cambie una celda desde la terminal, sin descargar ni volver a subir el archivo."
-source: "da1013a7ee54"
+source: "dedad308f188"
 anchors: ["install-the-preview-and-connect-google","find-the-sheet-and-read-it","filter-the-rows","add-a-row-or-change-a-cell","ask-your-agent-and-keep-approval-on-for-writes","faq","can-i-undo-a-change","are-formulas-kept","can-it-create-a-new-sheet","the-stable-release-does-not-have-it-what-can-i-use","do-i-need-a-google-sheets-mcp-server","is-there-a-skill-for-google-sheets","related"]
 ---
 
@@ -28,7 +28,7 @@ Usa un enlace, un ID o el título exacto. La primera fila debe contener los nomb
 
 ```bash
 co gsheet list
-co gsheet read "Video tracker" --tab Videos
+co gsheet read "Video tracker"
 ```
 
 ![co gsheet --help indica que list y read son de solo lectura, y que append y update escriben en la hoja de inmediato](/guides-img/google-sheets.png)
@@ -38,7 +38,7 @@ co gsheet read "Video tracker" --tab Videos
 En cada resultado, `_row` es el número de fila que necesita `update`.
 
 ```bash
-co gsheet read "Video tracker" --tab Videos --where status=filming
+co gsheet read "Video tracker" --where status=filming
 ```
 
 ## 4. Añade una fila o cambia una celda
@@ -46,8 +46,8 @@ co gsheet read "Video tracker" --tab Videos --where status=filming
 Si la columna no existe, el comando se niega y no se escribe nada. Pruébalo primero en una copia de la hoja de cálculo.
 
 ```bash
-co gsheet append "Video tracker" --tab Videos --row '{"topic":"Launch","status":"to film"}'
-co gsheet update "Video tracker" --tab Videos --row 7 --set status=published
+co gsheet append "Video tracker" --row '{"topic":"Launch","status":"to film"}'
+co gsheet update "Video tracker" --row 7 --set status=published
 ```
 
 ## 5. Pídeselo a tu agente y mantén la aprobación para escribir
@@ -90,6 +90,11 @@ Todavía no. Pídele a tu agente que lea `co gsheet --help`, que explica todas l
 
 ## Relacionado
 
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Codex × Google Sheets](/guides/codex-google-sheets)
+- [Hermes Agent × Google Sheets](/guides/hermes-agent-google-sheets)
+- [OpenCode × Google Sheets](/guides/opencode-google-sheets)
+- [Grok Bot × Google Sheets](/guides/grok-bot-google-sheets)
 - [Referencia de co gsheet](/cli/gsheet)
 - [Conectar Claude Code o Codex con Google Drive](/guides/claude-code-google-drive)
 - [Conectar Claude Code o Codex con Gmail](/guides/claude-code-gmail)

@@ -6,7 +6,7 @@ source: "0defe3aa7781"
 anchors: ["quick-start","setup","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions-184-candidate","human-output","using-it-from-an-agent","troubleshooting","see-also"]
 ---
 
-Envía y lee correo de tu cuenta de Gmail directamente en la terminal: el mismo acceso a la API de Gmail que obtienen tus agentes con la [herramienta de Gmail](../useful_tools/gmail.md), en forma de comando.
+Envía y lee correo de tu cuenta de Gmail directamente en la terminal: el mismo acceso a la API de Gmail que obtienen tus agentes con la [herramienta de Gmail](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md), en forma de comando.
 
 ## Inicio rápido
 
@@ -192,7 +192,7 @@ Unanswered elige el último mensaje que no es un borrador según la fecha del pr
 
 Los adjuntos entrantes incluyen los archivos con nombre anidados y las partes marcadas de forma explícita como inline. Los ID de adjunto del proveedor y los identificadores inline `part:<partId>` son estables dentro del mensaje. Los bytes de un mensaje adjunto se descargan como un solo archivo; sus elementos anidados también se listan cuando el proveedor los entrega como partes MIME. Las descargas necesitan un directorio de destino existente y exactamente un selector: `--all` o `--attachment ID`. Los nombres se limpian; si coinciden, se les añade un sufijo. Los archivos y enlaces simbólicos existentes nunca se sobrescriben. Los archivos temporales privados solo se hacen visibles cuando pasan las comprobaciones de base64 y tamaño. Límites: 25 MB por archivo, 100 MB por ejecución, 100 adjuntos, profundidad MIME de 30 y 1000 nodos, y 40 MB por respuesta de la API en streaming. Los sistemas de archivos que no permiten colocar enlaces duros de forma atómica informan de un fallo. Los resultados parciales conservan los archivos completados e incluyen la ruta, el hash o el error de cada uno; revísalos antes de reintentar.
 
-Las acciones necesitan `gmail.modify` o el permiso de correo completo. Las operaciones de lectura, listado y descarga necesitan acceso de lectura a Gmail. No se añade creación de etiquetas, respuesta automática, uso compartido de Drive ni envío programado. [DD-068](../design-decisions/068-gmail-mailbox-pages-and-downloads.md) recoge las decisiones sobre transporte y paginación.
+Las acciones necesitan `gmail.modify` o el permiso de correo completo. Las operaciones de lectura, listado y descarga necesitan acceso de lectura a Gmail. No se añade creación de etiquetas, respuesta automática, uso compartido de Drive ni envío programado. [DD-068](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/068-gmail-mailbox-pages-and-downloads.md) recoge las decisiones sobre transporte y paginación.
 
 ### Salida para personas
 
@@ -256,4 +256,8 @@ Lee la causa y el siguiente comando que se imprimen, incluso cuando la salida va
 
 - [`co outlook`](outlook.md): lo mismo para un buzón de Outlook
 - [`co email`](email.md): la dirección propia de tu agente, sin OAuth
-- [Herramienta de Gmail](../useful_tools/gmail.md): la lista completa de métodos para agentes
+- [Herramienta de Gmail](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md): la lista completa de métodos para agentes
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

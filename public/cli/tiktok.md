@@ -1,4 +1,4 @@
-# co tiktok
+# TikTok CLI (co tiktok)
 
 > **Experimental.** Nothing is uploaded or posted: `--confirm` checks the plan and then refuses.
 
@@ -39,7 +39,7 @@ choices, upload-complete evidence and a one-shot final publish gate. No
 credentials should be inspected or automated. Login alone never authorizes an
 upload; even attaching a file is an external action requiring approved scope.
 
-The [co-tiktok skill](../../connectonion/useful_skills/co-tiktok/SKILL.md) names
+The [co-tiktok skill](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-tiktok/SKILL.md) names
 the exact scripts and evidence protocol. Keep raw screenshots and DOM captures
 local; publish only sanitized test evidence. No TikTok-specific behavior was
 added to browser core.
@@ -62,3 +62,7 @@ Usage errors print their cause and a recovery tip on stderr, like every other
 Shipped in this preview: `post` (local plan, confirmation refuses to submit) and
 `inspect` (login evidence only). Not implemented: upload, draft, publish, the
 Content Posting API, and any live acceptance against a real TikTok account.
+
+## See also
+
+- [Claude Code × TikTok](/guides/claude-code-tiktok)

@@ -1,8 +1,8 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
-  "title": "Google Sheets CLI: read and update rows (co gsheet) | ConnectOnion",
-  "description": "A Google Sheets CLI for scripts and AI agents: read rows as JSON, append a row, or update one by its column names. In the 1.9.9 preview.",
+  "title": "Google Sheets CLI (gsheet CLI): Read, Append, Update Rows",
+  "description": "List spreadsheets and read JSON rows keyed by column name. Filter with --where, append a row or update named cells from a terminal or AI agent. 1.9.9 preview only.",
   "alternates": {
     "canonical": "/cli/gsheet"
   }

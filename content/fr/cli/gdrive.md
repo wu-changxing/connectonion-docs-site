@@ -6,7 +6,7 @@ source: "f96251547b1e"
 anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-`co gdrive` est une CLI Google Drive, aussi appelée CLI gdrive : listez, cherchez, téléchargez et envoyez des fichiers Drive depuis le terminal. C’est le même accès à Drive que celui de vos agents avec l’[outil GDrive](../useful_tools/gdrive.md), sous forme de commande.
+`co gdrive` est une CLI Google Drive, aussi appelée CLI gdrive : listez, cherchez, téléchargez et envoyez des fichiers Drive depuis le terminal. C’est le même accès à Drive que celui de vos agents avec l’[outil GDrive](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gdrive.md), sous forme de commande.
 
 La CLI lit et écrit directement le fichier local : un gros envoi ou téléchargement n’est donc limité ni par la taille d’un message MCP, ni par la fenêtre de contexte d’un modèle. `co gdrive get` écrit le fichier sur le disque à mesure qu’il arrive et reprend après une interruption. `co gdrive put` envoie le fichier local avec le protocole d’envoi avec reprise de Drive.
 
@@ -231,5 +231,8 @@ La CLI lit et écrit le fichier local. Les octets du fichier n’ont pas à pass
 
 ## Voir aussi
 
-- [`co gmail`](gmail.md) : le même principe pour votre boîte mail Gmail
+- [`co gmail`](/cli/gmail) : le même principe pour votre boîte mail Gmail
 - [Intégration Google](../integrations/google.md) : les scopes OAuth demandés
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

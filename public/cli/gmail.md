@@ -1,7 +1,7 @@
 # Gmail CLI (`co gmail`)
 
 Send and read email from your Gmail account right in the terminal — the same
-Gmail API access your agents get from the [Gmail tool](../useful_tools/gmail.md),
+Gmail API access your agents get from the [Gmail tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md),
 as a command.
 
 ## Quick Start
@@ -354,7 +354,7 @@ retain completed files and include each path, hash or error; inspect before retr
 
 Actions need `gmail.modify` or the full-mail grant. Read/list/download operations
 need Gmail read access. No label creation, automatic reply, Drive sharing or
-scheduled sending is added. [DD-068](../design-decisions/068-gmail-mailbox-pages-and-downloads.md)
+scheduled sending is added. [DD-068](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/068-gmail-mailbox-pages-and-downloads.md)
 records the transport and pagination decisions.
 
 ### Human output
@@ -430,4 +430,8 @@ was lost after delivery: inspect sent mail before repeating the send or reply.
 
 - [`co outlook`](outlook.md) — same surface for an Outlook mailbox
 - [`co email`](email.md) — your agent's own address, no OAuth needed
-- [Gmail tool](../useful_tools/gmail.md) — the full method list for agents
+- [Gmail tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md) — the full method list for agents
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

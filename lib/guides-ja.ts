@@ -1,7 +1,9 @@
+import { WORKSPACE_JA } from './guides-workspace-ja'
 import type { Guide } from './guides'
 
 /** Japanese guides. Same facts, same commands as the English pages: change both when a command changes. */
 export const GUIDES_JA: Record<string, Guide> = {
+  ...WORKSPACE_JA,
   'what-is-an-agent-cli-harness': {
     slug: 'what-is-an-agent-cli-harness',
     title: 'agent CLI harness とは？',
@@ -1504,7 +1506,7 @@ export const GUIDES_JA: Record<string, Guide> = {
       {
         name: 'シートを見つけて読む',
         text: 'リンク、ID、または正確なタイトルで指定します。1 行目には列名が必要です。',
-        code: 'co gsheet list\nco gsheet read "Video tracker" --tab Videos',
+        code: 'co gsheet list\nco gsheet read "Video tracker"',
         image: {
           src: '/guides-img/google-sheets.png',
           alt: 'co gsheet --help が、list と read は読み取り専用、append と update はシートにすぐ書き込むと示している',
@@ -1513,12 +1515,12 @@ export const GUIDES_JA: Record<string, Guide> = {
       {
         name: '行を絞り込む',
         text: '結果に含まれる `_row` は、`update` に必要な行番号です。',
-        code: 'co gsheet read "Video tracker" --tab Videos --where status=filming',
+        code: 'co gsheet read "Video tracker" --where status=filming',
       },
       {
         name: '行を追加する、セルを変更する',
         text: '存在しない列を指定すると拒否され、何も書き込まれません。最初はシートのコピーで試してください。',
-        code: 'co gsheet append "Video tracker" --tab Videos --row \'{"topic":"Launch","status":"to film"}\'\nco gsheet update "Video tracker" --tab Videos --row 7 --set status=published',
+        code: 'co gsheet append "Video tracker" --row \'{"topic":"Launch","status":"to film"}\'\nco gsheet update "Video tracker" --row 7 --set status=published',
       },
       {
         name: 'エージェントに頼み、書き込みの承認は残す',
@@ -1534,6 +1536,11 @@ export const GUIDES_JA: Record<string, Guide> = {
       ['安定版には入っていません。代わりに何を使えますか？', '[co gdrive](/ja/guides/claude-code-google-drive) を使うと、シートの最初のタブを CSV でダウンロードできます。読むだけならこれで足ります。'],
     ],
     related: [
+      ['Google Workspace CLI', '/ja/guides/google-workspace-cli'],
+      ['Codex × Google Sheets', '/ja/guides/codex-google-sheets'],
+      ['Hermes Agent × Google Sheets', '/ja/guides/hermes-agent-google-sheets'],
+      ['OpenCode × Google Sheets', '/ja/guides/opencode-google-sheets'],
+      ['Grok Bot × Google Sheets', '/ja/guides/grok-bot-google-sheets'],
       ['English version', '/guides/claude-code-google-sheets'],
       ['co gsheet リファレンス', '/cli/gsheet'],
       ['Claude Code や Codex を Google Drive につなぐ', '/ja/guides/claude-code-google-drive'],

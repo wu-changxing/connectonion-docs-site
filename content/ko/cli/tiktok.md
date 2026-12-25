@@ -2,8 +2,8 @@
 title: "TikTok CLI: 업로드 전 게시 계획 점검(co tiktok) | ConnectOnion"
 description: "실험 단계의 틱톡(TikTok) CLI입니다. 동영상 파일, 캡션, 로그인 상태를 점검하고 게시 계획을 출력합니다. 아직 TikTok에 업로드하거나 게시하지는 않습니다."
 heading: "TikTok CLI(`co tiktok`)"
-source: "958de17063a6"
-anchors: ["status"]
+source: "fae219697e62"
+anchors: ["status","see-also"]
 ---
 
 > **실험 기능입니다.** 아무것도 업로드하거나 게시하지 않습니다. `--confirm`은 계획을 확인한 뒤 거부합니다.
@@ -24,7 +24,7 @@ co tiktok --help
 
 2026-09-05에 실제 페이지는 로그인으로 리디렉션되었습니다. 앞으로 구현하려면 직접 로그인하고 동의를 받은 테스트 계정, 저장된 업로드 양식 컨텍스트, 확인된 계정 ID, 의미 기반의 파일 입력란과 캡션 선택자, 공개 범위 선택, 업로드 완료 증거, 한 번만 통과할 수 있는 최종 게시 관문이 필요합니다. 자격 증명을 들여다보거나 자동화해서는 안 됩니다. 로그인했다는 사실만으로 업로드가 승인되는 일은 절대 없습니다. 파일을 첨부하는 것조차 승인된 범위가 필요한 외부 동작입니다.
 
-[co-tiktok 스킬](../../connectonion/useful_skills/co-tiktok/SKILL.md)에 정확한 스크립트와 증거 수집 절차가 나와 있습니다. 원본 스크린샷과 DOM 캡처는 로컬에만 두고, 민감한 내용을 제거한 테스트 증거만 공개하세요. 브라우저 코어에는 TikTok 전용 동작을 추가하지 않았습니다.
+[co-tiktok 스킬](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-tiktok/SKILL.md)에 정확한 스크립트와 증거 수집 절차가 나와 있습니다. 원본 스크린샷과 DOM 캡처는 로컬에만 두고, 민감한 내용을 제거한 테스트 증거만 공개하세요. 브라우저 코어에는 TikTok 전용 동작을 추가하지 않았습니다.
 
 브라우저 방식은 [#262](https://github.com/openonion/connectonion/issues/262)를 따릅니다. 공식 Content Posting API의 심사와 클라이언트 제한은 여전히 별도로 평가해야 하며, 이 CLI는 그 API를 호출하지 않습니다. [#1426](https://github.com/openonion/connectonion/issues/1426)에서 제안된 승인 앱용 Display API의 프로필/동영상 조회, 플랫폼 전체 검색, 댓글, 비공개 메시지, 초안, 분석도 구현하지 않습니다.
 
@@ -33,3 +33,7 @@ co tiktok --help
 ## 상태
 
 이번 프리뷰에 포함된 것: `post`(로컬 계획, 확인해도 제출은 거부)와 `inspect`(로그인 증거만). 구현되지 않은 것: 업로드, 초안, 게시, Content Posting API, 그리고 실제 TikTok 계정을 상대로 한 실환경 인수.
+
+## 관련 문서
+
+- [Claude Code × TikTok](/guides/claude-code-tiktok)

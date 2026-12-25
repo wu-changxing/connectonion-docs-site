@@ -332,11 +332,11 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
     description: '用 1.9.9 预览版 co gsheet 筛选待发货订单，核对行号后只改状态。追加和更新立即生效，先用副本测试。',
     answer: '仓库只想把“待发货”改成“已发货”，不必下载整张表再传回去。1.9.9 预览版的 `co gsheet` 可以按列名修改指定单元格。正式版还没有这条命令。只想读第一张工作表，用正式版 [co gdrive](/zh/guides/claude-code-google-drive) 导出 CSV 即可。',
     steps: [
-      { name: '先复制订单表，确认表头', text: '请在 Google Sheets 里建好测试表，`co gsheet` 不能新建表格。示例文件名为“订单跟进”，工作表名为“出库”，首行有“订单号”和“状态”两列。追加和更新都没有预览，会立即写入。' },
+      { name: '先复制订单表，确认表头', text: '请在 Google Sheets 里建好测试表，`co gsheet` 不能新建表格。示例文件名为“订单跟进”，首行有“订单号”和“状态”两列。追加和更新都没有预览，会立即写入。' },
       { name: '安装预览版，限制自动执行范围', text: '`--pre` 允许安装预览版。Google 授权也涵盖 Gmail、Drive、日历和 YouTube。只有 Drive 读取权限时不能写入。', code: 'pip install --pre connectonion\nco init\nco skills link\nco auth google' },
       { name: '只让 Claude Code 自动执行查询', text: '下面两条规则只放行列出和读取。给修改操作保留人工确认。', lang: 'json', code: '{\n  "permissions": {\n    "allow": ["Bash(co gsheet list *)", "Bash(co gsheet read *)"]\n  }\n}' },
-      { name: '找待发货订单，核对实际行号', text: '用完整标题、链接或 ID 定位表格。每行输出一个 JSON 对象。筛选后看 `_row`，它才是原表行号。', code: 'co gsheet list\nco gsheet read "订单跟进" --tab 出库\nco gsheet read "订单跟进" --tab 出库 --where 状态=待发货', image: img('google-sheets', 'co gsheet --help 中列出只读查询和立即写入的命令') },
-      { name: '新订单追加，已有订单更新', text: '下面是两个独立示例。第二行只改第 7 行的状态，执行前请重新核对订单号和行号。列名写错会拒绝写入。', code: 'co gsheet append "订单跟进" --tab 出库 --row \'{"订单号":"DD-001","状态":"待发货"}\'\nco gsheet update "订单跟进" --tab 出库 --row 7 --set 状态=已发货' },
+      { name: '找待发货订单，核对实际行号', text: '用完整标题、链接或 ID 定位表格。每行输出一个 JSON 对象。筛选后看 `_row`，它才是原表行号。', code: 'co gsheet list\nco gsheet read "订单跟进"\nco gsheet read "订单跟进" --where 状态=待发货', image: img('google-sheets', 'co gsheet --help 中列出只读查询和立即写入的命令') },
+      { name: '新订单追加，已有订单更新', text: '下面是两个独立示例。第二行只改第 7 行的状态，执行前请重新核对订单号和行号。列名写错会拒绝写入。', code: 'co gsheet append "订单跟进" --row \'{"订单号":"DD-001","状态":"待发货"}\'\nco gsheet update "订单跟进" --row 7 --set 状态=已发货' },
     ],
     faq: [
       ['多人同时编辑，怎么避免整表覆盖？', '`update` 只改 `--set` 指定的单元格。仍要核对最新行号，尤其是有人重新排过序的时候。'],
@@ -344,6 +344,11 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
       ['公式按文字还是公式写入？', '和手动输入一样，`=SUM(B2:B9)` 会作为公式，`1200` 会作为数字。'],
     ],
     related: [
+      ['Google Workspace CLI', '/zh/guides/google-workspace-cli'],
+      ['Codex × Google Sheets', '/zh/guides/codex-google-sheets'],
+      ['Hermes Agent × Google Sheets', '/zh/guides/hermes-agent-google-sheets'],
+      ['OpenCode × Google Sheets', '/zh/guides/opencode-google-sheets'],
+      ['Grok Bot × Google Sheets', '/zh/guides/grok-bot-google-sheets'],
       ['把 Google Drive 接入 Claude Code 或 Codex', '/zh/guides/claude-code-google-drive'],
       ['把 Notion 接入 Claude Code 或 Codex', '/zh/guides/claude-code-notion'],
     ],

@@ -74,6 +74,11 @@
 - [How to connect Claude Code or Codex to Jira](https://docs.connectonion.com/guides/claude-code-jira): Let Claude Code or Codex read Jira Cloud issues, comments and recent changes from the terminal. Read-only, with an API token you create yourself.
 - [How to connect Claude Code or Codex to Asana](https://docs.connectonion.com/guides/claude-code-asana): Let Claude Code or Codex list Asana projects and tasks, read comments, change due days and mark work done. Every change shows a preview first.
 - [How to connect Claude Code or Codex to Google Sheets](https://docs.connectonion.com/guides/claude-code-google-sheets): Let Claude Code or Codex read rows from a Google Sheet, add a row or change one cell from the terminal, without downloading and re-uploading the file.
+- [Google Workspace CLI for Gmail, Drive, Calendar and Sheets with one login](https://docs.connectonion.com/guides/google-workspace-cli): Run co auth google once for Gmail, Drive, Calendar and Sheets. Compare Google Workspace CLI setup with gws and gwscli before giving an agent access.
+- [Connect Codex to Google Sheets](https://docs.connectonion.com/guides/codex-google-sheets): Give Codex read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
+- [Connect Hermes Agent to Google Sheets](https://docs.connectonion.com/guides/hermes-agent-google-sheets): Give Hermes Agent read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
+- [Connect OpenCode to Google Sheets](https://docs.connectonion.com/guides/opencode-google-sheets): Give OpenCode read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
+- [Connect Grok Bot to Google Sheets](https://docs.connectonion.com/guides/grok-bot-google-sheets): Give Grok Bot read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
 - [How to connect Claude Code or Codex to Microsoft Teams](https://docs.connectonion.com/guides/claude-code-microsoft-teams): Let Claude Code or Codex read your Teams chats and draft replies from the terminal. Work or school accounts only; channel messages are not included.
 - [How to connect Claude Code or Codex to OneDrive and SharePoint](https://docs.connectonion.com/guides/claude-code-onedrive): Give Claude Code or Codex a OneDrive or SharePoint sharing link. It can list the folder, download a file and upload the result from the terminal.
 - [How to connect Claude Code or Codex to OneNote](https://docs.connectonion.com/guides/claude-code-onenote): Let Claude Code or Codex list your OneNote notebooks, read pages as plain text and create new ones from the terminal. Existing pages are never changed.
@@ -98,6 +103,11 @@
 - [把 Discord 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-discord): 配置一个 Discord 机器人，让 Claude Code 或 Codex 读频道、发消息、管理服务器。改动服务器前先预览。
 - [Google Drive 接入 Claude Code 或 Codex，怎么整理交接资料？](https://docs.connectonion.com/zh/guides/claude-code-google-drive): 用文件名查找交接文档，按列表编号下载到项目目录。核对哪些内容能导出，再让智能体整理待办、上传交接报告。
 - [Google Sheets 接入 Claude Code 或 Codex，怎么只改订单状态？](https://docs.connectonion.com/zh/guides/claude-code-google-sheets): 用 1.9.9 预览版 co gsheet 筛选待发货订单，核对行号后只改状态。追加和更新立即生效，先用副本测试。
+- [Google Workspace CLI：登录一次，用 Gmail、云端硬盘、日历和表格](https://docs.connectonion.com/zh/guides/google-workspace-cli): 运行一次 co auth google，就能在终端里用 Gmail、云端硬盘、日历和表格。给智能体授权前，先比较 gws 和 gwscli 的配置要求。
+- [用 Codex 查 Google 表格里的订单](https://docs.connectonion.com/zh/guides/codex-google-sheets): 先让 Codex 只读订单表。用 1.9.9 预览版的 co gsheet 筛出待处理订单，改状态前核对原表行号。
+- [用 Hermes Agent 查 Google 表格里的订单](https://docs.connectonion.com/zh/guides/hermes-agent-google-sheets): 先让 Hermes Agent 只读订单表。用 1.9.9 预览版的 co gsheet 筛出待处理订单，改状态前核对原表行号。
+- [用 OpenCode 查 Google 表格里的订单](https://docs.connectonion.com/zh/guides/opencode-google-sheets): 先让 OpenCode 只读订单表。用 1.9.9 预览版的 co gsheet 筛出待处理订单，改状态前核对原表行号。
+- [用 Grok Bot 查 Google 表格里的订单](https://docs.connectonion.com/zh/guides/grok-bot-google-sheets): 先让 Grok Bot 只读订单表。用 1.9.9 预览版的 co gsheet 筛出待处理订单，改状态前核对原表行号。
 - [把 Google 日历接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-google-calendar): 让 Claude Code 或 Codex 查看 Google 日历、创建日程和 Meet 会议。每次改动都先预览，并提醒你注意时区。
 - [用 Claude Code 或 Codex 上传 YouTube 视频](https://docs.connectonion.com/zh/guides/claude-code-youtube): 用 co youtube 在命令行上传视频、修改标题和简介、查看频道数据。上传前必须先预览并填确认码，不会误发。
 - [Claude Code 或 Codex 能自动发布 TikTok 吗？](https://docs.connectonion.com/zh/guides/claude-code-tiktok): 跨境运营交稿前，用 co tiktok 核对视频文件和文案。它只生成本地计划，不上传、不存草稿，也不支持抖音发布。
@@ -151,6 +161,11 @@
 - [Claude Code や Codex を Jira につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-jira): Claude Code や Codex から、ターミナルで Jira Cloud の課題、コメント、最近の変更を読めます。読み取り専用で、自分で作った API トークンを使います。
 - [Claude Code や Codex を Asana につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-asana): Claude Code や Codex から、Asana のプロジェクトとタスクの一覧、コメントの確認、期日の変更、タスクの完了ができます。変更の前には必ずプレビューが出ます。
 - [Claude Code や Codex を Google Sheets（スプレッドシート）につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-google-sheets): Claude Code や Codex から、ターミナルで Google Sheets の行を読み、行を追加し、セルを 1 つ変更できます。ファイルのダウンロードや再アップロードは不要です。
+- [Google Workspace CLI で Gmail、ドライブ、カレンダー、スプレッドシートに一度でログイン](https://docs.connectonion.com/ja/guides/google-workspace-cli): co auth google で Gmail、ドライブ、カレンダー、スプレッドシートにまとめてログイン。エージェントに許可を出す前に gws や gwscli の設定と比較できます。
+- [Codex を Google Sheets に接続する](https://docs.connectonion.com/ja/guides/codex-google-sheets): まず Codex に注文表を読み取らせます。1.9.9 プレビュー版の co gsheet で未処理の注文を絞り込み、変更前に行番号を確認します。
+- [Hermes Agent を Google Sheets に接続する](https://docs.connectonion.com/ja/guides/hermes-agent-google-sheets): まず Hermes Agent に注文表を読み取らせます。1.9.9 プレビュー版の co gsheet で未処理の注文を絞り込み、変更前に行番号を確認します。
+- [OpenCode を Google Sheets に接続する](https://docs.connectonion.com/ja/guides/opencode-google-sheets): まず OpenCode に注文表を読み取らせます。1.9.9 プレビュー版の co gsheet で未処理の注文を絞り込み、変更前に行番号を確認します。
+- [Grok Bot を Google Sheets に接続する](https://docs.connectonion.com/ja/guides/grok-bot-google-sheets): まず Grok Bot に注文表を読み取らせます。1.9.9 プレビュー版の co gsheet で未処理の注文を絞り込み、変更前に行番号を確認します。
 - [Claude Code や Codex を Microsoft Teams につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-microsoft-teams): Claude Code や Codex から、ターミナルで Teams のチャットを読み、返信の下書きを作れます。職場または学校のアカウント専用で、チャネルのメッセージは対象外です。
 - [Claude Code や Codex を OneDrive と SharePoint につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-onedrive): Claude Code や Codex に OneDrive や SharePoint の共有リンクを渡すと、ターミナルからフォルダを一覧し、ファイルをダウンロードし、結果をアップロードできます。
 - [Claude Code や Codex を OneNote につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-onenote): Claude Code や Codex から、ターミナルで OneNote のノートブックを一覧し、ページをプレーンテキストで読み、新しいページを作れます。既存のページは変更しません。
@@ -248,7 +263,7 @@
 - [co notion](https://docs.connectonion.com/cli/notion): Search and read Notion pages and query databases
 - [co onedrive](https://docs.connectonion.com/cli/onedrive): List, download and upload files in shared OneDrive and SharePoint folders (1.9.9 preview)
 - [co onenote](https://docs.connectonion.com/cli/onenote): Microsoft OneNote notebooks, sections and pages
-- [co whatsapp](https://docs.connectonion.com/cli/whatsapp): WhatsApp as an inbox of files
+- [co whatsapp](https://docs.connectonion.com/cli/whatsapp): WhatsApp CLI: link by QR, receive, reply, send, groups
 - [co telegram](https://docs.connectonion.com/cli/telegram): A Telegram bot: send, plus experimental listen, receive and reply
 - [co discord](https://docs.connectonion.com/cli/discord): Search local DMs, preview a history import and manage servers with a bot. Discord may terminate automated personal accounts.
 - [co jira](https://docs.connectonion.com/cli/jira): Read Jira Cloud issues and comments (read-only, 1.9.9 preview)

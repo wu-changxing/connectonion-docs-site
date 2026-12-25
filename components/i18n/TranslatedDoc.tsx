@@ -84,7 +84,7 @@ export function TranslatedDoc({ doc }: { doc: Doc }) {
         />
         <LanguageLinks englishPath={englishPath} current={locale} label={t.alsoIn} />
         <CliGuideBody html={html} />
-        {isGuide && <InstallConnectOnion lang={locale} />}
+        {isGuide && !page.body.includes('pip install --pre connectonion') && <InstallConnectOnion lang={locale} />}
         <ContentNavigation />
       </div>
     </div>
