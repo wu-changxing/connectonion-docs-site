@@ -3,6 +3,7 @@ import { BLOG_TOPICS, getAllBlogPosts, getTranslatedPosts } from '../lib/blog-co
 import { existsSync, readdirSync } from 'node:fs'
 import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i18n'
 import { isPrerelease } from '../lib/prerelease'
+import { NOTION_EN } from '../lib/guides-notion-matrix'
 import { MATRIX_GUIDES } from '../lib/guides-matrix'
 import { docLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
 
@@ -92,7 +93,7 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/meeting-notes-to-linear-issues', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/cli-for-ai-agents', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/skydive-vs-cli', priority: 0.9, changeFrequency: 'monthly' },
-  ...MATRIX_GUIDES.flatMap(({ slug }) =>
+  ...[...MATRIX_GUIDES, ...NOTION_EN].flatMap(({ slug }) =>
     ['', '/zh', '/ja'].map(prefix => ({
       path: `${prefix}/guides/${slug}`, priority: 0.9, changeFrequency: 'monthly' as const,
     })),

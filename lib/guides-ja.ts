@@ -1,8 +1,10 @@
+import { NOTION_JA } from './guides-notion-matrix'
 import { WORKSPACE_JA } from './guides-workspace-ja'
 import type { Guide } from './guides'
 
 /** Japanese guides. Same facts, same commands as the English pages: change both when a command changes. */
 export const GUIDES_JA: Record<string, Guide> = {
+  ...NOTION_JA,
   ...WORKSPACE_JA,
   'what-is-an-agent-cli-harness': {
     slug: 'what-is-an-agent-cli-harness',
