@@ -35,6 +35,7 @@ export function GuideArticle({
 }) {
   const g = withSkillAnswers(guide ?? getGuide(slug), lang)
   const { body, related } = guideMarkdownParts(g, lang)
+  const preview = g.steps.some(step => step.code?.includes('pip install --pre connectonion'))
   const updated = g.updated ?? GUIDES_UPDATED
   const checked = g.checked ?? 'Commands checked against ConnectOnion 1.8.8.'
   const url = `${BASE}${path ?? `/guides/${g.slug}`}`
@@ -74,7 +75,7 @@ export function GuideArticle({
         '@id': `${url}#howto`,
         name: g.title,
         description: plain(g.answer),
-        tool: [{ '@type': 'HowToTool', name: 'ConnectOnion (pip install connectonion)' }],
+        tool: [{ '@type': 'HowToTool', name: preview ? 'ConnectOnion (pip install --pre connectonion)' : 'ConnectOnion (pip install connectonion)' }],
         step: g.steps.map((s, i) => ({
           '@type': 'HowToStep',
           position: i + 1,
@@ -114,7 +115,7 @@ export function GuideArticle({
         <LanguageLinks englishPath={englishPath} current={lang} label={t.also} />
         {synology && <InstallConnectOnion lang={lang} synology />}
         <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: article(body.replace(/^# .*\n/, '').replaceAll(`](${BASE}/guides-img/`, '](/guides-img/')) }} />
-        {!synology && <InstallConnectOnion lang={lang} />}
+        {!synology && !preview && <InstallConnectOnion lang={lang} />}
         <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: article(related) }} />
         <p className="mt-10 text-sm text-gray-500">{t.updated} {updated}. {checked}</p>
         {/* Japanese guides link to local articles in the related section. */}

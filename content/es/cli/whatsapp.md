@@ -2,11 +2,15 @@
 title: "CLI de WhatsApp: recibe, responde y envía (co whatsapp) | ConnectOnion"
 description: "Una CLI de WhatsApp que se vincula con un código QR. Recibe mensajes en JSON, responde, envía archivos y gestiona grupos desde la terminal."
 heading: "CLI de WhatsApp (`co whatsapp`)"
-source: "2ba2d910eb77"
-anchors: ["read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment"]
+source: "30f9aed75d81"
+anchors: ["whatsapp-cli-quick-start","read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment","use-from-an-ai-agent"]
 ---
 
 Convierte un número de WhatsApp en un directorio de archivos. Cada mensaje que recibe el número, también en los grupos que creó una persona y a los que lo añadió, se convierte en una línea de un registro y un archivo de una cola; cualquier cosa que sepa leer un archivo puede contestarlo. Son los mismos nueve verbos que en `co feishu`, en otra plataforma.
+
+## Inicio rápido de WhatsApp CLI
+
+Usa un número exclusivo. Ejecuta `co whatsapp listen` y escanea el código QR en Dispositivos vinculados. Deja el proceso activo y ejecuta `co whatsapp receive` en otra terminal.
 
 ```bash
 pip install 'connectonion[whatsapp]'
@@ -17,7 +21,7 @@ echo "on it" | co whatsapp reply 3EB0A1
 co whatsapp consume -- claude -p       # one command per message, stdout is the reply
 ```
 
-En un proyecto con `.co/host.yaml`, `consume` contesta solo a los remitentes que admite su `trust:`, y le dice al comando quién es el remitente (`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). Añade personas con `co trust add whatsapp:+<phone>`; consulta [Quién puede hacer qué](../network/who-may-do-what.md).
+En un proyecto con `.co/host.yaml`, `consume` contesta solo a los remitentes que admite su `trust:`, y le dice al comando quién es el remitente (`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). Añade personas con `co trust add whatsapp:+<phone>`; consulta [Quién puede hacer qué](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md).
 
 ## Lee esto antes de vincular un número
 
@@ -86,7 +90,7 @@ co whatsapp check                # says what is missing, if anything
 └── log
 ```
 
-Es idéntico al de los demás proveedores: [DD-063](../design-decisions/063-one-directory-three-verbs.md) describe la interfaz y [feishu.md](feishu.md) documenta los verbos al completo, porque aquí se comportan igual.
+Es idéntico al de los demás proveedores: [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md) describe la interfaz y [feishu.md](feishu.md) documenta los verbos al completo, porque aquí se comportan igual.
 
 `chat` es el JID del grupo (`1203630000000@g.us`) en un mensaje de grupo y el JID de la otra persona (`447700900123@s.whatsapp.net`) en uno directo, así que en ambos casos `reply` llega adonde se hizo la pregunta.
 
@@ -273,3 +277,12 @@ También puede quedarse anticuada antes. En noviembre de 2026 WhatsApp empezó a
 | --- | --- | --- |
 | `WHATSAPP_SESSION` | `~/.co/inbox/whatsapp/session.db` | Dónde se guarda el dispositivo vinculado |
 | `CO_INBOX_HOME` | `~/.co/inbox` | Mueve la raíz completa de las bandejas de entrada, con todos los proveedores |
+
+## Uso con un agente de IA
+
+Pídele un borrador de la respuesta. Revisa el chat y el texto antes de autorizar el envío.
+
+- [AI × WhatsApp](/guides/ai-agent-whatsapp)
+- [Codex × WhatsApp](/guides/codex-whatsapp)
+- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
+- [OpenCode × WhatsApp](/guides/opencode-whatsapp)

@@ -6,7 +6,7 @@ source: "f96251547b1e"
 anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-`co gdrive` ist eine Google-Drive-CLI, auch gdrive-CLI genannt: Damit kannst du Drive-Dateien im Terminal auflisten, durchsuchen, herunter- und hochladen. Es ist derselbe Zugriff auf Drive, den deine Agenten über das [GDrive-Tool](../useful_tools/gdrive.md) bekommen, als Befehl.
+`co gdrive` ist eine Google-Drive-CLI, auch gdrive-CLI genannt: Damit kannst du Drive-Dateien im Terminal auflisten, durchsuchen, herunter- und hochladen. Es ist derselbe Zugriff auf Drive, den deine Agenten über das [GDrive-Tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gdrive.md) bekommen, als Befehl.
 
 Die CLI liest und schreibt die lokale Datei direkt. Große Uploads und Downloads sind deshalb weder durch eine MCP-Payload noch durch das Kontextfenster eines Modells begrenzt. `co gdrive get` schreibt die Datei schon während der Übertragung auf die Festplatte und macht nach einer Unterbrechung weiter. `co gdrive put` lädt die lokale Datei über das Protokoll von Drive für fortsetzbare Uploads hoch.
 
@@ -231,5 +231,8 @@ Die CLI liest und schreibt die lokale Datei. Die Bytes der Datei müssen weder d
 
 ## Siehe auch
 
-- [`co gmail`](gmail.md): dasselbe Prinzip für dein Gmail-Postfach
+- [`co gmail`](/cli/gmail): dasselbe Prinzip für dein Gmail-Postfach
 - [Google-Integration](../integrations/google.md): die angefragten OAuth-Scopes
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

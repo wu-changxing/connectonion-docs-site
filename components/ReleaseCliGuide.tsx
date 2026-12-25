@@ -44,7 +44,7 @@ export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl }: { n
         {intro}
         {name === 'synology' && <InstallConnectOnion synology />}
         {copyable ? <CliGuideBody html={renderBlogMarkdown(siteMarkdown)} /> : <div className="blog-prose break-words [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:leading-tight [&_h1]:mb-8" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(siteMarkdown) }} />}
-        {name !== 'synology' && <InstallConnectOnion />}
+        {name !== 'synology' && name !== 'gsheet' && <InstallConnectOnion />}
       </article>
     </div>
   )

@@ -69,7 +69,7 @@ SSH は、指定した鍵と known-hosts ファイルを使い、未知のホス
 | `storage disks` | SNMPv3 によるディスクの ID、配置、温度、取得できる健康状態の指標。配置が正常でも、欠けている健康状態まで正常だという意味ではありません。健康状態の OID をすべて取得するには、DSM 7.1 以降が必要です。 |
 | `service list` | SSH で実際に列挙したサービスと、別に取得した実行中のもの。コマンドや権限がない場合はエラーになり、API 名の一覧で代用はしません。 |
 
-結果には `checked_at` が含まれます。今の確認はすべてその場で取得するので、`--refresh` を付けても同じ処理をします。この作業の実環境での受け入れ確認に合格した NAS の機種や DSM のバージョンは、まだありません。File Station の API は、必要なバージョンを交渉して決めます。実装は、文書化された DSM 6.0 以降の File Station の動作を対象とし、ディスクの健康状態の追加 OID には DSM 7.1 以降が必要です。[取得元と導入に関する設計判断](../design-decisions/070-synology-inspections-and-durable-operations.md)を参照してください。
+結果には `checked_at` が含まれます。今の確認はすべてその場で取得するので、`--refresh` を付けても同じ処理をします。この作業の実環境での受け入れ確認に合格した NAS の機種や DSM のバージョンは、まだありません。File Station の API は、必要なバージョンを交渉して決めます。実装は、文書化された DSM 6.0 以降の File Station の動作を対象とし、ディスクの健康状態の追加 OID には DSM 7.1 以降が必要です。[取得元と導入に関する設計判断](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/070-synology-inspections-and-durable-operations.md)を参照してください。
 
 ## コマンド一覧
 

@@ -74,6 +74,11 @@
 - [How to connect Claude Code or Codex to Jira](https://docs.connectonion.com/guides/claude-code-jira): Let Claude Code or Codex read Jira Cloud issues, comments and recent changes from the terminal. Read-only, with an API token you create yourself.
 - [How to connect Claude Code or Codex to Asana](https://docs.connectonion.com/guides/claude-code-asana): Let Claude Code or Codex list Asana projects and tasks, read comments, change due days and mark work done. Every change shows a preview first.
 - [How to connect Claude Code or Codex to Google Sheets](https://docs.connectonion.com/guides/claude-code-google-sheets): Let Claude Code or Codex read rows from a Google Sheet, add a row or change one cell from the terminal, without downloading and re-uploading the file.
+- [Google Workspace CLI for Gmail, Drive, Calendar and Sheets with one login](https://docs.connectonion.com/guides/google-workspace-cli): Run co auth google once for Gmail, Drive, Calendar and Sheets. Compare Google Workspace CLI setup with gws and gwscli before giving an agent access.
+- [Connect Codex to Google Sheets](https://docs.connectonion.com/guides/codex-google-sheets): Give Codex read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
+- [Connect Hermes Agent to Google Sheets](https://docs.connectonion.com/guides/hermes-agent-google-sheets): Give Hermes Agent read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
+- [Connect OpenCode to Google Sheets](https://docs.connectonion.com/guides/opencode-google-sheets): Give OpenCode read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
+- [Connect Grok Bot to Google Sheets](https://docs.connectonion.com/guides/grok-bot-google-sheets): Give Grok Bot read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
 - [How to connect Claude Code or Codex to Microsoft Teams](https://docs.connectonion.com/guides/claude-code-microsoft-teams): Let Claude Code or Codex read your Teams chats and draft replies from the terminal. Work or school accounts only; channel messages are not included.
 - [How to connect Claude Code or Codex to OneDrive and SharePoint](https://docs.connectonion.com/guides/claude-code-onedrive): Give Claude Code or Codex a OneDrive or SharePoint sharing link. It can list the folder, download a file and upload the result from the terminal.
 - [How to connect Claude Code or Codex to OneNote](https://docs.connectonion.com/guides/claude-code-onenote): Let Claude Code or Codex list your OneNote notebooks, read pages as plain text and create new ones from the terminal. Existing pages are never changed.
@@ -98,6 +103,11 @@
 - [把 Discord 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-discord): 配置一个 Discord 机器人，让 Claude Code 或 Codex 读频道、发消息、管理服务器。改动服务器前先预览。
 - [Google Drive 接入 Claude Code 或 Codex，怎么整理交接资料？](https://docs.connectonion.com/zh/guides/claude-code-google-drive): 用文件名查找交接文档，按列表编号下载到项目目录。核对哪些内容能导出，再让智能体整理待办、上传交接报告。
 - [Google Sheets 接入 Claude Code 或 Codex，怎么只改订单状态？](https://docs.connectonion.com/zh/guides/claude-code-google-sheets): 用 1.9.9 预览版 co gsheet 筛选待发货订单，核对行号后只改状态。追加和更新立即生效，先用副本测试。
+- [Google Workspace CLI：登录一次，用 Gmail、云端硬盘、日历和表格](https://docs.connectonion.com/zh/guides/google-workspace-cli): 运行一次 co auth google，就能在终端里用 Gmail、云端硬盘、日历和表格。给智能体授权前，先比较 gws 和 gwscli 的配置要求。
+- [用 Codex 查 Google 表格里的订单](https://docs.connectonion.com/zh/guides/codex-google-sheets): 先让 Codex 只读订单表。用 1.9.9 预览版的 co gsheet 筛出待处理订单，改状态前核对原表行号。
+- [用 Hermes Agent 查 Google 表格里的订单](https://docs.connectonion.com/zh/guides/hermes-agent-google-sheets): 先让 Hermes Agent 只读订单表。用 1.9.9 预览版的 co gsheet 筛出待处理订单，改状态前核对原表行号。
+- [用 OpenCode 查 Google 表格里的订单](https://docs.connectonion.com/zh/guides/opencode-google-sheets): 先让 OpenCode 只读订单表。用 1.9.9 预览版的 co gsheet 筛出待处理订单，改状态前核对原表行号。
+- [用 Grok Bot 查 Google 表格里的订单](https://docs.connectonion.com/zh/guides/grok-bot-google-sheets): 先让 Grok Bot 只读订单表。用 1.9.9 预览版的 co gsheet 筛出待处理订单，改状态前核对原表行号。
 - [把 Google 日历接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-google-calendar): 让 Claude Code 或 Codex 查看 Google 日历、创建日程和 Meet 会议。每次改动都先预览，并提醒你注意时区。
 - [用 Claude Code 或 Codex 上传 YouTube 视频](https://docs.connectonion.com/zh/guides/claude-code-youtube): 用 co youtube 在命令行上传视频、修改标题和简介、查看频道数据。上传前必须先预览并填确认码，不会误发。
 - [Claude Code 或 Codex 能自动发布 TikTok 吗？](https://docs.connectonion.com/zh/guides/claude-code-tiktok): 跨境运营交稿前，用 co tiktok 核对视频文件和文案。它只生成本地计划，不上传、不存草稿，也不支持抖音发布。
@@ -151,6 +161,11 @@
 - [Claude Code や Codex を Jira につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-jira): Claude Code や Codex から、ターミナルで Jira Cloud の課題、コメント、最近の変更を読めます。読み取り専用で、自分で作った API トークンを使います。
 - [Claude Code や Codex を Asana につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-asana): Claude Code や Codex から、Asana のプロジェクトとタスクの一覧、コメントの確認、期日の変更、タスクの完了ができます。変更の前には必ずプレビューが出ます。
 - [Claude Code や Codex を Google Sheets（スプレッドシート）につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-google-sheets): Claude Code や Codex から、ターミナルで Google Sheets の行を読み、行を追加し、セルを 1 つ変更できます。ファイルのダウンロードや再アップロードは不要です。
+- [Google Workspace CLI で Gmail、ドライブ、カレンダー、スプレッドシートに一度でログイン](https://docs.connectonion.com/ja/guides/google-workspace-cli): co auth google で Gmail、ドライブ、カレンダー、スプレッドシートにまとめてログイン。エージェントに許可を出す前に gws や gwscli の設定と比較できます。
+- [Codex を Google Sheets に接続する](https://docs.connectonion.com/ja/guides/codex-google-sheets): まず Codex に注文表を読み取らせます。1.9.9 プレビュー版の co gsheet で未処理の注文を絞り込み、変更前に行番号を確認します。
+- [Hermes Agent を Google Sheets に接続する](https://docs.connectonion.com/ja/guides/hermes-agent-google-sheets): まず Hermes Agent に注文表を読み取らせます。1.9.9 プレビュー版の co gsheet で未処理の注文を絞り込み、変更前に行番号を確認します。
+- [OpenCode を Google Sheets に接続する](https://docs.connectonion.com/ja/guides/opencode-google-sheets): まず OpenCode に注文表を読み取らせます。1.9.9 プレビュー版の co gsheet で未処理の注文を絞り込み、変更前に行番号を確認します。
+- [Grok Bot を Google Sheets に接続する](https://docs.connectonion.com/ja/guides/grok-bot-google-sheets): まず Grok Bot に注文表を読み取らせます。1.9.9 プレビュー版の co gsheet で未処理の注文を絞り込み、変更前に行番号を確認します。
 - [Claude Code や Codex を Microsoft Teams につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-microsoft-teams): Claude Code や Codex から、ターミナルで Teams のチャットを読み、返信の下書きを作れます。職場または学校のアカウント専用で、チャネルのメッセージは対象外です。
 - [Claude Code や Codex を OneDrive と SharePoint につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-onedrive): Claude Code や Codex に OneDrive や SharePoint の共有リンクを渡すと、ターミナルからフォルダを一覧し、ファイルをダウンロードし、結果をアップロードできます。
 - [Claude Code や Codex を OneNote につなぐ方法](https://docs.connectonion.com/ja/guides/claude-code-onenote): Claude Code や Codex から、ターミナルで OneNote のノートブックを一覧し、ページをプレーンテキストで読み、新しいページを作れます。既存のページは変更しません。
@@ -170,6 +185,15 @@
 - [Muse integrations](https://docs.connectonion.com/guides/muse-integrations): App commands and shell requirements.
 - [Muse and WhatsApp](https://docs.connectonion.com/guides/muse-whatsapp): Companion device setup, dedicated number and policy risks.
 - [Can Muse connect to WeChat?](https://docs.connectonion.com/guides/muse-wechat): Meta's Muse pages name WhatsApp, not WeChat. co wechat is read-only and macOS only.
+- [How do I connect Muse to Feishu or Lark?](https://docs.connectonion.com/guides/muse-feishu): We found no native Feishu or Lark connector in Meta’s public Muse docs. Use a ConnectOnion bot to collect a test mention locally.
+- [How do I download a large Google Drive file alongside Muse?](https://docs.connectonion.com/guides/muse-google-drive): Muse has a Google Drive connector. For a large video, use the CLI to stream the file to disk and give the agent just the path and file name.
+- [How do I filter Gmail attachments for Muse?](https://docs.connectonion.com/guides/muse-gmail): Muse has a Gmail connector. Use the CLI for a repeatable inbox check that returns matching message IDs to a local script.
+- [How can I check a web page for Muse in Chrome?](https://docs.connectonion.com/guides/muse-browser): We found no documented Muse connector for ConnectOnion’s browser. With local Chrome you can inspect a public page and pass a short excerpt to Muse.
+- [How do I check Google Calendar meetings for Muse?](https://docs.connectonion.com/guides/muse-google-calendar): Muse has a Google Calendar connector. For a local agenda script, use the CLI to look up one meeting by its stable event ID.
+- [How do I check unread Outlook mail for Muse?](https://docs.connectonion.com/guides/muse-outlook): We found no native Outlook connector in the public Muse pages we checked. You can inspect a message locally while keeping it unread for follow-up.
+- [Can I use a Telegram bot inbox with Muse?](https://docs.connectonion.com/guides/muse-telegram): We found no native Telegram connector in Meta’s public Muse docs. Test ConnectOnion’s experimental listener with a bot you control.
+- [How do I read a Slack channel for Muse?](https://docs.connectonion.com/guides/muse-slack): Muse has a Slack connector. For a local shift handover, the experimental Slack CLI can retrieve a fixed number of recent channel messages.
+- [How do I export a Notion page for Muse?](https://docs.connectonion.com/guides/muse-notion): Muse has a Notion connector. For a local Markdown copy of a project plan, use the read-only Notion CLI and choose one shared page.
 - [Can Claude Duet connect to WeChat?](https://docs.connectonion.com/guides/claude-duet-wechat): Claude Duet's public pages do not list WeChat. co wechat is read-only and macOS only.
 - [ConnectOnion Case Studies](https://docs.connectonion.com/guides/case-studies) — See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.
 - [ConnectOnion 实战案例](https://docs.connectonion.com/zh/guides/case-studies) — 用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。
@@ -189,8 +213,26 @@
 - [Muse の連携条件](https://docs.connectonion.com/ja/guides/muse-integrations): アプリ別のコマンドと実行条件。
 - [Muse と WhatsApp](https://docs.connectonion.com/ja/guides/muse-whatsapp): 専用番号と端末のリンク、利用停止のリスク。
 - [Muse と WeChat](https://docs.connectonion.com/ja/guides/muse-wechat): macOS で自分の履歴を読む。読み取り専用。
+- [Muse と Lark・飛書を連携してメンションを確認するには？](https://docs.connectonion.com/ja/guides/muse-feishu): Meta の公開資料では Muse 標準の Lark・飛書コネクターを確認できませんでした。海外拠点からの連絡を受け取るには、まずボット宛ての通知を手元で確認します。
+- [Muse と Google ドライブを使うとき、大きな録画はどこに保存する？](https://docs.connectonion.com/ja/guides/muse-google-drive): Muse には Google ドライブのコネクターがあります。研修動画を手元で編集するなら、CLI で直接保存し、モデルにはファイルの場所だけを伝えられます。
+- [Muse で Gmail の添付付き未読メールを絞り込むには？](https://docs.connectonion.com/ja/guides/muse-gmail): Muse は Gmail と連携できます。経費精算のたびに同じ条件で確認するなら、CLI でメール ID を取得して手元のスクリプトで処理できます。
+- [Muse に渡す資料を Chrome で抜粋するには？](https://docs.connectonion.com/ja/guides/muse-browser): Meta の公開資料では Muse から ConnectOnion のブラウザーにつなぐ標準機能は確認できませんでした。公開ページを手元で開き、必要な段落を選べます。
+- [Muse と Google カレンダーで次回の定例会を確認するには？](https://docs.connectonion.com/ja/guides/muse-google-calendar): Muse は Google カレンダーに対応しています。手元で議事次第を作るスクリプトには、予定を ID で特定できる CLI が便利です。
+- [Muse 用に Outlook のメールを未読のまま確認するには？](https://docs.connectonion.com/ja/guides/muse-outlook): Meta の公開資料では Muse 標準の Outlook コネクターを確認できませんでした。引き継ぎ用のメールは CLI で未読のまま本文を確認できます。
+- [Muse と Telegram を使う前にボットの受信を試すには？](https://docs.connectonion.com/ja/guides/muse-telegram): Meta の公開資料では Muse 標準の Telegram コネクターを確認できませんでした。自分で管理するボットで試験提供中の受信機能を試せます。
+- [Muse と Slack で当番の引き継ぎ情報を集めるには？](https://docs.connectonion.com/ja/guides/muse-slack): Muse には Slack コネクターがあります。毎回同じ件数を手元で取得するなら、試験提供中の Slack CLI が使えます。
+- [Muse 用に Notion のページを Markdown で取り出すには？](https://docs.connectonion.com/ja/guides/muse-notion): Muse は Notion と連携できます。計画書の差分を手元で確認したいときは、読み取り専用の CLI で共有ページを開けます。
 - [日本語ガイド](https://docs.connectonion.com/ja/guides): Muse と CLI のガイド一覧。
 - [Muse 接入微信，能在群里 @ 它吗？](https://docs.connectonion.com/zh/guides/muse-wechat): 区分在微信里找 Muse 和在 Mac 上查自己的聊天记录。了解 Meta 公布的 Mac 权限、社区技能和 co wechat 的只读限制。
+- [Muse 怎么接入飞书或海外版 Lark？](https://docs.connectonion.com/zh/guides/muse-feishu): 在 Meta 公开的 Muse 资料里，我们没找到飞书或 Lark 原生连接器。想整理群里的发版通知，可以先用飞书机器人在本机收一条 @ 消息。
+- [Muse 连上 Google Drive 后，大视频怎么下载到本地？](https://docs.connectonion.com/zh/guides/muse-google-drive): Muse 已有 Google Drive 连接器。要把录屏交给本机脚本剪辑，用 CLI 直接存盘，模型只需知道文件路径，无需接收视频字节。
+- [Muse 怎么筛选 Gmail 里带附件的未读邮件？](https://docs.connectonion.com/zh/guides/muse-gmail): Muse 已有 Gmail 连接器。每周要核对一次报销单，可以把固定的搜索条件写进本地脚本，按邮件 ID 去重。
+- [怎么用本机浏览器给 Muse 摘取网页内容？](https://docs.connectonion.com/zh/guides/muse-browser): 在 Meta 公开资料里，我们没找到 Muse 连接 ConnectOnion 浏览器的原生入口。可以先用本机 Chrome 读公开网页，再把需要的段落交给 Muse。
+- [Muse 怎么查 Google 日历里的下一场例会？](https://docs.connectonion.com/zh/guides/muse-google-calendar): Muse 已有 Google 日历连接器。用本地脚本生成会前提醒时，可以通过 CLI 按活动 ID 核对具体场次。
+- [Muse 怎么查 Outlook 工作邮件并保留未读？](https://docs.connectonion.com/zh/guides/muse-outlook): 我们查阅的 Meta 公开资料里没有列出 Muse 原生 Outlook 连接器。交接班时可以在终端看一封邮件，把未读标记留给下一班。
+- [Muse 怎么接收 Telegram 机器人消息？](https://docs.connectonion.com/zh/guides/muse-telegram): 我们没在 Meta 公开文档中找到 Muse 原生 Telegram 连接器。可以用自己的机器人试跑 ConnectOnion 的实验性监听功能。
+- [Muse 连接 Slack 后怎么按频道做交接？](https://docs.connectonion.com/zh/guides/muse-slack): Muse 已有 Slack 连接器。如果值班脚本每次只取最近十条消息，可以试用实验性的 Slack CLI。
+- [Muse 怎么把 Notion 项目计划导出成 Markdown？](https://docs.connectonion.com/zh/guides/muse-notion): Muse 已有 Notion 连接器。想在本地对比两版排期，可以用只读 CLI 取出共享页面的 Markdown。
 - [Claude Duet 接入微信，什么时候要用 Claude Code？](https://docs.connectonion.com/zh/guides/claude-duet-wechat): Duet 的云电脑无法直接查本机微信。用 Mac 终端或 Claude Code 核对群聊待办，了解账号风险和只读范围。
 - [前线部署工程师（FDE）到客户现场怎么选 Agent 框架？](https://docs.connectonion.com/zh/guides/fde-agent-framework): 企业内部交付用什么 AI Agent 框架？从 Sage 发票查款入手，比较老旧 ERP 接入 AI Agent 方案，看看客户已有的 MCP 服务何时能直接用，何时值得写一条只读命令。
 - [Claude Code 与 Codex 会话交接](https://docs.connectonion.com/zh/guides/claude-code-codex-handoff): 用 co handoff 把 Codex 对话交给 Claude Code，或反向交接。先核对脱敏预览，再加密发给自己或同事，在项目目录里粘贴一行提示就能继续。
@@ -221,7 +263,7 @@
 - [co notion](https://docs.connectonion.com/cli/notion): Search and read Notion pages and query databases
 - [co onedrive](https://docs.connectonion.com/cli/onedrive): List, download and upload files in shared OneDrive and SharePoint folders (1.9.9 preview)
 - [co onenote](https://docs.connectonion.com/cli/onenote): Microsoft OneNote notebooks, sections and pages
-- [co whatsapp](https://docs.connectonion.com/cli/whatsapp): WhatsApp as an inbox of files
+- [co whatsapp](https://docs.connectonion.com/cli/whatsapp): WhatsApp CLI: link by QR, receive, reply, send, groups
 - [co telegram](https://docs.connectonion.com/cli/telegram): A Telegram bot: send, plus experimental listen, receive and reply
 - [co discord](https://docs.connectonion.com/cli/discord): Search local DMs, preview a history import and manage servers with a bot. Discord may terminate automated personal accounts.
 - [co jira](https://docs.connectonion.com/cli/jira): Read Jira Cloud issues and comments (read-only, 1.9.9 preview)

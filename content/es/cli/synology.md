@@ -69,7 +69,7 @@ SSH usa la clave y el archivo known-host indicados, rechaza las claves de host d
 | `storage disks` | Identidad de los discos, asignación, temperatura e indicadores de salud disponibles por SNMPv3. Que la asignación sea normal no implica que la salud que falta lo sea. La cobertura completa de los OID de salud requiere DSM 7.1 o posterior. |
 | `service list` | Enumeración real de servicios por SSH, con un conjunto aparte de los que están en marcha. Un comando o permiso no disponible es un error, no una lista de nombres de API. |
 
-Los resultados incluyen `checked_at`. Todas las inspecciones actuales son en vivo, así que `--refresh` hace el mismo trabajo. Ningún modelo de NAS ni versión de DSM ha superado todavía la aceptación en vivo de esta tarea. Las API de File Station negocian las versiones necesarias; la implementación se orienta al comportamiento documentado de File Station en DSM 6.0+, y el OID adicional de salud de discos necesita DSM 7.1+. Consulta la [decisión sobre orígenes y puesta en marcha](../design-decisions/070-synology-inspections-and-durable-operations.md).
+Los resultados incluyen `checked_at`. Todas las inspecciones actuales son en vivo, así que `--refresh` hace el mismo trabajo. Ningún modelo de NAS ni versión de DSM ha superado todavía la aceptación en vivo de esta tarea. Las API de File Station negocian las versiones necesarias; la implementación se orienta al comportamiento documentado de File Station en DSM 6.0+, y el OID adicional de salud de discos necesita DSM 7.1+. Consulta la [decisión sobre orígenes y puesta en marcha](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/070-synology-inspections-and-durable-operations.md).
 
 ## Inventario de comandos
 

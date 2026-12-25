@@ -87,7 +87,7 @@ export function TranslatedDoc({ doc }: { doc: Doc }) {
         <LanguageLinks englishPath={englishPath} current={locale} label={t.alsoIn} />
         {installFirst && <InstallConnectOnion lang={locale} synology={synology} />}
         <CliGuideBody html={html} />
-        {isGuide && !installFirst && <InstallConnectOnion lang={locale} />}
+        {isGuide && !installFirst && !page.body.includes('pip install --pre connectonion') && <InstallConnectOnion lang={locale} />}
         <ContentNavigation installShown={installFirst} />
       </div>
     </div>

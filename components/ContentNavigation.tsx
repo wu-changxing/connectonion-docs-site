@@ -22,7 +22,7 @@ export function ContentNavigation({ installShown = false }: { installShown?: boo
   const pathname = usePathname()
   // Guides render their localized install section before related links.
   const section = englishPathOf(pathname).split('/')[1]
-  const showInstall = !['guides', 'blog', 'links', 'roadmap', 'releases', 'threat-model'].includes(section)
+  const showInstall = englishPathOf(pathname) !== '/cli/gsheet' && !['guides', 'blog', 'links', 'roadmap', 'releases', 'threat-model'].includes(section)
   return (
     <>
       {!installShown && showInstall && <InstallConnectOnion lang={localeFromPath(pathname)} />}

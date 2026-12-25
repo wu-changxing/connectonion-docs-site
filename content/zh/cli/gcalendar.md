@@ -2,7 +2,8 @@
 title: "Google 日历 CLI，支持 Meet 链接（co gcalendar） | ConnectOnion"
 description: "Google 日历 CLI：列出日程、查找空闲时间、创建日程或 Google Meet 链接。所有改动都会先显示预览，确认后才执行。"
 heading: "Google 日历 CLI（`co gcalendar`）"
-source: "b92f761f0ed0"
+source: "ad9df553268b"
+anchors: ["see-also"]
 ---
 
 先运行 `co auth google`，再运行 `co gcalendar list`。日程 ID 是固定的 ID，不是行号。
@@ -24,3 +25,10 @@ source: "b92f761f0ed0"
 带时区偏移的 ISO 时间会换算成 UTC；没写时区的时间按 UTC 处理。只支持主日历。查找空闲时间的范围是 09:00–17:00 UTC，会查完所有结果页，并把标为忙碌的全天日程算进去，但不会查看其他参与者的日历。更新时，没写的字段保持不变；空字符串不会清空字段。
 
 退出码 0 表示读取、预览或写入成功；1 表示操作失败，并附带恢复建议；2 表示参数无效。输出的最后总会给出一条下一步命令，通过管道输出时也一样。见 [Google 授权](../integrations/google.md)。
+
+## 相关文档
+
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Gmail CLI](/cli/gmail)
+- [Google Drive CLI](/cli/gdrive)
+- [Google Sheets CLI](/cli/gsheet)

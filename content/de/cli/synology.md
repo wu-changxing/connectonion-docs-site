@@ -69,7 +69,7 @@ SSH nutzt den angegebenen Schlüssel und die angegebene known-hosts-Datei, lehnt
 | `storage disks` | Identität, Einsatzstatus, Temperatur und verfügbare Gesundheitswerte der Festplatten aus SNMPv3. Ein normaler Einsatzstatus heißt nicht, dass fehlende Gesundheitswerte normal sind. Für alle Gesundheits-OIDs brauchst du DSM 7.1 oder neuer. |
 | `service list` | Tatsächliche Aufzählung der Dienste über SSH, mit den laufenden getrennt. Fehlt der Befehl oder die Berechtigung, ist das ein Fehler und keine Liste von API-Namen. |
 
-Ergebnisse enthalten `checked_at`. Alle Prüfungen laufen derzeit frisch, `--refresh` macht also dieselbe Live-Abfrage. Noch hat kein NAS-Modell und keine DSM-Version die Live-Abnahme dieser Aufgabe bestanden. Die APIs von File Station handeln die nötigen Versionen aus. Die Umsetzung richtet sich nach dem dokumentierten Verhalten von File Station ab DSM 6.0, für die zusätzliche Gesundheits-OID der Festplatten ist DSM 7.1+ nötig. Siehe die [Entscheidung zu Quellen und Einrichtung](../design-decisions/070-synology-inspections-and-durable-operations.md).
+Ergebnisse enthalten `checked_at`. Alle Prüfungen laufen derzeit frisch, `--refresh` macht also dieselbe Live-Abfrage. Noch hat kein NAS-Modell und keine DSM-Version die Live-Abnahme dieser Aufgabe bestanden. Die APIs von File Station handeln die nötigen Versionen aus. Die Umsetzung richtet sich nach dem dokumentierten Verhalten von File Station ab DSM 6.0, für die zusätzliche Gesundheits-OID der Festplatten ist DSM 7.1+ nötig. Siehe die [Entscheidung zu Quellen und Einrichtung](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/070-synology-inspections-and-durable-operations.md).
 
 ## Alle Befehle
 

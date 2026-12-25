@@ -69,7 +69,7 @@ SSH는 지정한 키와 known-host 파일을 쓰고, 알 수 없는 호스트 �
 | `storage disks` | SNMPv3의 디스크 식별 정보, 배치 상태, 온도, 확인되는 상태 지표. 배치 상태가 정상이라고 해서 없는 건강 상태까지 정상이라는 뜻은 아닙니다. 건강 상태 OID를 모두 보려면 DSM 7.1 이상이 필요합니다. |
 | `service list` | SSH로 실제 서비스를 열거하며, 실행 중인 서비스는 따로 표시합니다. 명령이나 권한이 없으면 API 이름 목록이 아니라 오류가 됩니다. |
 
-결과에는 `checked_at`이 들어 있습니다. 현재 점검은 모두 새로 수행하므로 `--refresh`를 붙여도 같은 실시간 작업을 합니다. 이 작업의 실환경 인수를 통과한 NAS 모델이나 DSM 버전은 아직 없습니다. File Station API는 필요한 버전을 협상합니다. 구현은 문서화된 DSM 6.0 이상의 File Station 동작을 대상으로 하며, 추가 디스크 상태 OID에는 DSM 7.1 이상이 필요합니다. [출처와 온보딩 결정](../design-decisions/070-synology-inspections-and-durable-operations.md)을 참고하세요.
+결과에는 `checked_at`이 들어 있습니다. 현재 점검은 모두 새로 수행하므로 `--refresh`를 붙여도 같은 실시간 작업을 합니다. 이 작업의 실환경 인수를 통과한 NAS 모델이나 DSM 버전은 아직 없습니다. File Station API는 필요한 버전을 협상합니다. 구현은 문서화된 DSM 6.0 이상의 File Station 동작을 대상으로 하며, 추가 디스크 상태 OID에는 DSM 7.1 이상이 필요합니다. [출처와 온보딩 결정](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/070-synology-inspections-and-durable-operations.md)을 참고하세요.
 
 ## 명령어 목록
 

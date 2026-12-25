@@ -1,4 +1,4 @@
-# Asana CLI (`co asana`)
+# Asana tasks: `co asana`
 
 Read your Asana projects, tasks and their discussion from the terminal, move a
 due date, mark a task done or open, and comment, as yourself. Built on Asana's
@@ -25,7 +25,7 @@ co auth asana
 ```
 
 It makes the token in the co browser, in a tab of its own (`co-auth-asana`;
-the shared main tab is left alone). If the co browser has no Asana cookies, it
+other agents' tabs are left alone). If the co browser has no Asana cookies, it
 asks once to copy your Chrome cookies for asana.com into it (nothing else is
 copied), or waits while you sign in in its window. It opens Asana's developer
 console and the new-token form, names the token `co on <this computer> <date>`
@@ -283,4 +283,4 @@ co eval run co-asana --agent agent.py --skill co-asana --invoke explicit --runs 
 ```
 
 The eval drives the real commands against the synthetic workspace; it never
-reaches Asana. See [examples/co-asana-evals/README.md](https://github.com/openonion/connectonion/blob/main/examples/co-asana-evals/README.md).
+reaches Asana. See [examples/co-asana-evals/README.md](../../examples/co-asana-evals/README.md).

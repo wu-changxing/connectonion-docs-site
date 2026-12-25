@@ -11,11 +11,7 @@ import { translatedDocs, translatedLangs } from './translated-docs.mjs'
 
 const X_HANDLE = '@Aaron_OpenOnion'
 
-// Where next build leaves the prerendered pages. Vercel's build applies its own
-// next.config changes ("Applying modifyConfig from Vercel"), and since #356 every
-// Vercel deploy failed with "Missing prerendered HTML for /zh": the pages were
-// not under .next/server/app there. Look for them under any build directory, and
-// on Vercel skip the stamp with a warning rather than fail the whole deploy.
+// Locate prerendered pages for non-Pages builds.
 function findRoot() {
   const candidates = ['.next/server/app']
   for (const name of readdirSync('.', { withFileTypes: true })) {
@@ -27,11 +23,7 @@ function findRoot() {
 
 const ROOT = process.env.CF_PAGES === '1' ? 'out' : findRoot()
 if (!ROOT) {
-  const message = 'No prerendered translated homes (zh.html) under any build directory'
-  if (!process.env.VERCEL) throw new Error(message)
-  const seen = existsSync('.next/server/app') ? readdirSync('.next/server/app').slice(0, 20).join(', ') : 'no .next/server/app'
-  console.warn(`${message}; html lang and twitter:site stamps skipped on this Vercel build. .next/server/app: ${seen}`)
-  process.exit(0)
+  throw new Error('No prerendered translated homes (zh.html) under any build directory')
 }
 if (ROOT !== '.next/server/app') console.log(`Prerendered pages found under ${ROOT}`)
 

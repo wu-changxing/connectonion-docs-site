@@ -1,4 +1,4 @@
-# Canny CLI (`co canny`)
+# Canny feedback: `co canny`
 
 Read your Canny boards, find the requests with the most votes, read one
 request's comments, move it to planned and tell its voters, reply, and write

@@ -1,4 +1,4 @@
-# Jira CLI (`co jira`)
+# Jira
 
 Read the Jira Cloud issues you are involved in, a whole project, or one issue
 with its comments, with `co jira`. Every command is read-only and writes no

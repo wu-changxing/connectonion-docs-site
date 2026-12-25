@@ -6,7 +6,7 @@ source: "f96251547b1e"
 anchors: ["quick-start","setup","commands","co-gdrive-recent-files","co-gdrive-search-ltquerygt-find-by-name","co-gdrive-info-ltfull-file-idgt-inspect-without-downloading","co-gdrive-get-ltgt-download","co-gdrive-list-all-every-file-with-checksums","co-gdrive-verify-ltfilesgt-is-it-already-on-drive","co-gdrive-share-ltidgt-ltemailgt-and-co-gdrive-access-ltidgt-sharing","co-gdrive-put-ltpathgt-upload","co-gdrive-rm-ltgt-trash","piping","using-it-from-an-agent","troubleshooting","faq","is-co-gdrive-a-google-drive-cli","can-this-gdrive-cli-upload-and-download-large-files","why-use-the-cli-instead-of-putting-the-file-in-the-model-context","see-also"]
 ---
 
-`co gdrive`는 gdrive CLI라고도 부르는 Google Drive CLI입니다. 터미널에서 Drive 파일을 나열, 검색, 다운로드, 업로드합니다. 에이전트가 [GDrive 도구](../useful_tools/gdrive.md)로 얻는 것과 같은 Drive 접근을 명령으로 제공합니다.
+`co gdrive`는 gdrive CLI라고도 부르는 Google Drive CLI입니다. 터미널에서 Drive 파일을 나열, 검색, 다운로드, 업로드합니다. 에이전트가 [GDrive 도구](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gdrive.md)로 얻는 것과 같은 Drive 접근을 명령으로 제공합니다.
 
 CLI가 로컬 파일을 직접 읽고 쓰므로, 큰 파일을 업로드하거나 다운로드할 때 MCP 페이로드나 모델의 컨텍스트 창에 제한받지 않습니다. `co gdrive get`은 파일을 받는 대로 디스크에 쓰고, 중단되면 이어서 받습니다. `co gdrive put`은 Drive의 재개 가능 업로드 프로토콜로 로컬 파일을 업로드합니다.
 
@@ -231,5 +231,8 @@ CLI는 로컬 파일을 읽고 씁니다. 파일의 바이트가 MCP 페이로�
 
 ## 관련 문서
 
-- [`co gmail`](gmail.md): Gmail 메일함을 같은 방식으로 다루는 명령
+- [`co gmail`](/cli/gmail): Gmail 메일함을 같은 방식으로 다루는 명령
 - [Google 연동](../integrations/google.md): 요청하는 OAuth 스코프
+- [Google Workspace CLI](/guides/google-workspace-cli)
+- [Google Calendar CLI](/cli/gcalendar)
+- [Google Sheets CLI](/cli/gsheet)

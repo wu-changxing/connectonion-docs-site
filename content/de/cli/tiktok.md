@@ -2,8 +2,8 @@
 title: "TikTok-CLI: Postplan vor dem Upload prüfen (co tiktok) | ConnectOnion"
 description: "Eine experimentelle TikTok-CLI. Sie prüft Videodatei, Beschreibung und Anmeldung und gibt einen Postplan aus. Hochladen oder auf TikTok veröffentlichen kann sie noch nicht."
 heading: "TikTok-CLI (`co tiktok`)"
-source: "958de17063a6"
-anchors: ["status"]
+source: "fae219697e62"
+anchors: ["status","see-also"]
 ---
 
 > **Experimentell.** Nichts wird hochgeladen oder gepostet: `--confirm` prüft den Plan und lehnt dann ab.
@@ -24,7 +24,7 @@ Der nächste Befehl der Vorschau, `co browser tab ls`, listet verfügbare Tabs a
 
 Die echte Seite leitete am 2026-09-05 zur Anmeldung weiter. Eine künftige Umsetzung braucht ein von Hand angemeldetes Testkonto mit Einwilligung, den gespeicherten Kontext des Upload-Formulars, eine geprüfte Kontoidentität, semantische Selektoren für Dateifeld und Beschreibung, die Auswahl der Sichtbarkeit, einen Nachweis für den abgeschlossenen Upload und eine letzte, einmalige Freigabe zum Veröffentlichen. Zugangsdaten sollen weder ausgelesen noch automatisiert werden. Eine Anmeldung allein berechtigt nie zum Hochladen. Schon eine Datei anzuhängen ist eine Aktion nach außen, die einen genehmigten Umfang braucht.
 
-Der [Skill co-tiktok](../../connectonion/useful_skills/co-tiktok/SKILL.md) nennt die genauen Skripte und den Ablauf für Nachweise. Behalte rohe Screenshots und DOM-Mitschnitte lokal und veröffentliche nur bereinigte Testnachweise. Der Browser-Kern hat kein eigenes Verhalten für TikTok bekommen.
+Der [Skill co-tiktok](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-tiktok/SKILL.md) nennt die genauen Skripte und den Ablauf für Nachweise. Behalte rohe Screenshots und DOM-Mitschnitte lokal und veröffentliche nur bereinigte Testnachweise. Der Browser-Kern hat kein eigenes Verhalten für TikTok bekommen.
 
 Der Browser-Ansatz folgt [#262](https://github.com/openonion/connectonion/issues/262). Die Prüfung durch TikTok und die Client-Beschränkungen der offiziellen Content Posting API müssen noch gesondert bewertet werden. Diese CLI ruft diese API nicht auf. Ebenso wenig umgesetzt sind die in [#1426](https://github.com/openonion/connectonion/issues/1426) vorgeschlagenen Profil- und Videoabfragen über die Display API mit genehmigter App, die plattformweite Suche, Kommentare, private Nachrichten, Entwürfe oder Statistiken.
 
@@ -33,3 +33,7 @@ Exit-Code 0 bedeutet eine lokale Vorschau, 1 ungültige Eingabe, nicht unterstü
 ## Stand
 
 In dieser Vorabversion enthalten: `post` (lokaler Plan, die Bestätigung verweigert das Absenden) und `inspect` (nur Nachweis der Anmeldung). Nicht umgesetzt: Hochladen, Entwurf, Veröffentlichen, die Content Posting API und jeder Live-Abnahmetest mit einem echten TikTok-Konto.
+
+## Siehe auch
+
+- [Claude Code × TikTok](/guides/claude-code-tiktok)
