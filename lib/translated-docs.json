@@ -137,7 +137,7 @@
   "/guides/cursor-notion": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/daily-email-summary-claude-code": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/deepseek-harness-integrations": ["zh","ja","ko","es","fr","de","pt-br"],
-  "/guides/fde-agent-framework": ["zh"],
+  "/guides/fde-agent-framework": ["zh","ja"],
   "/guides/gemini-cli-notion": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/google-workspace-cli": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/grok-bot-feishu": ["zh","ja","ko","es","fr","de","pt-br"],

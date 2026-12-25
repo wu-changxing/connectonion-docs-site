@@ -717,6 +717,11 @@
     "description": "一条命令扫码创建飞书机器人，拉进群就能让你电脑上的 Codex 或 Claude Code 收消息、回消息。不需要公网地址，也不用进开发者后台。",
     "path": "/zh/guides/claude-code-feishu"
   },
+  "/ja/guides/fde-agent-framework": {
+    "title": "FDE とは？ 企業向け AI エージェントのフレームワーク選び",
+    "description": "顧客先で社内システムに AI を組み込む FDE 向けに、Sage ERP の入金確認を例に CLI と MCP の使い分け、受け入れテスト、運用の引き継ぎを解説します。",
+    "path": "/ja/guides/fde-agent-framework"
+  },
   "/ja/guides/cli-vs-mcp": {
     "title": "CLI vs MCP：エージェントのツール発見 | ConnectOnion",
     "description": "AI エージェントがシェルコマンドと MCP ツールを使う違いを比較します。発見方法がコンテキストウィンドウに与える影響と、CLI から既存の MCP サーバーを呼ぶ場面を示します。",

@@ -9,7 +9,7 @@ Source: https://docs.connectonion.com | Website: https://www.connectonion.com | 
 
 - [ConnectOnion 实战案例](https://docs.connectonion.com/zh/guides/case-studies) — 用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。
 
-[Agent framework for forward deployed engineers](https://docs.connectonion.com/guides/fde-agent-framework) ([中文指南](https://docs.connectonion.com/zh/guides/fde-agent-framework)) compares CLI, MCP, browser automation and orchestration for a read-only Sage ERP invoice lookup.
+[Agent framework for forward deployed engineers](https://docs.connectonion.com/guides/fde-agent-framework) ([中文指南](https://docs.connectonion.com/zh/guides/fde-agent-framework), [日本語](https://docs.connectonion.com/ja/guides/fde-agent-framework)) compares CLI, MCP, browser automation and orchestration for a read-only Sage ERP invoice lookup.
 
 [Claude Code and Codex session handoff](https://docs.connectonion.com/guides/claude-code-codex-handoff) ([中文指南](https://docs.connectonion.com/zh/guides/claude-code-codex-handoff)) explains how to preview, approve and resume an experimental co handoff. Even on one machine, send to your own address through the encrypted service.
 

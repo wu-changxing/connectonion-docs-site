@@ -1,3 +1,4 @@
+import { fdeGuideJa } from './guides-fde'
 import { NOTION_JA } from './guides-notion-matrix'
 import { WORKSPACE_JA } from './guides-workspace-ja'
 import type { Guide } from './guides'
@@ -6,6 +7,7 @@ import type { Guide } from './guides'
 export const GUIDES_JA: Record<string, Guide> = {
   ...NOTION_JA,
   ...WORKSPACE_JA,
+  [fdeGuideJa.slug]: fdeGuideJa,
   'what-is-an-agent-cli-harness': {
     slug: 'what-is-an-agent-cli-harness',
     title: 'agent CLI harness とは？',

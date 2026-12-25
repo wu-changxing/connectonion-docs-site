@@ -207,6 +207,7 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/ja/guides/muse-integrations', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/muse-whatsapp', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/muse-wechat', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/ja/guides/fde-agent-framework', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/ko/guides/cli-vs-mcp', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/guides/connectonion-vs-langchain', priority: 0.9, changeFrequency: 'monthly' },
