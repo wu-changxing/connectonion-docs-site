@@ -33,6 +33,13 @@ export const pageContentIndex: PageContent[] = [
     content: '用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。'
   },
   {
+    title: 'FDE とは？ 経理の現場で選ぶ AI エージェントの開発基盤',
+    href: '/ja/guides/fde-agent-framework',
+    section: 'ガイド',
+    keywords: ['FDE とは', 'フォワードデプロイドエンジニア', '社内システム', 'Sage ERP'],
+    content: '入金確認を例に CLI と MCP の使い分け、受け入れテスト、運用の引き継ぎを解説します。'
+  },
+  {
     title: 'Choosing an agent framework for forward deployed engineers',
     href: '/guides/fde-agent-framework',
     section: 'Guides',

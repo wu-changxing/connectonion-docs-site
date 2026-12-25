@@ -781,6 +781,10 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
         text: 'Use a graphical user interface (GUI) to review an invoice layout or check a chart by eye. For a daily search, a command-line interface (CLI) is the gold standard. Once [Gmail is connected](/guides/claude-code-gmail), the agent can look up one operation with `--help` and run it directly. The same command works in a script even if a button moves.\n\nWhere do the tokens go? With [screenshot-based computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool), the model processes an image to find the search box and may need another to read the results. Each image costs input tokens. A CLI can filter by [subject](https://support.google.com/mail/answer/7190?hl=en) before the model sees anything. The model gets a short list of matches as text, saving the image tokens. Printing entire email threads can erase that advantage.',
         code: 'co gmail search --help\nco gmail search "subject:invoice"',
       },
+      {
+        name: 'CLI or MCP for enterprise internal tools?',
+        text: 'A forward deployed engineer (FDE) can test both paths with the same invoice. In the [Sage ERP case](/guides/case-studies), the customer replaced screenshot navigation with a CLI. For a team with shell access to an approved export, we prefer an atomic lookup. The executable command is the skill, `--help` supplies the prompt on demand, and the model reads just the status. Finance can repeat the lookup in a terminal.\n\nIf an approved connector or MCP tool already returns that field under the right permissions, reuse it. If the screen is the only option, stop when the status field disappears. Try an unknown invoice on each path. A lookup failure must never put it on the reminder list.',
+      },
     ],
     faq: [
       [
@@ -833,13 +837,15 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
       ],
     ],
     related: [
+      ['Choosing an agent framework for FDEs', '/guides/fde-agent-framework'],
+      ['Headless agents and the invoice test', '/guides/headless-agents'],
       ['co mcp', '/cli/mcp'],
       ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
       ['All co commands', '/cli'],
       ['ConnectOnion vs LangChain', '/guides/connectonion-vs-langchain'],
     ],
     keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP context window', 'MCP token cost', 'co mcp', 'progressive disclosure', 'Claude Code MCP'],
-    updated: '2026-12-23',
+    updated: '2026-12-25',
     checked: COMPARED_NOTE,
   },
   {

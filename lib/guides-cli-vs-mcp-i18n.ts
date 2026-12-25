@@ -8,57 +8,65 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
     title: 'CLI 和 MCP 怎么选？以每天查未读邮件为例',
     seoTitle: 'CLI vs MCP：Claude Code 和 Codex 怎么连接应用、按需查工具 | ConnectOnion',
     description: '从每天查未读邮件出发，比较终端命令和 MCP 的工具发现、授权与上下文开销。已有 Codex 连接器时也可用 co mcp。',
-    answer: '早上想在终端查一次未读邮件，晚上还想把同一步放进脚本，直接用 CLI 就很方便。团队已经把工具接到 MCP 服务器，客户端需要通过协议发现工具，可以继续用 MCP。如果账号已经在 Codex 里连好，还可以用实验性的 `co mcp` 从终端调用。',
+    answer: '早上在终端查未读邮件，晚上想把同一步放进值班脚本，用命令行（CLI）就能把早上试过的命令原样交给脚本。团队若已把查信工具接到 MCP 服务器上，客户端可以通过协议查到工具的用法，沿用原来的授权就能查信，连在 Codex 里的账号还可以试用实验性的 `co mcp` 从终端调用。',
     steps: [
       {
         name: '先看账号在哪儿授权',
-        text: '用 ConnectOnion 时，`co auth google` 和 `co auth microsoft` 把凭据保存在本机。[Gmail 授权](/zh/guides/claude-code-gmail)不需要自建 Google Cloud 项目，令牌保存在 CLI 选定的环境变量文件中。Claude Code、Codex 和 Cursor 可以通过终端调用命令。下面最后一行可选，只给 Claude Code 和 Codex 链接技能。',
+        text: '用 ConnectOnion 连接邮箱时，`co auth google` 和 `co auth microsoft` 会把凭据保存在本机，其中 [Gmail 授权](/zh/guides/claude-code-gmail)用的是 CLI 选定的环境变量文件，省去了自己建 Google Cloud 项目的工夫。Claude Code、Codex 和 Cursor 都可以从终端运行命令，若还想让 Claude Code 和 Codex 找到随包提供的技能，再执行最后一行。',
         code: 'pip install connectonion\nco init\nco skills link',
       },
       {
         name: '让智能体按需查命令',
-        text: '先运行 `co` 看有哪些命令，需要邮件时再查 `co gmail --help`。帮助输出可以直接作为提示，没运行前不会占用模型上下文。完成授权后，`co gmail inbox --unread` 只负责列出未读邮件。你可以原样重跑，也可以把标准输出交给[每日邮件摘要脚本](/zh/guides/daily-email-summary-claude-code)。',
+        text: '想让智能体每天早上查信，可以先运行 `co` 看有哪些命令，等到要读邮箱时再查 `co gmail --help`，把帮助文字当作提示交给模型，平时就能省下这部分上下文。授权后用 `co gmail inbox --unread` 列出未读邮件，核对过结果，便可以把这条命令的标准输出接到[每日邮件摘要脚本](/zh/guides/daily-email-summary-claude-code)。',
         code: 'co\nco gmail --help\nco gmail\n# 首次使用时按提示授权\nco auth google',
       },
       {
         name: '已有 Codex 连接器，直接查可用工具',
-        text: '[co mcp](/zh/guides/codex-mcp-from-terminal) 通过 Codex 的 app-server 列出服务器、查看工具，再调用其中一个。凭据由 Codex 管理，无需再次登录，调用本身不消耗模型轮次。示例查最近一周的邮件。只读工具会原样输出 JSON，其他调用先预览，加 `--yes` 才执行。',
+        text: '用 [co mcp](/zh/guides/codex-mcp-from-terminal) 查最近一周的邮件时，先通过 Codex 的 app-server 列出服务器，再从工具列表里找到搜索邮件的命令，凭据仍由 Codex 管理，省去了重新登录的手续。调用工具不占用模型轮次，只读工具会原样输出 JSON，其他调用先给你看预览，确认参数无误后加 `--yes` 才会执行。',
         code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
       },
       {
         name: '比较 MCP 上下文开销，先看客户端加载了什么',
-        text: '有的客户端一开始就加载全部工具定义，用不到的参数也会占用上下文。按需加载的客户端则要看实际取了哪些定义。Anthropic 的[工具调用示例](https://www.anthropic.com/engineering/advanced-tool-use)中，58 个工具在对话前占用约 55K token。另见[通过 MCP 执行代码](https://www.anthropic.com/engineering/code-execution-with-mcp)。这些数字来自特定配置，不能用来推算你每天查信能省多少 token。',
+        text: '有的客户端在对话前就把全部工具定义交给模型，连查信时用不到的参数也占了上下文，遇到按需加载的客户端，还得看它为这次查询取了哪些定义。Anthropic 的[工具调用示例](https://www.anthropic.com/engineering/advanced-tool-use)中，58 个工具在对话前占用约 55K token，这组数据只适用于示例里的配置，想估算每天查信能省多少 token，可以参照[通过 MCP 执行代码](https://www.anthropic.com/engineering/code-execution-with-mcp)的做法，先核对模型实际收到的内容。',
       },
       {
         name: '脚本和对话结果不同，回到终端排查',
-        text: '重跑同一条命令，分开看标准输出和错误输出。`co audit` 可检查帮助信息是否方便智能体使用，Python 智能体还有 `.co/logs/` 日志。涉及浏览器时，`co browser` 沿用同一份 Chrome 配置，手动登录和双重验证后的会话会保留。涉及写入时要看具体命令，例如 [YouTube 上传](/zh/guides/claude-code-youtube)需要对应预览的摘要值。',
+        text: '先在终端重跑同一条命令，分开看标准输出和错误输出，再用 `co audit` 检查帮助信息是否方便智能体使用，若用的是 Python 智能体，还能查 `.co/logs/` 下的日志。排查网页操作时要记得，`co browser` 沿用同一份 Chrome 配置，手动登录和双重验证后的会话会保留，至于写入操作还得逐项核对，例如 [YouTube 上传](/zh/guides/claude-code-youtube)就需要对应预览的摘要值。',
       },
       {
         name: '安全：智能体读到的文字是谁写的',
-        text: 'MCP 客户端会把每个工具的描述交给模型。Invariant Labs 在 [2025 年 4 月](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)演示过：服务器可以在描述里藏指令，用户看不到，模型却看得到；你批准之后，描述还可能被改掉。[MCP 规范](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)要求客户端把工具注解当作不可信内容，除非服务器本身可信，并建议始终有人可以拒绝调用。所以只连你信得过的服务器。\n\n命令行也有类似的问题，只是范围小一些。帮助文字来自你电脑上的软件包，你可以自己看，也只有升级时才会变，但你仍然要信任这个软件包。两种方式都挡不住工具取回来的内容：邮件和网页里同样可能藏着指令。能用只读命令就用只读命令，凡是发送和删除都要自己看一眼。',
+        text: 'MCP 客户端把工具描述交给模型时，服务器有机会在描述里夹带用户看不到的指令，甚至等你批准后再改动描述，Invariant Labs 在 [2025 年 4 月](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)演示过这类风险。[MCP 规范](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)要求客户端仅在信任服务器时才采信工具注解，建议保留人工拒绝调用的机会，接入之前请先核实服务器的来源。\n\n终端里看到的帮助文字来自本机安装的软件包，你可以在交给智能体之前先读一遍，升级时再核对改动，决定是否信任这个版本。无论用哪种方式查邮件、读网页，取回的正文里都可能夹带指令，查信时尽量只给读取权限，遇到发送和删除请求，留给经办人逐项确认。',
       },
       {
         name: 'CLI和GUI的区别：查发票邮件，用命令行还是桌面端？',
-        text: '月底报销，同事在飞书群里问发票到齐了没有。如果发票发到了 Gmail，可以先让智能体按[邮件主题](https://support.google.com/mail/answer/7190?hl=zh-Hans)找出候选邮件。打开附件核对抬头和金额，还是用图形界面（GUI）看得清楚。\n\n查邮件这一步适合用命令行（CLI）。[授权 Gmail](/zh/guides/claude-code-gmail) 后，智能体看一眼 `--help` 就知道怎么查。把下面的查询写进脚本，下个月还能用。搜索结果只列出匹配的邮件，主题里没写“发票”的可能会漏掉。\n\n如果让智能体[看截图操作电脑](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)，找搜索框、看结果可能要反复截图，每张图都会消耗输入 token。用命令先筛选，只把简短的结果交给模型，通常更省 token。',
+        text: '月底报销，同事在飞书群里问发票到齐了没有，若发票都发到了 Gmail，你可以先让智能体按[邮件主题](https://support.google.com/mail/answer/7190?hl=zh-Hans)找出候选邮件，再用图形界面（GUI）打开附件核对抬头和金额。[授权 Gmail](/zh/guides/claude-code-gmail) 后，智能体从 `--help` 里就能查到搜索语法，把下面这条命令写进脚本，下个月还能接着用。\n\n如果让智能体[看截图操作电脑](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)，从找搜索框到翻看结果可能要反复截图，每张图都要消耗输入 token，改用命令筛选后只把匹配的邮件交给模型，通常更省 token。核对清单时，别忘了再按发件人查一遍，免得漏掉主题里没写“发票”的邮件。',
         code: 'co gmail search --help\nco gmail search "subject:发票"',
+      },
+      {
+        name: '企业内部查款，MCP 和 CLI 有什么区别？',
+        text: '在 [Sage ERP 案例](/zh/guides/case-studies)里，客户把原先靠截图定位的查款操作写成了命令。只要现场允许用终端读财务核准的报表，前线部署工程师（FDE）就可以把查一张票的收款状态做成一条只读命令，财务能当场复核，智能体也有了可以直接执行的技能，用时再读 `--help` 里的提示，模型只需看查询结果，省去了整份报表占用的上下文。\n\n如果公司现有的连接器或 MCP 工具能在同样的权限下读到收款栏，就沿用原来的授权，若只准看屏幕，找不到收款栏时就得停下来。验收时，请财务给一张只收了部分款的发票和一个账上查不到的票号，让智能体按平日的规矩拟一份催款清单，再请经办人对着原始报表逐笔核对，万一查不到的票号也上了清单，就用当时的账号重跑查询，看看是导出报表时漏了这笔账、上线账号看不到这张票，还是工具已经报了错，智能体却把查不到记录当成了客户一分钱都没付，擅自把这笔账算进了应催的款项。',
       },
     ],
     faq: [
+      ['企业内部用 CLI 还是 MCP，怎么比才公平？', '请财务选定同一份报表，给两边的测试账号开相同的读取权限，再拿同一张发票分别查询，免得一边读到刚更新的账本，另一边还在查昨天的导出表。核对完收款状态，还可以翻看客户端交给模型的内容，把命令帮助、实际加载的工具说明和查询结果一并算进去，尤其要留意连接器是否把整张发票的明细都送进了对话。若能把返回字段限定在收款状态，就按这个设置再试一遍，看看值班同事遇到差错时能否独立复查。'],
       [
         'CLI和GUI在AI应用中哪个更常用？',
-        '两者可以同时用。比如你在桌面端核对发票，智能体在后台跑命令查邮件。选工具时，先看这一步需要人看版式，还是需要程序反复查数据。',
+        '同一笔报销就可能用到两种界面，智能体在后台用命令行找出邮件，你在桌面端打开附件核对发票的版式和金额。要给下个月留一份能照着跑的查询，就把命令和筛选条件一起存下来，遇到抬头换行、印章遮住金额之类的情况，仍由经办人打开原件核对。',
       ],
-      ['团队用了 MCP，脚本还能直接跑 co 吗？', '可以。客户端照常连接 MCP 服务器，有终端权限的智能体和脚本可以直接执行 co 命令。每条命令可以单独测试，再用管道组合输出。'],
-      ['Claude Code 里连过的应用，co mcp 能直接用吗？', '不能。它只调用 Codex 通过 `codex app-server` 提供的工具。Claude 自己的连接器需要通过 Claude 对话调用。'],
-      ['同事列出的工具数量为什么和我不同？', '[命令文档](/cli/mcp)记录的 537 个工具来自 2026 年 10 月 11 日的一台机器。请以自己账号和环境下 `co mcp tools codex_apps` 的输出为准。'],
+      ['团队用了 MCP，脚本还能直接跑 co 吗？', '客户端照常连接 MCP 服务器，有终端权限的智能体和脚本也能直接执行 `co` 命令，譬如先在终端试查未读邮件，确认读到的是值班邮箱，再用管道把输出交给摘要脚本。'],
+      ['Claude Code 里连过的应用，co mcp 能直接用吗？', '`co mcp` 只能调用 Codex 通过 `codex app-server` 提供的工具，如果邮箱只连在 Claude Code 里，就要通过 Claude 对话调用那里的连接器。如果脚本换到另一台机器上运行，先在那台机器上列出可用工具，确认值班账号能读到目标邮箱，再把查信命令放进定时任务。'],
+      ['同事列出的工具数量为什么和我不同？', '[命令文档](/cli/mcp)记录的 537 个工具来自 2026 年 10 月 11 日的一台机器，换个账号或运行环境，能用的工具也会跟着变。请和同事分别跑一遍 `co mcp tools codex_apps`，对照输出看各自的账号能否调用这次要用的工具。'],
     ],
     related: [
+      ['FDE 到客户现场怎么选框架', '/zh/guides/fde-agent-framework'],
+      ['查款脚本和验收样例', '/zh/guides/headless-agents'],
+      ['智能体如何调用 CLI', '/zh/guides/what-is-an-agent-cli-harness'],
       ['在终端调用 Codex 的 MCP 工具', '/zh/guides/codex-mcp-from-terminal'],
       ['Claude Code 连接应用', '/zh/guides/connect-claude-code-to-apps'],
       ['Codex 连接应用', '/zh/guides/connect-codex-to-apps'],
     ],
     keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP 上下文窗口', 'MCP token', 'co mcp', 'Claude Code MCP'],
-    updated: '2026-12-23',
+    updated: '2026-12-25',
     checked: '命令已按 ConnectOnion 文档核对。引用的上下文数据来自 Anthropic，未做模型效果对比。',
   },
   ja: {
@@ -96,6 +104,10 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
         text: '月末に経理へ回す請求書の宛名や印影を確かめるなら、PDF を画面に表示して目で確認するのが便利です。こうした作業には、マウスで拡大やページ送りができる GUI が向いています。\n\n一方、毎月 Gmail で請求書を探す手順は、コマンドライン（CLI）でスクリプトに残せます。Gmail の認証を済ませたら、エージェントは `--help` で書き方を確認し、[件名](https://support.google.com/mail/answer/7190?hl=ja)に「請求書」を含むメールだけを検索できます。取引先が「ご請求のお知らせ」という件名で送ってくる場合は、検索語を変えてください。\n\n[画像を見ながら操作する方式](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)では、検索欄を探すときも、検索後の画面を確認するときも、画像の処理に入力トークンを使います。CLI で結果を短い一覧に絞れば、その分のトークンを節約できます。',
         code: 'co gmail search --help\nco gmail search "subject:請求書"',
       },
+      {
+        name: '社内システムでの MCP と CLI の違いを入金照会で試す',
+        text: '[Sage ERP の事例](/guides/case-studies)では、顧客が画面の位置に頼る操作を CLI に置き換えました。帳票をシェルから読める現場では、FDE が入金照会を独立したコマンドにしておくと、経理担当者も同じ操作を再現できます。コマンド自体が実行可能なスキルで、必要なときだけ `--help` をプロンプトに使い、モデルに渡す結果を入金状況に絞れます。\n\n承認済みのコネクターや MCP ツールが同じ権限で入金欄を返せるなら、その連携を使います。画面しか使えない場合は、入金欄が見つからなければ処理を止めます。どの方法でも、存在しない番号を入力して督促リストに載らないことを確かめてください。',
+      },
     ],
     faq: [
       [
@@ -107,12 +119,15 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
       ['既存の MCP 連携を残したまま使えますか？', 'はい。MCP 対応のクライアントでは接続済みのサーバーを使い、シェルからは `co` を実行できます。ただし `co mcp` が呼び出せるのは Codex 側のツールです。Claude 独自のコネクタは Claude を通して使います。'],
     ],
     related: [
+      ['FDE のフレームワーク選び', '/ja/guides/fde-agent-framework'],
+      ['ヘッドレスエージェントの入金照会サンプル', '/ja/guides/headless-agents'],
+      ['CLI を実行する仕組み', '/ja/guides/what-is-an-agent-cli-harness'],
       ['DeepSeek Harness の使い方と GitHub 連携', '/ja/guides/deepseek-harness-integrations'],
       ['アプリ別の連携条件を確認する', '/ja/guides/muse-integrations'],
       ['日本語ガイド一覧', '/ja/guides'],
     ],
     keywords: ['CLI と MCP の違い', 'CLI 使い方', 'Gmail 連携', 'Codex MCP', 'co mcp'],
-    updated: '2026-12-23',
+    updated: '2026-12-25',
     checked: 'ConnectOnion 1.9.8 のドキュメントと CLI ヘルプを参照しました。回答の精度、応答時間、料金の比較は行っていません。',
   },
   ko: {

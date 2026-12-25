@@ -25,6 +25,7 @@
   "/quickstart": "クイックスタート",
   "/vibe-coding": "バイブコーディングガイド",
   "/guides": "すべてのガイド",
+  "/guides/fde-agent-framework": "FDE のフレームワーク選び",
   "/guides/cli-vs-mcp": "ConnectOnion と MCP の比較",
   "/guides/what-is-an-agent-cli-harness": "エージェント CLI ハーネスとは？",
   "/guides/connectonion-vs-langchain": "ConnectOnion と LangChain の比較",
