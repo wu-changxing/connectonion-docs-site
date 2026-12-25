@@ -40,6 +40,7 @@ export function GuideArticle({
   const checked = g.checked ?? 'Commands checked against ConnectOnion 1.8.8.'
   const url = `${BASE}${path ?? `/guides/${g.slug}`}`
   const t = COPY[lang]
+  const synology = g.slug.includes('synology')
   const englishPath = `/guides/${g.slug}`
   const guidesPath = localizeHref('/guides', lang)
   const article = (md: string) => localizeLinks(renderBlogMarkdown(md), lang, path ?? englishPath)
@@ -112,8 +113,9 @@ export function GuideArticle({
           guidesHref={guidesPath}
         />
         <LanguageLinks englishPath={englishPath} current={lang} label={t.also} />
+        {synology && <InstallConnectOnion lang={lang} synology />}
         <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: article(body.replace(/^# .*\n/, '').replaceAll(`](${BASE}/guides-img/`, '](/guides-img/')) }} />
-        {!preview && <InstallConnectOnion lang={lang} />}
+        {!synology && !preview && <InstallConnectOnion lang={lang} />}
         <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: article(related) }} />
         <p className="mt-10 text-sm text-gray-500">{t.updated} {updated}. {checked}</p>
         {/* Japanese guides link to local articles in the related section. */}

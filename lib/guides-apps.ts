@@ -326,6 +326,10 @@ export const APP_GUIDES: Guide[] = [
       ['Can I run Claude Code on a Synology NAS?', 'This guide does not cover that. `co syno` lets Claude Code or Codex on your computer search, download and upload files on the NAS. Nothing is installed on the NAS.'],
     ],
     related: [
+      ['Synology MCP server or CLI? Choosing a NAS connection', '/guides/synology-mcp'],
+      ['Synology NAS without SSH: Find and transfer files', '/guides/synology-without-ssh'],
+      ['Synology QuickConnect CLI: Sign in and verify access', '/guides/synology-quickconnect-cli'],
+      ['Codex and Synology NAS: Review files before upload', '/guides/codex-synology'],
       ['Synology NAS CLI', '/cli/synology'],
       ['Connect Claude Code or Codex to Google Drive', '/guides/claude-code-google-drive'],
       ['Give an AI agent a logged-in browser', '/guides/ai-agent-browser'],

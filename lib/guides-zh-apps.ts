@@ -513,6 +513,11 @@ export const GUIDES_ZH_APPS: Record<string, Guide> = {
       ['能在群晖 NAS 上运行 Claude Code 吗？', '这一页不讲这件事。`co syno` 是让你电脑上的 Claude Code 或 Codex 查找、下载和上传 NAS 文件。NAS 上不用安装任何东西。'],
     ],
     related: [
+      ['群晖 MCP 服务器和 CLI 怎么选？', '/zh/guides/synology-mcp'],
+      ['群晖不开 SSH，怎么用命令行搜索和传输文件？', '/zh/guides/synology-without-ssh'],
+      ['群晖 QuickConnect 命令行登录与连接排查', '/zh/guides/synology-quickconnect-cli'],
+      ['Codex 连接群晖 NAS：找出样稿，上传前先预演', '/zh/guides/codex-synology'],
+      ['Synology NAS CLI (co syno)', '/zh/cli/synology'],
       ['把 Google Drive 接入 Claude Code 或 Codex', '/zh/guides/claude-code-google-drive'],
       ['让 Claude Code 连接你的应用', '/zh/guides/connect-claude-code-to-apps'],
     ],

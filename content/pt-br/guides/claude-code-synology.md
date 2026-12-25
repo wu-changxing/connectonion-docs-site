@@ -3,7 +3,7 @@ title: "Arquivos do Synology NAS no Claude Code ou Codex: buscar, baixar e envia
 description: "Deixe o Claude Code ou o Codex buscar, baixar e enviar arquivos do Synology NAS por HTTPS ou QuickConnect com o co syno. É acesso aos arquivos a partir do seu computador, não a instalação do Claude Code no NAS."
 heading: "Deixe o Claude Code ou o Codex buscar, baixar e enviar arquivos do Synology NAS"
 lead: "Deixe o Claude Code ou o Codex buscar, baixar e enviar arquivos do Synology NAS por HTTPS ou QuickConnect com o co syno. É acesso aos arquivos a partir do seu computador, não a instalação do Claude Code no NAS."
-source: "81f0049fd38b"
+source: "c7cd32235f6a"
 anchors: ["install-connectonion-with-the-synology-extra","make-a-dsm-user-for-the-agent","sign-in","list-and-search","copy-files-in-both-directions","ask-your-agent","create-a-share-link-that-expires","faq","does-it-work-away-from-home","my-nas-uses-its-own-certificate-can-i-skip-the-check","can-the-agent-see-disk-health-and-storage","do-my-files-pass-through-openonion","can-i-run-claude-code-on-a-synology-nas","do-i-need-a-synology-nas-mcp-server","is-there-a-skill-for-synology-nas","related"]
 ---
 
@@ -100,6 +100,10 @@ Sim, a `co-synology`. Execute `co skills link` para adicioná-la ao Claude Code 
 
 ## Veja também
 
+- [Servidor MCP para Synology ou CLI: qual escolher?](/guides/synology-mcp)
+- [Como transferir arquivos do Synology NAS sem SSH](/guides/synology-without-ssh)
+- [Synology QuickConnect na CLI: acesso e diagnóstico](/guides/synology-quickconnect-cli)
+- [Codex e Synology NAS: revise o PDF antes do envio](/guides/codex-synology)
 - [CLI do Synology NAS](/cli/synology)
 - [Conectar o Claude Code ou o Codex ao Google Drive](/guides/claude-code-google-drive)
 - [Dar a um agente de IA um navegador logado](/guides/ai-agent-browser)

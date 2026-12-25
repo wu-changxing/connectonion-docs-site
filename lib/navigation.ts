@@ -252,6 +252,42 @@ export const navigation = [
     section: 'Guides',
     keywords: ['synology nas', 'claude code', 'codex', 'connect'],
     prev: { href: '/guides/claude-code-google-drive', title: 'Claude Code or Codex + Google Drive' },
+    next: { href: '/guides/synology-mcp', title: 'Synology MCP vs CLI' }
+  },
+  {
+    title: 'Synology MCP vs CLI',
+    href: '/guides/synology-mcp',
+    icon: HiOutlineServerStack,
+    section: 'Guides',
+    keywords: ['synology', 'nas', 'synology mcp vs cli'],
+    prev: { href: '/guides/claude-code-synology', title: 'Synology NAS files' },
+    next: { href: '/guides/synology-without-ssh', title: 'Synology without SSH' }
+  },
+  {
+    title: 'Synology without SSH',
+    href: '/guides/synology-without-ssh',
+    icon: HiOutlineServerStack,
+    section: 'Guides',
+    keywords: ['synology', 'nas', 'synology without ssh'],
+    prev: { href: '/guides/synology-mcp', title: 'Synology MCP vs CLI' },
+    next: { href: '/guides/synology-quickconnect-cli', title: 'Synology QuickConnect' }
+  },
+  {
+    title: 'Synology QuickConnect',
+    href: '/guides/synology-quickconnect-cli',
+    icon: HiOutlineServerStack,
+    section: 'Guides',
+    keywords: ['synology', 'nas', 'synology quickconnect'],
+    prev: { href: '/guides/synology-without-ssh', title: 'Synology without SSH' },
+    next: { href: '/guides/codex-synology', title: 'Codex + Synology' }
+  },
+  {
+    title: 'Codex + Synology',
+    href: '/guides/codex-synology',
+    icon: HiOutlineServerStack,
+    section: 'Guides',
+    keywords: ['synology', 'nas', 'codex + synology'],
+    prev: { href: '/guides/synology-quickconnect-cli', title: 'Synology QuickConnect' },
     next: { href: '/guides/connect-claude-code-to-apps', title: 'Claude Code + your apps' }
   },
   {
@@ -260,7 +296,7 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ["claude", "code", "apps"],
-    prev: { href: '/guides/claude-code-synology', title: 'Synology NAS files' },
+    prev: { href: '/guides/codex-synology', title: 'Codex + Synology' },
     next: { href: '/guides/connect-codex-to-apps', title: 'Codex + your apps' }
   },
   {

@@ -16,6 +16,7 @@ import { HiOutlineArrowRight } from 'react-icons/hi2'
 import { LuAtSign, LuBrain } from 'react-icons/lu'
 import { PiMicrosoftOutlookLogoFill } from 'react-icons/pi'
 import { SiClaude, SiGmail, SiGoogle, SiGooglechrome, SiWhatsapp } from 'react-icons/si'
+import { InstallConnectOnion } from '../InstallConnectOnion'
 import { CopyCommand } from '../CopyCommand'
 import { STABLE_VERSION } from '../../lib/version'
 import { LOCALE_INFO, type Locale } from '../../lib/i18n'
@@ -313,7 +314,7 @@ export function DocsHome({ lang }: { lang: Locale }) {
           <h1 className="oo-display">{t.h1}</h1>
           <p className="oo-lead mt-6 max-w-[38ch]">{t.lead}</p>
           <div className="mt-8 flex flex-col items-start gap-4">
-            <CopyCommand cmd="pip install connectonion" size="lg" lang={lang} className="w-full sm:w-auto" />
+            <InstallConnectOnion lang={lang} />
             <div className="flex flex-wrap gap-3">
               <Link href={lang === 'ja' ? '/ja/guides' : localizeHref('/quickstart', lang)} className="oo-btn oo-btn-accent">
                 {t.quickstart}
