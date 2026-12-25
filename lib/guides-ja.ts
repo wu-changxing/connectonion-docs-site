@@ -695,8 +695,12 @@ export const GUIDES_JA: Record<string, Guide> = {
       ['Synology NAS で Claude Code を動かせますか？', 'このガイドでは扱いません。`co syno` を使うと、手元のコンピュータの Claude Code や Codex が NAS のファイルを検索、ダウンロード、アップロードできます。NAS には何もインストールしません。'],
     ],
     related: [
+      ['Synology MCP サーバーと CLI の選び方', '/ja/guides/synology-mcp'],
+      ['SSH なしで Synology NAS のファイルを検索・転送する', '/ja/guides/synology-without-ssh'],
+      ['Synology QuickConnect CLI での接続とトラブル対処', '/ja/guides/synology-quickconnect-cli'],
+      ['Codex と Synology NAS で校正用 PDF を確認する', '/ja/guides/codex-synology'],
       ['English version', '/guides/claude-code-synology'],
-      ['co syno リファレンス', '/cli/synology'],
+      ['co syno リファレンス', '/ja/cli/synology'],
       ['Claude Code や Codex を Google Drive に接続する', '/ja/guides/claude-code-google-drive'],
       ['AI エージェントにログイン済みのブラウザを使わせる', '/ja/guides/ai-agent-browser'],
     ],

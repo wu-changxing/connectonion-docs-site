@@ -1,10 +1,18 @@
 ---
-title: "群晖 NAS CLI：搜索、传输、分享文件（co syno） | ConnectOnion"
-description: "通过 HTTPS 或 QuickConnect 使用的群晖 NAS CLI，不需要 SSH。搜索、下载和上传文件，还能创建会过期的分享链接。"
+title: "群晖 NAS 命令行工具：不开 SSH 也能管理文件 | ConnectOnion"
+description: "用群晖 CLI（co syno）通过 HTTPS 或 QuickConnect 搜索、下载、上传文件，创建限时分享链接。无需开启 SSH，也不用在 NAS 上安装套件。"
 heading: "群晖 NAS CLI（`co syno`）"
-source: "20208657ba9a"
+source: "cebea9b193f1"
 anchors: ["quickconnect-connection","connection-and-monitoring","command-inventory","listings-and-search","transfers-and-ordinary-directories","copy-move-and-pending-operations","sharing","output-and-exits"]
 ---
+
+先用能打开 File Station 的 DSM 账号登录，再运行 `co syno ls --json` 查看有权访问的共享文件夹。
+
+- [群晖 MCP 服务器和 CLI 怎么选？](/guides/synology-mcp)
+- [群晖不开 SSH，怎么用命令行搜索和传输文件？](/guides/synology-without-ssh)
+- [群晖 QuickConnect 命令行登录与连接排查](/guides/synology-quickconnect-cli)
+- [Codex 连接群晖 NAS：找出样稿，上传前先预演](/guides/codex-synology)
+- [Claude Code 连接群晖 NAS](/guides/claude-code-synology)
 
 ConnectOnion 1.8.4 提供二十条日常 NAS 命令：连接配置、只读检查、普通文件操作和分享链接。文件操作和分享已经通过回归测试，并在一台真实 NAS 上走过重点流程。密码、已过期的链接和撤销后的表现，也在浏览器里检查过。这不代表已经覆盖各种硬件型号，也不代表测试过跨越午夜的情况。证据和仍然存在的限制见[版本说明](../releases/1.8.4.md)。
 
