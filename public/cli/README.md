@@ -56,7 +56,7 @@ Small, new connectors. Each one's `--help` starts with "Experimental:". If one d
 - **Business records:** `co hostaway`, `co guesty`, `co xero` (read-only)
 - **Posting:** `co bluesky`, `co mastodon`, `co reddit`, `co linkedin`
 
-Setup and every command: [experimental-integrations.md](experimental-integrations.md).
+Setup and every command: [experimental-integrations.md](https://github.com/openonion/connectonion/blob/main/docs/cli/experimental-integrations.md).
 
 ### Jira Cloud
 
@@ -457,7 +457,7 @@ co github issues openonion/connectonion         # quick read, gh's --json passed
 Never writes to GitHub: no send, reply, edit, delete or react, and `consume`
 keeps your command's output on this machine. Experimental; for
 problems, write to aaron@openonion.ai or open https://github.com/openonion/connectonion/issues.
-See [github.md](github.md).
+See [github.md](https://github.com/openonion/connectonion/blob/main/docs/cli/github.md).
 
 #### `co imessage` - iMessage on a Mac as a Directory of Files (Experimental)
 
@@ -471,7 +471,7 @@ echo "on it" | co imessage reply 8F1C2A3B-4D5E-4F60-9A7B-1C2D3E4F5A6B
 Experimental and macOS only: the same verbs, reading the local Messages
 database read-only and sending through the Messages app as your own Apple ID.
 Needs Full Disk Access for the app `co` runs in. Never run against a real
-account yet. See [imessage.md](imessage.md).
+account yet. See [imessage.md](https://github.com/openonion/connectonion/blob/main/docs/cli/imessage.md).
 
 ---
 
@@ -489,7 +489,7 @@ co gmail read 3                                     # read #3, preserve unread s
 co gmail read 3 --mark-read                         # explicitly mark it read
 co gmail send bob@example.com "Hi" "Body text"      # send now
 co gmail search "from:alice@example.com is:unread"  # full Gmail query syntax
-#### [`co gsc` — Google Search Console](gsc.md)
+#### [`co gsc` — Google Search Console](https://github.com/openonion/connectonion/blob/main/docs/cli/gsc.md)
 
 List properties with `co gsc sites`, report search traffic, inspect an indexed URL,
 and manage sitemaps. This group uses separate Google Application Default Credentials.
@@ -1178,7 +1178,7 @@ They arrive byte for byte and are checked against their sha256; an interrupted
 send continues from where it stopped. Only the receiver's contacts may send.
 When the receiver cannot be reached directly, a file of up to 10 MB waits on the
 server for 7 days, encrypted to the receiver. `co receive` takes what is waiting
-and lists what arrived. See [send.md](send.md).
+and lists what arrived. See [send.md](https://github.com/openonion/connectonion/blob/main/docs/cli/send.md).
 
 ```bash
 co send 0x1e85... ./C2350.MP4        # one file, any size
@@ -1638,7 +1638,7 @@ See [server.md](server.md).
 - [Tools Documentation](../concepts/tools.md) - Custom tools
 - [Interactive Debugging](../debug/auto_debug.md) - `@xray` debugger
 - [Trust System](../features/trust.md) - Multi-agent trust
-- [Getting Started](../quickstart.md) - Full tutorial
+- [Getting Started](/quickstart) - Full tutorial
 
 The 1.8.4 Gmail candidate adds `co gmail draft review <draft-id> --json` and
 `co gmail draft send <draft-id> --confirm <review-token> --json`. See

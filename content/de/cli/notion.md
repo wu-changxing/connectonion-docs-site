@@ -23,7 +23,7 @@ co notion check
 
 Das Token erneuert sich von selbst: Meldet Notion, dass es abgelaufen ist, holt co beim Dienst von OpenOnion ein neues und speichert es (Notion wechselt seine Tokens, deshalb läuft immer nur eine Erneuerung gleichzeitig). Dafür brauchst du wie bei Google und Microsoft deine OpenOnion-Anmeldung (`co auth`). Entfernst du die Verbindung in Notion (Settings → Connections), sagt der nächste Befehl das und nennt `co auth notion`.
 
-> Für die Anmeldung muss der Dienst von OpenOnion Notion anbieten ([notion-oauth-broker.md](../integrations/notion-oauth-broker.md)). Bis dahin, oder ohne OpenOnion-Anmeldung, sagt `co auth notion` das und fragt stattdessen nach einem eingefügten Token.
+> Für die Anmeldung muss der Dienst von OpenOnion Notion anbieten ([notion-oauth-broker.md](https://github.com/openonion/connectonion/blob/main/docs/integrations/notion-oauth-broker.md)). Bis dahin, oder ohne OpenOnion-Anmeldung, sagt `co auth notion` das und fragt stattdessen nach einem eingefügten Token.
 
 ### Ein Token einfügen
 

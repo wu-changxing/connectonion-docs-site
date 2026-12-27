@@ -20,7 +20,7 @@ co fetch https://docs.python.org/3/library/json.html --prompt "What does indent 
 
 | 옵션 | 의미 |
 | --- | --- |
-| `--engine, -e` | `auto`(기본값), `co`, `serper`, `brave`, `ddg`. [web_search](../useful_tools/web_search.md#web_searchquery-engineauto-count10) 참고 |
+| `--engine, -e` | `auto`(기본값), `co`, `serper`, `brave`, `ddg`. [web_search](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/web_search.md#web_searchquery-engineauto-count10) 참고 |
 | `--count, -n` | 결과 1~20개(기본값 10) |
 | `--json` | stdout에 `{"engine", "answer", "results": [{"title","url","snippet"}], "notes"}`(`answer`는 `co`에서만) |
 

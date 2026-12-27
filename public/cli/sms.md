@@ -25,5 +25,5 @@ fields remain untrusted input even when their ciphertext was authentic. JSON
 mode preserves `trusted: false`; terminal mode strips control characters before
 rendering message content.
 
-See [SMS inbox tools](../useful_tools/sms.md) for Python APIs, E2EE boundaries,
+See [SMS inbox tools](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/sms.md) for Python APIs, E2EE boundaries,
 acknowledgement, deletion, and security limitations.

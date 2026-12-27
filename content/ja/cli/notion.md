@@ -23,7 +23,7 @@ co notion check
 
 トークンは自動で更新されます。期限切れだと Notion が答えると、co は OpenOnion のサービスに新しいトークンを要求して保存します（Notion はトークンを入れ替えるため、更新は一度に 1 つしか動きません）。Google や Microsoft と同じく、OpenOnion へのサインイン（`co auth`）が必要です。Notion 側で接続を外した場合（Settings → Connections）は、次のコマンドがその旨を伝え、`co auth notion` を案内します。
 
-> サインインを使うには、OpenOnion のサービスが Notion に対応している必要があります（[notion-oauth-broker.md](../integrations/notion-oauth-broker.md)）。対応するまでの間や、OpenOnion にサインインしていない場合、`co auth notion` はその旨を伝え、代わりにトークンの貼り付けを求めます。
+> サインインを使うには、OpenOnion のサービスが Notion に対応している必要があります（[notion-oauth-broker.md](https://github.com/openonion/connectonion/blob/main/docs/integrations/notion-oauth-broker.md)）。対応するまでの間や、OpenOnion にサインインしていない場合、`co auth notion` はその旨を伝え、代わりにトークンの貼り付けを求めます。
 
 ### トークンを貼り付ける
 

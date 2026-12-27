@@ -6,7 +6,7 @@ source: "28e7ff50cf52"
 anchors: ["quick-start","poll-a-shared-mailbox-without-writing-to-it","listen-for-new-mail","more-than-one-microsoft-account","setup","commands","co-outlook-contact-manage-contacts","co-outlook-show-the-inbox","co-outlook-inbox-list-received-email","co-outlook-read-ltgt-read-one-message","co-outlook-reply-ltgt-ltmessagegt-reply","co-outlook-send-lttogt-ltsubjectgt-ltmessagegt-send","co-outlook-sent-list-sent-email","co-outlook-search-ltquerygt-search","co-outlook-scheduled-co-outlook-cancel-ltgt-manage-scheduled-sends","co-outlook-calendar-your-calendar","same-functions-in-your-agent","troubleshooting"]
 ---
 
-Verwalte E-Mails, Kontakte und Kalender deines Outlook-Kontos direkt im Terminal. Es ist derselbe Zugriff auf Microsoft Graph, den deine Agenten über das [Outlook-Tool](../useful_tools/outlook.md) und das [Microsoft-Calendar-Tool](../useful_tools/microsoft_calendar.md) bekommen, als Befehle.
+Verwalte E-Mails, Kontakte und Kalender deines Outlook-Kontos direkt im Terminal. Es ist derselbe Zugriff auf Microsoft Graph, den deine Agenten über das [Outlook-Tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md) und das [Microsoft-Calendar-Tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/microsoft_calendar.md) bekommen, als Befehle.
 
 Outlook ist ein Produkt mit drei Bereichen, nämlich Mail, Kalender und Personen. `co outlook --help` ist genauso gegliedert: **Mail**, **Send**, **Scheduled sends**, **Contacts**, **Calendar**.
 
@@ -347,7 +347,7 @@ Exit-Code 0 steht für eine Leseabfrage, eine Vorschau oder einen erfolgreichen 
 
 ## Dieselben Funktionen in deinem Agenten
 
-Die CLI ist eine dünne Hülle um das [Outlook-Tool](../useful_tools/outlook.md). Alles, was `co outlook` kann, kann dein Agent auch:
+Die CLI ist eine dünne Hülle um das [Outlook-Tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md). Alles, was `co outlook` kann, kann dein Agent auch:
 
 ```python
 from connectonion import Agent, Outlook

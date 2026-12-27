@@ -20,7 +20,7 @@ co fetch https://docs.python.org/3/library/json.html --prompt "What does indent 
 
 | Option | Signification |
 | --- | --- |
-| `--engine, -e` | `auto` (par défaut), `co`, `serper`, `brave`, `ddg` ; voir [web_search](../useful_tools/web_search.md#web_searchquery-engineauto-count10) |
+| `--engine, -e` | `auto` (par défaut), `co`, `serper`, `brave`, `ddg` ; voir [web_search](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/web_search.md#web_searchquery-engineauto-count10) |
 | `--count, -n` | De 1 à 20 résultats (10 par défaut) |
 | `--json` | `{"engine", "answer", "results": [{"title","url","snippet"}], "notes"}` sur stdout (`answer` seulement avec `co`) |
 

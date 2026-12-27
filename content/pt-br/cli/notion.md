@@ -23,7 +23,7 @@ co notion check
 
 O token é renovado sozinho: quando o Notion diz que ele expirou, o co pede um novo ao serviço da OpenOnion e o salva (o Notion troca os tokens a cada renovação, então só uma roda por vez). Isso exige seu login na OpenOnion (`co auth`), como no Google e na Microsoft. Se você remover a conexão no Notion (Settings → Connections), o próximo comando avisa e indica `co auth notion`.
 
-> O login depende de o serviço da OpenOnion oferecer o Notion ([notion-oauth-broker.md](../integrations/notion-oauth-broker.md)). Enquanto isso não acontece, ou sem um login na OpenOnion, `co auth notion` avisa e pede um token colado.
+> O login depende de o serviço da OpenOnion oferecer o Notion ([notion-oauth-broker.md](https://github.com/openonion/connectonion/blob/main/docs/integrations/notion-oauth-broker.md)). Enquanto isso não acontece, ou sem um login na OpenOnion, `co auth notion` avisa e pede um token colado.
 
 ### Colar um token
 

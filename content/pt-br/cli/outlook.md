@@ -6,7 +6,7 @@ source: "28e7ff50cf52"
 anchors: ["quick-start","poll-a-shared-mailbox-without-writing-to-it","listen-for-new-mail","more-than-one-microsoft-account","setup","commands","co-outlook-contact-manage-contacts","co-outlook-show-the-inbox","co-outlook-inbox-list-received-email","co-outlook-read-ltgt-read-one-message","co-outlook-reply-ltgt-ltmessagegt-reply","co-outlook-send-lttogt-ltsubjectgt-ltmessagegt-send","co-outlook-sent-list-sent-email","co-outlook-search-ltquerygt-search","co-outlook-scheduled-co-outlook-cancel-ltgt-manage-scheduled-sends","co-outlook-calendar-your-calendar","same-functions-in-your-agent","troubleshooting"]
 ---
 
-Gerencie e-mails, contatos e a agenda da sua conta do Outlook direto no terminal. É o mesmo acesso ao Microsoft Graph que seus agentes têm com a [ferramenta Outlook](../useful_tools/outlook.md) e a [ferramenta Microsoft Calendar](../useful_tools/microsoft_calendar.md), em forma de comandos.
+Gerencie e-mails, contatos e a agenda da sua conta do Outlook direto no terminal. É o mesmo acesso ao Microsoft Graph que seus agentes têm com a [ferramenta Outlook](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md) e a [ferramenta Microsoft Calendar](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/microsoft_calendar.md), em forma de comandos.
 
 O Outlook é um produto com três painéis (Mail, Calendar e People), e `co outlook --help` é agrupado do mesmo jeito: **Mail**, **Send**, **Scheduled sends**, **Contacts**, **Calendar**.
 
@@ -347,7 +347,7 @@ O código de saída 0 indica uma leitura, uma prévia ou uma gravação bem-suce
 
 ## As mesmas funções no seu agente
 
-A CLI é uma camada fina sobre a [ferramenta Outlook](../useful_tools/outlook.md), então tudo o que o `co outlook` faz, seu agente também pode fazer:
+A CLI é uma camada fina sobre a [ferramenta Outlook](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md), então tudo o que o `co outlook` faz, seu agente também pode fazer:
 
 ```python
 from connectonion import Agent, Outlook

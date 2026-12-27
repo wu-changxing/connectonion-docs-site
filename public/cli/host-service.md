@@ -85,4 +85,4 @@ native bridge and final published setup URL remain required before claiming
 complete device onboarding. Do not use a fake QR in their place.
 
 Scoped test observations and remaining gates are recorded in
-[candidate acceptance](../acceptance/device-bootstrap/2026-10-26.md).
+[candidate acceptance](https://github.com/openonion/connectonion/blob/main/docs/acceptance/device-bootstrap/2026-10-26.md).

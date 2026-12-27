@@ -393,7 +393,7 @@ The UI is a static snapshot; run `open` again after changing pages. No merge,
 release, new background job, broad mailbox backfill or production wiki rewrite
 is implied by the architecture refactor.
 
-See [acceptance evidence](../testing/wiki-acceptance.md).
+See [acceptance evidence](https://github.com/openonion/connectonion/blob/main/docs/testing/wiki-acceptance.md).
 
 ### Inspect one skill's retained run evidence
 

@@ -23,7 +23,7 @@ co notion check
 
 令牌会自动续期：当 Notion 说它过期时，co 会向 OpenOnion 服务请求新的令牌并保存（Notion 会轮换令牌，所以同一时间只进行一次续期）。这需要你的 OpenOnion 登录（`co auth`），和 Google、Microsoft 一样。如果你在 Notion 里删除了这个连接（Settings → Connections），下一条命令会说明情况，并提示运行 `co auth notion`。
 
-> 这种登录方式需要 OpenOnion 服务支持 Notion（[notion-oauth-broker.md](../integrations/notion-oauth-broker.md)）。在支持之前，或没有登录 OpenOnion 时，`co auth notion` 会说明这一点，并改为让你粘贴令牌。
+> 这种登录方式需要 OpenOnion 服务支持 Notion（[notion-oauth-broker.md](https://github.com/openonion/connectonion/blob/main/docs/integrations/notion-oauth-broker.md)）。在支持之前，或没有登录 OpenOnion 时，`co auth notion` 会说明这一点，并改为让你粘贴令牌。
 
 ### 粘贴令牌
 

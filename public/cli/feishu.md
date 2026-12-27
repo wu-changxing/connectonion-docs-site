@@ -643,7 +643,7 @@ posted during a 90-second gap, listener restarted — `history recovery complete
 line for it, so recovery is what delivered it rather than platform redelivery.
 The 8 September loss that opened this gate is explained by the missing scope
 above, which no setup route granted at the time. See
-[the run](../acceptance/1.8.5/lark-live-2026-09-15.md).
+[the run](https://github.com/openonion/connectonion/blob/main/docs/acceptance/1.8.5/lark-live-2026-09-15.md).
 
 Not claimed: that run reproduced a killed listener and a frozen one, not a
 transport aborted with its reconnects rejected. What it shows is that when the

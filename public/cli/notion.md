@@ -35,7 +35,7 @@ same as Google and Microsoft. If you remove the connection in Notion
 (Settings → Connections), the next command says so and names `co auth notion`.
 
 > The sign-in needs the OpenOnion service to offer Notion
-> ([notion-oauth-broker.md](../integrations/notion-oauth-broker.md)). Until it
+> ([notion-oauth-broker.md](https://github.com/openonion/connectonion/blob/main/docs/integrations/notion-oauth-broker.md)). Until it
 > does, or without an OpenOnion sign-in, `co auth notion` says so and asks
 > for a pasted token instead.
 

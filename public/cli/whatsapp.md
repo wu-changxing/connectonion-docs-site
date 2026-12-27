@@ -17,7 +17,7 @@ co whatsapp consume -- claude -p       # one command per message, stdout is the 
 In a project with `.co/host.yaml`, `consume` answers only the senders that its
 `trust:` admits, and tells the command who the sender is (`CO_CALLER_ADDRESS`,
 `CO_CALLER_TRUST`). Add people with `co trust add whatsapp:+<phone>`; see
-[Who may do what](../network/who-may-do-what.md).
+[Who may do what](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md).
 
 ## Read this before you link a number
 
@@ -118,7 +118,7 @@ bundled protocol implementation old enough to start failing.
 └── log
 ```
 
-Identical to every other provider — [DD-063](../design-decisions/063-one-directory-three-verbs.md)
+Identical to every other provider — [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md)
 has the interface, and [feishu.md](feishu.md) documents the verbs in full,
 because they behave the same here.
 

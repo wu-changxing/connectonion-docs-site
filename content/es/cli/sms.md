@@ -21,4 +21,4 @@ En la vinculación, `--json` implica `--no-wait`, porque un script no puede toma
 
 La salida de la bandeja se descifra dentro del proceso actual. El cuerpo y el remitente de los SMS siguen siendo una entrada no fiable aunque su texto cifrado fuera auténtico. El modo JSON conserva `trusted: false`; el modo terminal elimina los caracteres de control antes de mostrar el contenido.
 
-Consulta [Herramientas de la bandeja de SMS](../useful_tools/sms.md) para conocer las API de Python, los límites del cifrado de extremo a extremo, la confirmación, la eliminación y las limitaciones de seguridad.
+Consulta [Herramientas de la bandeja de SMS](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/sms.md) para conocer las API de Python, los límites del cifrado de extremo a extremo, la confirmación, la eliminación y las limitaciones de seguridad.

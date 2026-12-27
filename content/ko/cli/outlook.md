@@ -6,7 +6,7 @@ source: "28e7ff50cf52"
 anchors: ["quick-start","poll-a-shared-mailbox-without-writing-to-it","listen-for-new-mail","more-than-one-microsoft-account","setup","commands","co-outlook-contact-manage-contacts","co-outlook-show-the-inbox","co-outlook-inbox-list-received-email","co-outlook-read-ltgt-read-one-message","co-outlook-reply-ltgt-ltmessagegt-reply","co-outlook-send-lttogt-ltsubjectgt-ltmessagegt-send","co-outlook-sent-list-sent-email","co-outlook-search-ltquerygt-search","co-outlook-scheduled-co-outlook-cancel-ltgt-manage-scheduled-sends","co-outlook-calendar-your-calendar","same-functions-in-your-agent","troubleshooting"]
 ---
 
-터미널에서 바로 Outlook 계정의 이메일, 연락처, 캘린더를 관리합니다. 에이전트가 [Outlook 도구](../useful_tools/outlook.md)와 [Microsoft Calendar 도구](../useful_tools/microsoft_calendar.md)로 얻는 것과 같은 Microsoft Graph 접근을 명령으로 제공합니다.
+터미널에서 바로 Outlook 계정의 이메일, 연락처, 캘린더를 관리합니다. 에이전트가 [Outlook 도구](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md)와 [Microsoft Calendar 도구](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/microsoft_calendar.md)로 얻는 것과 같은 Microsoft Graph 접근을 명령으로 제공합니다.
 
 Outlook은 메일, 캘린더, 사람이라는 세 화면을 가진 하나의 제품이고, `co outlook --help`도 같은 방식으로 묶여 있습니다: **Mail**, **Send**, **Scheduled sends**, **Contacts**, **Calendar**.
 
@@ -347,7 +347,7 @@ co outlook calendar create "Standup" 2026-09-10T09:00:00+10:00 2026-09-10T09:15:
 
 ## 에이전트에서 같은 기능 쓰기
 
-이 CLI는 [Outlook 도구](../useful_tools/outlook.md)를 얇게 감싼 것이므로, `co outlook`이 하는 일은 에이전트도 모두 할 수 있습니다.
+이 CLI는 [Outlook 도구](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md)를 얇게 감싼 것이므로, `co outlook`이 하는 일은 에이전트도 모두 할 수 있습니다.
 
 ```python
 from connectonion import Agent, Outlook

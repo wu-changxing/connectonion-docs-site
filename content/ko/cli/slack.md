@@ -145,7 +145,7 @@ co slack search "deploy failed" --in ops --from alice -n 10
 - **스레드.** `thread`에 답장의 id를 주면 첫 메시지부터 스레드 전체를 읽습니다. `history`는 스레드의 첫 메시지를 답장 수와 함께 보여 주며, 답장 자체는 `thread`에 있습니다.
 - **검색은 내 자격으로 실행됩니다.** Slack의 `search.messages`는 봇 토큰을 거부합니다. 그래서 `search`는 이 호출 하나에만 `SLACK_USER_TOKEN`(`xoxp-`, 스코프 `search:read`)을 쓰며, 봇이 있는 채널만이 아니라 내가 볼 수 있는 것을 봅니다. 이 토큰이 없으면 종료 코드 1로 끝나며 추가하는 방법을 알려 줍니다. `--in`과 `--from`은 Slack의 `in:#ops`와 `from:@alice`로 바뀌고, 다른 수식어(`before:`, `has:link`)는 텍스트에 넣을 수 있습니다.
 
-[co-slack 스킬](../../connectonion/useful_skills/co-slack/SKILL.md)은 흔한 두 가지 요청, 즉 "오늘 #ops에서 뭐라고 했어"와 "X에 관한 메시지를 찾아 그 스레드에 답장해 줘"를 에이전트가 단계별로 처리하도록 안내합니다.
+[co-slack 스킬](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-slack/SKILL.md)은 흔한 두 가지 요청, 즉 "오늘 #ops에서 뭐라고 했어"와 "X에 관한 메시지를 찾아 그 스레드에 답장해 줘"를 에이전트가 단계별로 처리하도록 안내합니다.
 
 여기 있는 것은 모두 읽기 전용입니다. Slack이 거부하면 오류가 이유와 다음에 실행할 것을 알려 주고, 명령은 종료 코드 1로 끝납니다.
 

@@ -23,7 +23,7 @@ co notion check
 
 토큰은 자동으로 갱신됩니다. Notion이 만료되었다고 하면 co가 OpenOnion 서비스에 새 토큰을 요청해 저장합니다(Notion은 토큰을 교체하므로 갱신은 한 번에 하나만 실행됩니다). Google, Microsoft와 마찬가지로 OpenOnion 로그인(`co auth`)이 필요합니다. Notion에서 연결을 제거하면(Settings → Connections) 다음 명령이 이를 알리고 `co auth notion`을 안내합니다.
 
-> 로그인하려면 OpenOnion 서비스가 Notion을 제공해야 합니다([notion-oauth-broker.md](../integrations/notion-oauth-broker.md)). 아직 제공하지 않거나 OpenOnion에 로그인하지 않았다면, `co auth notion`이 이를 알리고 대신 토큰을 붙여 넣으라고 합니다.
+> 로그인하려면 OpenOnion 서비스가 Notion을 제공해야 합니다([notion-oauth-broker.md](https://github.com/openonion/connectonion/blob/main/docs/integrations/notion-oauth-broker.md)). 아직 제공하지 않거나 OpenOnion에 로그인하지 않았다면, `co auth notion`이 이를 알리고 대신 토큰을 붙여 넣으라고 합니다.
 
 ### 토큰 붙여넣기
 

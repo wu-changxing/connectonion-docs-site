@@ -21,4 +21,4 @@ co sms devices revoke <device-id>   # revoke one phone
 
 收件箱的内容在当前进程里解密。即使密文是真实的，短信正文和发送者字段仍然是不可信的输入。JSON 模式会保留 `trusted: false`；终端模式会先去掉控制字符，再显示短信内容。
 
-Python API、端到端加密的边界、确认、删除和安全限制，见[短信收件箱工具](../useful_tools/sms.md)。
+Python API、端到端加密的边界、确认、删除和安全限制，见[短信收件箱工具](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/sms.md)。

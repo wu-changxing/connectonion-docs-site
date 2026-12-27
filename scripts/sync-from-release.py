@@ -12,7 +12,8 @@ PyPI published, never from main: main carries features nobody can install yet.
 
 What it copies, from the tag:
 - docs/cli/<name>.md -> public/cli/<name>.md, for every page this site already
-  publishes (a new framework page is listed, not published: some are internal)
+  publishes (a new framework page is listed, not published: some are internal).
+  Links to framework files this site does not publish are pointed elsewhere.
 - connectonion/cli/commands/wiki_help.md -> public/cli/wiki-help.md when the
   tag still contains it, keeping this site's own introduction above the first
   `## ` heading. New REM previews no longer ship this stable-channel file.
@@ -28,6 +29,7 @@ It prints every file it changed. Commit what it changed; nothing else is touched
 
 import argparse
 import io
+import posixpath
 import re
 import subprocess
 import sys
@@ -66,19 +68,45 @@ def write(path: Path, data: bytes, changed: list) -> None:
     changed.append(str(path.relative_to(SITE)))
 
 
+def mend_links(text: str, page: str, source_files: set) -> str:
+    """Point a CLI page's links at something a reader can open.
+
+    The page links to its neighbours in the framework's docs/ folder, and this
+    site publishes only some of them. A link to one it does not publish goes to
+    this site's page for the same thing, or else to the file on GitHub.
+    """
+    def mend(match):
+        target, anchor = match.group(1), match.group(2) or ""
+        source = posixpath.normpath(posixpath.join("docs", posixpath.dirname(page), target))
+        published = source.removeprefix("docs/")
+        if source not in source_files or (SITE / "public" / published).exists():
+            return match.group(0)
+        route = published.removesuffix(".md").replace("_", "-")
+        if (SITE / "app" / route / "page.tsx").exists():
+            return f"](/{route})"
+        return f"](https://github.com/openonion/connectonion/blob/main/{source}{anchor})"
+
+    return re.sub(r"\]\((?![a-z]+:|/|#)([^)\s#]+\.md)(#[^)\s]*)?\)", mend, text)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("tag", help="a published release tag, e.g. v1.8.9b14")
     parser.add_argument("--framework", type=Path, required=True, help="a checkout of openonion/connectonion")
     args = parser.parse_args()
     src = files_at(args.framework, args.tag)
+    listing = subprocess.run(
+        ["git", "-C", str(args.framework), "ls-tree", "-r", "--name-only", args.tag],
+        capture_output=True, check=True, text=True).stdout
+    source_files = set(listing.splitlines())
     changed, unpublished = [], []
 
     for path, data in src.items():
         if path.startswith("docs/cli/") and path.count("/") == 2 and path.endswith(".md"):
             target = SITE / "public/cli" / Path(path).name
             if target.exists():
-                write(target, data, changed)
+                page = path.removeprefix("docs/")
+                write(target, mend_links(data.decode(), page, source_files).encode(), changed)
             else:
                 unpublished.append(path)
 

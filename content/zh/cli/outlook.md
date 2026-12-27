@@ -6,7 +6,7 @@ source: "28e7ff50cf52"
 anchors: ["quick-start","poll-a-shared-mailbox-without-writing-to-it","listen-for-new-mail","more-than-one-microsoft-account","setup","commands","co-outlook-contact-manage-contacts","co-outlook-show-the-inbox","co-outlook-inbox-list-received-email","co-outlook-read-ltgt-read-one-message","co-outlook-reply-ltgt-ltmessagegt-reply","co-outlook-send-lttogt-ltsubjectgt-ltmessagegt-send","co-outlook-sent-list-sent-email","co-outlook-search-ltquerygt-search","co-outlook-scheduled-co-outlook-cancel-ltgt-manage-scheduled-sends","co-outlook-calendar-your-calendar","same-functions-in-your-agent","troubleshooting"]
 ---
 
-直接在终端里管理你 Outlook 账号的邮件、联系人和日历。智能体通过 [Outlook 工具](../useful_tools/outlook.md)和 [Microsoft 日历工具](../useful_tools/microsoft_calendar.md)获得的 Microsoft Graph 访问能力，在这里以命令的形式提供。
+直接在终端里管理你 Outlook 账号的邮件、联系人和日历。智能体通过 [Outlook 工具](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md)和 [Microsoft 日历工具](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/microsoft_calendar.md)获得的 Microsoft Graph 访问能力，在这里以命令的形式提供。
 
 Outlook 是一个产品，有三个部分：邮件、日历、联系人。`co outlook --help` 也按同样的方式分组：**Mail**、**Send**、**Scheduled sends**、**Contacts**、**Calendar**。
 
@@ -347,7 +347,7 @@ co outlook calendar create "Standup" 2026-09-10T09:00:00+10:00 2026-09-10T09:15:
 
 ## 在智能体里使用同样的功能
 
-CLI 只是对 [Outlook 工具](../useful_tools/outlook.md)的一层薄封装，所以 `co outlook` 能做的，你的智能体也都能做：
+CLI 只是对 [Outlook 工具](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md)的一层薄封装，所以 `co outlook` 能做的，你的智能体也都能做：
 
 ```python
 from connectonion import Agent, Outlook
