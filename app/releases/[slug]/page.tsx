@@ -80,6 +80,7 @@ export default async function ReleaseNotes({ params }: { params: Promise<{ slug:
   const source = slug === 'archive' ? '/releases.md' : `/releases/${slug}.md`
   const file = slug === 'archive' ? path.join(process.cwd(), 'public', 'releases.md') : path.join(releases, `${slug}.md`)
   const markdown = fs.readFileSync(file, 'utf8').replace(/\]\((?:releases\/)?(\d+\.\d+\.\d+(?:a\d+|b\d+|rc\d+)?)\.md\)/g, '](/releases/$1)')
+    .replace(/\]\((?![a-z]+:|\/|#)([^)\s#]+\.md)/g, (_, target) => `](${path.posix.resolve(path.posix.dirname(source), target)}`)
 
   return (
     <div className="px-4 py-12 md:px-8 md:py-20">

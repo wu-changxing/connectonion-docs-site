@@ -411,4 +411,4 @@ co auth
 
 - [`co auth`](/cli/auth): 브라우저 작업 에이전트용 관리형 키
 - [브라우저 도구 라이브러리](/useful-tools/browser-tools): 내 에이전트에서 쓰는 `BrowserAutomation`
-- [템플릿](/tutorials/templates): 에이전트가 이 CLI를 조작하는 프로젝트 만들기
+- [템플릿](https://github.com/openonion/connectonion/blob/main/docs/templates/README.md): 에이전트가 이 CLI를 조작하는 프로젝트 만들기

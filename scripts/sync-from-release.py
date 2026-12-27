@@ -69,7 +69,7 @@ def write(path: Path, data: bytes, changed: list) -> None:
 
 
 def mend_links(text: str, page: str, source_files: set) -> str:
-    """Point a CLI page's links at something a reader can open.
+    """Point a page's links at something a reader can open.
 
     The page links to its neighbours in the framework's docs/ folder, and this
     site publishes only some of them. A link to one it does not publish goes to
@@ -130,9 +130,11 @@ def main() -> int:
             continue
         if rel.endswith(".md"):
             data = data.replace(b"## Install after publication", b"## Install")
+            data = mend_links(data.decode(), path.removeprefix("docs/"), source_files).encode()
             added.add(rel)
         write(SITE / "public/releases" / rel, data, changed)
-    write(SITE / "public/releases.md", src["docs/releases.md"], changed)
+    index = mend_links(src["docs/releases.md"].decode(), "releases.md", source_files)
+    write(SITE / "public/releases.md", index.encode(), changed)
 
     version = args.tag.removeprefix("v")
     if re.search(r"(a|b|rc)\d+$", version):

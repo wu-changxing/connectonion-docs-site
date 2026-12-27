@@ -411,4 +411,4 @@ co auth
 
 - [`co auth`](/cli/auth)：ブラウザのタスクを実行するエージェント用のマネージドキー
 - [ブラウザツールのライブラリ](/useful-tools/browser-tools)：自分のエージェントで使う `BrowserAutomation`
-- [テンプレート](/tutorials/templates)：この CLI を操作するエージェント付きのプロジェクトを作る
+- [テンプレート](https://github.com/openonion/connectonion/blob/main/docs/templates/README.md)：この CLI を操作するエージェント付きのプロジェクトを作る
