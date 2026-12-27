@@ -12,7 +12,7 @@ const components = [
   { id: 'chat', name: 'Chat', title: 'Chat', description: 'Full chat interface with agent integration', icon: HiOutlineCommandLine, href: '/tui/chat', usage: 'Chat(agent=agent).run()', category: 'input' },
   { id: 'pick', name: 'pick', title: 'pick', description: 'Single-select menu with keyboard navigation', icon: HiOutlineChevronDown, href: '/tui/pick', usage: 'pick("Select model", ["gpt-4", "claude-3"])', category: 'input' },
   { id: 'input', name: 'Input', title: 'Input', description: 'Smart text input with trigger-based autocomplete', icon: HiOutlineLanguage, href: '/tui/input', usage: 'Input(triggers={"@": FileProvider()}).run()', category: 'input' },
-  { id: 'dropdown', name: 'Dropdown', title: 'Dropdown', description: 'Selection list component for autocomplete menus', icon: HiOutlineChevronDown, href: '/tui/dropdown', usage: 'Dropdown(items, max_visible=5)', category: 'input' },
+  { id: 'dropdown', name: 'Dropdown', title: 'Dropdown', description: 'Selection list component for autocomplete menus', icon: HiOutlineChevronDown, href: '/tui/dropdown', usage: 'Dropdown(max_visible=5)', category: 'input' },
   { id: 'status-bar', name: 'StatusBar', title: 'StatusBar', description: 'Powerline-style status bar with colored segments', icon: HiOutlineChartBar, href: '/tui/status-bar', usage: 'StatusBar([("model", "gpt-4", "magenta")])', category: 'display' },
   { id: 'footer', name: 'Footer', title: 'Footer', description: 'Simple footer with tips/hints display', icon: HiOutlineRectangleGroup, href: '/tui/footer', usage: 'Footer(["? help", "/ commands"])', category: 'display' },
   { id: 'divider', name: 'Divider', title: 'Divider', description: 'Simple horizontal line separator', icon: HiOutlineMinus, href: '/tui/divider', usage: 'Divider(width=40)', category: 'display' },
@@ -38,15 +38,25 @@ export default function TUIPage() {
           ]}
           icon={HiOutlineCommandLine}
           iconColor="icon-ui"
-          title="TUI Components"
-          description="Build interactive Python command-line apps with connectonion.tui. Start with a keyboard menu, add autocomplete to a prompt or launch a chat with an agent."
+          title="Terminal UI (TUI) Components"
+          description="connectonion.tui is a Python package for building interactive terminal apps. It has keyboard menus, text input with autocomplete, status bars and a chat screen for your agent."
           markdownPath="/tui.md"
           markdownFilename="tui.md"
         />
 
+        {/* Install */}
+        <div className="mb-12">
+          <h2 className="heading-2 mb-4">Install</h2>
+          <CodeWithResult code="pip install connectonion" language="bash" />
+          <p className="text-gray-700 mt-4">
+            Requires Python 3.11 or later. Rich and Textual are installed with it.
+          </p>
+        </div>
+
         {/* Quick Start */}
         <div className="mb-12 section-featured">
           <h2 className="heading-2 mb-4">Quick Start</h2>
+          <h3 className="heading-3">Menu, input and status bar</h3>
           <CodeWithResult
             code={`from connectonion.tui import pick, Input, StatusBar
 from rich.console import Console
@@ -69,6 +79,33 @@ console.print(status.render())`}
             result=""
             language="python"
           />
+
+          <h3 className="heading-3 mt-8">Chat with an agent</h3>
+          <CodeWithResult
+            code={`from connectonion import Agent
+from connectonion.tui import Chat
+
+agent = Agent("assistant")
+
+chat = Chat(
+    agent=agent,
+    title="Assistant",
+    welcome="Ask me anything.",
+    hints=["Enter send", "Ctrl+D quit"],
+)
+chat.run()`}
+            language="python"
+          />
+          <p className="text-gray-700 my-4">
+            The agent calls a model, so set up model access with the <Link href="/quickstart" className="underline underline-offset-4 hover:text-gray-900">quickstart</Link> first.
+            To try the screen without a model, pass a <code>handler</code> function instead of an agent:
+          </p>
+          <CodeWithResult
+            code={`from connectonion.tui import Chat
+
+Chat(handler=lambda text: f"You said: {text}", title="Echo").run()`}
+            language="python"
+          />
         </div>
 
         {/* Architecture */}
@@ -78,12 +115,16 @@ console.print(status.render())`}
             <div className="px-4 py-2 bg-gray-800 border-b border-gray-700">
               <span className="text-xs font-mono text-gray-400"># data flow</span>
             </div>
-            <pre className="px-5 py-4 text-sm font-mono text-gray-300 overflow-x-auto leading-relaxed">{`User Input → TUI Component → Terminal (Rich) → User
-     ↑                              ↓
-     └──── Keyboard Events ────────┘`}</pre>
+            <pre className="px-5 py-4 text-sm font-mono text-gray-300 overflow-x-auto leading-relaxed">{`User Input → TUI Component → Terminal (Rich / Textual) → User
+     ↑                                    ↓
+     └────────── Keyboard Events ─────────┘`}</pre>
           </div>
           <p className="text-gray-700 mt-4">
-            Components use <strong>Rich</strong> for terminal rendering, <strong>raw mode</strong> for keyboard capture, and <strong>ANSI codes</strong> for styling.
+            <code>Chat</code> is a <strong>Textual</strong> app. Textual draws the full screen and handles its keyboard events.
+          </p>
+          <p className="text-gray-700 mt-4">
+            <code>Input</code>, <code>pick</code>, <code>Dropdown</code>, <code>StatusBar</code>, <code>Footer</code> and <code>Divider</code> render with <strong>Rich</strong>.
+            {' '}<code>Input</code> and <code>pick</code> read keys through <code>read_key</code>, which puts the terminal in <strong>raw mode</strong>.
           </p>
         </div>
 
@@ -191,6 +232,20 @@ console.print(status.render())`}
             </table>
             </div>
           </div>
+        </div>
+
+        {/* TypeScript */}
+        <div className="mb-12">
+          <h2 id="typescript-tui" className="heading-2">Looking for a TypeScript TUI?</h2>
+          <p className="text-gray-700 mb-4">
+            ConnectOnion does not ship one. The components on this page are Python only.
+          </p>
+          <p className="text-gray-700 mb-4">
+            To build a terminal UI in TypeScript, look at <a href="https://github.com/vadimdemedes/ink" className="underline underline-offset-4 hover:text-gray-900">Ink</a> or <a href="https://opentui.com" className="underline underline-offset-4 hover:text-gray-900">OpenTUI</a>. Both are separate projects.
+          </p>
+          <p className="text-gray-700">
+            ConnectOnion does have a <a href="https://github.com/openonion/connectonion-ts" className="underline underline-offset-4 hover:text-gray-900">TypeScript SDK</a>. It connects TypeScript apps to agents written in Python and has no terminal components. The <Link href="/connect" className="underline underline-offset-4 hover:text-gray-900">connect() page</Link> shows how to use it.
+          </p>
         </div>
 
         {/* Navigation */}

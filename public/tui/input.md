@@ -53,6 +53,7 @@ Input(
     max_visible: int = 8,     # Max dropdown items
     console: Console = None,
     style: str = "modern",    # "modern", "minimal", "classic"
+    on_special_key: Callable = None,  # Called on Shift+Tab; return True to consume
 ).run() -> str
 ```
 
@@ -70,8 +71,8 @@ Input(
 | `Tab` | Accept autocomplete selection |
 | `Escape` | Cancel autocomplete |
 | `↑` / `↓` | Navigate dropdown |
-| `Ctrl+C` | Cancel input |
-| `Ctrl+D` | Exit |
+| `Ctrl+C` | Cancel input (raises `KeyboardInterrupt`) |
+| `Ctrl+D` | Exit (raises `EOFError`) |
 
 ## Paste Handling
 

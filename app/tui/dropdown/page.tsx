@@ -152,11 +152,23 @@ dropdown.is_empty            # True if no items`}
                 </tr>
                 <tr className="border-b border-gray-200">
                   <td className="py-2 text-2xl">📜</td>
-                  <td className="py-2 text-gray-700">.js, .ts</td>
+                  <td className="py-2 text-gray-700">.js, .jsx</td>
+                </tr>
+                <tr className="border-b border-gray-200">
+                  <td className="py-2 text-2xl">📘</td>
+                  <td className="py-2 text-gray-700">.ts, .tsx</td>
+                </tr>
+                <tr className="border-b border-gray-200">
+                  <td className="py-2 text-2xl">📋</td>
+                  <td className="py-2 text-gray-700">.json</td>
+                </tr>
+                <tr className="border-b border-gray-200">
+                  <td className="py-2 text-2xl">📝</td>
+                  <td className="py-2 text-gray-700">.md, .mdx</td>
                 </tr>
                 <tr>
                   <td className="py-2 text-2xl">⚙️</td>
-                  <td className="py-2 text-gray-700">.json, .yaml</td>
+                  <td className="py-2 text-gray-700">.yml, .yaml</td>
                 </tr>
               </tbody>
             </table>

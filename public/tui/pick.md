@@ -43,9 +43,9 @@ choice = pick("Continue?", ["Yes", "No"], other=True)
 | Key | Action |
 |-----|--------|
 | ↑/↓ | Navigate |
-| 1-9 | Jump to option |
+| 1-9 | Select that option |
 | Enter | Confirm |
-| Esc | Cancel |
+| Ctrl+C | Cancel (raises `KeyboardInterrupt`; Esc is not handled) |
 
 ## API
 

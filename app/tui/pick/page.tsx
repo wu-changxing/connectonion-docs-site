@@ -91,7 +91,7 @@ choice = pick("Pick a color", ["Red", "Green", "Blue"])
                 </tr>
                 <tr className="border-b border-gray-200">
                   <td className="py-2"><kbd className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">1-9</kbd></td>
-                  <td className="py-2 text-gray-700">Jump to option</td>
+                  <td className="py-2 text-gray-700">Select that option</td>
                 </tr>
                 <tr className="border-b border-gray-200">
                   <td className="py-2"><kbd className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">Enter</kbd></td>
