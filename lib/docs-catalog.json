@@ -514,6 +514,46 @@
     "description": "See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.",
     "path": "/guides/case-studies"
   },
+  "/guides/forward-deployed-engineer": {
+    "title": "Forward Deployed Engineer (FDE) | AI Deployment Workflow",
+    "description": "Follow a forward deployed engineer from a Sage ERP payment question to a tested CLI, an AI agent and a handoff the customer can run without the original engineer.",
+    "path": "/guides/forward-deployed-engineer"
+  },
+  "/guides/ai-native-enterprise-transformation": {
+    "title": "AI-Native Enterprise Transformation | Legacy ERP to CLI",
+    "description": "Design an AI-native workflow around a legacy ERP. Learn how to expose a trusted read through a CLI, keep approvals separate and roll back an internal agent safely.",
+    "path": "/guides/ai-native-enterprise-transformation"
+  },
+  "/zh/guides/forward-deployed-engineer": {
+    "title": "FDE 是什么？前线部署工程师的企业 AI 驻场实务",
+    "description": "从 Sage ERP 查款说起，看前线部署工程师怎样跟财务核对业务口径，把查询写成命令，带着客户的工程师排查错账，最后交接代码和运维手册。",
+    "path": "/zh/guides/forward-deployed-engineer"
+  },
+  "/zh/guides/ai-native-enterprise-transformation": {
+    "title": "传统企业 AI 原生转型指南｜企业内部系统 CLI 化改造",
+    "description": "老 ERP 还能用，财务却得来回翻账。看企业怎样把查款改成智能体能调用的命令，核对账目时效，保留催款审批，并在数据出错时切回人工处理。",
+    "path": "/zh/guides/ai-native-enterprise-transformation"
+  },
+  "/ja/guides/forward-deployed-engineer": {
+    "title": "FDE とは？ フォワードデプロイドエンジニアの仕事と AI 導入",
+    "description": "Sage ERP の入金照会を題材に、FDE が経理担当者から業務を聞き取り、CLI を実装し、顧客が障害を切り分けられるまでの手順を紹介します。",
+    "path": "/ja/guides/forward-deployed-engineer"
+  },
+  "/ja/guides/ai-native-enterprise-transformation": {
+    "title": "企業の AI ネイティブ化と業務改革 | 既存 ERP の CLI 化",
+    "description": "基幹システムを使い続けながら、AI エージェントに入金照会を任せるには。データの鮮度、権限、承認、手作業に戻す手順を経理の例で解説します。",
+    "path": "/ja/guides/ai-native-enterprise-transformation"
+  },
+  "/ko/guides/forward-deployed-engineer": {
+    "title": "FDE란? 포워드 디플로이드 엔지니어의 기업 AI 구축 실무",
+    "description": "Sage ERP 입금 조회 사례로 포워드 디플로이드 엔지니어가 현업의 판단 기준을 파악하고 CLI를 구현해 고객사에 운영을 인계하는 과정을 살펴봅니다.",
+    "path": "/ko/guides/forward-deployed-engineer"
+  },
+  "/ko/guides/ai-native-enterprise-transformation": {
+    "title": "기업 AI 네이티브 전환 가이드 | 레거시 ERP의 CLI 전환",
+    "description": "사내 ERP를 유지하면서 AI 에이전트가 입금 내역을 조회하도록 설계합니다. 접근 권한, 데이터 기준 시각, 승인 절차와 장애 시 수동 복구까지 다룹니다.",
+    "path": "/ko/guides/ai-native-enterprise-transformation"
+  },
   "/guides/fde-agent-framework": {
     "title": "Agent Framework for Forward Deployed Engineers (FDE)",
     "description": "Choose an FDE AI agent framework for enterprise internal tools. Compare CLI and MCP for deploying AI agents on legacy ERP with a read-only Sage invoice lookup.",

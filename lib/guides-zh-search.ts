@@ -1,3 +1,5 @@
+import { fdeZh } from './guides-forward-deployed-engineer'
+import { transformationZh } from './guides-ai-native-enterprise-transformation'
 import { caseStudiesZh } from './guides-case-studies'
 import { fdeGuideZh } from './guides-fde'
 import { MUSE_GUIDES_ZH } from './guides-muse'
@@ -14,6 +16,8 @@ const GROK = '按 [Grok Bot 的说明](https://docs.grok.com/grok-bot/faq)，在
 
 export const GUIDES_ZH_SEARCH: Record<string, Guide> = {
   'case-studies': caseStudiesZh,
+  [fdeZh.slug]: fdeZh,
+  [transformationZh.slug]: transformationZh,
   [fdeGuideZh.slug]: fdeGuideZh,
   ...MUSE_GUIDES_ZH,
   'grok-bot-vs-muse': {

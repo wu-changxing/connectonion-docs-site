@@ -5,6 +5,19 @@ Complete generated catalogs: https://docs.connectonion.com/docs-index.txt and ht
 This file contains comprehensive, citation-ready documentation for ConnectOnion.
 Source: https://docs.connectonion.com | Website: https://www.connectonion.com | GitHub: https://github.com/openonion/connectonion | PyPI: https://pypi.org/project/connectonion/
 
+## Forward deployed engineering and enterprise AI
+
+- [What is a forward deployed engineer? From the finance desk to production](https://docs.connectonion.com/guides/forward-deployed-engineer) Follow a forward deployed engineer from a Sage ERP payment question to a tested CLI, an AI agent and a handoff the customer can run without the original engineer.
+- [AI-native enterprise transformation for teams running legacy ERP](https://docs.connectonion.com/guides/ai-native-enterprise-transformation) Design an AI-native workflow around a legacy ERP. Learn how to expose a trusted read through a CLI, keep approvals separate and roll back an internal agent safely.
+- [FDE 是什么？前线部署工程师怎样把查款工具交给财务](https://docs.connectonion.com/zh/guides/forward-deployed-engineer) 从 Sage ERP 查款说起，看前线部署工程师怎样跟财务核对业务口径，把查询写成命令，带着客户的工程师排查错账，最后交接代码和运维手册。
+- [传统企业怎样做 AI 原生转型？从 ERP 查款到内部系统 CLI 化](https://docs.connectonion.com/zh/guides/ai-native-enterprise-transformation) 老 ERP 还能用，财务却得来回翻账。看企业怎样把查款改成智能体能调用的命令，核对账目时效，保留催款审批，并在数据出错时切回人工处理。
+- [FDE とは？ 顧客の現場で AI を実装し、運用を引き継ぐまで](https://docs.connectonion.com/ja/guides/forward-deployed-engineer) Sage ERP の入金照会を題材に、FDE が経理担当者から業務を聞き取り、CLI を実装し、顧客が障害を切り分けられるまでの手順を紹介します。
+- [企業の AI ネイティブ化をどう進めるか。既存 ERP の入金照会から始める](https://docs.connectonion.com/ja/guides/ai-native-enterprise-transformation) 基幹システムを使い続けながら、AI エージェントに入金照会を任せるには。データの鮮度、権限、承認、手作業に戻す手順を経理の例で解説します。
+- [FDE란 무엇인가요? 고객사에서 AI를 개발하고 운영을 넘기는 일](https://docs.connectonion.com/ko/guides/forward-deployed-engineer) Sage ERP 입금 조회 사례로 포워드 디플로이드 엔지니어가 현업의 판단 기준을 파악하고 CLI를 구현해 고객사에 운영을 인계하는 과정을 살펴봅니다.
+- [기업의 AI 네이티브 전환, 기존 ERP 입금 조회부터 시작하기](https://docs.connectonion.com/ko/guides/ai-native-enterprise-transformation) 사내 ERP를 유지하면서 AI 에이전트가 입금 내역을 조회하도록 설계합니다. 접근 권한, 데이터 기준 시각, 승인 절차와 장애 시 수동 복구까지 다룹니다.
+
+## Guides
+
 - [ConnectOnion Case Studies](https://docs.connectonion.com/guides/case-studies) — See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.
 
 - [ConnectOnion 实战案例](https://docs.connectonion.com/zh/guides/case-studies) — 用命令行查 Sage ERP 发票的收款状态，在 Mac 上整理微信群里还没敲定的事，把 Claude Code 的排查记录加密交给用 Codex 的同事。

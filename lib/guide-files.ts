@@ -1,3 +1,5 @@
+import { fdeKo } from './guides-forward-deployed-engineer'
+import { transformationKo } from './guides-ai-native-enterprise-transformation'
 import { SEARCH_GUIDES } from './guides-search'
 import { GUIDES_ZH_SEARCH } from './guides-zh-search'
 import { deepSeekJa } from './guides-deepseek'
@@ -13,11 +15,13 @@ import { ui } from './ui'
 
 export const japaneseGuides = [...Object.values(GUIDES_JA), ...Object.values(MATRIX_JA), ...Object.values(MUSE_GUIDES_JA), CLI_VS_MCP_I18N.ja, deepSeekJa]
 
+export const koreanGuides = [CLI_VS_MCP_I18N.ko, fdeKo, transformationKo]
+
 const guides = {
   en: [...GUIDES, ...SEARCH_GUIDES],
   zh: [...Object.values(GUIDES_ZH), ...Object.values(GUIDES_ZH_SEARCH), CLI_VS_MCP_I18N.zh],
   ja: japaneseGuides,
-  ko: [CLI_VS_MCP_I18N.ko],
+  ko: koreanGuides,
 }
 type Language = keyof typeof guides
 
