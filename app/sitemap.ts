@@ -370,10 +370,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const path = '/' + file.replace(/\/?page\.tsx$/, '')
     entries.set(path, { url: `${BASE_URL}${path}`, changeFrequency: 'monthly', priority: 0.6 })
   }
+  // No lastModified: nothing records when a page's content changed, and one shared date is a false one (#434).
   for (const { path, priority, changeFrequency } of pages) {
     entries.set(path, {
       url: `${BASE_URL}${path}`,
-      lastModified: '2026-09-03',
       changeFrequency,
       priority,
     })
@@ -414,7 +414,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   entries.set('/blog', {
     url: `${BASE_URL}/blog`,
-    lastModified: getAllBlogPosts()[0]?.date || '2026-09-03',
+    lastModified: getAllBlogPosts()[0].date,
     changeFrequency: 'weekly',
     priority: 0.8,
   })
