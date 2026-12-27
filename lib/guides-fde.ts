@@ -39,6 +39,7 @@ export const fdeGuide: Guide = {
     ['How do I compare a CLI agent vs MCP for enterprise deployment?', 'Reuse a compatible MCP server that already offers the permitted operation. When a command exists locally, reading its help on demand can avoid loading a large tool catalog. Compare what your client actually loads, since clients can discover tools on demand too.'],
   ],
   related: [
+    ['Forward deployed engineering', '/guides/forward-deployed-engineer'],
     ['Headless agents and the invoice sample', '/guides/headless-agents'],
     ['CLI vs MCP', '/guides/cli-vs-mcp'],
     ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
@@ -86,6 +87,7 @@ export const fdeGuideZh: Guide = {
     ['想找替代 LangChain 的轻量企业 Agent 框架，查款需要流程编排吗？', '只查一张发票的收款情况，用 ConnectOnion 的 Python 工具调用客户的脚本就够了。等财务要求经办人提交申请、主管隔天审批、系统重启后还能接着处理原来的申请，再考虑用 LangGraph 这类工具保存进度，原有的查款命令仍可沿用。此时要补测的是主管已经批过的申请在重启后会不会又发一遍催款函。'],
   ],
   related: [
+    ['前线部署工程师的交付流程', '/zh/guides/forward-deployed-engineer'],
     ['查款脚本和智能体示例', '/zh/guides/headless-agents'],
     ['命令行和 MCP 怎么选', '/zh/guides/cli-vs-mcp'],
     ['智能体怎样调用命令行工具', '/zh/guides/what-is-an-agent-cli-harness'],
@@ -122,6 +124,7 @@ export const fdeGuideJa: Guide = {
     ['ワークフローの状態を保存する必要はありますか？', '入金照会だけならコマンド単体で試せます。翌日の承認まで処理を保留する場合は、再起動後にどこから再開し、督促の重複送信をどう防ぐかも設計します。'],
   ],
   related: [
+    ['FDE の仕事と引き継ぎ', '/ja/guides/forward-deployed-engineer'],
     ['CLI と MCP の違い', '/ja/guides/cli-vs-mcp'],
     ['ヘッドレスエージェントの実装例', '/ja/guides/headless-agents'],
     ['エージェントが CLI を実行する仕組み', '/ja/guides/what-is-an-agent-cli-harness'],

@@ -57,6 +57,8 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/muse-notion', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-duet-wechat', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/case-studies', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/forward-deployed-engineer', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/ai-native-enterprise-transformation', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/fde-agent-framework', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-codex-handoff', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/workbuddy-wechat', priority: 0.9, changeFrequency: 'monthly' },

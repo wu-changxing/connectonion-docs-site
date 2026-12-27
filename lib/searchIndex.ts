@@ -19,6 +19,62 @@ export interface PageContent {
 // Page content database - comprehensive full-text search index
 export const pageContentIndex: PageContent[] = [
   {
+    title: 'What is a forward deployed engineer? From the finance desk to production',
+    href: '/guides/forward-deployed-engineer',
+    section: 'Guides',
+    keywords: ['Forward Deployed Engineer AI', 'what is a forward deployed engineer', 'FDE workflow CLI', 'FDE vs AI consultant', 'FDE Last Exam'],
+    content: 'Follow a forward deployed engineer from a Sage ERP payment question to a tested CLI, an AI agent and a handoff the customer can run without the original engineer.'
+  },
+  {
+    title: 'AI-native enterprise transformation for teams running legacy ERP',
+    href: '/guides/ai-native-enterprise-transformation',
+    section: 'Guides',
+    keywords: ['AI native enterprise transformation', 'legacy ERP to AI CLI', 'AI native workflow architecture', 'enterprise internal builds', 'Sage ERP'],
+    content: 'Design an AI-native workflow around a legacy ERP. Learn how to expose a trusted read through a CLI, keep approvals separate and roll back an internal agent safely.'
+  },
+  {
+    title: 'FDE 是什么？前线部署工程师怎样把查款工具交给财务',
+    href: '/zh/guides/forward-deployed-engineer',
+    section: '指南',
+    keywords: ['FDE 是什么', '前线部署工程师', '企业 AI 驻场工程师', 'FDE 工作流程', 'FDE Last Exam'],
+    content: '从 Sage ERP 查款说起，看前线部署工程师怎样跟财务核对业务口径，把查询写成命令，带着客户的工程师排查错账，最后交接代码和运维手册。'
+  },
+  {
+    title: '传统企业怎样做 AI 原生转型？从 ERP 查款到内部系统 CLI 化',
+    href: '/zh/guides/ai-native-enterprise-transformation',
+    section: '指南',
+    keywords: ['传统企业 AI native 转型', '企业内部系统 CLI 化改造', 'AI 原生工作流架构', '老旧 ERP 接入智能体', 'Sage ERP'],
+    content: '老 ERP 还能用，财务却得来回翻账。看企业怎样把查款改成智能体能调用的命令，核对账目时效，保留催款审批，并在数据出错时切回人工处理。'
+  },
+  {
+    title: 'FDE とは？ 顧客の現場で AI を実装し、運用を引き継ぐまで',
+    href: '/ja/guides/forward-deployed-engineer',
+    section: 'ガイド',
+    keywords: ['FDE とは', 'フォワードデプロイドエンジニア', 'AI コンサルとの違い', 'FDE の業務フロー', 'FDE Last Exam'],
+    content: 'Sage ERP の入金照会を題材に、FDE が経理担当者から業務を聞き取り、CLI を実装し、顧客が障害を切り分けられるまでの手順を紹介します。'
+  },
+  {
+    title: '企業の AI ネイティブ化をどう進めるか。既存 ERP の入金照会から始める',
+    href: '/ja/guides/ai-native-enterprise-transformation',
+    section: 'ガイド',
+    keywords: ['企業の AI ネイティブ化', 'レガシー ERP の CLI 化', 'AI エージェントの業務設計', '社内システムの内製', 'Sage ERP'],
+    content: '基幹システムを使い続けながら、AI エージェントに入金照会を任せるには。データの鮮度、権限、承認、手作業に戻す手順を経理の例で解説します。'
+  },
+  {
+    title: 'FDE란 무엇인가요? 고객사에서 AI를 개발하고 운영을 넘기는 일',
+    href: '/ko/guides/forward-deployed-engineer',
+    section: '가이드',
+    keywords: ['FDE란', '포워드 디플로이드 엔지니어', '고객사 상주 개발', 'AI 컨설턴트 차이', 'FDE Last Exam'],
+    content: 'Sage ERP 입금 조회 사례로 포워드 디플로이드 엔지니어가 현업의 판단 기준을 파악하고 CLI를 구현해 고객사에 운영을 인계하는 과정을 살펴봅니다.'
+  },
+  {
+    title: '기업의 AI 네이티브 전환, 기존 ERP 입금 조회부터 시작하기',
+    href: '/ko/guides/ai-native-enterprise-transformation',
+    section: '가이드',
+    keywords: ['기업 AI 네이티브 전환', '레거시 ERP CLI 전환', 'AI 업무 아키텍처', '사내 시스템 구축', 'Sage ERP'],
+    content: '사내 ERP를 유지하면서 AI 에이전트가 입금 내역을 조회하도록 설계합니다. 접근 권한, 데이터 기준 시각, 승인 절차와 장애 시 수동 복구까지 다룹니다.'
+  },
+  {
     title: 'ConnectOnion Case Studies',
     href: '/guides/case-studies',
     section: 'Guides',

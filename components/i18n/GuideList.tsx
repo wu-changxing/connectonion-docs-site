@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { LOCALE_INFO, type Locale } from '../../lib/i18n'
-import { contentGuides } from '../../lib/guide-files'
+import { contentGuides, koreanGuides } from '../../lib/guide-files'
 import { GUIDES } from '../../lib/guides'
 import { SEARCH_GUIDES } from '../../lib/guides-search'
 import { CLI_VS_MCP_I18N } from '../../lib/guides-cli-vs-mcp-i18n'
@@ -13,7 +13,8 @@ type Card = { slug: string; title: string; description: string }
 /** One card per guide that exists in this language, in the English list's order. */
 export function GuideList({ locale, title, lead }: { locale: Exclude<Locale, 'en'>; title: string; lead: string }) {
   const comparison = (CLI_VS_MCP_I18N as Partial<Record<Locale, Card>>)[locale]
-  const translated = new Map<string, Card>([...contentGuides(locale), ...(comparison ? [comparison] : [])].map((g) => [g.slug, g]))
+  const articles = locale === 'ko' ? koreanGuides : comparison ? [comparison] : []
+  const translated = new Map<string, Card>([...contentGuides(locale), ...articles].map((g) => [g.slug, g]))
   const cards = [...GUIDES, ...SEARCH_GUIDES].flatMap(({ slug }) => translated.get(slug) ?? [])
   return (
     <div lang={LOCALE_INFO[locale].hreflang} className="px-4 md:px-8 py-16 md:py-24">

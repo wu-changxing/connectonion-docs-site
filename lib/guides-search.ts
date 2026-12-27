@@ -1,3 +1,5 @@
+import { fdeEn } from './guides-forward-deployed-engineer'
+import { transformationEn } from './guides-ai-native-enterprise-transformation'
 import { caseStudies } from './guides-case-studies'
 import { fdeGuide } from './guides-fde'
 import { MUSE_GUIDES } from './guides-muse'
@@ -22,6 +24,8 @@ const WECHAT_LIMIT =
 
 export const SEARCH_GUIDES: Guide[] = [
   caseStudies,
+  fdeEn,
+  transformationEn,
   fdeGuide,
   ...MUSE_GUIDES,
   {

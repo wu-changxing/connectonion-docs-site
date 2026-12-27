@@ -99,6 +99,24 @@ export const navigation = [
     section: 'Guides',
     keywords: ['Sage ERP', 'WeChat', 'handoff'],
     prev: { href: '/guides/headless-agents', title: 'Headless agents' },
+    next: { href: '/guides/forward-deployed-engineer', title: 'Forward deployed engineers' }
+  },
+  {
+    title: 'Forward deployed engineers',
+    href: '/guides/forward-deployed-engineer',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['FDE', 'AI consultant', 'FDE Last Exam', 'Sage ERP'],
+    prev: { href: '/guides/case-studies', title: 'Case studies' },
+    next: { href: '/guides/ai-native-enterprise-transformation', title: 'AI-native enterprise transformation' }
+  },
+  {
+    title: 'AI-native enterprise transformation',
+    href: '/guides/ai-native-enterprise-transformation',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['legacy ERP', 'AI native workflow architecture', 'CLI', 'enterprise AI'],
+    prev: { href: '/guides/forward-deployed-engineer', title: 'Forward deployed engineers' },
     next: { href: '/guides/fde-agent-framework', title: 'Agent frameworks for FDEs' }
   },
   {
@@ -107,7 +125,7 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['forward deployed engineers', 'FDE', 'Sage ERP', 'enterprise internal tools'],
-    prev: { href: '/guides/case-studies', title: 'Case studies' },
+    prev: { href: '/guides/ai-native-enterprise-transformation', title: 'AI-native enterprise transformation' },
     next: { href: '/guides/connectonion-vs-langchain', title: 'ConnectOnion vs LangChain' }
   },
   {
