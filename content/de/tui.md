@@ -1,13 +1,23 @@
 ---
-title: "TUI-Komponenten in Python für CLI-Apps | ConnectOnion"
-description: "Bau mit connectonion.tui eine Terminal-Oberfläche in Python. Mit lauffähigen Beispielen für Tastaturmenüs, Autovervollständigung, Statusleisten und interaktiven Agenten-Chat."
-heading: "TUI-Komponenten"
-lead: "Bau mit connectonion.tui interaktive Kommandozeilen-Apps in Python. Fang mit einem Tastaturmenü an, gib einer Eingabe Autovervollständigung oder starte einen Chat mit einem Agenten."
-source: "38aa57426a5d"
-anchors: ["quick-start","architecture","input-components","chat","pick","input","dropdown","display-components","statusbar","footer","divider","utilities","fuzzy-matching","keyboard-input","autocomplete-providers","quick-reference"]
+title: "TUI-Komponenten für Terminal- und CLI-Apps | ConnectOnion"
+description: "Python-Komponenten für Terminal-Oberflächen aus connectonion.tui: Tastaturmenüs, Eingaben mit Autovervollständigung, Statusleisten und Agenten-Chat, mit lauffähigen Beispielen."
+heading: "Komponenten für Terminal-Oberflächen (TUI)"
+lead: "connectonion.tui ist ein Python-Paket für interaktive Terminal-Apps. Es enthält Tastaturmenüs, Texteingaben mit Autovervollständigung, Statusleisten und eine Chat-Oberfläche für deinen Agenten."
+source: "6a50ab8b26e6"
+anchors: ["install","quick-start","menu-input-and-status-bar","chat-with-an-agent","architecture","input-components","chat","pick","input","dropdown","display-components","statusbar","footer","divider","utilities","fuzzy-matching","keyboard-input","autocomplete-providers","quick-reference","typescript-tui"]
 ---
 
+## Installation
+
+```bash
+pip install connectonion
+```
+
+Benötigt Python 3.11 oder neuer. Rich und Textual werden mitinstalliert.
+
 ## Schnellstart
+
+### Menü, Eingabe und Statusleiste
 
 ```python
 from connectonion.tui import pick, Input, StatusBar
@@ -30,17 +40,44 @@ status = StatusBar([
 console.print(status.render())
 ```
 
+### Mit einem Agenten chatten
+
+```python
+from connectonion import Agent
+from connectonion.tui import Chat
+
+agent = Agent("assistant")
+
+chat = Chat(
+    agent=agent,
+    title="Assistant",
+    welcome="Ask me anything.",
+    hints=["Enter send", "Ctrl+D quit"],
+)
+chat.run()
+```
+
+Der Agent ruft ein Modell auf. Richte deshalb zuerst mit dem [Schnellstart](/quickstart) den Modellzugang ein. Um die Oberfläche ohne Modell auszuprobieren, übergib statt eines Agenten eine `handler`-Funktion:
+
+```python
+from connectonion.tui import Chat
+
+Chat(handler=lambda text: f"You said: {text}", title="Echo").run()
+```
+
 ## Architektur
 
 # Datenfluss
 
 ```
-User Input → TUI Component → Terminal (Rich) → User
-     ↑                              ↓
-     └──── Keyboard Events ────────┘
+User Input → TUI Component → Terminal (Rich / Textual) → User
+     ↑                                    ↓
+     └────────── Keyboard Events ─────────┘
 ```
 
-Die Komponenten nutzen **Rich** für die Darstellung im Terminal, den **Raw Mode** zum Erfassen der Tastatur und **ANSI-Codes** für die Gestaltung.
+`Chat` ist eine **Textual**-App. Textual zeichnet den ganzen Bildschirm und verarbeitet die Tastaturereignisse.
+
+`Input`, `pick`, `Dropdown`, `StatusBar`, `Footer` und `Divider` werden mit **Rich** dargestellt. `Input` und `pick` lesen Tasten über `read_key`, das das Terminal in den **Raw Mode** versetzt.
 
 ## Eingabekomponenten
 
@@ -76,7 +113,7 @@ Kluges Textfeld mit Autovervollständigung über Auslösezeichen
 
 Auswahlliste für Menüs zur Autovervollständigung
 
-`Dropdown(items, max_visible=5)`
+`Dropdown(max_visible=5)`
 
 ## Anzeigekomponenten
 
@@ -148,3 +185,11 @@ Datenquellen für die Autovervollständigung (FileProvider, StaticProvider)
 | [fuzzy](/tui/fuzzy) | Unscharfe Suche | `from connectonion.tui import fuzzy_match` |
 | [keys](/tui/keys) | Tastatureingabe | `from connectonion.tui import getch` |
 | [providers](/tui/providers) | Datenquellen für Autovervollständigung | `from connectonion.tui import FileProvider` |
+
+## Suchst du eine TUI für TypeScript?
+
+ConnectOnion bietet keine an. Die Komponenten auf dieser Seite gibt es nur für Python.
+
+Wenn du eine Terminal-Oberfläche in TypeScript bauen willst, sieh dir [Ink](https://github.com/vadimdemedes/ink) oder [OpenTUI](https://opentui.com) an. Beide sind eigenständige Projekte.
+
+ConnectOnion hat aber ein [TypeScript SDK](https://github.com/openonion/connectonion-ts). Es verbindet TypeScript-Apps mit Agenten, die in Python geschrieben sind, und enthält keine Terminal-Komponenten. Wie du es verwendest, zeigt die [Seite zu connect()](/connect).

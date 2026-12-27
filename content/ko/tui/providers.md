@@ -1,9 +1,9 @@
 ---
 title: "Python 터미널 UI 자동 완성 프로바이더 | ConnectOnion"
-description: "Input과 CommandPalette의 자동 완성에 쓰는 데이터 프로바이더입니다. ConnectOnion에서 자동 완성 프로바이더를 쓰는 방법을 Python 예제와 설정 안내로 알아보세요."
+description: "Input의 자동 완성에 쓰는 데이터 프로바이더입니다. ConnectOnion에서 자동 완성 프로바이더를 쓰는 방법을 Python 예제와 설정 안내로 알아보세요."
 heading: "자동 완성 프로바이더"
-lead: "Input과 CommandPalette의 자동 완성에 쓰는 데이터 프로바이더"
-source: "12576c9f962a"
+lead: "Input의 자동 완성에 쓰는 데이터 프로바이더"
+source: "94e465d2fb18"
 anchors: ["quick-start","staticprovider","simple-display-value","with-descriptions","with-icons","fileprovider","custom-provider","provider-protocol","built-in-providers","fileprovider-2","staticprovider-2","related"]
 ---
 

@@ -3,7 +3,7 @@ title: "pick：Python 终端单选菜单 | ConnectOnion"
 description: "用键盘操作的单选菜单。附 Python 示例和配置说明，了解怎么在 ConnectOnion 里使用 pick。"
 heading: "pick"
 lead: "用键盘操作的单选菜单"
-source: "d49e678727a7"
+source: "3d68aa13ec48"
 anchors: ["quick-start","options","simple-list","with-descriptions","with-other-option","keyboard-controls","api","example-output"]
 ---
 
@@ -58,7 +58,7 @@ choice = pick("Continue?", ["Yes", "No"], other=True)
 | 按键 | 操作 |
 | --- | --- |
 | `↑/↓` | 上下移动 |
-| `1-9` | 跳到对应选项 |
+| `1-9` | 选择对应选项 |
 | `Enter` | 确认选择 |
 | `Ctrl+C` | 取消（抛出 KeyboardInterrupt；不处理 Esc） |
 

@@ -3,7 +3,7 @@ title: "Dropdown：Python ターミナル UI の選択リスト | ConnectOnion"
 description: "自動補完メニュー用の選択リストです。ConnectOnion での Dropdown の使い方を、Python の例と設定方法とあわせて説明します。"
 heading: "Dropdown"
 lead: "自動補完メニュー用の選択リスト"
-source: "06c7a704e1a0"
+source: "b96274b63592"
 anchors: ["quick-start","dropdownitem","simple-item","with-description","contact-style","api","dropdownitem-2","dropdown","file-icons"]
 ---
 
@@ -104,5 +104,8 @@ dropdown.is_empty            # True if no items
 | 📁 | フォルダ |
 | 📄 | ファイル（デフォルト） |
 | 🐍 | .py |
-| 📜 | .js, .ts |
-| ⚙️ | .json, .yaml |
+| 📜 | .js, .jsx |
+| 📘 | .ts, .tsx |
+| 📋 | .json |
+| 📝 | .md, .mdx |
+| ⚙️ | .yml, .yaml |

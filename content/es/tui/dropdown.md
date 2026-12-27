@@ -3,7 +3,7 @@ title: "Dropdown: menú desplegable para terminal | ConnectOnion"
 description: "Componente de lista de selección para menús de autocompletado. Aprende a usar Dropdown en ConnectOnion con ejemplos en Python y consejos de configuración."
 heading: "Dropdown"
 lead: "Componente de lista de selección para menús de autocompletado"
-source: "06c7a704e1a0"
+source: "b96274b63592"
 anchors: ["quick-start","dropdownitem","simple-item","with-description","contact-style","api","dropdownitem-2","dropdown","file-icons"]
 ---
 
@@ -104,5 +104,8 @@ Iconos integrados para los tipos de archivo habituales:
 | 📁 | carpeta |
 | 📄 | archivo (predeterminado) |
 | 🐍 | .py |
-| 📜 | .js, .ts |
-| ⚙️ | .json, .yaml |
+| 📜 | .js, .jsx |
+| 📘 | .ts, .tsx |
+| 📋 | .json |
+| 📝 | .md, .mdx |
+| ⚙️ | .yml, .yaml |

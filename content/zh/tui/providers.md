@@ -1,9 +1,9 @@
 ---
 title: "Python 终端自动补全的数据来源 | ConnectOnion"
-description: "为 Input 和 CommandPalette 的自动补全提供数据。附 Python 示例和配置说明，了解怎么在 ConnectOnion 里使用自动补全 provider。"
+description: "为 Input 的自动补全提供数据。附 Python 示例和配置说明，了解怎么在 ConnectOnion 里使用自动补全 provider。"
 heading: "自动补全 provider"
-lead: "为 Input 和 CommandPalette 的自动补全提供数据"
-source: "12576c9f962a"
+lead: "为 Input 的自动补全提供数据"
+source: "94e465d2fb18"
 anchors: ["quick-start","staticprovider","simple-display-value","with-descriptions","with-icons","fileprovider","custom-provider","provider-protocol","built-in-providers","fileprovider-2","staticprovider-2","related"]
 ---
 

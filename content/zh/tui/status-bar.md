@@ -3,7 +3,7 @@ title: "StatusBar：Python 终端状态栏 | ConnectOnion"
 description: "Powerline 风格的状态栏，带彩色分段。附 Python 示例和配置说明，了解怎么在 ConnectOnion 里使用 StatusBar。"
 heading: "StatusBar"
 lead: "Powerline 风格的状态栏，带彩色分段"
-source: "bf0388330ef0"
+source: "85671af9e667"
 anchors: ["quick-start","segments","text-segments","progress-segments","progresssegment","styles","example-output"]
 ---
 
@@ -49,7 +49,7 @@ status = StatusBar([
     ("🤖", "gpt-4", "magenta"),
     ProgressSegment(percent=78, bg_color="green"),
 ])
-# Output: 🤖 gpt-4  ████████░░ 78%
+# Output: 🤖 gpt-4  ███████░░░ 78%
 ```
 
 ## ProgressSegment
@@ -66,7 +66,7 @@ ProgressSegment(
 ## 样式
 
 - 分段之间用 powerline 箭头过渡
-- 终端没有 powerline 字体时，改用 unicode 字符
+- 终端没有 powerline 字体时，传入 use_powerline=False
 - 浅色和深色终端都适用
 
 ## 输出示例

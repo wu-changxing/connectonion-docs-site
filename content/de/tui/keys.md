@@ -3,7 +3,7 @@ title: "Tastatureingaben im Python-Terminal lesen | ConnectOnion"
 description: "Importiere getch und read_key aus connectonion.tui, um Tastendrücke im Terminal zu lesen und Bedienung über die Tastatur zu bauen."
 heading: "Tastatureingabe"
 lead: "Grundbausteine für Tastatureingaben auf niedriger Ebene"
-source: "c2881d49a53c"
+source: "7cb303061a92"
 anchors: ["quick-start","getch","readkey","return-values","example-navigation-loop","platform-support","unixmacos","windows"]
 ---
 
@@ -27,7 +27,7 @@ Liest ein einzelnes Zeichen, ohne auf Enter zu warten:
 from connectonion.tui import getch
 
 ch = getch()
-# Returns: 'a', '1', '\n', etc.
+# Returns: 'a', '1', '\r', etc.
 ```
 
 Funktioniert unter Unix (termios) und Windows (msvcrt).
@@ -50,8 +50,10 @@ key = read_key()
 | `Arrow Down` | `'down'` |
 | `Arrow Left` | `'left'` |
 | `Arrow Right` | `'right'` |
-| `Escape` | `'esc'` |
-| `Enter` | `'\\n'` oder `'\\r'` |
+| `Escape` | `'esc'`, sobald die nächste Taste ankommt |
+| `Shift+Tab` | `'shift+tab'` |
+| `Paste` | `'paste:'` plus der Text, wenn Bracketed Paste aktiv ist |
+| `Enter` | `'\r'` (auch `'\n'` behandeln) |
 | Normales Zeichen | Das Zeichen selbst |
 
 ## Beispiel: Navigationsschleife
@@ -69,7 +71,7 @@ while True:
         selected = max(0, selected - 1)
     elif key == 'down':
         selected = min(len(options) - 1, selected + 1)
-    elif key == '\n':
+    elif key in ('\r', '\n'):
         break  # Selected
     elif key == 'esc':
         selected = -1

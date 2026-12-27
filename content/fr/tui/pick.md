@@ -3,7 +3,7 @@ title: "pick : un menu de sélection de terminal en Python | ConnectOnion"
 description: "Menu à choix unique avec navigation au clavier. Apprenez à utiliser pick dans ConnectOnion, avec des exemples Python et des conseils de configuration."
 heading: "pick"
 lead: "Menu à choix unique avec navigation au clavier"
-source: "d49e678727a7"
+source: "3d68aa13ec48"
 anchors: ["quick-start","options","simple-list","with-descriptions","with-other-option","keyboard-controls","api","example-output"]
 ---
 
@@ -58,7 +58,7 @@ choice = pick("Continue?", ["Yes", "No"], other=True)
 | Touche | Action |
 | --- | --- |
 | `↑/↓` | Monter/descendre |
-| `1-9` | Aller directement à une option |
+| `1-9` | Sélectionner cette option |
 | `Enter` | Confirmer la sélection |
 | `Ctrl+C` | Annuler (lève KeyboardInterrupt ; Échap n’est pas pris en charge) |
 

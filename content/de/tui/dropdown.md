@@ -3,7 +3,7 @@ title: "Dropdown: Auswahlliste im Python-Terminal | ConnectOnion"
 description: "Auswahlliste für Menüs zur Autovervollständigung. So nutzt du Dropdown in ConnectOnion, mit Python-Beispielen und Hinweisen zur Konfiguration."
 heading: "Dropdown"
 lead: "Auswahlliste für Menüs zur Autovervollständigung"
-source: "06c7a704e1a0"
+source: "b96274b63592"
 anchors: ["quick-start","dropdownitem","simple-item","with-description","contact-style","api","dropdownitem-2","dropdown","file-icons"]
 ---
 
@@ -104,5 +104,8 @@ Eingebaute Symbole für gängige Dateitypen:
 | 📁 | Ordner |
 | 📄 | Datei (Standard) |
 | 🐍 | .py |
-| 📜 | .js, .ts |
-| ⚙️ | .json, .yaml |
+| 📜 | .js, .jsx |
+| 📘 | .ts, .tsx |
+| 📋 | .json |
+| 📝 | .md, .mdx |
+| ⚙️ | .yml, .yaml |

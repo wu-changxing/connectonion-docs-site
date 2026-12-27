@@ -3,7 +3,7 @@ title: "Input：自動補完付きの Python ターミナル入力 | ConnectOnio
 description: "トリガー文字で自動補完が働くテキスト入力です。ConnectOnion での Input の使い方を、Python の例と設定方法とあわせて説明します。"
 heading: "Input"
 lead: "トリガー文字で自動補完が働くテキスト入力"
-source: "67f239ed8520"
+source: "579b220b1cbe"
 anchors: ["quick-start","features","trigger-autocomplete","hints-and-tips","api","styles","modern","minimal","classic","related"]
 ---
 
@@ -60,6 +60,7 @@ Input(
     max_visible: int = 8,     # Max dropdown items
     console: Console = None,
     style: str = "modern",    # "modern", "minimal", "classic"
+    on_special_key: Callable = None,  # Called on Shift+Tab; return True to consume
 ).run() -> str
 ```
 

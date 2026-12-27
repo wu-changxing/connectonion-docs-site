@@ -3,7 +3,7 @@ title: "pick: Auswahlmenü im Python-Terminal | ConnectOnion"
 description: "Einfachauswahl mit Bedienung über die Tastatur. So nutzt du pick in ConnectOnion, mit Python-Beispielen und Hinweisen zur Konfiguration."
 heading: "pick"
 lead: "Einfachauswahl mit Bedienung über die Tastatur"
-source: "d49e678727a7"
+source: "3d68aa13ec48"
 anchors: ["quick-start","options","simple-list","with-descriptions","with-other-option","keyboard-controls","api","example-output"]
 ---
 
@@ -58,7 +58,7 @@ choice = pick("Continue?", ["Yes", "No"], other=True)
 | Taste | Aktion |
 | --- | --- |
 | `↑/↓` | Nach oben/unten bewegen |
-| `1-9` | Zur Option springen |
+| `1-9` | Diese Option auswählen |
 | `Enter` | Auswahl bestätigen |
 | `Ctrl+C` | Abbrechen (löst KeyboardInterrupt aus; Esc wird nicht behandelt) |
 

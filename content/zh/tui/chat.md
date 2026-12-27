@@ -3,8 +3,8 @@ title: "AI 智能体的 Python 终端聊天界面 | ConnectOnion"
 description: "创建 Chat(agent=agent) 并调用 chat.run()，在终端里和智能体对话，支持斜杠命令，并实时显示模型状态。"
 heading: "Chat"
 lead: "功能完整的 AI 智能体终端聊天界面"
-source: "478f6e2345ca"
-anchors: ["quick-start","installation","parameters","thinking-indicator","autocomplete-triggers","status-bar","customizing","example-gmail-agent","included-widgets"]
+source: "fb5a623da0d0"
+anchors: ["quick-start","installation","parameters","thinking-indicator","autocomplete-triggers","custom-commands","status-bar","customizing","example-gmail-agent","included-widgets"]
 ---
 
 ## 快速开始
@@ -20,23 +20,21 @@ chat.run()
 ```
 
 ```text
-🤖 Assistant    ● Ready    co/gpt-4o  0 tok  $0.0000
-
-Welcome! How can I help?
+🤖 assistant    ● Ready    gpt-4o
 
 ┌─────────────────────────────────────────┐
 │ Type a message... (/ for commands)      │
 └─────────────────────────────────────────┘
-/ commands  •  Enter send  •  Ctrl+D quit
+Enter send  •  Ctrl+D quit
 ```
 
 ## 安装
 
 ```bash
-pip install connectonion[tui]
-# or
-pip install textual textual-autocomplete
+pip install connectonion
 ```
+
+Textual 和 textual-autocomplete 会一并安装。
 
 ## 参数
 
@@ -44,11 +42,13 @@ pip install textual textual-autocomplete
 | --- | --- | --- |
 | agent | Agent | ConnectOnion 智能体实例 |
 | handler | Callable | 自定义消息处理函数（可代替 agent） |
-| title | str | 窗口标题 |
+| title | str | 应用标题。没有智能体时，也用作状态栏里的名称 |
+| subtitle | str | 应用副标题，默认是智能体的模型 |
 | welcome | str | 欢迎信息（支持 markdown） |
 | hints | list[str] | 页脚提示 |
 | triggers | dict | 自动补全的触发字符（/、@） |
-| on_error | Callable | 自定义错误处理函数 |
+| on_error | Callable | 接收异常，返回要显示的消息 |
+| status_segments | list | 旧选项。状态栏现在显示智能体名称、状态和模型 |
 
 ## 思考状态提示
 
@@ -80,7 +80,7 @@ chat = Chat(
     triggers={
         "/": [
             CommandItem(main="/help", prefix="?", id="/help"),
-            CommandItem(main="/clear", prefix="⌫", id="/clear"),
+            CommandItem(main="/model", prefix="*", id="/model"),
             CommandItem(main="/quit", prefix="→", id="/quit"),
         ],
         "@": [
@@ -91,17 +91,36 @@ chat = Chat(
 )
 ```
 
+## 自定义命令
+
+触发字符只负责补全文字。每个斜杠命令都要注册处理函数，否则 Chat 会回复 "Unknown command"。`/quit`、`/exit` 和 `/q` 是内置命令。
+
+```python
+chat = Chat(agent=agent)
+
+def show_help(text):
+    return "Available commands: /help, /model"
+
+def show_model(text):
+    return f"Model: {agent.llm.model}"
+
+chat.command("/help", show_help)
+chat.command("/model", show_model)
+
+chat.run()
+```
+
 ## 状态栏
 
 用三栏布局显示实时信息：
 
 ```
-🤖 Assistant    ◐ Thinking (1/10)    co/gpt-4o  1,234 tok  $0.0012
+🤖 assistant    ◐ Thinking (1/100)    gpt-4o  1,234 tok (234 new · 1,000 cached)  $0.0012
 ```
 
 - **左**：智能体名称
 - **中**：当前状态和迭代次数
-- **右**：模型、token 数量、费用
+- **右**：模型；第一次调用模型后，还会显示 token 数量和费用
 
 ## 自行修改
 
@@ -132,15 +151,17 @@ chat = Chat(
     agent=agent,
     title="Gmail Agent",
     welcome="**Gmail Assistant**\n\nI can search, read, and send emails.",
-    hints=["/ commands", "@ mentions", "Enter send"],
+    hints=["/ commands", "Enter send"],
     triggers={
         "/": [
             CommandItem(main="/inbox", prefix="📥", id="/inbox"),
             CommandItem(main="/sent", prefix="📤", id="/sent"),
-            CommandItem(main="/compose", prefix="✏️", id="/compose"),
         ]
     }
 )
+
+chat.command("/inbox", lambda text: gmail.read_inbox())
+chat.command("/sent", lambda text: gmail.get_sent_emails())
 
 chat.run()
 ```

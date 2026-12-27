@@ -3,7 +3,7 @@ title: "Python 터미널 UI 드롭다운(Dropdown) | ConnectOnion"
 description: "자동 완성 메뉴용 선택 목록 컴포넌트입니다. ConnectOnion에서 Dropdown을 쓰는 방법을 Python 예제와 설정 안내로 알아보세요."
 heading: "Dropdown"
 lead: "자동 완성 메뉴용 선택 목록 컴포넌트"
-source: "06c7a704e1a0"
+source: "b96274b63592"
 anchors: ["quick-start","dropdownitem","simple-item","with-description","contact-style","api","dropdownitem-2","dropdown","file-icons"]
 ---
 
@@ -104,5 +104,8 @@ dropdown.is_empty            # True if no items
 | 📁 | 폴더 |
 | 📄 | 파일(기본값) |
 | 🐍 | .py |
-| 📜 | .js, .ts |
-| ⚙️ | .json, .yaml |
+| 📜 | .js, .jsx |
+| 📘 | .ts, .tsx |
+| 📋 | .json |
+| 📝 | .md, .mdx |
+| ⚙️ | .yml, .yaml |

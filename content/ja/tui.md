@@ -1,13 +1,23 @@
 ---
-title: "Python の TUI コンポーネント（CLI アプリ用） | ConnectOnion"
-description: "connectonion.tui で Python のターミナル UI を作れます。キーボードメニュー、自動補完、ステータスバー、エージェントとの対話式チャットを、動く例で試せます。"
-heading: "TUI コンポーネント"
-lead: "connectonion.tui で、対話式の Python コマンドラインアプリを作ります。キーボードメニューから始め、入力欄に自動補完を加えたり、エージェントとのチャットを起動したりできます。"
-source: "38aa57426a5d"
-anchors: ["quick-start","architecture","input-components","chat","pick","input","dropdown","display-components","statusbar","footer","divider","utilities","fuzzy-matching","keyboard-input","autocomplete-providers","quick-reference"]
+title: "ターミナル・CLI アプリ用の TUI コンポーネント | ConnectOnion"
+description: "connectonion.tui の Python 製ターミナル UI コンポーネントです。キーボードメニュー、自動補完付きの入力欄、ステータスバー、エージェントとのチャットを、動く例で試せます。"
+heading: "ターミナル UI（TUI）コンポーネント"
+lead: "connectonion.tui は、対話式のターミナルアプリを作るための Python パッケージです。キーボードメニュー、自動補完付きのテキスト入力、ステータスバー、エージェント用のチャット画面がそろっています。"
+source: "6a50ab8b26e6"
+anchors: ["install","quick-start","menu-input-and-status-bar","chat-with-an-agent","architecture","input-components","chat","pick","input","dropdown","display-components","statusbar","footer","divider","utilities","fuzzy-matching","keyboard-input","autocomplete-providers","quick-reference","typescript-tui"]
 ---
 
+## インストール
+
+```bash
+pip install connectonion
+```
+
+Python 3.11 以降が必要です。Rich と Textual も一緒にインストールされます。
+
 ## クイックスタート
+
+### メニュー、入力、ステータスバー
 
 ```python
 from connectonion.tui import pick, Input, StatusBar
@@ -30,17 +40,44 @@ status = StatusBar([
 console.print(status.render())
 ```
 
+### エージェントとチャットする
+
+```python
+from connectonion import Agent
+from connectonion.tui import Chat
+
+agent = Agent("assistant")
+
+chat = Chat(
+    agent=agent,
+    title="Assistant",
+    welcome="Ask me anything.",
+    hints=["Enter send", "Ctrl+D quit"],
+)
+chat.run()
+```
+
+エージェントはモデルを呼び出すので、先に[クイックスタート](/quickstart)でモデルを使えるように設定してください。モデルなしで画面を試すには、エージェントの代わりに `handler` 関数を渡します。
+
+```python
+from connectonion.tui import Chat
+
+Chat(handler=lambda text: f"You said: {text}", title="Echo").run()
+```
+
 ## アーキテクチャ
 
 # データの流れ
 
 ```
-User Input → TUI Component → Terminal (Rich) → User
-     ↑                              ↓
-     └──── Keyboard Events ────────┘
+User Input → TUI Component → Terminal (Rich / Textual) → User
+     ↑                                    ↓
+     └────────── Keyboard Events ─────────┘
 ```
 
-コンポーネントは、ターミナルの描画に **Rich**、キー入力の取得に **raw モード**、装飾に **ANSI コード**を使います。
+`Chat` は **Textual** のアプリです。Textual が画面全体を描画し、キーボードイベントを処理します。
+
+`Input`、`pick`、`Dropdown`、`StatusBar`、`Footer`、`Divider` は **Rich** で描画します。`Input` と `pick` は `read_key` でキーを読み取ります。この関数はターミナルを **raw モード**に切り替えます。
 
 ## 入力コンポーネント
 
@@ -76,7 +113,7 @@ User Input → TUI Component → Terminal (Rich) → User
 
 自動補完メニュー用の選択リスト
 
-`Dropdown(items, max_visible=5)`
+`Dropdown(max_visible=5)`
 
 ## 表示コンポーネント
 
@@ -148,3 +185,11 @@ User Input → TUI Component → Terminal (Rich) → User
 | [fuzzy](/tui/fuzzy) | あいまい検索 | `from connectonion.tui import fuzzy_match` |
 | [keys](/tui/keys) | キーボード入力 | `from connectonion.tui import getch` |
 | [providers](/tui/providers) | 自動補完のデータソース | `from connectonion.tui import FileProvider` |
+
+## TypeScript の TUI をお探しですか？
+
+ConnectOnion には TypeScript の TUI はありません。このページのコンポーネントは Python 専用です。
+
+TypeScript でターミナル UI を作るなら、[Ink](https://github.com/vadimdemedes/ink) や [OpenTUI](https://opentui.com) を見てみてください。どちらも ConnectOnion とは別のプロジェクトです。
+
+ConnectOnion には [TypeScript SDK](https://github.com/openonion/connectonion-ts) があります。TypeScript アプリを Python で書かれたエージェントに接続するためのもので、ターミナル用のコンポーネントは含まれていません。使い方は [connect() のページ](/connect)で説明しています。

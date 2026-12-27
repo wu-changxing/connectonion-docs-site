@@ -3,7 +3,7 @@ title: "Input: entrada de texto no terminal em Python | ConnectOnion"
 description: "Entrada de texto inteligente, com autocompletar acionado por gatilhos. Aprenda a usar o Input no ConnectOnion com exemplos em Python e orientações de configuração."
 heading: "Input"
 lead: "Entrada de texto inteligente, com autocompletar acionado por gatilhos"
-source: "67f239ed8520"
+source: "579b220b1cbe"
 anchors: ["quick-start","features","trigger-autocomplete","hints-and-tips","api","styles","modern","minimal","classic","related"]
 ---
 
@@ -60,6 +60,7 @@ Input(
     max_visible: int = 8,     # Max dropdown items
     console: Console = None,
     style: str = "modern",    # "modern", "minimal", "classic"
+    on_special_key: Callable = None,  # Called on Shift+Tab; return True to consume
 ).run() -> str
 ```
 

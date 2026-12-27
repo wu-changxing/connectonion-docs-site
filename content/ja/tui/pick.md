@@ -3,7 +3,7 @@ title: "pick：Python ターミナルの選択メニュー | ConnectOnion"
 description: "キーボードで操作する単一選択メニューです。ConnectOnion での pick の使い方を、Python の例と設定方法とあわせて説明します。"
 heading: "pick"
 lead: "キーボードで操作する単一選択メニュー"
-source: "d49e678727a7"
+source: "3d68aa13ec48"
 anchors: ["quick-start","options","simple-list","with-descriptions","with-other-option","keyboard-controls","api","example-output"]
 ---
 
@@ -58,7 +58,7 @@ choice = pick("Continue?", ["Yes", "No"], other=True)
 | キー | 動作 |
 | --- | --- |
 | `↑/↓` | 上下に移動 |
-| `1-9` | その番号の項目に移動 |
+| `1-9` | その番号の項目を選択 |
 | `Enter` | 選択を確定 |
 | `Ctrl+C` | キャンセル（KeyboardInterrupt が発生。Esc には対応していません） |
 

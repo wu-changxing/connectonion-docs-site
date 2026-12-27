@@ -3,7 +3,7 @@ title: "StatusBar : barre d’état de terminal en Python | ConnectOnion"
 description: "Barre d’état de style Powerline, avec segments colorés. Apprenez à utiliser StatusBar dans ConnectOnion, avec des exemples Python et des conseils de configuration."
 heading: "StatusBar"
 lead: "Barre d’état de style Powerline, avec segments colorés"
-source: "bf0388330ef0"
+source: "85671af9e667"
 anchors: ["quick-start","segments","text-segments","progress-segments","progresssegment","styles","example-output"]
 ---
 
@@ -49,7 +49,7 @@ status = StatusBar([
     ("🤖", "gpt-4", "magenta"),
     ProgressSegment(percent=78, bg_color="green"),
 ])
-# Output: 🤖 gpt-4  ████████░░ 78%
+# Output: 🤖 gpt-4  ███████░░░ 78%
 ```
 
 ## ProgressSegment
@@ -66,7 +66,7 @@ ProgressSegment(
 ## Styles
 
 - Utilise des flèches Powerline pour les transitions entre segments
-- Se rabat sur l’unicode dans les terminaux sans polices Powerline
+- Passez use_powerline=False dans les terminaux sans polices Powerline
 - Fonctionne dans les terminaux clairs comme sombres
 
 ## Exemple de résultat
