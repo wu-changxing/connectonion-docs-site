@@ -17,10 +17,10 @@ chat.run()
 ## Installation
 
 ```bash
-pip install connectonion[tui]
-# or
-pip install textual textual-autocomplete
+pip install connectonion
 ```
+
+Textual and textual-autocomplete are installed with it.
 
 ## Parameters
 
@@ -28,11 +28,13 @@ pip install textual textual-autocomplete
 |-----------|------|-------------|
 | `agent` | Agent | ConnectOnion agent instance |
 | `handler` | Callable | Custom message handler (alternative to agent) |
-| `title` | str | Window title |
+| `title` | str | App title. Also the status bar name when there is no agent |
+| `subtitle` | str | App subtitle. Defaults to the agent's model |
 | `welcome` | str | Welcome message (markdown supported) |
 | `hints` | list[str] | Footer hints like `["/ commands", "Enter send"]` |
 | `triggers` | dict | Autocomplete triggers (see below) |
-| `on_error` | Callable | Custom error handler |
+| `on_error` | Callable | Takes the exception, returns the message to show |
+| `status_segments` | list | Legacy option. The bar shows the agent name, status and model instead |
 
 ## Autocomplete Triggers
 
@@ -47,7 +49,7 @@ chat = Chat(
     triggers={
         "/": [
             CommandItem(main="/help", prefix="?", id="/help"),
-            CommandItem(main="/clear", prefix="⌫", id="/clear"),
+            CommandItem(main="/model", prefix="*", id="/model"),
             CommandItem(main="/quit", prefix="→", id="/quit"),
         ],
         "@": [
@@ -60,19 +62,19 @@ chat = Chat(
 
 ## Custom Commands
 
-Register slash command handlers:
+Triggers only fill in the text. Register a handler for each slash command, or Chat replies "Unknown command". `/quit`, `/exit` and `/q` are built in.
 
 ```python
 chat = Chat(agent=agent)
 
-@chat.command("/help")
 def show_help(text):
-    return "Available commands: /help, /clear, /quit"
+    return "Available commands: /help, /model"
 
-@chat.command("/clear")
-def clear_chat(text):
-    # Clear logic
-    return "Chat cleared"
+def show_model(text):
+    return f"Model: {agent.llm.model}"
+
+chat.command("/help", show_help)
+chat.command("/model", show_model)
 
 chat.run()
 ```
@@ -82,12 +84,12 @@ chat.run()
 Shows real-time information:
 
 ```
-🤖 Assistant    ◐ Thinking (1/10)    co/gpt-4  1,234 tok  $0.0012
+🤖 assistant    ◐ Thinking (1/100)    gpt-4o  1,234 tok (234 new · 1,000 cached)  $0.0012
 ```
 
 - **Left**: Agent name
 - **Center**: Current status with iteration
-- **Right**: Model, token count, cost
+- **Right**: Model, then token count and cost after the first model call
 
 ## Thinking Indicator
 
@@ -142,15 +144,17 @@ chat = Chat(
     agent=agent,
     title="Gmail Agent",
     welcome="**Gmail Assistant**\n\nI can search, read, and send emails.",
-    hints=["/ commands", "@ mentions", "Enter send"],
+    hints=["/ commands", "Enter send"],
     triggers={
         "/": [
             CommandItem(main="/inbox", prefix="📥", id="/inbox"),
             CommandItem(main="/sent", prefix="📤", id="/sent"),
-            CommandItem(main="/compose", prefix="✏️", id="/compose"),
         ]
     }
 )
+
+chat.command("/inbox", lambda text: gmail.read_inbox())
+chat.command("/sent", lambda text: gmail.get_sent_emails())
 
 chat.run()
 ```

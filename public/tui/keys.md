@@ -22,7 +22,7 @@ Read single character without waiting for Enter.
 from connectonion.tui import getch
 
 ch = getch()
-# Returns: 'a', '1', '\n', etc.
+# Returns: 'a', '1', '\r', etc.
 ```
 
 Works on both Unix (termios) and Windows (msvcrt).
@@ -45,8 +45,10 @@ key = read_key()
 | Arrow Down | `'down'` |
 | Arrow Left | `'left'` |
 | Arrow Right | `'right'` |
-| Escape | `'esc'` |
-| Enter | `'\n'` or `'\r'` |
+| Escape | `'esc'`, once the next key arrives |
+| Shift+Tab | `'shift+tab'` |
+| Paste | `'paste:'` plus the text, when bracketed paste is on |
+| Enter | `'\r'` (handle `'\n'` too) |
 | Regular char | The character |
 
 ## Example: Navigation Loop
@@ -64,7 +66,7 @@ while True:
         selected = max(0, selected - 1)
     elif key == 'down':
         selected = min(len(options) - 1, selected + 1)
-    elif key == '\n':
+    elif key in ('\r', '\n'):
         break  # Selected
     elif key == 'esc':
         selected = -1

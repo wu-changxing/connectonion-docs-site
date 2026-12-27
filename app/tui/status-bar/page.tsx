@@ -67,7 +67,7 @@ status = StatusBar([
     ("🤖", "gpt-4", "magenta"),
     ProgressSegment(percent=78, bg_color="green"),
 ])
-# Output: 🤖 gpt-4  ████████░░ 78%`}
+# Output: 🤖 gpt-4  ███████░░░ 78%`}
             language="python"
           />
         </section>
@@ -96,7 +96,7 @@ status = StatusBar([
             </li>
             <li className="flex items-start gap-2">
               <span className="text-gray-500">•</span>
-              <span>Falls back to unicode on terminals without powerline fonts</span>
+              <span>Pass use_powerline=False on terminals without powerline fonts</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-gray-500">•</span>

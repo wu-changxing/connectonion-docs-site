@@ -49,7 +49,7 @@ key = read_key()  # Returns 'up', 'down', etc.`}
             code={`from connectonion.tui import getch
 
 ch = getch()
-# Returns: 'a', '1', '\\n', etc.`}
+# Returns: 'a', '1', '\\r', etc.`}
             language="python"
           />
           <p className="text-sm text-gray-700 mt-4">
@@ -98,11 +98,19 @@ key = read_key()`}
                 </tr>
                 <tr className="border-b border-gray-200">
                   <td className="py-2"><kbd className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">Escape</kbd></td>
-                  <td className="py-2"><code className="text-gray-700">'esc'</code></td>
+                  <td className="py-2"><code className="text-gray-700">'esc'</code>, once the next key arrives</td>
+                </tr>
+                <tr className="border-b border-gray-200">
+                  <td className="py-2"><kbd className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">Shift+Tab</kbd></td>
+                  <td className="py-2"><code className="text-gray-700">'shift+tab'</code></td>
+                </tr>
+                <tr className="border-b border-gray-200">
+                  <td className="py-2"><kbd className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">Paste</kbd></td>
+                  <td className="py-2"><code className="text-gray-700">'paste:'</code> plus the text, when bracketed paste is on</td>
                 </tr>
                 <tr className="border-b border-gray-200">
                   <td className="py-2"><kbd className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">Enter</kbd></td>
-                  <td className="py-2"><code className="text-gray-700">'\\n'</code> or <code className="text-gray-700">'\\r'</code></td>
+                  <td className="py-2"><code className="text-gray-700">'\r'</code> (handle <code className="text-gray-700">'\n'</code> too)</td>
                 </tr>
                 <tr>
                   <td className="py-2">Regular char</td>
@@ -129,7 +137,7 @@ while True:
         selected = max(0, selected - 1)
     elif key == 'down':
         selected = min(len(options) - 1, selected + 1)
-    elif key == '\\n':
+    elif key in ('\\r', '\\n'):
         break  # Selected
     elif key == 'esc':
         selected = -1

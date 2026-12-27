@@ -1,8 +1,18 @@
-# TUI Components
+# Terminal UI (TUI) Components
 
-Build interactive Python command-line apps with connectonion.tui. Start with a keyboard menu, add autocomplete to a prompt or launch a chat with an agent.
+connectonion.tui is a Python package for building interactive terminal apps. It has keyboard menus, text input with autocomplete, status bars and a chat screen for your agent.
+
+## Install
+
+```bash
+pip install connectonion
+```
+
+Requires Python 3.11 or later. Rich and Textual are installed with it.
 
 ## Quick Start
+
+### Menu, input and status bar
 
 ```python
 from connectonion.tui import pick, Input, StatusBar
@@ -25,19 +35,54 @@ status = StatusBar([
 console.print(status.render())
 ```
 
+### Chat with an agent
+
+```python
+from connectonion import Agent
+from connectonion.tui import Chat
+
+agent = Agent("assistant")
+
+chat = Chat(
+    agent=agent,
+    title="Assistant",
+    welcome="Ask me anything.",
+    hints=["Enter send", "Ctrl+D quit"],
+)
+chat.run()
+```
+
+The agent calls a model, so set up model access with the [quickstart](/quickstart) first. To try the screen without a model, pass a `handler` function instead of an agent:
+
+```python
+from connectonion.tui import Chat
+
+Chat(handler=lambda text: f"You said: {text}", title="Echo").run()
+```
+
 ## Architecture
 
 ```
-User Input → TUI Component → Terminal (Rich) → User
-     ↑                              ↓
-     └──── Keyboard Events ────────┘
+User Input → TUI Component → Terminal (Rich / Textual) → User
+     ↑                                    ↓
+     └────────── Keyboard Events ─────────┘
 ```
 
-Components use **Rich** for terminal rendering, **raw mode** for keyboard capture, and **ANSI codes** for styling.
+`Chat` is a **Textual** app. Textual draws the full screen and handles its keyboard events.
+
+`Input`, `pick`, `Dropdown`, `StatusBar`, `Footer` and `Divider` render with **Rich**. `Input` and `pick` read keys through `read_key`, which puts the terminal in **raw mode**.
 
 ## Input Components
 
 Interactive input elements
+
+### Chat
+
+Full chat interface with agent integration
+
+**Usage**: `Chat(agent=agent).run()`
+
+**Import**: `from connectonion.tui import Chat`
 
 ### pick
 
@@ -59,7 +104,7 @@ Smart text input with trigger-based autocomplete
 
 Selection list component for autocomplete menus
 
-**Usage**: `Dropdown(items, max_visible=5)`
+**Usage**: `Dropdown(max_visible=5)`
 
 **Import**: `from connectonion.tui import Dropdown`
 
@@ -113,7 +158,7 @@ Low-level keyboard input primitives
 
 ### Providers
 
-Autocomplete providers for autocomplete (FileProvider, StaticProvider)
+Data providers for autocomplete (FileProvider, StaticProvider)
 
 **Usage**: `FileProvider(root="src/")`
 
@@ -123,6 +168,7 @@ Autocomplete providers for autocomplete (FileProvider, StaticProvider)
 
 | Component | Purpose | Import |
 |-----------|---------|--------|
+| [Chat](/tui/chat) | Full chat interface with agent | `from connectonion.tui import Chat` |
 | [Input](/tui/input) | Text input with autocomplete | `from connectonion.tui import Input` |
 | [pick](/tui/pick) | Single-select menu | `from connectonion.tui import pick` |
 | [Dropdown](/tui/dropdown) | Dropdown menus | `from connectonion.tui import Dropdown` |
@@ -133,3 +179,12 @@ Autocomplete providers for autocomplete (FileProvider, StaticProvider)
 | [keys](/tui/keys) | Keyboard input | `from connectonion.tui import getch` |
 | [providers](/tui/providers) | Autocomplete data sources | `from connectonion.tui import FileProvider` |
 
+<a id="typescript-tui"></a>
+
+## Looking for a TypeScript TUI?
+
+ConnectOnion does not ship one. The components on this page are Python only.
+
+To build a terminal UI in TypeScript, look at [Ink](https://github.com/vadimdemedes/ink) or [OpenTUI](https://opentui.com). Both are separate projects.
+
+ConnectOnion does have a [TypeScript SDK](https://github.com/openonion/connectonion-ts). It connects TypeScript apps to agents written in Python and has no terminal components. The [connect() page](/connect) shows how to use it.

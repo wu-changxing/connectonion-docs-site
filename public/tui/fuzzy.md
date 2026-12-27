@@ -10,7 +10,7 @@ from connectonion.tui import fuzzy_match, highlight_match
 # Check if query matches text
 matched, score, positions = fuzzy_match("gp", "gpt-4")
 # matched: True
-# score: 16 (higher = better)
+# score: 27 (higher = better)
 # positions: [0, 1] (matched char indices)
 ```
 
@@ -33,8 +33,8 @@ matched, score, positions = fuzzy_match(query, text)
 ### Examples
 
 ```python
-fuzzy_match("gp", "gpt-4")     # (True, 16, [0, 1])
-fuzzy_match("g4", "gpt-4")     # (True, 7, [0, 4])
+fuzzy_match("gp", "gpt-4")     # (True, 27, [0, 1])
+fuzzy_match("g4", "gpt-4")     # (True, 22, [0, 4])
 fuzzy_match("xyz", "gpt-4")    # (False, 0, [])
 fuzzy_match("", "anything")    # (True, 0, [])
 ```

@@ -40,7 +40,7 @@ status = StatusBar([
     ("🤖", "gpt-4", "magenta"),
     ProgressSegment(percent=78, bg_color="green"),
 ])
-# Output: 🤖 gpt-4  ████████░░ 78%
+# Output: 🤖 gpt-4  ███████░░░ 78%
 ```
 
 ## ProgressSegment
@@ -57,7 +57,7 @@ ProgressSegment(
 ## Styles
 
 - Uses powerline arrows for segment transitions
-- Falls back to unicode on terminals without powerline fonts
+- Pass use_powerline=False on terminals without powerline fonts
 - Works on both light and dark terminals
 
 ## Example Output

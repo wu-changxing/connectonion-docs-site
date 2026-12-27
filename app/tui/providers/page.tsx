@@ -20,7 +20,7 @@ export default function ProvidersPage() {
           icon={HiOutlineCircleStack}
           iconColor="icon-ui"
           title="Autocomplete Providers"
-          description="Data providers for autocomplete in Input and CommandPalette"
+          description="Data providers for autocomplete in Input"
           markdownPath="/tui/providers.md"
           markdownFilename="providers.md"
         />

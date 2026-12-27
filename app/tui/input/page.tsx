@@ -86,6 +86,7 @@ text = Input(triggers={"/": commands}).run()`}
     max_visible: int = 8,     # Max dropdown items
     console: Console = None,
     style: str = "modern",    # "modern", "minimal", "classic"
+    on_special_key: Callable = None,  # Called on Shift+Tab; return True to consume
 ).run() -> str`}
             language="python"
           />

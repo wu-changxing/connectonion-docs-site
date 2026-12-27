@@ -35,14 +35,12 @@ agent = Agent("assistant", tools=[search, analyze])
 
 chat = Chat(agent=agent)
 chat.run()`}
-            result={`🤖 Assistant    ● Ready    co/gpt-4o  0 tok  $0.0000
-
-Welcome! How can I help?
+            result={`🤖 assistant    ● Ready    gpt-4o
 
 ┌─────────────────────────────────────────┐
 │ Type a message... (/ for commands)      │
 └─────────────────────────────────────────┘
-/ commands  •  Enter send  •  Ctrl+D quit`}
+Enter send  •  Ctrl+D quit`}
             language="python"
           />
         </section>
@@ -51,11 +49,12 @@ Welcome! How can I help?
         <section className="mb-12">
           <h2 className="heading-2">Installation</h2>
           <CodeWithResult
-            code={`pip install connectonion[tui]
-# or
-pip install textual textual-autocomplete`}
+            code={`pip install connectonion`}
             language="bash"
           />
+          <p className="text-gray-700 mt-4">
+            Textual and textual-autocomplete are installed with it.
+          </p>
         </section>
 
         {/* Parameters */}
@@ -84,7 +83,12 @@ pip install textual textual-autocomplete`}
                 <tr className="border-b border-gray-200">
                   <td className="py-2 text-gray-600">title</td>
                   <td className="py-2 text-gray-700">str</td>
-                  <td className="py-2 text-gray-700">Window title</td>
+                  <td className="py-2 text-gray-700">App title. Also the status bar name when there is no agent</td>
+                </tr>
+                <tr className="border-b border-gray-200">
+                  <td className="py-2 text-gray-600">subtitle</td>
+                  <td className="py-2 text-gray-700">str</td>
+                  <td className="py-2 text-gray-700">App subtitle. Defaults to the agent&apos;s model</td>
                 </tr>
                 <tr className="border-b border-gray-200">
                   <td className="py-2 text-gray-600">welcome</td>
@@ -101,10 +105,15 @@ pip install textual textual-autocomplete`}
                   <td className="py-2 text-gray-700">dict</td>
                   <td className="py-2 text-gray-700">Autocomplete triggers (/, @)</td>
                 </tr>
-                <tr>
+                <tr className="border-b border-gray-200">
                   <td className="py-2 text-gray-600">on_error</td>
                   <td className="py-2 text-gray-700">Callable</td>
-                  <td className="py-2 text-gray-700">Custom error handler</td>
+                  <td className="py-2 text-gray-700">Takes the exception, returns the message to show</td>
+                </tr>
+                <tr>
+                  <td className="py-2 text-gray-600">status_segments</td>
+                  <td className="py-2 text-gray-700">list</td>
+                  <td className="py-2 text-gray-700">Legacy option. The bar shows the agent name, status and model instead</td>
                 </tr>
               </tbody>
             </table>
@@ -144,7 +153,7 @@ chat = Chat(
     triggers={
         "/": [
             CommandItem(main="/help", prefix="?", id="/help"),
-            CommandItem(main="/clear", prefix="⌫", id="/clear"),
+            CommandItem(main="/model", prefix="*", id="/model"),
             CommandItem(main="/quit", prefix="→", id="/quit"),
         ],
         "@": [
@@ -153,6 +162,29 @@ chat = Chat(
         ],
     }
 )`}
+            language="python"
+          />
+        </section>
+
+        {/* Custom Commands */}
+        <section className="mb-12">
+          <h2 className="heading-2">Custom Commands</h2>
+          <p className="text-gray-700 mb-4">
+            Triggers only fill in the text. Register a handler for each slash command, or Chat replies &quot;Unknown command&quot;. <code>/quit</code>, <code>/exit</code> and <code>/q</code> are built in.
+          </p>
+          <CodeWithResult
+            code={`chat = Chat(agent=agent)
+
+def show_help(text):
+    return "Available commands: /help, /model"
+
+def show_model(text):
+    return f"Model: {agent.llm.model}"
+
+chat.command("/help", show_help)
+chat.command("/model", show_model)
+
+chat.run()`}
             language="python"
           />
         </section>
@@ -167,12 +199,12 @@ chat = Chat(
             Shows real-time information in a three-column layout:
           </p>
           <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm mb-4">
-            <pre className="text-gray-700">🤖 Assistant    ◐ Thinking (1/10)    co/gpt-4o  1,234 tok  $0.0012</pre>
+            <pre className="text-gray-700">🤖 assistant    ◐ Thinking (1/100)    gpt-4o  1,234 tok (234 new · 1,000 cached)  $0.0012</pre>
           </div>
           <ul className="list-disc list-inside text-gray-700 space-y-1">
             <li><strong>Left:</strong> Agent name</li>
             <li><strong>Center:</strong> Current status with iteration</li>
-            <li><strong>Right:</strong> Model, token count, cost</li>
+            <li><strong>Right:</strong> Model, then token count and cost after the first model call</li>
           </ul>
         </section>
 
@@ -210,15 +242,17 @@ chat = Chat(
     agent=agent,
     title="Gmail Agent",
     welcome="**Gmail Assistant**\\n\\nI can search, read, and send emails.",
-    hints=["/ commands", "@ mentions", "Enter send"],
+    hints=["/ commands", "Enter send"],
     triggers={
         "/": [
             CommandItem(main="/inbox", prefix="📥", id="/inbox"),
             CommandItem(main="/sent", prefix="📤", id="/sent"),
-            CommandItem(main="/compose", prefix="✏️", id="/compose"),
         ]
     }
 )
+
+chat.command("/inbox", lambda text: gmail.read_inbox())
+chat.command("/sent", lambda text: gmail.get_sent_emails())
 
 chat.run()`}
             language="python"

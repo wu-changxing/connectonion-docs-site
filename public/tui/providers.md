@@ -1,6 +1,6 @@
 # providers
 
-Data providers for autocomplete in Input and CommandPalette.
+Data providers for autocomplete in Input.
 
 ## Quick Start
 

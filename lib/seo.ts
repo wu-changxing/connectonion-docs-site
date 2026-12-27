@@ -171,8 +171,8 @@ export const pageSEO: Record<string, PageSEO> = {
     section: 'Useful Plugins',
   },
   '/tui': {
-    title: 'Python TUI Components for CLI Apps | ConnectOnion',
-    description: 'Build a Python terminal UI with connectonion.tui. Try runnable examples for keyboard menus, autocomplete, status bars and interactive agent chat.',
+    title: 'TUI Components for Terminal & CLI Apps | ConnectOnion',
+    description: 'Python terminal UI components from connectonion.tui: keyboard menus, autocomplete input, status bars and agent chat, with examples you can run.',
     path: '/tui',
     section: 'TUI',
   },
