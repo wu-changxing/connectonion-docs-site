@@ -45,11 +45,14 @@ The CLI automatically:
 
 ### Experimental integrations
 
-Small connectors that have not been run against a real account yet. Each one's `--help` starts with "Experimental:" and says where to report a problem; please open a [GitHub issue](https://github.com/openonion/connectonion/issues) if one doesn't work for you.
+Small, new connectors. Each one's `--help` starts with "Experimental:". If one doesn't work for you, write to aaron@openonion.ai or open a [GitHub issue](https://github.com/openonion/connectonion/issues).
 
 - **Google:** `co gdocs`, `co gslides`, `co gforms`, `co gtasks`, `co meet` (meeting transcripts), `co maps`
 - **Microsoft:** `co sharepoint`, `co excel`, `co todo`, `co teams-meeting` (meeting transcripts)
-- **Work tools:** `co airtable`, `co todoist`, `co trello`, `co hubspot`, `co stripe` (read-only), `co confluence`, `co zendesk`, `co dropbox`, `co figma`, `co shopify`, `co dingtalk`
+- **Work tools:** `co airtable`, `co todoist`, `co trello`, `co hubspot`, `co stripe` (read-only), `co confluence`, `co zendesk`, `co dropbox`, `co figma`, `co shopify`, `co dingtalk`, `co clickup`, `co servicenow`, `co salesforce`
+- **Developer tools:** [`co sandbox`](sandbox.md) (private command execution through OpenOnion), `co gitlab`, `co cloudflare` (read-only), `co ga4` (read-only)
+- **Chat bots:** `co line`, `co qq`
+- **Personal:** `co ticktick`, `co anki`
 - **Business records:** `co hostaway`, `co guesty`, `co xero` (read-only)
 - **Posting:** `co bluesky`, `co mastodon`, `co reddit`, `co linkedin`
 
@@ -261,7 +264,7 @@ from connectonion import llm_do
 # Use co/ prefix
 response = llm_do("Hello", model="co/gpt-5")
 response = llm_do("Hello", model="co/claude-sonnet-4")
-response = llm_do("Hello", model="co/gemini-4-hydrogen")
+response = llm_do("Hello", model="co/gemini-3.6-flash")
 ```
 
 **Available models:**
@@ -452,8 +455,8 @@ co github issues openonion/connectonion         # quick read, gh's --json passed
 ```
 
 Never writes to GitHub: no send, reply, edit, delete or react, and `consume`
-keeps your command's output on this machine. Not yet tested against a real
-account; report problems at https://github.com/openonion/connectonion/issues.
+keeps your command's output on this machine. Experimental; for
+problems, write to aaron@openonion.ai or open https://github.com/openonion/connectonion/issues.
 See [github.md](github.md).
 
 #### `co imessage` - iMessage on a Mac as a Directory of Files (Experimental)
@@ -522,7 +525,7 @@ The CLI wraps the same `Gmail` tool your agents use. See
 - `co gdrive search <query>` - find by file name
 - `co gdrive info <full-file-id> --json` - read-only metadata and export format
 - `co gdrive get <#>` - download (`--to`); Docs/Sheets/Slides are exported to md/csv/pdf
-- `co gdrive put <path>` - upload (`--name`)
+- `co gdrive put <path>` - upload (`--name`, `--in <folder-id>`)
 - `co gdrive rm <#>` - move to trash (recoverable)
 - `co gdrive list --all` - every file, filtered by `--type`, `--in <folder-id>`, `--mine`; `--json` carries md5/sha256
 - `co gdrive verify <files...>` - is each local file already on Drive, byte for byte (read-only)
@@ -821,6 +824,9 @@ Agents on your servers: co server ls
 ```bash
 co reset
 ```
+
+It acts on the identity the other commands use: `~/.co`, or the folder
+`AGENT_CONFIG_PATH` names. The warning prints that folder before you confirm.
 
 **What it does:**
 - Deletes your account data
