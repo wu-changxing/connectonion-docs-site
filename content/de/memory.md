@@ -3,7 +3,7 @@ title: "Gedächtnis für KI-Agenten: Memory-Tool | ConnectOnion"
 description: "Das Memory-Tool von ConnectOnion gibt Agenten ein dauerhaftes Gedächtnis über Sitzungen hinweg. Fakten, Vorlieben und Kontext liegen als Markdown-Dateien vor. Agenten lesen und schreiben sie automatisch als Tool."
 heading: "Gedächtnissystem"
 lead: "Gib deinen Agenten ein dauerhaftes Gedächtnis auf Markdown-Basis."
-source: "20a727c7b375"
+source: "4a1027acaddf"
 anchors: ["quick-start","what-is-memory","storage-strategy","installation","basic-usage","creating-a-memory-instance","adding-memory-to-an-agent","memory-methods","writememory","readmemory","listmemories","searchmemory","examples","example-1-customer-notes","example-2-project-tracker","example-3-research-assistant","example-4-multi-agent-shared-memory","advanced-patterns","memory-with-different-tools","custom-file-organization","regex-search-patterns","file-format","single-file-default","alice-notes","bob-notes","auto-split-to-directory","best-practices","1-use-descriptive-keys","2-structure-your-content","3-keep-memories-updated","4-search-before-creating","5-use-consistent-naming","limitations","storage","concurrency","search-performance","troubleshooting","memory-not-found","invalid-key-name","memory-file-not-created","customizing","related-documentation"]
 ---
 
@@ -436,6 +436,6 @@ from tools.memory import Memory      # After — customize freely
 
 ## Verwandte Dokumentation
 
-- [Grundlagen zu Agenten](/agents)
+- [Grundlagen zu Agenten](/agent)
 - [Tools](/tools)
-- [Plugins](/plugins)
+- [Plugins](/plugin)

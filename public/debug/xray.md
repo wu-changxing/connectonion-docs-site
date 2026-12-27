@@ -212,4 +212,4 @@ def smart_search(query: str) -> str:
 
 - Try `@replay` for re-running tools with different parameters
 - See [Examples](../examples.md) for complete debugging workflows
-- Check [API Reference](../api.md) for all xray properties
+- Check [API Reference](../tutorials/api.md) for all xray properties

@@ -844,4 +844,4 @@ def test_add_tool_reflection():
 - [llm_do](/llm_do) - Learn how to use `llm_do` for one-shot LLM calls in events
 - [Examples](/examples) - See real-world event implementations
 - [API Reference](/api/events) - Detailed API documentation
-- [Trust System](/trust) - Learn about combining events with trust
+- [Trust System](/features/trust) - Learn about combining events with trust

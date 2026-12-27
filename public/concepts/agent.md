@@ -1027,7 +1027,7 @@ This makes agents resilient to errors.
 ## Learn More
 
 ### Essential Documentation
-- **[quickstart.md](../quickstart.md)** - Installation and first steps
+- **[quickstart.md](../quickstart/quickstart.md)** - Installation and first steps
 - **[tools.md](tools.md)** - How to create powerful tools
 - **[models.md](models.md)** - All supported LLM providers
 
@@ -1040,7 +1040,7 @@ This makes agents resilient to errors.
 
 ### Examples
 - **[examples.md](../examples.md)** - Real-world code examples
-- **[api.md](../api.md)** - Complete API reference
+- **[api.md](../tutorials/api.md)** - Complete API reference
 
 ---
 

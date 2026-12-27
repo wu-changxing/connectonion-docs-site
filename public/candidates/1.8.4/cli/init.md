@@ -98,4 +98,4 @@ At runtime, explicit process variables take precedence over the selected env
 file, which is global `~/.co/keys.env` unless `co --env-file PATH` names a
 project file; there is no per-key fallback between files. `co env` shows what
 the selected file holds and `co env set` edits it.
-See [CLI reference](README.md) for authentication and credential diagnostics.
+See [CLI reference](https://github.com/openonion/connectonion/blob/main/docs/cli/README.md) for authentication and credential diagnostics.

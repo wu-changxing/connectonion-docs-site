@@ -453,10 +453,10 @@ session['permissions'] = snapshot  # User's write preserved ✓`}
               <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-gray-700 transition-colors">Skills Plugin</h3>
               <p className="text-sm text-gray-600">Pre-packaged workflows with automatic permissions</p>
             </Link>
-            <Link href="/concepts/skills" className="p-6 bg-gray-50 border border-gray-200 hover:border-gray-400 rounded-lg transition-all group">
+            <a href="/skills-concepts.md" className="p-6 bg-gray-50 border border-gray-200 hover:border-gray-400 rounded-lg transition-all group">
               <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-gray-700 transition-colors">Skills Concepts</h3>
               <p className="text-sm text-gray-600">Complete skills documentation</p>
-            </Link>
+            </a>
           </div>
         </section>
 

@@ -227,9 +227,9 @@ A: Stell sicher, dass das Passwort keine Sonderzeichen enthält, die URL-kodiert
 A: Die Standardlaufzeit beträgt 1 Stunde. Nutze für längere Sitzungen den Endpunkt für Refresh Token.
 
 ## Weitere Ressourcen
-- [Anleitung zur Nutzung von JWT-Token](/docs/jwt-usage)
-- [API zum Zurücksetzen des Passworts](/docs/auth/reset-password)
-- [Ratenbegrenzung der API](/docs/rate-limits)
+- `[Anleitung zur Nutzung von JWT-Token](/docs/jwt-usage)`
+- `[API zum Zurücksetzen des Passworts](/docs/auth/reset-password)`
+- `[Ratenbegrenzung der API](/docs/rate-limits)`
 
 ### Dokumentationstechniken für Experten
 

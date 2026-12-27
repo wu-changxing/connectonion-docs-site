@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { CopyMarkdownButton } from '../../../components/CopyMarkdownButton'
 import { ContentNavigation } from '../../../components/ContentNavigation'
 
 const title = 'Changing the Default Model Is a Backend Decision First'
@@ -94,10 +93,6 @@ export default function Gemini37DefaultPage() {
                 was not the model — it was the order.
               </p>
             </div>
-            <CopyMarkdownButton
-              markdownPath="/tutorials/gemini-37-default.md"
-              filename="gemini-37-default.md"
-            />
           </div>
         </header>
 

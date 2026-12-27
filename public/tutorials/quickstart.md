@@ -230,8 +230,8 @@ Ready for more?
 
 - **[CLI Reference](cli/)** - All CLI commands and options
 - **[Templates](templates/)** - Pre-built agent templates
-- **[Agent Guide](concepts/agent.md)** - How agents work
-- **[Tools Guide](concepts/tools.md)** - How tools work
+- **[Agent Guide](../concepts/agent.md)** - How agents work
+- **[Tools Guide](../concepts/tools.md)** - How tools work
 - **[Examples](examples.md)** - Copy-paste ready code
 - **[API Reference](api.md)** - Detailed documentation
 

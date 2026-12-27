@@ -354,20 +354,20 @@ EOF`}
         <section className="mb-12">
           <h2 className="heading-2">Related</h2>
           <div className="grid md:grid-cols-2 gap-4">
-            <Link href="/concepts/permissions" className="p-6 bg-white border border-gray-200 hover:border-gray-400 rounded-lg transition-all group">
+            <Link href="/features/permissions" className="p-6 bg-white border border-gray-200 hover:border-gray-400 rounded-lg transition-all group">
               <div className="flex items-center gap-2 mb-2">
                 <HiOutlineShieldCheck className="w-6 h-6 text-gray-400 group-hover:text-gray-900 transition-colors" />
                 <h3 className="font-semibold text-gray-900 group-hover:text-gray-900 transition-colors">Permissions</h3>
               </div>
               <p className="text-sm text-gray-600">Complete permission system overview</p>
             </Link>
-            <Link href="/concepts/skills" className="p-6 bg-white border border-gray-200 hover:border-gray-400 rounded-lg transition-all group">
+            <a href="/skills-concepts.md" className="p-6 bg-white border border-gray-200 hover:border-gray-400 rounded-lg transition-all group">
               <div className="flex items-center gap-2 mb-2">
                 <HiOutlineCodeBracket className="w-6 h-6 text-gray-500 group-hover:text-gray-600 transition-colors" />
                 <h3 className="font-semibold text-gray-900 group-hover:text-gray-600 transition-colors">Skills Concepts</h3>
               </div>
               <p className="text-sm text-gray-600">Detailed skills documentation</p>
-            </Link>
+            </a>
           </div>
         </section>
 

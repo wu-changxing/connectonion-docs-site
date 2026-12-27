@@ -227,9 +227,9 @@ A: 비밀번호에 URL 인코딩이 필요한 특수 문자가 없는지 확인�
 A: 기본 만료 시간은 1시간입니다. 세션을 더 오래 유지하려면 리프레시 토큰 엔드포인트를 쓰세요.
 
 ## 추가 자료
-- [JWT 토큰 사용 가이드](/docs/jwt-usage)
-- [비밀번호 재설정 API](/docs/auth/reset-password)
-- [API 속도 제한](/docs/rate-limits)
+- `[JWT 토큰 사용 가이드](/docs/jwt-usage)`
+- `[비밀번호 재설정 API](/docs/auth/reset-password)`
+- `[API 속도 제한](/docs/rate-limits)`
 
 ### 전문가 문서화 기법
 

@@ -2,8 +2,8 @@
 
 Manage email, contacts and your calendar from your Outlook account right in
 the terminal — the same Microsoft Graph access your agents get from the
-[Outlook tool](../useful_tools/outlook.md) and the
-[Microsoft Calendar tool](../useful_tools/microsoft_calendar.md), as commands.
+[Outlook tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md) and the
+[Microsoft Calendar tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/microsoft_calendar.md), as commands.
 
 Outlook is one product with three panes — Mail, Calendar, People — and
 `co outlook --help` is grouped the same way: **Mail**, **Send**,
@@ -64,7 +64,7 @@ selected env file; the backend does not retain the token pair.
 Contact commands require `Contacts.ReadWrite` and calendar commands require
 `Calendars`. If you authenticated before those were requested, run
 `co auth microsoft` once more to grant them — a refresh cannot widen scopes.
-See [Microsoft Integration](../integrations/microsoft.md) for all requested
+See [Microsoft Integration](https://github.com/openonion/connectonion/blob/main/docs/integrations/microsoft.md) for all requested
 scopes.
 
 ## Commands
@@ -300,7 +300,7 @@ status and a next command, never the response body.
 
 ## Same functions, in your agent
 
-The CLI is a thin wrapper over the [Outlook tool](../useful_tools/outlook.md),
+The CLI is a thin wrapper over the [Outlook tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md),
 so anything `co outlook` does, your agent can do too:
 
 ```python

@@ -700,7 +700,7 @@ response = agent.input(prompt)
 
 ## See Also
 
-- [Getting Started](../quickstart.md) - Get started with ConnectOnion
+- [Getting Started](../quickstart/quickstart.md) - Get started with ConnectOnion
 - [Authentication](../integrations/auth.md) - Using managed keys
 - [Tools](tools.md) - Using tools with models
 

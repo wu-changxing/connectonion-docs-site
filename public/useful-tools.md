@@ -6,20 +6,20 @@ Pre-built tools for common agent tasks.
 
 | Tool | Purpose | Import |
 |------|---------|--------|
-| [Shell](shell.md) | Execute shell commands | `from connectonion import Shell` |
-| [FileTools](file_tools.md) | Read/edit files with safety tracking | `from connectonion.useful_tools import FileTools` |
-| [DiffWriter](diff_writer.md) | Edit files with diffs | `from connectonion import DiffWriter` |
-| [TodoList](todo_list.md) | Track task progress | `from connectonion import TodoList` |
-| [WebFetch](web_fetch.md) | Fetch web content | `from connectonion import WebFetch` |
-| [Gmail](gmail.md) | Gmail integration | `from connectonion import Gmail` |
-| [get_emails](get_emails.md) | Email parsing utilities | `from connectonion import get_emails` |
-| [send_email](send_email.md) | Send emails via API | `from connectonion import send_email` |
-| [Outlook](outlook.md) | Outlook integration | `from connectonion import Outlook` |
-| [GoogleCalendar](google_calendar.md) | Google Calendar | `from connectonion import GoogleCalendar` |
-| [MicrosoftCalendar](microsoft_calendar.md) | Microsoft Calendar | `from connectonion import MicrosoftCalendar` |
-| [Memory](memory.md) | Persistent memory | `from connectonion import Memory` |
-| [Terminal](terminal.md) | Interactive terminal | `from connectonion import Terminal` |
-| [SlashCommand](slash_command.md) | Custom commands | `from connectonion import SlashCommand` |
+| [Shell](useful-tools/shell.md) | Execute shell commands | `from connectonion import Shell` |
+| [FileTools](useful-tools/file_tools.md) | Read/edit files with safety tracking | `from connectonion.useful_tools import FileTools` |
+| [DiffWriter](useful-tools/diff_writer.md) | Edit files with diffs | `from connectonion import DiffWriter` |
+| [TodoList](useful-tools/todo_list.md) | Track task progress | `from connectonion import TodoList` |
+| [WebFetch](useful-tools/web_fetch.md) | Fetch web content | `from connectonion import WebFetch` |
+| [Gmail](useful-tools/gmail.md) | Gmail integration | `from connectonion import Gmail` |
+| [get_emails](useful-tools/get_emails.md) | Email parsing utilities | `from connectonion import get_emails` |
+| [send_email](useful-tools/send_email.md) | Send emails via API | `from connectonion import send_email` |
+| [Outlook](useful-tools/outlook.md) | Outlook integration | `from connectonion import Outlook` |
+| [GoogleCalendar](useful-tools/google_calendar.md) | Google Calendar | `from connectonion import GoogleCalendar` |
+| [MicrosoftCalendar](useful-tools/microsoft_calendar.md) | Microsoft Calendar | `from connectonion import MicrosoftCalendar` |
+| [Memory](useful-tools/memory.md) | Persistent memory | `from connectonion import Memory` |
+| [Terminal](useful-tools/terminal.md) | Interactive terminal | `from connectonion import Terminal` |
+| [SlashCommand](useful-tools/slash_command.md) | Custom commands | `from connectonion import SlashCommand` |
 
 ## Usage Pattern
 

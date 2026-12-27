@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { CopyMarkdownButton } from '../../../components/CopyMarkdownButton'
 import { ContentNavigation } from '../../../components/ContentNavigation'
 
 const title = 'The Agent That Was Itself, and Billed Someone Else'
@@ -101,10 +100,6 @@ export default function DeployedAgentIdentityPage() {
                 process should inherit when it leaves the machine that made it.
               </p>
             </div>
-            <CopyMarkdownButton
-              markdownPath="/tutorials/deployed-agent-identity.md"
-              filename="deployed-agent-identity.md"
-            />
           </div>
         </header>
 

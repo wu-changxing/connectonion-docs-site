@@ -19,8 +19,6 @@ export default function UlwPage() {
           iconColor="icon-ui"
           title="ulw"
           description="Ultra Light Work — autonomous mode where the agent keeps working turn after turn without approval prompts, until it reaches a checkpoint."
-          markdownPath="/useful-plugins/ulw.md"
-          markdownFilename="ulw.md"
         />
 
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-16">

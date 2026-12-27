@@ -227,9 +227,9 @@ R: Asegúrate de que la contraseña no contenga caracteres especiales que necesi
 R: La caducidad predeterminada es de 1 hora. Usa el endpoint del token de actualización para sesiones más largas.
 
 ## Recursos adicionales
-- [Guía de uso de tokens JWT](/docs/jwt-usage)
-- [API para restablecer la contraseña](/docs/auth/reset-password)
-- [Límites de uso de la API](/docs/rate-limits)
+- `[Guía de uso de tokens JWT](/docs/jwt-usage)`
+- `[API para restablecer la contraseña](/docs/auth/reset-password)`
+- `[Límites de uso de la API](/docs/rate-limits)`
 
 ### Técnicas de documentación para expertos
 

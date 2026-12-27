@@ -28,5 +28,5 @@ it read 15,551 mail headers before two later connection failures left the
 People map with only the owner. A reachable directory cannot help when its
 entries disappear during init. The a42 candidate therefore includes both the
 directory position and preservation of completed mail years. The
-[failure analysis](/blog/2026-10-06-the-mailbox-that-failed-at-the-end) records
+[failure analysis](/blog/the-mailbox-that-failed-at-the-end) records
 what remains: durable checkpoints and a complete real investigation.

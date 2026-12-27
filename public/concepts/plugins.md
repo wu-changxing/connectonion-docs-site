@@ -112,4 +112,4 @@ writer = Agent("writer", tools=[generate], plugins=[logger])
 
 - [Events](events.md) - Available event hooks
 - [llm_do](llm_do.md) - Use LLM in handlers
-- [Built-in Plugins](../useful_plugins/) - Detailed plugin docs
+- [Built-in Plugins](../useful-plugins.md) - Detailed plugin docs
