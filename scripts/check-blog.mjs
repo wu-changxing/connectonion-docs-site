@@ -50,6 +50,16 @@ const escaped = renderBlogMarkdown('A raw <agent> placeholder.\n\n<script>alert(
 if (escaped.includes('<script>') || escaped.includes('<agent>')) fail('Markdown renderer allows raw HTML through')
 if (!escaped.includes('&lt;agent&gt;')) fail('Markdown renderer did not preserve an escaped placeholder')
 
+const githubAnchor = renderBlogMarkdown('[jump](#models--llms)\n\n## Models & LLMs')
+if (!githubAnchor.includes('href="#models-llms"') || !githubAnchor.includes('id="models-llms"')) fail('a GitHub-style #link does not reach its heading')
+
+for (const filename of readdirSync(join(process.cwd(), 'public/cli')).filter((name) => name.endsWith('.md'))) {
+  const html = renderBlogMarkdown(readFileSync(join(process.cwd(), 'public/cli', filename), 'utf8'))
+  for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
+    if (!html.includes(` id="${target}"`)) fail(`public/cli/${filename} links to #${target}, which no heading has`)
+  }
+}
+
 const requiredFiles = [
   'app/blog/[slug]/page.tsx',
   'app/blog/feed.xml/route.ts',
