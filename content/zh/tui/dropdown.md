@@ -3,7 +3,7 @@ title: "Dropdown：Python 终端下拉菜单 | ConnectOnion"
 description: "用于自动补全菜单的选择列表组件。附 Python 示例和配置说明，了解怎么在 ConnectOnion 里使用 Dropdown。"
 heading: "Dropdown"
 lead: "用于自动补全菜单的选择列表组件"
-source: "06c7a704e1a0"
+source: "b96274b63592"
 anchors: ["quick-start","dropdownitem","simple-item","with-description","contact-style","api","dropdownitem-2","dropdown","file-icons"]
 ---
 
@@ -104,5 +104,8 @@ dropdown.is_empty            # True if no items
 | 📁 | 文件夹 |
 | 📄 | 文件（默认） |
 | 🐍 | .py |
-| 📜 | .js, .ts |
-| ⚙️ | .json, .yaml |
+| 📜 | .js, .jsx |
+| 📘 | .ts, .tsx |
+| 📋 | .json |
+| 📝 | .md, .mdx |
+| ⚙️ | .yml, .yaml |

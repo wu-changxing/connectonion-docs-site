@@ -3,7 +3,7 @@ title: "Input：带自动补全的 Python 终端输入框 | ConnectOnion"
 description: "智能文本输入，用触发字符启动自动补全。附 Python 示例和配置说明，了解怎么在 ConnectOnion 里使用 Input。"
 heading: "Input"
 lead: "智能文本输入，用触发字符启动自动补全"
-source: "67f239ed8520"
+source: "579b220b1cbe"
 anchors: ["quick-start","features","trigger-autocomplete","hints-and-tips","api","styles","modern","minimal","classic","related"]
 ---
 
@@ -60,6 +60,7 @@ Input(
     max_visible: int = 8,     # Max dropdown items
     console: Console = None,
     style: str = "modern",    # "modern", "minimal", "classic"
+    on_special_key: Callable = None,  # Called on Shift+Tab; return True to consume
 ).run() -> str
 ```
 

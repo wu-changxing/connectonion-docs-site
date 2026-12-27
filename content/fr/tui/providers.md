@@ -1,9 +1,9 @@
 ---
 title: "Autocomplétion de terminal : les fournisseurs | ConnectOnion"
-description: "Fournisseurs de données pour l’autocomplétion dans Input et CommandPalette. Apprenez à les utiliser dans ConnectOnion, avec des exemples Python et des conseils de configuration."
+description: "Fournisseurs de données pour l’autocomplétion dans Input. Apprenez à les utiliser dans ConnectOnion, avec des exemples Python et des conseils de configuration."
 heading: "Fournisseurs d’autocomplétion"
-lead: "Fournisseurs de données pour l’autocomplétion dans Input et CommandPalette"
-source: "12576c9f962a"
+lead: "Fournisseurs de données pour l’autocomplétion dans Input"
+source: "94e465d2fb18"
 anchors: ["quick-start","staticprovider","simple-display-value","with-descriptions","with-icons","fileprovider","custom-provider","provider-protocol","built-in-providers","fileprovider-2","staticprovider-2","related"]
 ---
 

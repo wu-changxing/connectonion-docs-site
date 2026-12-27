@@ -3,8 +3,8 @@ title: "Chat-Oberfläche im Terminal für KI-Agenten | ConnectOnion"
 description: "Erstelle Chat(agent=agent) und ruf chat.run() auf: ein Gespräch im Terminal mit Slash-Befehlen und laufender Statusanzeige des Modells."
 heading: "Chat"
 lead: "Voll ausgestattete Chat-Oberfläche im Terminal für KI-Agenten"
-source: "478f6e2345ca"
-anchors: ["quick-start","installation","parameters","thinking-indicator","autocomplete-triggers","status-bar","customizing","example-gmail-agent","included-widgets"]
+source: "fb5a623da0d0"
+anchors: ["quick-start","installation","parameters","thinking-indicator","autocomplete-triggers","custom-commands","status-bar","customizing","example-gmail-agent","included-widgets"]
 ---
 
 ## Schnellstart
@@ -20,23 +20,21 @@ chat.run()
 ```
 
 ```text
-🤖 Assistant    ● Ready    co/gpt-4o  0 tok  $0.0000
-
-Welcome! How can I help?
+🤖 assistant    ● Ready    gpt-4o
 
 ┌─────────────────────────────────────────┐
 │ Type a message... (/ for commands)      │
 └─────────────────────────────────────────┘
-/ commands  •  Enter send  •  Ctrl+D quit
+Enter send  •  Ctrl+D quit
 ```
 
 ## Installation
 
 ```bash
-pip install connectonion[tui]
-# or
-pip install textual textual-autocomplete
+pip install connectonion
 ```
+
+Textual und textual-autocomplete werden mitinstalliert.
 
 ## Parameter
 
@@ -44,11 +42,13 @@ pip install textual textual-autocomplete
 | --- | --- | --- |
 | agent | Agent | Instanz eines ConnectOnion-Agenten |
 | handler | Callable | Eigener Handler für Nachrichten (statt agent) |
-| title | str | Fenstertitel |
+| title | str | Titel der App. Ohne Agent auch der Name in der Statusleiste |
+| subtitle | str | Untertitel der App. Standardmäßig das Modell des Agenten |
 | welcome | str | Begrüßung (Markdown möglich) |
 | hints | list[str] | Hinweise in der Fußzeile |
 | triggers | dict | Auslösezeichen für Autovervollständigung (/, @) |
-| on_error | Callable | Eigener Handler für Fehler |
+| on_error | Callable | Nimmt die Exception entgegen und gibt die anzuzeigende Meldung zurück |
+| status_segments | list | Veraltete Option. Die Leiste zeigt stattdessen Agentenname, Status und Modell |
 
 ## Anzeige beim Nachdenken
 
@@ -80,7 +80,7 @@ chat = Chat(
     triggers={
         "/": [
             CommandItem(main="/help", prefix="?", id="/help"),
-            CommandItem(main="/clear", prefix="⌫", id="/clear"),
+            CommandItem(main="/model", prefix="*", id="/model"),
             CommandItem(main="/quit", prefix="→", id="/quit"),
         ],
         "@": [
@@ -91,17 +91,36 @@ chat = Chat(
 )
 ```
 
+## Eigene Befehle
+
+Auslösezeichen fügen nur den Text ein. Registriere für jeden Slash-Befehl einen Handler, sonst antwortet Chat mit "Unknown command". `/quit`, `/exit` und `/q` sind eingebaut.
+
+```python
+chat = Chat(agent=agent)
+
+def show_help(text):
+    return "Available commands: /help, /model"
+
+def show_model(text):
+    return f"Model: {agent.llm.model}"
+
+chat.command("/help", show_help)
+chat.command("/model", show_model)
+
+chat.run()
+```
+
 ## Statusleiste
 
 Zeigt Informationen in Echtzeit, aufgeteilt auf drei Spalten:
 
 ```
-🤖 Assistant    ◐ Thinking (1/10)    co/gpt-4o  1,234 tok  $0.0012
+🤖 assistant    ◐ Thinking (1/100)    gpt-4o  1,234 tok (234 new · 1,000 cached)  $0.0012
 ```
 
 - **Links:** Name des Agenten
 - **Mitte:** Aktueller Status mit Iteration
-- **Rechts:** Modell, Anzahl der Tokens, Kosten
+- **Rechts:** Modell, nach dem ersten Modellaufruf auch Anzahl der Tokens und Kosten
 
 ## Anpassen
 
@@ -132,15 +151,17 @@ chat = Chat(
     agent=agent,
     title="Gmail Agent",
     welcome="**Gmail Assistant**\n\nI can search, read, and send emails.",
-    hints=["/ commands", "@ mentions", "Enter send"],
+    hints=["/ commands", "Enter send"],
     triggers={
         "/": [
             CommandItem(main="/inbox", prefix="📥", id="/inbox"),
             CommandItem(main="/sent", prefix="📤", id="/sent"),
-            CommandItem(main="/compose", prefix="✏️", id="/compose"),
         ]
     }
 )
+
+chat.command("/inbox", lambda text: gmail.read_inbox())
+chat.command("/sent", lambda text: gmail.get_sent_emails())
 
 chat.run()
 ```

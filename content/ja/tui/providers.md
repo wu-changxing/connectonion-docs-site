@@ -1,9 +1,9 @@
 ---
 title: "自動補完プロバイダー：Python ターミナル UI | ConnectOnion"
-description: "Input と CommandPalette の自動補完にデータを供給するプロバイダーです。ConnectOnion での使い方を、Python の例と設定方法とあわせて説明します。"
+description: "Input の自動補完にデータを供給するプロバイダーです。ConnectOnion での使い方を、Python の例と設定方法とあわせて説明します。"
 heading: "自動補完のプロバイダー"
-lead: "Input と CommandPalette の自動補完にデータを供給するプロバイダー"
-source: "12576c9f962a"
+lead: "Input の自動補完にデータを供給するプロバイダー"
+source: "94e465d2fb18"
 anchors: ["quick-start","staticprovider","simple-display-value","with-descriptions","with-icons","fileprovider","custom-provider","provider-protocol","built-in-providers","fileprovider-2","staticprovider-2","related"]
 ---
 

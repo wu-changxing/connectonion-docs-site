@@ -1,9 +1,9 @@
 ---
 title: "Provider für Autovervollständigung in Python | ConnectOnion"
-description: "Datenquellen für die Autovervollständigung in Input und CommandPalette. So nutzt du die Provider in ConnectOnion, mit Python-Beispielen und Hinweisen zur Konfiguration."
+description: "Datenquellen für die Autovervollständigung in Input. So nutzt du die Provider in ConnectOnion, mit Python-Beispielen und Hinweisen zur Konfiguration."
 heading: "Provider für Autovervollständigung"
-lead: "Datenquellen für die Autovervollständigung in Input und CommandPalette"
-source: "12576c9f962a"
+lead: "Datenquellen für die Autovervollständigung in Input"
+source: "94e465d2fb18"
 anchors: ["quick-start","staticprovider","simple-display-value","with-descriptions","with-icons","fileprovider","custom-provider","provider-protocol","built-in-providers","fileprovider-2","staticprovider-2","related"]
 ---
 

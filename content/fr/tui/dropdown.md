@@ -3,7 +3,7 @@ title: "Dropdown : liste déroulante de terminal en Python | ConnectOnion"
 description: "Liste de sélection pour les menus d’autocomplétion. Apprenez à utiliser Dropdown dans ConnectOnion, avec des exemples Python et des conseils de configuration."
 heading: "Dropdown"
 lead: "Liste de sélection pour les menus d’autocomplétion"
-source: "06c7a704e1a0"
+source: "b96274b63592"
 anchors: ["quick-start","dropdownitem","simple-item","with-description","contact-style","api","dropdownitem-2","dropdown","file-icons"]
 ---
 
@@ -104,5 +104,8 @@ Icônes intégrées pour les types de fichiers courants :
 | 📁 | dossier |
 | 📄 | fichier (par défaut) |
 | 🐍 | .py |
-| 📜 | .js, .ts |
-| ⚙️ | .json, .yaml |
+| 📜 | .js, .jsx |
+| 📘 | .ts, .tsx |
+| 📋 | .json |
+| 📝 | .md, .mdx |
+| ⚙️ | .yml, .yaml |

@@ -3,7 +3,7 @@ title: "Dropdown: menu suspenso no terminal em Python | ConnectOnion"
 description: "Lista de seleção para menus de autocompletar. Aprenda a usar o Dropdown no ConnectOnion com exemplos em Python e orientações de configuração."
 heading: "Dropdown"
 lead: "Lista de seleção para menus de autocompletar"
-source: "06c7a704e1a0"
+source: "b96274b63592"
 anchors: ["quick-start","dropdownitem","simple-item","with-description","contact-style","api","dropdownitem-2","dropdown","file-icons"]
 ---
 
@@ -104,5 +104,8 @@ dropdown.is_empty            # True if no items
 | 📁 | pasta |
 | 📄 | arquivo (padrão) |
 | 🐍 | .py |
-| 📜 | .js, .ts |
-| ⚙️ | .json, .yaml |
+| 📜 | .js, .jsx |
+| 📘 | .ts, .tsx |
+| 📋 | .json |
+| 📝 | .md, .mdx |
+| ⚙️ | .yml, .yaml |

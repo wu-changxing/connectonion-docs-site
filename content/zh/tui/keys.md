@@ -3,7 +3,7 @@ title: "Python 终端读取键盘按键：getch、read_key | ConnectOnion"
 description: "从 connectonion.tui 导入 getch 和 read_key，读取终端按键，实现用键盘操作的交互。"
 heading: "键盘输入"
 lead: "底层的键盘输入函数"
-source: "c2881d49a53c"
+source: "7cb303061a92"
 anchors: ["quick-start","getch","readkey","return-values","example-navigation-loop","platform-support","unixmacos","windows"]
 ---
 
@@ -27,7 +27,7 @@ key = read_key()  # Returns 'up', 'down', etc.
 from connectonion.tui import getch
 
 ch = getch()
-# Returns: 'a', '1', '\n', etc.
+# Returns: 'a', '1', '\r', etc.
 ```
 
 在 Unix（termios）和 Windows（msvcrt）上都能用。
@@ -50,8 +50,10 @@ key = read_key()
 | `Arrow Down` | `'down'` |
 | `Arrow Left` | `'left'` |
 | `Arrow Right` | `'right'` |
-| `Escape` | `'esc'` |
-| `Enter` | `'\\n'` 或 `'\\r'` |
+| `Escape` | `'esc'`，要等下一个按键到达才返回 |
+| `Shift+Tab` | `'shift+tab'` |
+| `Paste` | `'paste:'` 加上粘贴的文本（需启用 bracketed paste） |
+| `Enter` | `'\r'`（也要处理 `'\n'`） |
 | 普通字符 | 该字符本身 |
 
 ## 示例：导航循环
@@ -69,7 +71,7 @@ while True:
         selected = max(0, selected - 1)
     elif key == 'down':
         selected = min(len(options) - 1, selected + 1)
-    elif key == '\n':
+    elif key in ('\r', '\n'):
         break  # Selected
     elif key == 'esc':
         selected = -1

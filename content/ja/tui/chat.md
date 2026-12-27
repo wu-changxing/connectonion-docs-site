@@ -3,8 +3,8 @@ title: "AI エージェント用のターミナルチャット画面 | ConnectOn
 description: "Chat(agent=agent) を作って chat.run() を呼び出すと、ターミナルで会話できます。スラッシュコマンドと、モデルの状態のリアルタイム表示に対応しています。"
 heading: "Chat"
 lead: "AI エージェントのための、機能のそろったターミナルチャット画面"
-source: "478f6e2345ca"
-anchors: ["quick-start","installation","parameters","thinking-indicator","autocomplete-triggers","status-bar","customizing","example-gmail-agent","included-widgets"]
+source: "fb5a623da0d0"
+anchors: ["quick-start","installation","parameters","thinking-indicator","autocomplete-triggers","custom-commands","status-bar","customizing","example-gmail-agent","included-widgets"]
 ---
 
 ## クイックスタート
@@ -20,23 +20,21 @@ chat.run()
 ```
 
 ```text
-🤖 Assistant    ● Ready    co/gpt-4o  0 tok  $0.0000
-
-Welcome! How can I help?
+🤖 assistant    ● Ready    gpt-4o
 
 ┌─────────────────────────────────────────┐
 │ Type a message... (/ for commands)      │
 └─────────────────────────────────────────┘
-/ commands  •  Enter send  •  Ctrl+D quit
+Enter send  •  Ctrl+D quit
 ```
 
 ## インストール
 
 ```bash
-pip install connectonion[tui]
-# or
-pip install textual textual-autocomplete
+pip install connectonion
 ```
+
+Textual と textual-autocomplete も一緒にインストールされます。
 
 ## パラメーター
 
@@ -44,11 +42,13 @@ pip install textual textual-autocomplete
 | --- | --- | --- |
 | agent | Agent | ConnectOnion のエージェントのインスタンス |
 | handler | Callable | 独自のメッセージハンドラー（agent の代わりに使う） |
-| title | str | ウィンドウのタイトル |
+| title | str | アプリのタイトル。エージェントがないときは、ステータスバーの名前にもなる |
+| subtitle | str | アプリのサブタイトル。デフォルトはエージェントのモデル |
 | welcome | str | 最初に表示するメッセージ（Markdown 対応） |
 | hints | list[str] | フッターのヒント |
 | triggers | dict | 自動補完のトリガー（/、@） |
-| on_error | Callable | 独自のエラーハンドラー |
+| on_error | Callable | 例外を受け取り、表示するメッセージを返す |
+| status_segments | list | 旧オプション。バーには代わりにエージェント名、状態、モデルが表示される |
 
 ## 思考中の表示
 
@@ -80,7 +80,7 @@ chat = Chat(
     triggers={
         "/": [
             CommandItem(main="/help", prefix="?", id="/help"),
-            CommandItem(main="/clear", prefix="⌫", id="/clear"),
+            CommandItem(main="/model", prefix="*", id="/model"),
             CommandItem(main="/quit", prefix="→", id="/quit"),
         ],
         "@": [
@@ -91,17 +91,36 @@ chat = Chat(
 )
 ```
 
+## 独自のコマンド
+
+トリガーは文字を補完するだけです。スラッシュコマンドごとにハンドラーを登録しないと、Chat は "Unknown command" と返します。`/quit`、`/exit`、`/q` は最初から使えます。
+
+```python
+chat = Chat(agent=agent)
+
+def show_help(text):
+    return "Available commands: /help, /model"
+
+def show_model(text):
+    return f"Model: {agent.llm.model}"
+
+chat.command("/help", show_help)
+chat.command("/model", show_model)
+
+chat.run()
+```
+
 ## ステータスバー
 
 3 列のレイアウトで、リアルタイムの情報を表示します。
 
 ```
-🤖 Assistant    ◐ Thinking (1/10)    co/gpt-4o  1,234 tok  $0.0012
+🤖 assistant    ◐ Thinking (1/100)    gpt-4o  1,234 tok (234 new · 1,000 cached)  $0.0012
 ```
 
 - **左：** エージェントの名前
 - **中央：** 現在の状態とイテレーション
-- **右：** モデル、トークン数、コスト
+- **右：** モデル。最初のモデル呼び出しの後は、トークン数とコストも表示
 
 ## カスタマイズ
 
@@ -132,15 +151,17 @@ chat = Chat(
     agent=agent,
     title="Gmail Agent",
     welcome="**Gmail Assistant**\n\nI can search, read, and send emails.",
-    hints=["/ commands", "@ mentions", "Enter send"],
+    hints=["/ commands", "Enter send"],
     triggers={
         "/": [
             CommandItem(main="/inbox", prefix="📥", id="/inbox"),
             CommandItem(main="/sent", prefix="📤", id="/sent"),
-            CommandItem(main="/compose", prefix="✏️", id="/compose"),
         ]
     }
 )
+
+chat.command("/inbox", lambda text: gmail.read_inbox())
+chat.command("/sent", lambda text: gmail.get_sent_emails())
 
 chat.run()
 ```

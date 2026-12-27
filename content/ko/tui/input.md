@@ -3,7 +3,7 @@ title: "Python 터미널 UI 텍스트 입력(Input) | ConnectOnion"
 description: "트리거 기반 자동 완성을 갖춘 스마트 텍스트 입력입니다. ConnectOnion에서 Input을 쓰는 방법을 Python 예제와 설정 안내로 알아보세요."
 heading: "Input"
 lead: "트리거 기반 자동 완성을 갖춘 스마트 텍스트 입력"
-source: "67f239ed8520"
+source: "579b220b1cbe"
 anchors: ["quick-start","features","trigger-autocomplete","hints-and-tips","api","styles","modern","minimal","classic","related"]
 ---
 
@@ -60,6 +60,7 @@ Input(
     max_visible: int = 8,     # Max dropdown items
     console: Console = None,
     style: str = "modern",    # "modern", "minimal", "classic"
+    on_special_key: Callable = None,  # Called on Shift+Tab; return True to consume
 ).run() -> str
 ```
 

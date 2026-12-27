@@ -3,7 +3,7 @@ title: "Lire les touches du clavier en Python (terminal) | ConnectOnion"
 description: "Importez getch et read_key depuis connectonion.tui pour lire les touches dans le terminal et créer des interactions au clavier."
 heading: "Saisie clavier"
 lead: "Primitives de bas niveau pour lire le clavier"
-source: "c2881d49a53c"
+source: "7cb303061a92"
 anchors: ["quick-start","getch","readkey","return-values","example-navigation-loop","platform-support","unixmacos","windows"]
 ---
 
@@ -27,7 +27,7 @@ Lit un seul caractère sans attendre Entrée :
 from connectonion.tui import getch
 
 ch = getch()
-# Returns: 'a', '1', '\n', etc.
+# Returns: 'a', '1', '\r', etc.
 ```
 
 Fonctionne sous Unix (termios) comme sous Windows (msvcrt).
@@ -50,8 +50,10 @@ key = read_key()
 | `Arrow Down` | `'down'` |
 | `Arrow Left` | `'left'` |
 | `Arrow Right` | `'right'` |
-| `Escape` | `'esc'` |
-| `Enter` | `'\\n'` ou `'\\r'` |
+| `Escape` | `'esc'`, à l’arrivée de la touche suivante |
+| `Shift+Tab` | `'shift+tab'` |
+| `Paste` | `'paste:'` suivi du texte, quand le mode bracketed paste est activé |
+| `Enter` | `'\r'` (gérez aussi `'\n'`) |
 | Caractère ordinaire | Le caractère |
 
 ## Exemple : boucle de navigation
@@ -69,7 +71,7 @@ while True:
         selected = max(0, selected - 1)
     elif key == 'down':
         selected = min(len(options) - 1, selected + 1)
-    elif key == '\n':
+    elif key in ('\r', '\n'):
         break  # Selected
     elif key == 'esc':
         selected = -1
