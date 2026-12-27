@@ -1,7 +1,7 @@
 # Gmail CLI (`co gmail`)
 
 Send and read email from your Gmail account right in the terminal — the same
-Gmail API access your agents get from the [Gmail tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md),
+Gmail API access your agents get from the [Gmail tool](../useful_tools/gmail.md),
 as a command.
 
 ## Quick Start
@@ -54,11 +54,14 @@ With no subcommand, prints your most recent emails. Same as `co gmail inbox`.
 co gmail                 # 10 most recent
 co gmail inbox -n 25     # last 25
 co gmail inbox -u        # unread only
-co gmail inbox --since 7d          # everything from the last 7 days
+co gmail inbox --since 7d          # everything in the inbox from the last 7 days
 co gmail inbox --since 7d -n 50    # the newest 50 of them
+co gmail inbox --until 2026-12-01  # the 10 most recent before that date
 ```
 
 With `--since` and no `-n`, the listing is the whole window, not the newest 10.
+`-u` narrows a window too. Sent and archived mail is not in the inbox; search
+for it: `co gmail search "newer_than:7d"`.
 `-n` still caps it, keeping the newest. A numbered list holds 500 rows; a
 bigger window is refused with the next step to take. With `--json`, the window
 comes 500 per page: follow `data.next_cursor` with the same `--since` until it
@@ -227,7 +230,7 @@ co gmail sent
 co gmail sent -n 25
 ```
 
-Read-only listing with full message IDs and its own frozen listing token.
+Read-only listing of who each message went to, with full message IDs and its own frozen listing token.
 Read a sent message directly by ID, or use its row with that token. Older inbox
 and search listings retain their original rows.
 
@@ -245,8 +248,8 @@ Search results use the same full-ID and `--listing` rules as the inbox.
 
 ### `co gmail contact` — Google contacts (experimental)
 
-Experimental: not yet tested against a real Google account. Please report
-problems as a [GitHub issue](https://github.com/openonion/connectonion/issues).
+Experimental. For problems, write to aaron@openonion.ai or open a
+[GitHub issue](https://github.com/openonion/connectonion/issues).
 The same three verbs as `co outlook contact`:
 
 ```bash
@@ -285,9 +288,12 @@ sender on this computer sends it when it is due and exits when nothing is left.
   `co gmail scheduled` (or schedule another), which starts the sender again.
 - **Gmail is signed in as another account by then:** it is not sent, and
   `co gmail scheduled` says so.
-- **A send fails** (network, quota, expired token): it is retried, up to five
+- **This computer is offline, or signed out of Google:** the email waits and is
+  tried again every minute, so it goes out late, once Gmail can be reached.
+- **Gmail refuses the send** (quota, rate limit): it is retried, up to five
   tries, then shown as not sent with the reason.
-- **The sender stopped in the middle of a send:** the email is shown as "may
+- **The sender stopped in the middle of a send, or Gmail's answer was lost** (a
+  timeout, a dropped connection, a server error): the email is shown as "may
   have been sent" and is never sent a second time. Check `co gmail sent`.
 
 `--at` takes `+30m`, `+2h`, or a UTC ISO time with a zone, like Outlook's.
@@ -354,7 +360,7 @@ retain completed files and include each path, hash or error; inspect before retr
 
 Actions need `gmail.modify` or the full-mail grant. Read/list/download operations
 need Gmail read access. No label creation, automatic reply, Drive sharing or
-scheduled sending is added. [DD-068](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/068-gmail-mailbox-pages-and-downloads.md)
+scheduled sending is added. [DD-068](../design-decisions/068-gmail-mailbox-pages-and-downloads.md)
 records the transport and pagination decisions.
 
 ### Human output
@@ -408,8 +414,11 @@ gmail.get_draft(draft["id"])
 | 1, uncertain draft send | `co gmail sent --json` |
 | 2, missing read argument | `co gmail read --help` |
 
-Read the printed cause and next command even when piping output. Provider error
-bodies are omitted. A connection failure after sending can mean the response
+Read the printed cause and next command even when piping output: a failed
+Google request says both on stderr. Provider error bodies are omitted. A limit
+Google applied, full storage, a service that is switched off and an item this
+account may not open are each named, since signing in again fixes none of them.
+A connection failure after sending can mean the response
 was lost after delivery: inspect sent mail before repeating the send or reply.
 
 - **"Google account not connected"** → run `co auth google`.
@@ -430,8 +439,4 @@ was lost after delivery: inspect sent mail before repeating the send or reply.
 
 - [`co outlook`](outlook.md) — same surface for an Outlook mailbox
 - [`co email`](email.md) — your agent's own address, no OAuth needed
-- [Gmail tool](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md) — the full method list for agents
-- [Google Workspace CLI](/guides/google-workspace-cli)
-- [Google Drive CLI](/cli/gdrive)
-- [Google Calendar CLI](/cli/gcalendar)
-- [Google Sheets CLI](/cli/gsheet)
+- [Gmail tool](../useful_tools/gmail.md) — the full method list for agents
