@@ -90,8 +90,10 @@ So bekommt der entfernte WTF Browser das DNS und die Grenze der öffentlichen IP
 Ein Browser auf einem Server von Google Cloud, gestartet mit der privaten Ausgangsrichtlinie und ohne direkten Ausweg, geht über einen Laptop in Sydney ins Internet:
 
 ```text
-the server's own address        34.21.243.229
-what the site saw               129.94.43.159   (the laptop's)
+the server's own address        203.0.113.10
+what the site saw               198.51.100.24   (the laptop's)
 ```
+
+Die Adressen hier sind Beispiele.
 
 Ohne die Freigabe meldet dieselbe Anfrage die Adresse des Servers. Genau deshalb gibt es diesen Befehl.

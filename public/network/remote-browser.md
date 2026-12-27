@@ -56,7 +56,7 @@ finds it by itself, and nothing about it travels in the start request.
 
 Measured 2026-09-02 on a Google Cloud server (`35.229.135.74`) with the paid
 Onion engine, egressing through a laptop behind a home NAT in Sydney:
-`https://api.ipify.org` and `https://ifconfig.me/ip` both saw `129.94.43.159`.
+`https://api.ipify.org` and `https://ifconfig.me/ip` both saw the laptop's address, shown here as the example `198.51.100.24`.
 After `co proxy stop` the same tab got `ERR_TUNNEL_CONNECTION_FAILED` — no
 fallback to the server's address. The session cost one interval, $0.025.
 

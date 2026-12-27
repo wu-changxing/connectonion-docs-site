@@ -90,8 +90,10 @@ CONNECT 93.184.216.34:443      ← final Laptop dial
 Google Cloud のサーバー上のブラウザを、プライベートの外向き通信ポリシーを適用し、直接接続への切り替えなしで起動しました。通信は、シドニーにあるノートパソコンを通って外に出ています。
 
 ```text
-the server's own address        34.21.243.229
-what the site saw               129.94.43.159   (the laptop's)
+the server's own address        203.0.113.10
+what the site saw               198.51.100.24   (the laptop's)
 ```
+
+アドレスは例です。
 
 共有なしで同じリクエストを送ると、サーバーのアドレスが返ります。それこそが、このコマンドがある理由です。

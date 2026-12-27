@@ -90,8 +90,10 @@ CONNECT 93.184.216.34:443      ← final Laptop dial
 직접 연결 대체 경로 없이 비공개 이그레스 정책으로 실행한 Google Cloud 서버의 브라우저가 시드니에 있는 노트북을 거쳐 나가는 모습입니다.
 
 ```text
-the server's own address        34.21.243.229
-what the site saw               129.94.43.159   (the laptop's)
+the server's own address        203.0.113.10
+what the site saw               198.51.100.24   (the laptop's)
 ```
+
+주소는 예시입니다.
 
 공유 없이 같은 요청을 보내면 서버의 주소가 나옵니다. 이 명령이 존재하는 이유가 바로 그것입니다.
