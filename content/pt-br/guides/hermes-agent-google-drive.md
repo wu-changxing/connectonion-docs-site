@@ -3,8 +3,8 @@ title: "Como conectar o Hermes Agent ao Google Drive? | ConnectOnion"
 description: "Para conectar o Hermes Agent ao Google Drive, execute co auth google depois da configuração inicial. Em seguida, teste este pedido somente leitura com hermes chat --oneshot -q: “Liste, apenas pelo nome, os prováveis documentos de planejamento para uma revisão semanal.”"
 heading: "Como conectar o Hermes Agent ao Google Drive?"
 lead: "Para conectar o Hermes Agent ao Google Drive, execute co auth google depois da configuração inicial. Em seguida, teste este pedido somente leitura com hermes chat --oneshot -q: “Liste, apenas pelo nome, os prováveis documentos de planejamento para uma revisão semanal.”"
-source: "55ef36e791d0"
-anchors: ["hermes-agent-google-drive-cli-mcp-skills","google-drive","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-google-drive","will-a-search-upload-local-changes","related"]
+source: "fc34bef9f168"
+anchors: ["hermes-agent-google-drive-cli-mcp-skills","google-drive","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-google-drive","will-a-search-upload-local-changes","related"]
 ---
 
 Para conectar o Hermes Agent ao Google Drive, execute `co auth google` depois da configuração inicial. Em seguida, teste este pedido somente leitura com `hermes chat --oneshot -q`: “Liste, apenas pelo nome, os prováveis documentos de planejamento para uma revisão semanal.”
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Verifique com um prompt se a regra se aplica
+## 5. Confira se o Hermes encontra as skills do co
 
 Procure as skills que começam com co-. Revise o resultado da execução única antes de agendar qualquer coisa. No cron, especifique o comando exato, somente leitura, e pare em caso de erro. Nunca autorize respostas ou alterações em um prompt agendado.
 

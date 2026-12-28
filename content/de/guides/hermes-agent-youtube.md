@@ -3,8 +3,8 @@ title: "Hermes Agent mit YouTube verbinden | ConnectOnion"
 description: "Um Hermes Agent mit YouTube zu verbinden, führst du nach der Einrichtung co auth google aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Wähl einen aktuellen Upload für eine Zusammenfassung aus und zitiere seinen Titel.“"
 heading: "Wie verbinde ich Hermes Agent mit YouTube?"
 lead: "Um Hermes Agent mit YouTube zu verbinden, führst du nach der Einrichtung co auth google aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Wähl einen aktuellen Upload für eine Zusammenfassung aus und zitiere seinen Titel.“"
-source: "1723b83e4d53"
-anchors: ["hermes-agent-youtube-cli-mcp-skills","youtube","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-youtube","does-a-dry-run-publish-the-video","related"]
+source: "d34220a85b6b"
+anchors: ["hermes-agent-youtube-cli-mcp-skills","youtube","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-youtube","does-a-dry-run-publish-the-video","related"]
 ---
 
 Um Hermes Agent mit YouTube zu verbinden, führst du nach der Einrichtung `co auth google` aus. Probier dann mit `hermes chat --oneshot -q` diese rein lesende Anfrage: „Wähl einen aktuellen Upload für eine Zusammenfassung aus und zitiere seinen Titel.“
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Prüfen, ob die Regel greift und nachfragt
+## 5. Prüfen, ob Hermes die co-Skills findet
 
 Achte auf Skills, die mit co- beginnen. Sieh dir das Ergebnis des einmaligen Laufs an, bevor du etwas planst. Gib für Cron den genauen, rein lesenden Befehl an und lass den Job bei Fehlern anhalten. Erlaub in einem geplanten Prompt nie Antworten oder Änderungen.
 

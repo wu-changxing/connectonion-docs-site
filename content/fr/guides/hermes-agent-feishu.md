@@ -3,8 +3,8 @@ title: "Comment connecter Hermes Agent à Feishu / Lark ? | ConnectOnion"
 description: "Pour connecter Hermes Agent à Feishu / Lark, lancez co auth feishu après l’installation. Essayez ensuite avec hermes chat --oneshot -q, en lecture seule : « Repère les groupes marqués comme externes pour que je puisse les exclure d’un résumé. »"
 heading: "Comment connecter Hermes Agent à Feishu / Lark ?"
 lead: "Pour connecter Hermes Agent à Feishu / Lark, lancez co auth feishu après l’installation. Essayez ensuite avec hermes chat --oneshot -q, en lecture seule : « Repère les groupes marqués comme externes pour que je puisse les exclure d’un résumé. »"
-source: "98de2668c7ac"
-anchors: ["hermes-agent-feishu-lark-cli-mcp-skills","feishu-lark","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-feishu-lark","can-the-bot-import-my-personal-chat-history","related"]
+source: "3dc8ec8522ec"
+anchors: ["hermes-agent-feishu-lark-cli-mcp-skills","feishu-lark","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-feishu-lark","can-the-bot-import-my-personal-chat-history","related"]
 ---
 
 Pour connecter Hermes Agent à Feishu / Lark, lancez `co auth feishu` après l’installation. Essayez ensuite avec `hermes chat --oneshot -q`, en lecture seule : « Repère les groupes marqués comme externes pour que je puisse les exclure d’un résumé. »
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Vérifiez que la règle correspond et renvoie prompt
+## 5. Vérifiez que Hermes trouve les skills co
 
 Cherchez les skills co-. Relisez le résultat d’une exécution ponctuelle avant de planifier quoi que ce soit. Pour cron, indiquez la commande exacte en lecture seule et arrêtez en cas d’erreur. N’autorisez jamais de réponses ni de modifications dans un prompt planifié.
 

@@ -3,8 +3,8 @@ title: "Hermes Agent mit Feishu / Lark verbinden | ConnectOnion"
 description: "Um Hermes Agent mit Feishu / Lark zu verbinden, führst du nach der Einrichtung co auth feishu aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Finde Gruppen, die als extern markiert sind, damit ich sie aus einer Zusammenfassung heraushalten kann.“"
 heading: "Wie verbinde ich Hermes Agent mit Feishu / Lark?"
 lead: "Um Hermes Agent mit Feishu / Lark zu verbinden, führst du nach der Einrichtung co auth feishu aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Finde Gruppen, die als extern markiert sind, damit ich sie aus einer Zusammenfassung heraushalten kann.“"
-source: "98de2668c7ac"
-anchors: ["hermes-agent-feishu-lark-cli-mcp-skills","feishu-lark","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-feishu-lark","can-the-bot-import-my-personal-chat-history","related"]
+source: "3dc8ec8522ec"
+anchors: ["hermes-agent-feishu-lark-cli-mcp-skills","feishu-lark","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-feishu-lark","can-the-bot-import-my-personal-chat-history","related"]
 ---
 
 Um Hermes Agent mit Feishu / Lark zu verbinden, führst du nach der Einrichtung `co auth feishu` aus. Probier dann mit `hermes chat --oneshot -q` diese rein lesende Anfrage: „Finde Gruppen, die als extern markiert sind, damit ich sie aus einer Zusammenfassung heraushalten kann.“
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Prüfen, ob die Regel greift und nachfragt
+## 5. Prüfen, ob Hermes die co-Skills findet
 
 Achte auf Skills, die mit co- beginnen. Sieh dir das Ergebnis des einmaligen Laufs an, bevor du etwas planst. Gib für Cron den genauen, rein lesenden Befehl an und lass den Job bei Fehlern anhalten. Erlaub in einem geplanten Prompt nie Antworten oder Änderungen.
 

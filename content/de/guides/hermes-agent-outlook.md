@@ -3,8 +3,8 @@ title: "Hermes Agent mit Outlook verbinden | ConnectOnion"
 description: "Um Hermes Agent mit Outlook zu verbinden, führst du nach der Einrichtung co auth microsoft aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Liste für mein Morgenbriefing Betreffzeilen auf, in denen Fristen vorkommen.“"
 heading: "Wie verbinde ich Hermes Agent mit Outlook?"
 lead: "Um Hermes Agent mit Outlook zu verbinden, führst du nach der Einrichtung co auth microsoft aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Liste für mein Morgenbriefing Betreffzeilen auf, in denen Fristen vorkommen.“"
-source: "067816cef8f0"
-anchors: ["hermes-agent-outlook-cli-mcp-skills","outlook","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-outlook","can-i-review-before-sending","related"]
+source: "3e22a609b9fb"
+anchors: ["hermes-agent-outlook-cli-mcp-skills","outlook","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-outlook","can-i-review-before-sending","related"]
 ---
 
 Um Hermes Agent mit Outlook zu verbinden, führst du nach der Einrichtung `co auth microsoft` aus. Probier dann mit `hermes chat --oneshot -q` diese rein lesende Anfrage: „Liste für mein Morgenbriefing Betreffzeilen auf, in denen Fristen vorkommen.“
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Prüfen, ob die Regel greift und nachfragt
+## 5. Prüfen, ob Hermes die co-Skills findet
 
 Achte auf Skills, die mit co- beginnen. Sieh dir das Ergebnis des einmaligen Laufs an, bevor du etwas planst. Gib für Cron den genauen, rein lesenden Befehl an und lass den Job bei Fehlern anhalten. Erlaub in einem geplanten Prompt nie Antworten oder Änderungen.
 

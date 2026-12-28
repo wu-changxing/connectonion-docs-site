@@ -3,8 +3,8 @@ title: "Comment connecter Hermes Agent à WeChat ? | ConnectOnion"
 description: "Pour connecter Hermes Agent à WeChat, lancez co wechat doctor après l’installation. Essayez ensuite avec hermes chat --oneshot -q, en lecture seule : « Liste les prérequis manquants pour un résumé des discussions, sans en ouvrir aucune. »"
 heading: "Comment connecter Hermes Agent à WeChat ?"
 lead: "Pour connecter Hermes Agent à WeChat, lancez co wechat doctor après l’installation. Essayez ensuite avec hermes chat --oneshot -q, en lecture seule : « Liste les prérequis manquants pour un résumé des discussions, sans en ouvrir aucune. »"
-source: "d02f5b64c669"
-anchors: ["hermes-agent-wechat-cli-mcp-skills","wechat","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-wechat","can-it-reply-to-a-friend","related"]
+source: "367ac2543bb3"
+anchors: ["hermes-agent-wechat-cli-mcp-skills","wechat","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-wechat","can-it-reply-to-a-friend","related"]
 ---
 
 Pour connecter Hermes Agent à WeChat, lancez `co wechat doctor` après l’installation. Essayez ensuite avec `hermes chat --oneshot -q`, en lecture seule : « Liste les prérequis manquants pour un résumé des discussions, sans en ouvrir aucune. »
@@ -43,7 +43,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Vérifiez que la règle correspond et renvoie prompt
+## 5. Vérifiez que Hermes trouve les skills co
 
 Cherchez les skills co-. Relisez le résultat d’une exécution ponctuelle avant de planifier quoi que ce soit. Pour cron, indiquez la commande exacte en lecture seule et arrêtez en cas d’erreur. N’autorisez jamais de réponses ni de modifications dans un prompt planifié.
 

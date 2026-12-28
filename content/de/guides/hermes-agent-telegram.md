@@ -3,8 +3,8 @@ title: "Hermes Agent mit Telegram verbinden | ConnectOnion"
 description: "Um Hermes Agent mit Telegram zu verbinden, führst du nach der Einrichtung co telegram check aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Fass den Zustand des Listeners zusammen, ohne Updates zu verbrauchen.“"
 heading: "Wie verbinde ich Hermes Agent mit Telegram?"
 lead: "Um Hermes Agent mit Telegram zu verbinden, führst du nach der Einrichtung co telegram check aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Fass den Zustand des Listeners zusammen, ohne Updates zu verbrauchen.“"
-source: "97e89d835026"
-anchors: ["hermes-agent-telegram-cli-mcp-skills","telegram","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-telegram","can-i-automate-incoming-messages","related"]
+source: "4230f4a4bbbe"
+anchors: ["hermes-agent-telegram-cli-mcp-skills","telegram","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-telegram","can-i-automate-incoming-messages","related"]
 ---
 
 Um Hermes Agent mit Telegram zu verbinden, führst du nach der Einrichtung `co telegram check` aus. Probier dann mit `hermes chat --oneshot -q` diese rein lesende Anfrage: „Fass den Zustand des Listeners zusammen, ohne Updates zu verbrauchen.“
@@ -43,7 +43,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Prüfen, ob die Regel greift und nachfragt
+## 5. Prüfen, ob Hermes die co-Skills findet
 
 Achte auf Skills, die mit co- beginnen. Sieh dir das Ergebnis des einmaligen Laufs an, bevor du etwas planst. Gib für Cron den genauen, rein lesenden Befehl an und lass den Job bei Fehlern anhalten. Erlaub in einem geplanten Prompt nie Antworten oder Änderungen.
 

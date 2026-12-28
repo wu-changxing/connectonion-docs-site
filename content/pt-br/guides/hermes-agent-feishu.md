@@ -3,8 +3,8 @@ title: "Como conectar o Hermes Agent ao Feishu / Lark? | ConnectOnion"
 description: "Para conectar o Hermes Agent ao Feishu / Lark, execute co auth feishu depois da configuração inicial. Em seguida, teste este pedido somente leitura com hermes chat --oneshot -q: “Identifique os grupos marcados como externos para que eu possa excluí-los de um resumo.”"
 heading: "Como conectar o Hermes Agent ao Feishu / Lark?"
 lead: "Para conectar o Hermes Agent ao Feishu / Lark, execute co auth feishu depois da configuração inicial. Em seguida, teste este pedido somente leitura com hermes chat --oneshot -q: “Identifique os grupos marcados como externos para que eu possa excluí-los de um resumo.”"
-source: "98de2668c7ac"
-anchors: ["hermes-agent-feishu-lark-cli-mcp-skills","feishu-lark","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-feishu-lark","can-the-bot-import-my-personal-chat-history","related"]
+source: "3dc8ec8522ec"
+anchors: ["hermes-agent-feishu-lark-cli-mcp-skills","feishu-lark","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-feishu-lark","can-the-bot-import-my-personal-chat-history","related"]
 ---
 
 Para conectar o Hermes Agent ao Feishu / Lark, execute `co auth feishu` depois da configuração inicial. Em seguida, teste este pedido somente leitura com `hermes chat --oneshot -q`: “Identifique os grupos marcados como externos para que eu possa excluí-los de um resumo.”
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Verifique com um prompt se a regra se aplica
+## 5. Confira se o Hermes encontra as skills do co
 
 Procure as skills que começam com co-. Revise o resultado da execução única antes de agendar qualquer coisa. No cron, especifique o comando exato, somente leitura, e pare em caso de erro. Nunca autorize respostas ou alterações em um prompt agendado.
 

@@ -3,8 +3,8 @@ title: "Hermes Agent Outlook 연동 방법 | ConnectOnion"
 description: "Hermes Agent를 아웃룩(Outlook)에 연결하려면 설정을 마친 뒤 co auth microsoft를 실행하세요. 그런 다음 hermes chat --oneshot -q로 읽기 전용 요청을 시험해 보세요. “아침 브리핑에 쓸 수 있게 마감일을 언급한 제목을 나열해 줘.”"
 heading: "Hermes Agent를 Outlook에 연결하는 방법"
 lead: "Hermes Agent를 Outlook에 연결하려면 설정을 마친 뒤 co auth microsoft를 실행하세요. 그런 다음 hermes chat --oneshot -q로 읽기 전용 요청을 시험해 보세요. “아침 브리핑에 쓸 수 있게 마감일을 언급한 제목을 나열해 줘.”"
-source: "067816cef8f0"
-anchors: ["hermes-agent-outlook-cli-mcp-skills","outlook","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-outlook","can-i-review-before-sending","related"]
+source: "3e22a609b9fb"
+anchors: ["hermes-agent-outlook-cli-mcp-skills","outlook","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-outlook","can-i-review-before-sending","related"]
 ---
 
 Hermes Agent를 Outlook에 연결하려면 설정을 마친 뒤 `co auth microsoft`를 실행하세요. 그런 다음 `hermes chat --oneshot -q`로 읽기 전용 요청을 시험해 보세요. “아침 브리핑에 쓸 수 있게 마감일을 언급한 제목을 나열해 줘.”
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. 프롬프트로 규칙 적용 확인하기
+## 5. Hermes가 co 스킬을 찾는지 확인하기
 
 co-로 시작하는 스킬이 있는지 보세요. 무엇이든 예약하기 전에 한 번 실행한 결과를 먼저 검토하세요. cron에는 실행할 읽기 전용 명령을 정확히 지정하고, 오류가 나면 멈추게 하세요. 예약 프롬프트에서 답장이나 변경을 절대 허용하지 마세요.
 

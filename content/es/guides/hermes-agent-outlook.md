@@ -3,8 +3,8 @@ title: "¿Cómo conectar Hermes Agent con Outlook? | ConnectOnion"
 description: "Para conectar Hermes Agent con Outlook, ejecuta co auth microsoft después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Lista los asuntos que mencionen fechas límite para mi informe de la mañana”."
 heading: "¿Cómo conectar Hermes Agent con Outlook?"
 lead: "Para conectar Hermes Agent con Outlook, ejecuta co auth microsoft después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Lista los asuntos que mencionen fechas límite para mi informe de la mañana”."
-source: "067816cef8f0"
-anchors: ["hermes-agent-outlook-cli-mcp-skills","outlook","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-outlook","can-i-review-before-sending","related"]
+source: "3e22a609b9fb"
+anchors: ["hermes-agent-outlook-cli-mcp-skills","outlook","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-outlook","can-i-review-before-sending","related"]
 ---
 
 Para conectar Hermes Agent con Outlook, ejecuta `co auth microsoft` después de la configuración inicial. Luego prueba esta petición de solo lectura con `hermes chat --oneshot -q`: “Lista los asuntos que mencionen fechas límite para mi informe de la mañana”.
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Comprueba que la regla coincide y pide confirmación
+## 5. Comprueba que Hermes encuentra las skills de co
 
 Busca las skills que empiezan por co-. Revisa el resultado de una sola ejecución antes de programar nada. Para cron, indica el comando exacto de solo lectura y haz que se detenga si hay errores. Nunca autorices respuestas ni cambios en un prompt programado.
 

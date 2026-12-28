@@ -39,6 +39,7 @@ export type Instructions = {
   only: string
   codex: string
   verify: string
+  found?: string // step 5 for Hermes, which has a skill list to check and no rule
   expected: string
   tested: string
   hermes: string
@@ -63,7 +64,7 @@ function setup(agent: Agent, probe: string, t: Instructions): GuideStep[] {
     case 'hermes-agent':
       return [
         { name: t.configure, text: t.hermes, lang: 'yaml', code: 'skills:\n  external_dirs:\n    - ~/.claude/skills' },
-        { name: t.verify, text: t.discover, code: 'hermes skills list | grep co-' },
+        { name: t.found ?? t.verify, text: t.discover, code: 'hermes skills list | grep co-' },
       ]
     case 'opencode':
       return [{ name: t.configure, text: t.opencode, code: `opencode run "${t.list}"` }]

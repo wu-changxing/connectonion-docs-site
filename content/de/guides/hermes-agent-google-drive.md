@@ -3,8 +3,8 @@ title: "Hermes Agent mit Google Drive verbinden | ConnectOnion"
 description: "Um Hermes Agent mit Google Drive zu verbinden, führst du nach der Einrichtung co auth google aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Liste wahrscheinliche Planungsdokumente für einen Wochenrückblick auf, nur mit Namen.“"
 heading: "Wie verbinde ich Hermes Agent mit Google Drive?"
 lead: "Um Hermes Agent mit Google Drive zu verbinden, führst du nach der Einrichtung co auth google aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Liste wahrscheinliche Planungsdokumente für einen Wochenrückblick auf, nur mit Namen.“"
-source: "55ef36e791d0"
-anchors: ["hermes-agent-google-drive-cli-mcp-skills","google-drive","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-google-drive","will-a-search-upload-local-changes","related"]
+source: "fc34bef9f168"
+anchors: ["hermes-agent-google-drive-cli-mcp-skills","google-drive","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-google-drive","will-a-search-upload-local-changes","related"]
 ---
 
 Um Hermes Agent mit Google Drive zu verbinden, führst du nach der Einrichtung `co auth google` aus. Probier dann mit `hermes chat --oneshot -q` diese rein lesende Anfrage: „Liste wahrscheinliche Planungsdokumente für einen Wochenrückblick auf, nur mit Namen.“
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Prüfen, ob die Regel greift und nachfragt
+## 5. Prüfen, ob Hermes die co-Skills findet
 
 Achte auf Skills, die mit co- beginnen. Sieh dir das Ergebnis des einmaligen Laufs an, bevor du etwas planst. Gib für Cron den genauen, rein lesenden Befehl an und lass den Job bei Fehlern anhalten. Erlaub in einem geplanten Prompt nie Antworten oder Änderungen.
 

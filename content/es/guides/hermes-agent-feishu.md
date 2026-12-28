@@ -3,8 +3,8 @@ title: "¿Cómo conectar Hermes Agent con Feishu o Lark? | ConnectOnion"
 description: "Para conectar Hermes Agent con Feishu o Lark, ejecuta co auth feishu después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Identifica los grupos marcados como externos para que pueda excluirlos de un resumen”."
 heading: "¿Cómo conectar Hermes Agent con Feishu o Lark?"
 lead: "Para conectar Hermes Agent con Feishu o Lark, ejecuta co auth feishu después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Identifica los grupos marcados como externos para que pueda excluirlos de un resumen”."
-source: "98de2668c7ac"
-anchors: ["hermes-agent-feishu-lark-cli-mcp-skills","feishu-lark","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-feishu-lark","can-the-bot-import-my-personal-chat-history","related"]
+source: "3dc8ec8522ec"
+anchors: ["hermes-agent-feishu-lark-cli-mcp-skills","feishu-lark","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-feishu-lark","can-the-bot-import-my-personal-chat-history","related"]
 ---
 
 Para conectar Hermes Agent con Feishu o Lark, ejecuta `co auth feishu` después de la configuración inicial. Luego prueba esta petición de solo lectura con `hermes chat --oneshot -q`: “Identifica los grupos marcados como externos para que pueda excluirlos de un resumen”.
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Comprueba que la regla coincide y pide confirmación
+## 5. Comprueba que Hermes encuentra las skills de co
 
 Busca las skills que empiezan por co-. Revisa el resultado de una sola ejecución antes de programar nada. Para cron, indica el comando exacto de solo lectura y haz que se detenga si hay errores. Nunca autorices respuestas ni cambios en un prompt programado.
 

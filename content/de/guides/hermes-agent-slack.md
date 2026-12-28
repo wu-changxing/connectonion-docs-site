@@ -3,8 +3,8 @@ title: "Hermes Agent mit Slack verbinden | ConnectOnion"
 description: "Um Hermes Agent mit Slack zu verbinden, führst du nach der Einrichtung co auth slack aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Zähl Channels und Direktnachrichten getrennt, ohne Namen auszugeben.“"
 heading: "Wie verbinde ich Hermes Agent mit Slack?"
 lead: "Um Hermes Agent mit Slack zu verbinden, führst du nach der Einrichtung co auth slack aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Zähl Channels und Direktnachrichten getrennt, ohne Namen auszugeben.“"
-source: "26cbc2bc8ed1"
-anchors: ["hermes-agent-slack-cli-mcp-skills","slack","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-slack","why-is-a-private-channel-missing","related"]
+source: "5eb0b559a384"
+anchors: ["hermes-agent-slack-cli-mcp-skills","slack","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-slack","why-is-a-private-channel-missing","related"]
 ---
 
 Um Hermes Agent mit Slack zu verbinden, führst du nach der Einrichtung `co auth slack` aus. Probier dann mit `hermes chat --oneshot -q` diese rein lesende Anfrage: „Zähl Channels und Direktnachrichten getrennt, ohne Namen auszugeben.“
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Prüfen, ob die Regel greift und nachfragt
+## 5. Prüfen, ob Hermes die co-Skills findet
 
 Achte auf Skills, die mit co- beginnen. Sieh dir das Ergebnis des einmaligen Laufs an, bevor du etwas planst. Gib für Cron den genauen, rein lesenden Befehl an und lass den Job bei Fehlern anhalten. Erlaub in einem geplanten Prompt nie Antworten oder Änderungen.
 
