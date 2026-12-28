@@ -13,7 +13,7 @@ co auth microsoft
 What happens:
 1. Starts a temporary `127.0.0.1` callback with an ephemeral encryption key
 2. Opens Microsoft OAuth in your browser
-3. You authorize Mail + Contacts + Calendar permissions
+3. You authorize Mail, Calendar, Contacts, OneNote, OneDrive, Teams chats and To Do in one consent
 4. Microsoft returns an encrypted result directly to the CLI callback
 5. Only after that succeeds, the CLI saves credentials to local `.env` and global `~/.co/keys.env`
 6. Ready to use Outlook and Microsoft Calendar tools immediately
@@ -62,23 +62,89 @@ MICROSOFT_EMAIL=your.email@outlook.com
 
 ## Permissions Requested
 
-When you run `co auth microsoft`, we request these Microsoft Graph API scopes:
+`co auth microsoft` asks once for everything an agent or co rem can use
+(#1887). Every scope below is one you can grant yourself: none needs an
+administrator (Microsoft's permissions reference, delegated
+`AdminConsentRequired: No`).
 
-| Scope | Purpose | What agents can do |
-|-------|---------|-------------------|
-| `Mail.ReadWrite` | Read and manage user emails | Read inbox, search, mark read, archive |
-| `Mail.Send` | Send emails on your behalf | Send emails via Outlook |
-| `Contacts.ReadWrite` | Manage personal Outlook contacts | Add, list, and search contacts |
-| `Calendars.Read` | Read calendar events | Read your calendar to check availability |
-| `Calendars.ReadWrite` | Create/modify calendar events | Create and update events |
-| `User.Read` | Get your profile | Identify which Microsoft account is connected |
-| `offline_access` | Refresh tokens | Keep credentials working without re-auth |
+| Source | Scopes | What agents can do |
+|--------|--------|--------------------|
+| Mail | `Mail.ReadWrite`, `Mail.Send`, `Mail.Read.Shared` | Read, search, mark read, archive, send; read shared mailboxes |
+| Calendar | `Calendars.Read`, `Calendars.ReadWrite`, `Calendars.Read.Shared` | Read availability, create and update events; read shared calendars |
+| Contacts, people | `Contacts.ReadWrite`, `People.Read`, `User.ReadBasic.All` | Add and search contacts; the people you work with most; names in your organisation's directory |
+| **OneNote** | `Notes.ReadWrite`, `Notes.ReadWrite.All` | List, read and create pages in your notebooks; on a work or school account also ones shared with you, including Class Notebooks. A personal account accepts only `Notes.ReadWrite` |
+| **OneDrive, SharePoint** | `Files.Read.All`, `Sites.Read.All` | Read your files, files shared with you, and documents on SharePoint sites you can open |
+| **Teams** | `Chat.Read`, `Team.ReadBasic.All`, `Channel.ReadBasic.All`, `OnlineMeetings.Read` | Read your 1:1 and group chats, team and channel names, meeting details |
+| **To Do**, settings | `Tasks.ReadWrite`, `MailboxSettings.Read` | Your task lists; your time zone and working hours |
+| Account | `User.Read`, `offline_access` | Which account is connected; stay signed in |
 
-**Privacy**: We only request the permissions needed. The CLI does not expose
-email deletion and cannot access OneDrive or other unrelated services.
+**Left out on purpose:** Teams channel posts (`ChannelMessage.Read.All`) and
+meeting transcripts and recordings. Each needs an administrator's consent, and
+one such scope makes the whole sign-in fail for most school and company
+accounts.
 
-The contact CLI currently exposes only add, list, and search. Microsoft grants
-`Contacts.ReadWrite` because Graph requires that scope to create a contact.
+### Teams meeting transcripts, added on their own
+
+Someone who wants Teams transcripts (for `co teams-meeting`) adds them to the
+sign-in they already have, in a separate step:
+
+```bash
+co auth microsoft --transcripts
+```
+
+It asks Microsoft for `OnlineMeetingTranscript.Read.All` alone; everything else
+the account approved stays as it is, and the plain `co auth microsoft` (full,
+`--core` or `--read-only`) still asks for exactly the list above. Work or school
+accounts only; Microsoft offers transcripts to no personal account.
+
+This permission needs an administrator's approval. When Microsoft asks for it,
+the command prints the link to send them, which approves transcripts and
+nothing else, so the standard link below never grows:
+
+```
+https://oo.openonion.ai/api/v1/oauth/microsoft/admin-consent?profile=transcripts
+```
+
+If the approval is refused, or you approve with another account, nothing is
+saved and your sign-in keeps working. A tenant can also switch off Graph access
+to transcripts in the Teams admin center; Graph then answers 403 with
+`GraphAccessToTranscriptsDisabled`, whatever was approved.
+
+### When the full sign-in is refused
+
+Microsoft's consent screen is all or nothing: Accept or Cancel. Some
+organisations also block users from granting this much. When that happens,
+`co auth microsoft` says which it was and offers the core set (mail,
+calendar, contacts, the people you work with), which is what it asked for
+before 1.8.9:
+
+```bash
+co auth microsoft          # everything above; offers --core if refused
+co auth microsoft --core   # mail, calendar, contacts and people only
+```
+
+Each tool checks its own scope. `OneNote()` or `co onenote` without a
+OneNote scope says so and names `co auth microsoft`, never a bare
+Graph 403.
+
+### When your organisation needs an administrator to approve
+
+Most companies and universities block employees from approving apps.
+Microsoft then shows "Need admin approval", and `co auth microsoft` prints
+the one link to send to IT:
+
+```
+https://oo.openonion.ai/api/v1/oauth/microsoft/admin-consent
+```
+
+A Global Administrator opens it once and clicks Accept. It approves every
+scope above for the whole organisation, and the page then says "Approved"
+(or Microsoft's reason if not). After that, each person's
+`co auth microsoft` works without asking anyone again. Add
+`?tenant=contoso.com` to send the admin straight to their organisation.
+
+Two organisations (two work accounts) are two sign-ins, one settings file
+each: `co --env-file ~/.co/other.env auth microsoft`.
 
 ---
 
@@ -137,16 +203,16 @@ outlook.get_email_body(email_id)           # Get full email content
 outlook.send(to="alice@example.com", subject="Hello", body="Hi there!")
 outlook.send(to="alice@example.com", subject="Hello", body="Hi!", cc="bob@example.com")
 outlook.send(to="alice@example.com", subject="Report", body="See attached.",
-             attachments=["report.pdf"],              # local files, ~3MB Graph limit
+             attachments=["report.pdf"],              # local files, 25MB in total
              send_at="2026-07-06T15:30:00Z")           # deferred send (UTC ISO)
 outlook.reply(email_id, body="Thanks for your message")
 outlook.reply(email_id, body="Signed copy attached.",
               attachments=["signed.pdf"])              # threaded, same limit as send
 
 # Contacts
-outlook.add_contact("Zhou Yifei", "zhou@example.com")
+outlook.add_contact("Nadia Marsh", "marsh@example.com")
 outlook.list_contacts(max_results=25)
-outlook.search_contacts("yifei")
+outlook.search_contacts("nadia")
 
 # Actions
 outlook.mark_read(email_id)     # Mark email as read
@@ -185,6 +251,7 @@ calendar.create_event(
 )
 
 # Create Teams meeting (with auto-generated meeting link)
+# Work or school accounts only: on a personal account it raises before creating anything.
 calendar.create_teams_meeting(
     title="Project Sync",
     start_time="2025-01-15 14:00",

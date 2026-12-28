@@ -20,7 +20,7 @@ export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl }: { n
     .replaceAll('](README.md)', '](/cli)')
     .replace(/^(# Experimental integrations) \(#\d+\)/, '$1')
     .replace(/\]\((whatsapp|telegram)\.md(?=[)#])/g, '](/cli/$1')
-    .replace(/\]\(\.\.\/integrations\/microsoft\.md(?=[)#])/g, '](/integrations/microsoft')
+    .replace(/\]\(\.\.\/integrations\/microsoft\.md(?=[)#])/g, '](/microsoft-integration')
     .replaceAll('](../features/skills.md)', '](/features/skills)')
     .replaceAll('](../useful_plugins/skills.md)', '](/useful-plugins/skills)')
     .replaceAll('](../useful_tools/browser_tools.md)', '](/useful-tools/browser-tools)')
