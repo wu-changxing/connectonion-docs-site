@@ -10,7 +10,7 @@ anchors: ["how-managed-keys-work","add-credits-to-your-account","openai-models",
 ## 托管 key 怎么用
 
 - **1.**：给账号充值额度，[在这里购买](https://o.openonion.ai/purchase)或运行 `co purchase`
-- **2.**：使用任何带 `co/` 前缀的模型：`model="co/gpt-5"`
+- **2.**：使用任何带 `co/` 前缀的模型：`model="co/gemini-3.6-flash"`
 - **3.**：按官方 API 价格，根据 token 用量扣除额度。额度不会过期。
 
 ### 给账号充值额度
@@ -21,34 +21,26 @@ anchors: ["how-managed-keys-work","add-credits-to-your-account","openai-models",
 
 | 模型 | 输入 / 1M token | 输出 / 1M token | 最适合 |
 | --- | --- | --- | --- |
-| `gpt-5` | $1.25 | $10.00 | 编程、智能体任务 |
-| `gpt-5-mini` | $0.25 | $2.00 | 快速、划算 |
-| `gpt-5-nano` | $0.05 | $0.40 | 最便宜的 OpenAI 模型 |
 | `gpt-4o` | $2.50 | $10.00 | 上一代旗舰 |
 | `gpt-4o-mini` | $0.15 | $0.60 | 性价比最高 |
-| `o4-mini` | $1.10 | $4.40 | 推理 |
 
 ## Google Gemini 模型
 
 | 模型 | 输入 / 1M token | 输出 / 1M token | 最适合 |
 | --- | --- | --- | --- |
-| `gemini-3.7-flash` 默认 | $0.75 | $3.75 | 默认模型；优惠价到 2026-12-31，之后为 $1.50 / $7.50 |
-| `gemini-3.6-flash` | $1.50 | $7.50 | 之前的默认模型，快速 Gemini（缓存 $0.15） |
+| `gemini-3.6-flash` 默认 | $1.50 | $7.50 | 默认模型；截至 2026-12-31 为 $0.75 / $3.75 |
+| `gemini-3.8-flash` | $1.50 | $7.50 | 最新的快速 Gemini；截至 2026-12-31 为 $0.75 / $3.75 |
+| `gemini-3.7-flash` | $1.50 | $7.50 | 上一代快速 Gemini；截至 2026-12-31 为 $0.75 / $3.75 |
 | `gemini-3.5-flash` | $1.50 | $9.00 | 上一代快速 Gemini |
-| `gemini-3-pro-preview` | $2.00 | $12.00 | 顶尖的推理能力 |
 | `gemini-2.5-pro` | $1.25 | $10.00 | 多模态能力强，2M 上下文 |
-| `gemini-2.5-flash` | $0.15 | $0.60 | 性价比最高 |
-| `gemini-2.0-flash` | $0.10 | $0.40 | 上一代主力模型 |
+| `gemini-2.5-flash` | $0.30 | $2.50 | 性价比最高 |
 
 ## Anthropic Claude 模型
 
 | 模型 | 输入 / 1M token | 输出 / 1M token | 最适合 |
 | --- | --- | --- | --- |
 | `claude-opus-4-5` | $5.00 | $25.00 | 能力最强 |
-| `claude-sonnet-4-5` | $3.00 | $15.00 | 最均衡 |
 | `claude-haiku-4-5` | $1.00 | $5.00 | 最快的 Claude |
-| `claude-opus-4-1` | $15.00 | $75.00 | 专门的推理任务 |
-| `claude-sonnet-4` | $3.00 | $15.00 | 上一代 |
 
 ## 常见问题
 

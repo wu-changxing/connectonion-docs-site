@@ -31,7 +31,7 @@ export default function PricingPage() {
             </div>
             <div className="flex items-start gap-3">
               <span className="text-gray-500 font-bold text-lg">2.</span>
-              <p>Use any model with the <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm">co/</code> prefix: <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm">model=&quot;co/gpt-5&quot;</code></p>
+              <p>Use any model with the <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm">co/</code> prefix: <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm">model=&quot;co/gemini-3.6-flash&quot;</code></p>
             </div>
             <div className="flex items-start gap-3">
               <span className="text-gray-500 font-bold text-lg">3.</span>
@@ -72,24 +72,6 @@ export default function PricingPage() {
             </thead>
             <tbody className="divide-y divide-gray-200">
               <tr>
-                <td className="px-4 py-3"><code className="text-sm text-gray-700">gpt-5</code></td>
-                <td className="px-4 py-3 text-gray-700">$1.25</td>
-                <td className="px-4 py-3 text-gray-700">$10.00</td>
-                <td className="px-4 py-3 text-gray-600">Coding, agentic tasks</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3"><code className="text-sm text-gray-700">gpt-5-mini</code></td>
-                <td className="px-4 py-3 text-gray-700">$0.25</td>
-                <td className="px-4 py-3 text-gray-700">$2.00</td>
-                <td className="px-4 py-3 text-gray-600">Fast, cost-effective</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3"><code className="text-sm text-gray-700">gpt-5-nano</code></td>
-                <td className="px-4 py-3 text-gray-700">$0.05</td>
-                <td className="px-4 py-3 text-gray-700">$0.40</td>
-                <td className="px-4 py-3 text-gray-600">Cheapest OpenAI</td>
-              </tr>
-              <tr>
                 <td className="px-4 py-3"><code className="text-sm text-gray-700">gpt-4o</code></td>
                 <td className="px-4 py-3 text-gray-700">$2.50</td>
                 <td className="px-4 py-3 text-gray-700">$10.00</td>
@@ -100,12 +82,6 @@ export default function PricingPage() {
                 <td className="px-4 py-3 text-gray-700">$0.15</td>
                 <td className="px-4 py-3 text-gray-700">$0.60</td>
                 <td className="px-4 py-3 text-gray-600">Most cost-effective</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3"><code className="text-sm text-gray-700">o4-mini</code></td>
-                <td className="px-4 py-3 text-gray-700">$1.10</td>
-                <td className="px-4 py-3 text-gray-700">$4.40</td>
-                <td className="px-4 py-3 text-gray-600">Reasoning</td>
               </tr>
             </tbody>
           </table>
@@ -128,32 +104,34 @@ export default function PricingPage() {
             <tbody className="divide-y divide-gray-200">
               <tr>
                 <td className="px-4 py-3">
-                  <code className="text-sm text-gray-700">gemini-3.7-flash</code>
-                  <span className="ml-2 text-xs bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">default</span>
-                </td>
-                <td className="px-4 py-3 text-gray-700">$0.75</td>
-                <td className="px-4 py-3 text-gray-700">$3.75</td>
-                <td className="px-4 py-3 text-gray-600">Default model — intro pricing through 2026-12-31, then $1.50 / $7.50</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3">
                   <code className="text-sm text-gray-700">gemini-3.6-flash</code>
+                  <span className="ml-2 text-xs bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">default</span>
                 </td>
                 <td className="px-4 py-3 text-gray-700">$1.50</td>
                 <td className="px-4 py-3 text-gray-700">$7.50</td>
-                <td className="px-4 py-3 text-gray-600">Previous default, fast Gemini ($0.15 cached)</td>
+                <td className="px-4 py-3 text-gray-600">Default model. Through 2026-12-31: $0.75 / $3.75</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3">
+                  <code className="text-sm text-gray-700">gemini-3.8-flash</code>
+                </td>
+                <td className="px-4 py-3 text-gray-700">$1.50</td>
+                <td className="px-4 py-3 text-gray-700">$7.50</td>
+                <td className="px-4 py-3 text-gray-600">Newest fast Gemini. Through 2026-12-31: $0.75 / $3.75</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3">
+                  <code className="text-sm text-gray-700">gemini-3.7-flash</code>
+                </td>
+                <td className="px-4 py-3 text-gray-700">$1.50</td>
+                <td className="px-4 py-3 text-gray-700">$7.50</td>
+                <td className="px-4 py-3 text-gray-600">Previous fast Gemini. Through 2026-12-31: $0.75 / $3.75</td>
               </tr>
               <tr>
                 <td className="px-4 py-3"><code className="text-sm text-gray-700">gemini-3.5-flash</code></td>
                 <td className="px-4 py-3 text-gray-700">$1.50</td>
                 <td className="px-4 py-3 text-gray-700">$9.00</td>
                 <td className="px-4 py-3 text-gray-600">Previous fast Gemini</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3"><code className="text-sm text-gray-700">gemini-3-pro-preview</code></td>
-                <td className="px-4 py-3 text-gray-700">$2.00</td>
-                <td className="px-4 py-3 text-gray-700">$12.00</td>
-                <td className="px-4 py-3 text-gray-600">State-of-the-art reasoning</td>
               </tr>
               <tr>
                 <td className="px-4 py-3">
@@ -165,15 +143,9 @@ export default function PricingPage() {
               </tr>
               <tr>
                 <td className="px-4 py-3"><code className="text-sm text-gray-700">gemini-2.5-flash</code></td>
-                <td className="px-4 py-3 text-gray-700">$0.15</td>
-                <td className="px-4 py-3 text-gray-700">$0.60</td>
+                <td className="px-4 py-3 text-gray-700">$0.30</td>
+                <td className="px-4 py-3 text-gray-700">$2.50</td>
                 <td className="px-4 py-3 text-gray-600">Best price-performance</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3"><code className="text-sm text-gray-700">gemini-2.0-flash</code></td>
-                <td className="px-4 py-3 text-gray-700">$0.10</td>
-                <td className="px-4 py-3 text-gray-700">$0.40</td>
-                <td className="px-4 py-3 text-gray-600">Previous gen workhorse</td>
               </tr>
             </tbody>
           </table>
@@ -201,28 +173,10 @@ export default function PricingPage() {
                 <td className="px-4 py-3 text-gray-600">Most capable</td>
               </tr>
               <tr>
-                <td className="px-4 py-3"><code className="text-sm text-gray-700">claude-sonnet-4-5</code></td>
-                <td className="px-4 py-3 text-gray-700">$3.00</td>
-                <td className="px-4 py-3 text-gray-700">$15.00</td>
-                <td className="px-4 py-3 text-gray-600">Best balance</td>
-              </tr>
-              <tr>
                 <td className="px-4 py-3"><code className="text-sm text-gray-700">claude-haiku-4-5</code></td>
                 <td className="px-4 py-3 text-gray-700">$1.00</td>
                 <td className="px-4 py-3 text-gray-700">$5.00</td>
                 <td className="px-4 py-3 text-gray-600">Fastest Claude</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3"><code className="text-sm text-gray-700">claude-opus-4-1</code></td>
-                <td className="px-4 py-3 text-gray-700">$15.00</td>
-                <td className="px-4 py-3 text-gray-700">$75.00</td>
-                <td className="px-4 py-3 text-gray-600">Specialized reasoning</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3"><code className="text-sm text-gray-700">claude-sonnet-4</code></td>
-                <td className="px-4 py-3 text-gray-700">$3.00</td>
-                <td className="px-4 py-3 text-gray-700">$15.00</td>
-                <td className="px-4 py-3 text-gray-600">Previous gen</td>
               </tr>
             </tbody>
           </table>
