@@ -1,3 +1,4 @@
+import { homeIpEn } from './guides-cloud-browser-home-ip'
 import { WORKSPACE_EN } from './guides-workspace'
 /**
  * Question-shaped guides: one page per thing people ask Google, Gemini or
@@ -36,6 +37,8 @@ export type Guide = {
   answer: string
   /** Independent cases instead of sequential instructions. */
   collection?: boolean
+  /** Standalone article with its own headings, without step numbers or installation boilerplate. */
+  article?: { faq: string; related: string }
   steps: GuideStep[]
   faq: [string, string][]
   related: [string, string][]
@@ -589,6 +592,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     ],
     keywords: ['AI agent email address', 'email for AI agent', 'agent mailbox', 'AI agent send email without DNS', 'agent inbox'],
   },
+  homeIpEn,
   {
     slug: 'ai-agent-browser',
     title: 'How to give an AI agent a real, logged-in browser',
@@ -934,14 +938,14 @@ export function guideMarkdownParts(g: Guide, lang: keyof typeof MARKDOWN_HEADING
   const out = [`# ${g.title}`, '', g.answer, '']
   if (g.steps.some((s) => s.code?.includes('pip install'))) out.push(headings.python, '')
   g.steps.forEach((s, i) => {
-    out.push(`## ${i + 1}. ${s.name}`, '', s.text, '')
+    out.push(`## ${g.article ? '' : `${i + 1}. `}${s.name}`, '', s.text, '')
     if (s.code) out.push('```' + (s.lang || 'bash'), s.code, '```', '')
     if (s.image) out.push(`![${s.image.alt}](https://docs.connectonion.com${s.image.src})`, '')
   })
-  out.push(`## ${headings.faq}`, '')
+  out.push(`## ${g.article?.faq ?? headings.faq}`, '')
   for (const [q, a] of g.faq) out.push(`### ${q}`, '', a, '')
-  const related = [`## ${headings.related}`, '']
-  for (const [t, h] of g.related) related.push(`- [${t}](https://docs.connectonion.com${h})`)
+  const related = [`## ${g.article?.related ?? headings.related}`, '']
+  for (const [t, h] of g.related) related.push(`- [${t}](${h.startsWith('https://') ? h : `https://docs.connectonion.com${h}`})`)
   return { body: out.join('\n') + '\n', related: related.join('\n') + '\n' }
 }
 

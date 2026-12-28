@@ -5,6 +5,12 @@ Complete generated catalogs: https://docs.connectonion.com/docs-index.txt and ht
 This file contains comprehensive, citation-ready documentation for ConnectOnion.
 Source: https://docs.connectonion.com | Website: https://www.connectonion.com | GitHub: https://github.com/openonion/connectonion | PyPI: https://pypi.org/project/connectonion/
 
+## co proxy
+
+- [AI agent browser with a residential IP: a cloud browser on your home connection](https://docs.connectonion.com/guides/cloud-browser-home-ip) Lend your home connection to a server browser with co proxy, so its traffic leaves from your home IP. No port forwards or tunnels, and your LAN stays closed.
+- [云端浏览器怎么用家里的住宅 IP](https://docs.connectonion.com/zh/guides/cloud-browser-home-ip) 服务器上的浏览器从机房地址访问互联网。用 co proxy 把家里电脑的网络借给授权的智能体，让它的流量从家庭宽带的住宅 IP 发出，省去端口映射和隧道。
+- [クラウドブラウザを自宅回線（住宅IP）から出す](https://docs.connectonion.com/ja/guides/cloud-browser-home-ip) サーバー上のブラウザはデータセンターのアドレスから外に出ます。co proxy で自宅のコンピュータの接続を許可したエージェントに貸すと、その通信は自宅回線の住宅IPから出ていきます。ポート開放もトンネルも不要です。
+
 ## Forward deployed engineering and enterprise AI
 
 - [What is a forward deployed engineer? From the finance desk to production](https://docs.connectonion.com/guides/forward-deployed-engineer) Follow a forward deployed engineer from a Sage ERP payment question to a tested CLI, an AI agent and a handoff the customer can run without the original engineer.
