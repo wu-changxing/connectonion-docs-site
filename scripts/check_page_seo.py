@@ -5,6 +5,9 @@ earn the click. A title like "CLI" or a description that restates the
 title fails. A good title carries the query someone would actually type;
 a good description answers it with something concrete.
 
+Uses connectonion's default model, the one an account without a purchase
+may call. Naming another one failed every page with PaidModelRequiredError.
+
 Usage: python3 scripts/check_page_seo.py <built-html-path>...
 """
 
@@ -45,7 +48,6 @@ def review_page(name: str) -> tuple[str, str]:
     verdict = llm_do(
         f"{RUBRIC}\n---\nPage: {name}\nTitle: {title.group(1)}\n"
         f"Description: {desc.group(1)}",
-        model="co/gemini-3.7-flash",
     ).strip()
     return name, verdict
 
@@ -63,7 +65,7 @@ def main() -> int:
             try:
                 _, verdict = future.result()
             except Exception as exc:
-                verdict = f"SEO_FIX: Review failed ({type(exc).__name__})"
+                verdict = f"Not reviewed, the model call failed ({type(exc).__name__})"
             print(f"{name}: {verdict}", flush=True)
             if not verdict.startswith("SEO_OK"):
                 print(f"::error::{name}: {verdict}", flush=True)
