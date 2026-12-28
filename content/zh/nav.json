@@ -196,6 +196,14 @@
   "/links": "全部链接",
   "/guides/wechat-ai-agent": "微信 + 你的 AI 智能体",
   "/guides/skydive-vs-cli": "Skydive 与 CLI 对比",
-  "/guides/headless-agents": "无头智能体"
+  "/guides/headless-agents": "无头智能体",
+  "/guides/claude-code-google-search-console": "Claude Code、Codex 接入 Search Console",
+  "/guides/google-drive-command-line": "Google Drive 命令行",
+  "/guides/google-calendar-command-line": "Google Calendar 命令行",
+  "/guides/send-whatsapp-message-command-line": "用命令行发 WhatsApp 消息",
+  "/guides/send-gmail-command-line": "用命令行发 Gmail 邮件",
+  "/guides/jira-cli-for-ai-agents": "Jira CLI 对比",
+  "/guides/linear-cli-for-ai-agents": "Linear CLI 对比",
+  "/guides/openclaw-gmail": "OpenClaw 接入 Gmail"
  }
 }

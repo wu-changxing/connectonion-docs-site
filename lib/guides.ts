@@ -19,6 +19,8 @@ import { AGENT_GUIDES } from './guides-agents'
 import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
 import { WORK_GUIDES } from './guides-work'
+import { CONNECTION_GUIDES } from './guides-connections'
+import { TERM_GUIDES } from './guides-terms'
 
 /** `image.src` is a path under public/. */
 export type GuideStep = { name: string; text: string; code?: string; lang?: string; image?: { src: string; alt: string } }
@@ -683,6 +685,8 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...WORKSPACE_EN,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
+  ...CONNECTION_GUIDES,
+  ...TERM_GUIDES,
   {
     slug: 'cli-for-ai-agents',
     title: 'How to tell if a CLI works for an AI agent',

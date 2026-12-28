@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { localeHomes } from './locale-homes.mjs'
-import { translatedDocs, translatedLangs } from './translated-docs.mjs'
+import { isLocalOnly, translatedDocs, translatedLangs } from './translated-docs.mjs'
 
 const X_HANDLE = '@Aaron_OpenOnion'
 
@@ -93,7 +93,7 @@ console.log(`Stamped html lang on ${stamped} translated homes and docs`)
 // links are added here and a new page needs nothing.
 const BASE_URL = 'https://docs.connectonion.com'
 const byEnglish = new Map()
-for (const doc of translatedDocs()) byEnglish.set(doc.englishPath, [...(byEnglish.get(doc.englishPath) ?? []), doc])
+for (const doc of translatedDocs().filter((d) => !isLocalOnly(d.englishPath))) byEnglish.set(doc.englishPath, [...(byEnglish.get(doc.englishPath) ?? []), doc])
 let linked = 0
 for (const [englishPath, docs] of byEnglish) {
   const file = join(ROOT, englishPath.slice(1) + '.html')

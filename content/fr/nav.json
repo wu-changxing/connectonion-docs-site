@@ -196,6 +196,14 @@
   "/links": "Tous les liens",
   "/guides/wechat-ai-agent": "WeChat + votre agent IA",
   "/guides/skydive-vs-cli": "Skydive ou CLI",
-  "/guides/headless-agents": "Agents headless"
+  "/guides/headless-agents": "Agents headless",
+  "/guides/claude-code-google-search-console": "Claude Code ou Codex + Search Console",
+  "/guides/google-drive-command-line": "Google Drive en ligne de commande",
+  "/guides/google-calendar-command-line": "Google Calendar en ligne de commande",
+  "/guides/send-whatsapp-message-command-line": "Envoyer un message WhatsApp",
+  "/guides/send-gmail-command-line": "Envoyer un Gmail en ligne de commande",
+  "/guides/jira-cli-for-ai-agents": "Comparatif des CLI Jira",
+  "/guides/linear-cli-for-ai-agents": "Comparatif des CLI Linear",
+  "/guides/openclaw-gmail": "OpenClaw + Gmail"
  }
 }

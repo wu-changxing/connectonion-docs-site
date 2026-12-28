@@ -504,6 +504,78 @@ export const navigation = [
     section: 'Guides',
     keywords: ["claude", "code", "codex", "tiktok"],
     prev: { href: '/guides/claude-code-canny', title: 'Claude Code or Codex + Canny' },
+    next: { href: '/guides/linear-cli-for-ai-agents', title: 'Linear CLI for agents compared' }
+  },
+  {
+    title: 'Linear CLI for agents compared',
+    href: '/guides/linear-cli-for-ai-agents',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['linear cli', 'linear mcp', 'agents'],
+    prev: { href: '/guides/claude-code-tiktok', title: 'Claude Code or Codex + TikTok' },
+    next: { href: '/guides/google-drive-command-line', title: 'Google Drive command line' }
+  },
+  {
+    title: 'Google Drive command line',
+    href: '/guides/google-drive-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['google drive cli', 'linux', 'mac', 'upload', 'rclone'],
+    prev: { href: '/guides/linear-cli-for-ai-agents', title: 'Linear CLI for agents compared' },
+    next: { href: '/guides/jira-cli-for-ai-agents', title: 'Jira CLIs compared' }
+  },
+  {
+    title: 'Jira CLIs compared',
+    href: '/guides/jira-cli-for-ai-agents',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['jira cli', 'jira cli vs acli', 'atlassian cli vs twg', 'jira cli for claude code', 'jira cli vs mcp'],
+    prev: { href: '/guides/google-drive-command-line', title: 'Google Drive command line' },
+    next: { href: '/guides/google-calendar-command-line', title: 'Google Calendar command line' }
+  },
+  {
+    title: 'Google Calendar command line',
+    href: '/guides/google-calendar-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['google calendar cli', 'calendar cli', 'gcalcli', 'google calendar command line', 'google calendar cli linux'],
+    prev: { href: '/guides/jira-cli-for-ai-agents', title: 'Jira CLIs compared' },
+    next: { href: '/guides/send-gmail-command-line', title: 'Send Gmail from the command line' }
+  },
+  {
+    title: 'Send Gmail from the command line',
+    href: '/guides/send-gmail-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['send gmail from command line', 'gmail cli', 'linux send gmail from command line', 'gmail command line'],
+    prev: { href: '/guides/google-calendar-command-line', title: 'Google Calendar command line' },
+    next: { href: '/guides/send-whatsapp-message-command-line', title: 'Send a WhatsApp message' }
+  },
+  {
+    title: 'Send a WhatsApp message',
+    href: '/guides/send-whatsapp-message-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['whatsapp cli', 'send whatsapp message from command line', 'whatsapp command line linux', 'whatsapp cli linux'],
+    prev: { href: '/guides/send-gmail-command-line', title: 'Send Gmail from the command line' },
+    next: { href: '/guides/openclaw-gmail', title: 'OpenClaw + Gmail' }
+  },
+  {
+    title: 'OpenClaw + Gmail',
+    href: '/guides/openclaw-gmail',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['openclaw gmail', 'openclaw gmail read only', 'openclaw gmail skill', 'openclaw gmail setup'],
+    prev: { href: '/guides/send-whatsapp-message-command-line', title: 'Send a WhatsApp message' },
+    next: { href: '/guides/claude-code-google-search-console', title: 'Claude Code or Codex + Search Console' }
+  },
+  {
+    title: 'Claude Code or Codex + Search Console',
+    href: '/guides/claude-code-google-search-console',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['google search console cli', 'google search console mcp', 'claude code google search console', 'search console codex'],
+    prev: { href: '/guides/openclaw-gmail', title: 'OpenClaw + Gmail' },
     next: { href: '/guides/daily-email-summary-claude-code', title: 'Daily email summary' }
   },
   {
@@ -512,7 +584,7 @@ export const navigation = [
     icon: HiOutlineEnvelope,
     section: 'Guides',
     keywords: ["email", "summary", "cron", "daily"],
-    prev: { href: '/guides/claude-code-tiktok', title: 'Claude Code or Codex + TikTok' },
+    prev: { href: '/guides/claude-code-google-search-console', title: 'Claude Code or Codex + Search Console' },
     next: { href: '/guides/meeting-notes-to-linear-issues', title: 'Meeting notes to Linear issues' }
   },
   {

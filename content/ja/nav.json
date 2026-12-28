@@ -197,6 +197,14 @@
   "/links": "すべてのリンク",
   "/guides/wechat-ai-agent": "WeChat + AI エージェント",
   "/guides/skydive-vs-cli": "Skydive と CLI の比較",
-  "/guides/headless-agents": "ヘッドレスエージェント"
+  "/guides/headless-agents": "ヘッドレスエージェント",
+  "/guides/claude-code-google-search-console": "Claude Code・Codex + Search Console",
+  "/guides/google-drive-command-line": "Google Drive のコマンドライン",
+  "/guides/google-calendar-command-line": "Google Calendar のコマンドライン",
+  "/guides/send-whatsapp-message-command-line": "コマンドで WhatsApp メッセージを送る",
+  "/guides/send-gmail-command-line": "コマンドで Gmail を送る",
+  "/guides/jira-cli-for-ai-agents": "Jira CLI の比較",
+  "/guides/linear-cli-for-ai-agents": "Linear CLI の比較",
+  "/guides/openclaw-gmail": "OpenClaw + Gmail"
  }
 }

@@ -1326,5 +1326,60 @@
     "title": "ConnectOnion と OpenAI Agents SDK の違い | ConnectOnion",
     "description": "OpenAI Agents SDK は、ハンドオフ、ガードレール、トレースを備えた Python ランタイムです。ConnectOnion は co CLI harness と、普通の関数をツールにする Python の Agent です。それぞれを選ぶ場面を説明します。",
     "path": "/ja/guides/connectonion-vs-openai-agents-sdk"
+  },
+  "/guides/linear-cli-for-ai-agents": {
+    "title": "Linear CLI for AI Agents: co linear, linear-cli or MCP | ConnectOnion",
+    "description": "Compare three ways to give Claude Code, Codex or another agent your Linear issues: co linear, the open-source linear-cli, and Linear's own MCP server.",
+    "path": "/guides/linear-cli-for-ai-agents"
+  },
+  "/guides/google-drive-command-line": {
+    "title": "Google Drive Command Line: Upload and Download on Linux, Mac | ConnectOnion",
+    "description": "Upload and download Google Drive files from a Linux or Mac terminal without creating a Google Cloud project. Compare co gdrive with rclone and Google's gwscli.",
+    "path": "/guides/google-drive-command-line"
+  },
+  "/guides/jira-cli-for-ai-agents": {
+    "title": "Jira CLI for Claude Code and Codex: twg vs acli vs jira-cli | ConnectOnion",
+    "description": "Atlassian now recommends twg over acli. Compare twg, acli, the community jira-cli and the read-only co jira for Claude Code, Codex and scripts.",
+    "path": "/guides/jira-cli-for-ai-agents"
+  },
+  "/guides/google-calendar-command-line": {
+    "title": "Google Calendar CLI: gcalcli vs co gcalendar on Linux, Mac | ConnectOnion",
+    "description": "Read your Google Calendar and add events from a terminal. gcalcli needs your own Google API client; co gcalendar signs in through the browser.",
+    "path": "/guides/google-calendar-command-line"
+  },
+  "/guides/send-gmail-command-line": {
+    "title": "Send Gmail from the Command Line on Linux and Mac | ConnectOnion",
+    "description": "Send mail from your Gmail account in a terminal or a script, with attachments, without an app password. Or save it as a draft first.",
+    "path": "/guides/send-gmail-command-line"
+  },
+  "/guides/send-whatsapp-message-command-line": {
+    "title": "WhatsApp CLI: Send a Message from Linux or Mac Terminal | ConnectOnion",
+    "description": "Send WhatsApp messages and files from a Linux or Mac terminal with co whatsapp, or use Meta's Cloud API. What each can do, and the ban risk.",
+    "path": "/guides/send-whatsapp-message-command-line"
+  },
+  "/guides/openclaw-gmail": {
+    "title": "OpenClaw Gmail, read-only: no Google Cloud project | ConnectOnion",
+    "description": "Let OpenClaw read and search your Gmail while Google itself refuses to let it send or delete. One browser sign-in, no OAuth client file.",
+    "path": "/guides/openclaw-gmail"
+  },
+  "/guides/claude-code-google-search-console": {
+    "title": "Google Search Console CLI for Claude Code: CLI or MCP | ConnectOnion",
+    "description": "Let Claude Code or Codex read your real Google queries, positions and indexing, then find pages that rank 8 to 20 and are worth improving.",
+    "path": "/guides/claude-code-google-search-console"
+  },
+  "/zh/guides/wechat-group-summary": {
+    "title": "微信群聊总结 AI：用 Claude Code、Codex 整理群消息 | ConnectOnion",
+    "description": "几百条群消息，让 Claude Code 或 Codex 整理成决定、待办和没人回的问题。只读 Mac 上的聊天记录，不往群里发消息。",
+    "path": "/zh/guides/wechat-group-summary"
+  },
+  "/zh/guides/feishu-cli-codex": {
+    "title": "飞书 CLI 接入 Codex、Claude Code：读文档、群聊机器人怎么选 | ConnectOnion",
+    "description": "让 Codex 读写飞书文档和多维表格，用飞书官方的 lark-cli；让它在群里收发消息，用 co feishu。两种的安装命令和区别。",
+    "path": "/zh/guides/feishu-cli-codex"
+  },
+  "/zh/guides/codex-obsidian-knowledge-base": {
+    "title": "Codex + Obsidian 个人知识库：整理笔记的四步教程 | ConnectOnion",
+    "description": "把 Obsidian 笔记库交给 Codex 或 Claude Code 整理：先备份，再定规则，每周归档一次收集箱。",
+    "path": "/zh/guides/codex-obsidian-knowledge-base"
   }
 }

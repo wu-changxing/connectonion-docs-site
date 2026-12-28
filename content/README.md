@@ -12,6 +12,10 @@ in the sitemap, the language menu and the list of guides, and points links insid
 that language at each other. Until a translation exists, `/ja/<path>` redirects to
 the English page.
 
+A page written for one language with no English page is `app/<locale>/<path>/page.tsx`
+plus one line in `lib/local-only-docs.json`. Its language menu opens the list of guides
+in the other languages.
+
 `content/<locale>/ui.json` holds the buttons and labels, `nav.json` the sidebar.
 
 ## Translate a new or changed page

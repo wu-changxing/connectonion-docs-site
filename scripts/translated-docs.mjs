@@ -2,6 +2,10 @@ import { readFileSync } from 'node:fs'
 import { getAllBlogPosts } from '../lib/blog-content.mjs'
 import { englishRoutes, HREFLANG, LOCALES } from '../lib/i18n-content.mjs'
 
+const localOnly = JSON.parse(readFileSync(new URL('../lib/local-only-docs.json', import.meta.url), 'utf8'))
+/** True for a page written in one language that has no English page. */
+export const isLocalOnly = (englishPath) => Object.hasOwn(localOnly, englishPath)
+
 const read = () => JSON.parse(readFileSync(new URL('../lib/translated-docs.json', import.meta.url), 'utf8'))
 
 /** [{ locale, path, englishPath, hreflang }] of every translated doc. */
