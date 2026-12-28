@@ -8,7 +8,7 @@ import { renderBlogMarkdown } from '../lib/blog-content.mjs'
 import { PREVIEW_VERSION, STABLE_VERSION } from '../lib/version'
 
 /** Render the reviewed, repository-owned CLI guide used by the installed package. */
-export type CliGuideName = 'browser' | 'env' | 'environment' | 'init' | 'setup' | 'skills' | 'create' | 'gmail' | 'email' | 'gdrive' | 'synology' | 'outlook' | 'onenote' | 'whatsapp' | 'schedule' | 'gcalendar' | 'telegram' | 'feishu' | 'sms' | 'proxy' | 'server' | 'youtube' | 'commands' | 'discord' | 'wiki-help' | 'rem' | 'benchmark' | 'tiktok' | 'audit' | 'search' | 'slack' | 'mcp' | 'notion' | 'jira' | 'gsheet' | 'onedrive' | 'linear' | 'asana' | 'obsidian' | 'teams' | 'wechat' | 'granola' | 'canny'
+export type CliGuideName = 'browser' | 'env' | 'environment' | 'init' | 'setup' | 'skills' | 'create' | 'gmail' | 'email' | 'gdrive' | 'synology' | 'outlook' | 'onenote' | 'whatsapp' | 'schedule' | 'gcalendar' | 'telegram' | 'feishu' | 'sms' | 'proxy' | 'server' | 'youtube' | 'commands' | 'discord' | 'wiki-help' | 'rem' | 'benchmark' | 'tiktok' | 'audit' | 'search' | 'slack' | 'mcp' | 'notion' | 'jira' | 'gsheet' | 'onedrive' | 'linear' | 'asana' | 'obsidian' | 'teams' | 'wechat' | 'granola' | 'canny' | 'gsc' | 'github' | 'imessage' | 'experimental-integrations'
 
 /** A guide for a command that ships only in the current preview says so, with the exact pin. */
 export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl }: { name: CliGuideName; preview?: boolean; intro?: React.ReactNode; reviewUrl?: string }) {
@@ -18,6 +18,9 @@ export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl }: { n
     .replaceAll('](auth.md)', '](/cli/auth)')
     .replace(/\]\((init|setup|skills|create|copy)\.md(?=[)#])/g, '](/cli/$1')
     .replaceAll('](README.md)', '](/cli)')
+    .replace(/^(# Experimental integrations) \(#\d+\)/, '$1')
+    .replace(/\]\((whatsapp|telegram)\.md(?=[)#])/g, '](/cli/$1')
+    .replace(/\]\(\.\.\/integrations\/microsoft\.md(?=[)#])/g, '](/integrations/microsoft')
     .replaceAll('](../features/skills.md)', '](/features/skills)')
     .replaceAll('](../useful_plugins/skills.md)', '](/useful-plugins/skills)')
     .replaceAll('](../useful_tools/browser_tools.md)', '](/useful-tools/browser-tools)')

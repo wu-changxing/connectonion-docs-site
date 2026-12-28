@@ -522,6 +522,132 @@ export const navigation = [
     section: 'Guides',
     keywords: ['google drive cli', 'linux', 'mac', 'upload', 'rclone'],
     prev: { href: '/guides/linear-cli-for-ai-agents', title: 'Linear CLI for agents compared' },
+    next: { href: '/guides/claude-code-figma', title: 'Claude Code or Codex + Figma' }
+  },
+  {
+    title: 'Claude Code or Codex + Figma',
+    href: '/guides/claude-code-figma',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'figma', 'experimental'],
+    prev: { href: '/guides/google-drive-command-line', title: 'Google Drive command line' },
+    next: { href: '/guides/claude-code-confluence', title: 'Claude Code or Codex + Confluence' }
+  },
+  {
+    title: 'Claude Code or Codex + Confluence',
+    href: '/guides/claude-code-confluence',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'confluence', 'experimental'],
+    prev: { href: '/guides/claude-code-figma', title: 'Claude Code or Codex + Figma' },
+    next: { href: '/guides/claude-code-linkedin', title: 'Claude Code or Codex + LinkedIn' }
+  },
+  {
+    title: 'Claude Code or Codex + LinkedIn',
+    href: '/guides/claude-code-linkedin',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'linkedin', 'experimental'],
+    prev: { href: '/guides/claude-code-confluence', title: 'Claude Code or Codex + Confluence' },
+    next: { href: '/guides/claude-code-hubspot', title: 'Claude Code or Codex + HubSpot' }
+  },
+  {
+    title: 'Claude Code or Codex + HubSpot',
+    href: '/guides/claude-code-hubspot',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'hubspot', 'experimental'],
+    prev: { href: '/guides/claude-code-linkedin', title: 'Claude Code or Codex + LinkedIn' },
+    next: { href: '/guides/claude-code-trello', title: 'Claude Code or Codex + Trello' }
+  },
+  {
+    title: 'Claude Code or Codex + Trello',
+    href: '/guides/claude-code-trello',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'trello', 'experimental'],
+    prev: { href: '/guides/claude-code-hubspot', title: 'Claude Code or Codex + HubSpot' },
+    next: { href: '/guides/claude-code-todoist', title: 'Claude Code or Codex + Todoist' }
+  },
+  {
+    title: 'Claude Code or Codex + Todoist',
+    href: '/guides/claude-code-todoist',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'todoist', 'experimental'],
+    prev: { href: '/guides/claude-code-trello', title: 'Claude Code or Codex + Trello' },
+    next: { href: '/guides/claude-code-clickup', title: 'Claude Code or Codex + ClickUp' }
+  },
+  {
+    title: 'Claude Code or Codex + ClickUp',
+    href: '/guides/claude-code-clickup',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'clickup', 'experimental'],
+    prev: { href: '/guides/claude-code-todoist', title: 'Claude Code or Codex + Todoist' },
+    next: { href: '/guides/claude-code-airtable', title: 'Claude Code or Codex + Airtable' }
+  },
+  {
+    title: 'Claude Code or Codex + Airtable',
+    href: '/guides/claude-code-airtable',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'airtable', 'experimental'],
+    prev: { href: '/guides/claude-code-clickup', title: 'Claude Code or Codex + ClickUp' },
+    next: { href: '/guides/claude-code-zendesk', title: 'Claude Code or Codex + Zendesk' }
+  },
+  {
+    title: 'Claude Code or Codex + Zendesk',
+    href: '/guides/claude-code-zendesk',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'zendesk', 'experimental'],
+    prev: { href: '/guides/claude-code-airtable', title: 'Claude Code or Codex + Airtable' },
+    next: { href: '/guides/claude-code-gitlab', title: 'Claude Code or Codex + GitLab' }
+  },
+  {
+    title: 'Claude Code or Codex + GitLab',
+    href: '/guides/claude-code-gitlab',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'gitlab', 'experimental'],
+    prev: { href: '/guides/claude-code-zendesk', title: 'Claude Code or Codex + Zendesk' },
+    next: { href: '/guides/claude-code-shopify', title: 'Claude Code or Codex + Shopify' }
+  },
+  {
+    title: 'Claude Code or Codex + Shopify',
+    href: '/guides/claude-code-shopify',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'shopify', 'experimental'],
+    prev: { href: '/guides/claude-code-gitlab', title: 'Claude Code or Codex + GitLab' },
+    next: { href: '/guides/claude-code-salesforce', title: 'Claude Code or Codex + Salesforce' }
+  },
+  {
+    title: 'Claude Code or Codex + Salesforce',
+    href: '/guides/claude-code-salesforce',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'salesforce', 'experimental'],
+    prev: { href: '/guides/claude-code-shopify', title: 'Claude Code or Codex + Shopify' },
+    next: { href: '/guides/claude-code-stripe', title: 'Claude Code or Codex + Stripe' }
+  },
+  {
+    title: 'Claude Code or Codex + Stripe',
+    href: '/guides/claude-code-stripe',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'stripe', 'experimental'],
+    prev: { href: '/guides/claude-code-salesforce', title: 'Claude Code or Codex + Salesforce' },
+    next: { href: '/guides/claude-code-cloudflare', title: 'Claude Code or Codex + Cloudflare' }
+  },
+  {
+    title: 'Claude Code or Codex + Cloudflare',
+    href: '/guides/claude-code-cloudflare',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude', 'code', 'codex', 'cloudflare', 'experimental'],
+    prev: { href: '/guides/claude-code-stripe', title: 'Claude Code or Codex + Stripe' },
     next: { href: '/guides/jira-cli-for-ai-agents', title: 'Jira CLIs compared' }
   },
   {
@@ -530,7 +656,16 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['jira cli', 'jira cli vs acli', 'atlassian cli vs twg', 'jira cli for claude code', 'jira cli vs mcp'],
-    prev: { href: '/guides/google-drive-command-line', title: 'Google Drive command line' },
+    prev: { href: '/guides/claude-code-cloudflare', title: 'Claude Code or Codex + Cloudflare' },
+    next: { href: '/guides/onedrive-cli-linux', title: 'OneDrive on Linux' }
+  },
+  {
+    title: 'OneDrive on Linux',
+    href: '/guides/onedrive-cli-linux',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['onedrive cli', 'onedrive cli for linux', 'onedrive command line linux', 'upload to onedrive from command line linux'],
+    prev: { href: '/guides/jira-cli-for-ai-agents', title: 'Jira CLIs compared' },
     next: { href: '/guides/google-calendar-command-line', title: 'Google Calendar command line' }
   },
   {
@@ -539,7 +674,25 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['google calendar cli', 'calendar cli', 'gcalcli', 'google calendar command line', 'google calendar cli linux'],
-    prev: { href: '/guides/jira-cli-for-ai-agents', title: 'Jira CLIs compared' },
+    prev: { href: '/guides/onedrive-cli-linux', title: 'OneDrive on Linux' },
+    next: { href: '/guides/obsidian-cli-vs-mcp', title: 'Obsidian CLI or MCP' }
+  },
+  {
+    title: 'Obsidian CLI or MCP',
+    href: '/guides/obsidian-cli-vs-mcp',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['obsidian cli', 'obsidian cli vs mcp', 'obsidian cli for claude code', 'obsidian cli codex'],
+    prev: { href: '/guides/google-calendar-command-line', title: 'Google Calendar command line' },
+    next: { href: '/guides/notion-cli-vs-mcp', title: 'Notion CLI or MCP' }
+  },
+  {
+    title: 'Notion CLI or MCP',
+    href: '/guides/notion-cli-vs-mcp',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['notion cli', 'notion cli vs mcp', 'ntn cli', 'notion cli for claude code'],
+    prev: { href: '/guides/obsidian-cli-vs-mcp', title: 'Obsidian CLI or MCP' },
     next: { href: '/guides/send-gmail-command-line', title: 'Send Gmail from the command line' }
   },
   {
@@ -548,7 +701,43 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['send gmail from command line', 'gmail cli', 'linux send gmail from command line', 'gmail command line'],
-    prev: { href: '/guides/google-calendar-command-line', title: 'Google Calendar command line' },
+    prev: { href: '/guides/notion-cli-vs-mcp', title: 'Notion CLI or MCP' },
+    next: { href: '/guides/google-sheets-command-line', title: 'Google Sheets command line' }
+  },
+  {
+    title: 'Google Sheets command line',
+    href: '/guides/google-sheets-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['google sheets cli', 'gsheet cli', 'google sheets command line', 'append row google sheets script'],
+    prev: { href: '/guides/send-gmail-command-line', title: 'Send Gmail from the command line' },
+    next: { href: '/guides/send-slack-message-command-line', title: 'Send a Slack message' }
+  },
+  {
+    title: 'Send a Slack message',
+    href: '/guides/send-slack-message-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['send slack message from command line', 'slack cli send message', 'slack cli read messages', 'slack cli for agents'],
+    prev: { href: '/guides/google-sheets-command-line', title: 'Google Sheets command line' },
+    next: { href: '/guides/send-teams-message-command-line', title: 'Send a Teams message' }
+  },
+  {
+    title: 'Send a Teams message',
+    href: '/guides/send-teams-message-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['microsoft teams cli', 'teams cli send message', 'teams webhook retired', 'send teams message command line'],
+    prev: { href: '/guides/send-slack-message-command-line', title: 'Send a Slack message' },
+    next: { href: '/guides/send-telegram-message-command-line', title: 'Send a Telegram message' }
+  },
+  {
+    title: 'Send a Telegram message',
+    href: '/guides/send-telegram-message-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['send telegram message from command line', 'telegram cli', 'telegram cli linux', 'telegram bot curl'],
+    prev: { href: '/guides/send-teams-message-command-line', title: 'Send a Teams message' },
     next: { href: '/guides/send-whatsapp-message-command-line', title: 'Send a WhatsApp message' }
   },
   {
@@ -557,7 +746,16 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['whatsapp cli', 'send whatsapp message from command line', 'whatsapp command line linux', 'whatsapp cli linux'],
-    prev: { href: '/guides/send-gmail-command-line', title: 'Send Gmail from the command line' },
+    prev: { href: '/guides/send-telegram-message-command-line', title: 'Send a Telegram message' },
+    next: { href: '/guides/connect-openclaw-to-apps', title: 'Connect OpenClaw to apps' }
+  },
+  {
+    title: 'Connect OpenClaw to apps',
+    href: '/guides/connect-openclaw-to-apps',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['openclaw integrations', 'connect openclaw to', 'openclaw skill', 'openclaw jira', 'openclaw linear'],
+    prev: { href: '/guides/send-whatsapp-message-command-line', title: 'Send a WhatsApp message' },
     next: { href: '/guides/openclaw-gmail', title: 'OpenClaw + Gmail' }
   },
   {
@@ -566,7 +764,16 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['openclaw gmail', 'openclaw gmail read only', 'openclaw gmail skill', 'openclaw gmail setup'],
-    prev: { href: '/guides/send-whatsapp-message-command-line', title: 'Send a WhatsApp message' },
+    prev: { href: '/guides/connect-openclaw-to-apps', title: 'Connect OpenClaw to apps' },
+    next: { href: '/guides/openclaw-outlook', title: 'OpenClaw + Outlook' }
+  },
+  {
+    title: 'OpenClaw + Outlook',
+    href: '/guides/openclaw-outlook',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['openclaw outlook', 'openclaw outlook email', 'openclaw outlook calendar', 'openclaw outlook skill'],
+    prev: { href: '/guides/openclaw-gmail', title: 'OpenClaw + Gmail' },
     next: { href: '/guides/claude-code-google-search-console', title: 'Claude Code or Codex + Search Console' }
   },
   {
@@ -575,7 +782,70 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['google search console cli', 'google search console mcp', 'claude code google search console', 'search console codex'],
-    prev: { href: '/guides/openclaw-gmail', title: 'OpenClaw + Gmail' },
+    prev: { href: '/guides/openclaw-outlook', title: 'OpenClaw + Outlook' },
+    next: { href: '/guides/claude-code-google-analytics', title: 'Claude Code or Codex + Google Analytics' }
+  },
+  {
+    title: 'Claude Code or Codex + Google Analytics',
+    href: '/guides/claude-code-google-analytics',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['google analytics cli', 'ga4 cli', 'claude code google analytics', 'google analytics mcp'],
+    prev: { href: '/guides/claude-code-google-search-console', title: 'Claude Code or Codex + Search Console' },
+    next: { href: '/guides/claude-code-anki', title: 'Claude Code or Codex + Anki' }
+  },
+  {
+    title: 'Claude Code or Codex + Anki',
+    href: '/guides/claude-code-anki',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude code anki', 'anki cli', 'claude code anki skill', 'ankiconnect claude code'],
+    prev: { href: '/guides/claude-code-google-analytics', title: 'Claude Code or Codex + Google Analytics' },
+    next: { href: '/guides/claude-code-imessage', title: 'Claude Code or Codex + iMessage' }
+  },
+  {
+    title: 'Claude Code or Codex + iMessage',
+    href: '/guides/claude-code-imessage',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude code imessage', 'send imessage from terminal', 'imessage cli', 'codex imessage'],
+    prev: { href: '/guides/claude-code-anki', title: 'Claude Code or Codex + Anki' },
+    next: { href: '/guides/claude-code-notify-when-done', title: 'Get told when Claude Code is done' }
+  },
+  {
+    title: 'Get told when Claude Code is done',
+    href: '/guides/claude-code-notify-when-done',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['claude code notify when done', 'claude code notification telegram', 'claude code notify phone when done', 'claude code notification hook'],
+    prev: { href: '/guides/claude-code-imessage', title: 'Claude Code or Codex + iMessage' },
+    next: { href: '/guides/outlook-download-all-attachments', title: 'Download all Outlook attachments' }
+  },
+  {
+    title: 'Download all Outlook attachments',
+    href: '/guides/outlook-download-all-attachments',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['outlook download all attachments from multiple emails', 'outlook download all attachments', 'save attachments from multiple outlook emails', 'outlook bulk download attachments'],
+    prev: { href: '/guides/claude-code-notify-when-done', title: 'Get told when Claude Code is done' },
+    next: { href: '/guides/granola-to-obsidian', title: 'Granola to Obsidian' }
+  },
+  {
+    title: 'Granola to Obsidian',
+    href: '/guides/granola-to-obsidian',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['granola export to obsidian', 'granola to obsidian', 'export granola notes markdown', 'granola obsidian sync'],
+    prev: { href: '/guides/outlook-download-all-attachments', title: 'Download all Outlook attachments' },
+    next: { href: '/guides/claude-code-skills-in-codex', title: 'Claude Code skills in Codex' }
+  },
+  {
+    title: 'Claude Code skills in Codex',
+    href: '/guides/claude-code-skills-in-codex',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['use claude code skills in codex', 'claude code skills codex', 'codex skills folder', 'share skills between claude code and codex'],
+    prev: { href: '/guides/granola-to-obsidian', title: 'Granola to Obsidian' },
     next: { href: '/guides/daily-email-summary-claude-code', title: 'Daily email summary' }
   },
   {
@@ -584,7 +854,7 @@ export const navigation = [
     icon: HiOutlineEnvelope,
     section: 'Guides',
     keywords: ["email", "summary", "cron", "daily"],
-    prev: { href: '/guides/claude-code-google-search-console', title: 'Claude Code or Codex + Search Console' },
+    prev: { href: '/guides/claude-code-skills-in-codex', title: 'Claude Code skills in Codex' },
     next: { href: '/guides/meeting-notes-to-linear-issues', title: 'Meeting notes to Linear issues' }
   },
   {
@@ -731,6 +1001,42 @@ export const navigation = [
     section: 'CLI: Mail & Calendar',
     keywords: ['canny', 'cli', 'terminal'],
     prev: { href: '/cli/asana', title: 'co asana' },
+    next: { href: '/cli/gsc', title: 'co gsc' }
+  },
+  {
+    title: 'co gsc',
+    href: '/cli/gsc',
+    icon: HiOutlineChartBar,
+    section: 'CLI: Mail & Calendar',
+    keywords: ['google search console', 'seo', 'rank', 'indexing'],
+    prev: { href: '/cli/canny', title: 'co canny' },
+    next: { href: '/cli/github', title: 'co github' }
+  },
+  {
+    title: 'co github',
+    href: '/cli/github',
+    icon: HiOutlineInbox,
+    section: 'CLI: Mail & Calendar',
+    keywords: ['github', 'issues', 'pull requests', 'inbox', 'experimental'],
+    prev: { href: '/cli/gsc', title: 'co gsc' },
+    next: { href: '/cli/imessage', title: 'co imessage' }
+  },
+  {
+    title: 'co imessage',
+    href: '/cli/imessage',
+    icon: HiOutlineInbox,
+    section: 'CLI: Mail & Calendar',
+    keywords: ['imessage', 'mac', 'inbox', 'experimental'],
+    prev: { href: '/cli/github', title: 'co github' },
+    next: { href: '/cli/experimental-integrations', title: 'Experimental app connections' }
+  },
+  {
+    title: 'Experimental app connections',
+    href: '/cli/experimental-integrations',
+    icon: HiOutlineDocumentText,
+    section: 'CLI: Mail & Calendar',
+    keywords: ['figma', 'stripe', 'hubspot', 'gitlab', 'shopify', 'salesforce', 'trello', 'todoist', 'airtable', 'zendesk', 'clickup', 'confluence', 'linkedin', 'cloudflare'],
+    prev: { href: '/cli/imessage', title: 'co imessage' },
     next: { href: '/cli/obsidian', title: 'co obsidian' }
   },
   {
@@ -739,7 +1045,7 @@ export const navigation = [
     icon: HiOutlineDocumentText,
     section: 'CLI: Mail & Calendar',
     keywords: ['obsidian', 'cli', 'terminal'],
-    prev: { href: '/cli/canny', title: 'co canny' },
+    prev: { href: '/cli/experimental-integrations', title: 'Experimental app connections' },
     next: { href: '/cli/granola', title: 'co granola' }
   },
   {

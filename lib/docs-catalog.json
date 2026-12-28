@@ -1327,6 +1327,26 @@
     "description": "OpenAI Agents SDK は、ハンドオフ、ガードレール、トレースを備えた Python ランタイムです。ConnectOnion は co CLI harness と、普通の関数をツールにする Python の Agent です。それぞれを選ぶ場面を説明します。",
     "path": "/ja/guides/connectonion-vs-openai-agents-sdk"
   },
+  "/cli/gsc": {
+    "title": "Google Search Console CLI: queries, rank, indexing (co gsc) | ConnectOnion",
+    "description": "A Google Search Console CLI. See which searches bring clicks, your average position and whether Google indexed a page, as JSON for a terminal or an AI agent. In the 1.9.9 preview.",
+    "path": "/cli/gsc"
+  },
+  "/cli/github": {
+    "title": "GitHub inbox for AI agents: issues, PRs, reviews (co github) | ConnectOnion",
+    "description": "Turn new GitHub issues, pull requests, comments and reviews into a read-only local inbox for an AI agent. Uses your gh sign-in. Experimental, in the 1.9.9 preview.",
+    "path": "/cli/github"
+  },
+  "/cli/imessage": {
+    "title": "iMessage CLI for Mac: listen, reply, send (co imessage) | ConnectOnion",
+    "description": "An iMessage CLI for Mac. Wait for a message, reply in the same chat or send a new one from the terminal or an AI agent. Experimental, in the 1.9.9 preview.",
+    "path": "/cli/imessage"
+  },
+  "/cli/experimental-integrations": {
+    "title": "App CLIs for AI agents: Figma, Stripe, HubSpot, GitLab and more | ConnectOnion",
+    "description": "38 experimental app connections for Claude Code, Codex and the terminal, with setup, commands and limits for each.",
+    "path": "/cli/experimental-integrations"
+  },
   "/guides/linear-cli-for-ai-agents": {
     "title": "Linear CLI for AI Agents: co linear, linear-cli or MCP | ConnectOnion",
     "description": "Compare three ways to give Claude Code, Codex or another agent your Linear issues: co linear, the open-source linear-cli, and Linear's own MCP server.",
@@ -1337,35 +1357,185 @@
     "description": "Upload and download Google Drive files from a Linux or Mac terminal without creating a Google Cloud project. Compare co gdrive with rclone and Google's gwscli.",
     "path": "/guides/google-drive-command-line"
   },
+  "/guides/claude-code-figma": {
+    "title": "Figma CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read a Figma file, its comments and components from the terminal. Read-only and experimental. When to use Figma's MCP server instead.",
+    "path": "/guides/claude-code-figma"
+  },
+  "/guides/claude-code-hubspot": {
+    "title": "HubSpot CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read HubSpot contacts and deals, and add a contact after a preview. One access token, no MCP server. Experimental.",
+    "path": "/guides/claude-code-hubspot"
+  },
+  "/guides/claude-code-gitlab": {
+    "title": "GitLab CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read GitLab merge requests, issues and pipeline logs, on gitlab.com or your own server. Comments preview first. Experimental.",
+    "path": "/guides/claude-code-gitlab"
+  },
+  "/guides/claude-code-shopify": {
+    "title": "Shopify CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read Shopify products and order status from the terminal. Read-only, without customer details. Experimental.",
+    "path": "/guides/claude-code-shopify"
+  },
+  "/guides/claude-code-salesforce": {
+    "title": "Salesforce CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex run SOQL and read Salesforce records from the terminal. Record changes preview first. Experimental.",
+    "path": "/guides/claude-code-salesforce"
+  },
+  "/guides/claude-code-stripe": {
+    "title": "Stripe CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read Stripe customers, invoices and subscriptions from the terminal. Read-only: no charges, no refunds. Experimental.",
+    "path": "/guides/claude-code-stripe"
+  },
+  "/guides/claude-code-confluence": {
+    "title": "Confluence CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read Confluence Cloud pages and publish a new one after a preview. One Atlassian token for Jira and Confluence. Experimental.",
+    "path": "/guides/claude-code-confluence"
+  },
+  "/guides/claude-code-trello": {
+    "title": "Trello CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read Trello boards, add a card or move one, with a preview before each change. Experimental.",
+    "path": "/guides/claude-code-trello"
+  },
+  "/guides/claude-code-todoist": {
+    "title": "Todoist CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read Todoist tasks, add one or tick one off, with a preview before each change. Experimental.",
+    "path": "/guides/claude-code-todoist"
+  },
+  "/guides/claude-code-clickup": {
+    "title": "ClickUp CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read ClickUp tasks and comments, change a status or reply, with a preview before each change. Experimental.",
+    "path": "/guides/claude-code-clickup"
+  },
+  "/guides/claude-code-airtable": {
+    "title": "Airtable CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read Airtable records, filter them with a formula and update up to 10 at a time after a preview. Experimental.",
+    "path": "/guides/claude-code-airtable"
+  },
+  "/guides/claude-code-zendesk": {
+    "title": "Zendesk CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read Zendesk tickets and draft replies. Replies are internal notes by default and preview first. Experimental.",
+    "path": "/guides/claude-code-zendesk"
+  },
+  "/guides/claude-code-cloudflare": {
+    "title": "Cloudflare CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Let Claude Code or Codex read Cloudflare DNS records, Workers and deployments with a read-only token. Experimental. Use Wrangler to deploy.",
+    "path": "/guides/claude-code-cloudflare"
+  },
+  "/guides/claude-code-linkedin": {
+    "title": "LinkedIn CLI for Claude Code and Codex (experimental) | ConnectOnion",
+    "description": "Post to your own LinkedIn profile from Claude Code, Codex or a terminal through LinkedIn's official API. Preview first. Experimental.",
+    "path": "/guides/claude-code-linkedin"
+  },
   "/guides/jira-cli-for-ai-agents": {
     "title": "Jira CLI for Claude Code and Codex: twg vs acli vs jira-cli | ConnectOnion",
     "description": "Atlassian now recommends twg over acli. Compare twg, acli, the community jira-cli and the read-only co jira for Claude Code, Codex and scripts.",
     "path": "/guides/jira-cli-for-ai-agents"
+  },
+  "/guides/onedrive-cli-linux": {
+    "title": "OneDrive CLI for Linux: sync, download, upload | ConnectOnion",
+    "description": "Microsoft has no OneDrive app for Linux. Sync your own OneDrive with the open-source client, or use co onedrive for one folder somebody shared by link.",
+    "path": "/guides/onedrive-cli-linux"
   },
   "/guides/google-calendar-command-line": {
     "title": "Google Calendar CLI: gcalcli vs co gcalendar on Linux, Mac | ConnectOnion",
     "description": "Read your Google Calendar and add events from a terminal. gcalcli needs your own Google API client; co gcalendar signs in through the browser.",
     "path": "/guides/google-calendar-command-line"
   },
+  "/guides/obsidian-cli-vs-mcp": {
+    "title": "Obsidian CLI vs MCP for Claude Code and Codex | ConnectOnion",
+    "description": "Obsidian's own CLI needs the app running. co obsidian works offline and stays in the folders you name. When to use each, and when plain files are enough.",
+    "path": "/guides/obsidian-cli-vs-mcp"
+  },
+  "/guides/notion-cli-vs-mcp": {
+    "title": "Notion CLI vs MCP for Claude Code and Codex: ntn, co notion | ConnectOnion",
+    "description": "Notion now has its own CLI, ntn, and a hosted MCP server. Compare them with co notion: which pages an agent can reach, and what happens before a write.",
+    "path": "/guides/notion-cli-vs-mcp"
+  },
   "/guides/send-gmail-command-line": {
     "title": "Send Gmail from the Command Line on Linux and Mac | ConnectOnion",
     "description": "Send mail from your Gmail account in a terminal or a script, with attachments, without an app password. Or save it as a draft first.",
     "path": "/guides/send-gmail-command-line"
+  },
+  "/guides/google-sheets-command-line": {
+    "title": "Google Sheets CLI: append and update rows from a script | ConnectOnion",
+    "description": "Add a row to a Google Sheet or change one cell from a shell script or an AI agent, by column name, without a service account.",
+    "path": "/guides/google-sheets-command-line"
+  },
+  "/guides/send-slack-message-command-line": {
+    "title": "Send a Slack Message from the Command Line | ConnectOnion",
+    "description": "Three ways to post to Slack from a terminal: a webhook, Slack's own CLI, or co slack, which can also read a channel and search.",
+    "path": "/guides/send-slack-message-command-line"
+  },
+  "/guides/send-teams-message-command-line": {
+    "title": "Send a Microsoft Teams Message from the Command Line | ConnectOnion",
+    "description": "Teams' old incoming webhooks were retired in May 2026. Post to a channel with a Workflows webhook, or send a chat as yourself with co teams.",
+    "path": "/guides/send-teams-message-command-line"
+  },
+  "/guides/send-telegram-message-command-line": {
+    "title": "Send a Telegram Message from the Command Line on Linux, Mac | ConnectOnion",
+    "description": "Create a Telegram bot and send yourself a message from Linux or Mac, with curl or with co telegram. Includes how to find your chat ID.",
+    "path": "/guides/send-telegram-message-command-line"
   },
   "/guides/send-whatsapp-message-command-line": {
     "title": "WhatsApp CLI: Send a Message from Linux or Mac Terminal | ConnectOnion",
     "description": "Send WhatsApp messages and files from a Linux or Mac terminal with co whatsapp, or use Meta's Cloud API. What each can do, and the ban risk.",
     "path": "/guides/send-whatsapp-message-command-line"
   },
+  "/guides/connect-openclaw-to-apps": {
+    "title": "Connect OpenClaw to Apps: one skill for Gmail, Notion, Jira | ConnectOnion",
+    "description": "Give OpenClaw one small skill that uses the co commands for Gmail, Calendar, Outlook, Notion, Linear and Jira, and limit what it may run.",
+    "path": "/guides/connect-openclaw-to-apps"
+  },
   "/guides/openclaw-gmail": {
     "title": "OpenClaw Gmail, read-only: no Google Cloud project | ConnectOnion",
     "description": "Let OpenClaw read and search your Gmail while Google itself refuses to let it send or delete. One browser sign-in, no OAuth client file.",
     "path": "/guides/openclaw-gmail"
   },
+  "/guides/openclaw-outlook": {
+    "title": "OpenClaw Outlook: read mail, shared mailboxes, calendar | ConnectOnion",
+    "description": "Let OpenClaw read Outlook or Microsoft 365 mail with a sign-in that cannot send, watch a shared mailbox, and check your calendar.",
+    "path": "/guides/openclaw-outlook"
+  },
   "/guides/claude-code-google-search-console": {
     "title": "Google Search Console CLI for Claude Code: CLI or MCP | ConnectOnion",
     "description": "Let Claude Code or Codex read your real Google queries, positions and indexing, then find pages that rank 8 to 20 and are worth improving.",
     "path": "/guides/claude-code-google-search-console"
+  },
+  "/guides/claude-code-google-analytics": {
+    "title": "Google Analytics CLI (GA4) for Claude Code and Codex | ConnectOnion",
+    "description": "Ask Claude Code where your visitors come from. Compare Google's own Analytics MCP server with the experimental, read-only co ga4 command.",
+    "path": "/guides/claude-code-google-analytics"
+  },
+  "/guides/claude-code-anki": {
+    "title": "Claude Code + Anki: turn notes into flashcards | ConnectOnion",
+    "description": "Let Claude Code or Codex read your notes, propose Anki cards and add the ones you approve, through AnkiConnect on your own computer.",
+    "path": "/guides/claude-code-anki"
+  },
+  "/guides/claude-code-imessage": {
+    "title": "Claude Code iMessage: official plugin vs co imessage | ConnectOnion",
+    "description": "Text Claude Code from your iPhone with Anthropic's iMessage plugin, or send an iMessage from a Mac terminal or script with co imessage.",
+    "path": "/guides/claude-code-imessage"
+  },
+  "/guides/claude-code-notify-when-done": {
+    "title": "Claude Code: Notify Your Phone When Done, via Telegram | ConnectOnion",
+    "description": "Two Claude Code hooks that message your phone when Claude has finished or needs your approval.",
+    "path": "/guides/claude-code-notify-when-done"
+  },
+  "/guides/outlook-download-all-attachments": {
+    "title": "Outlook: Download All Attachments from Multiple Emails | ConnectOnion",
+    "description": "Save the attachments of a month of Outlook mail into one folder from the terminal, with no VBA or Power Automate.",
+    "path": "/guides/outlook-download-all-attachments"
+  },
+  "/guides/granola-to-obsidian": {
+    "title": "Granola to Obsidian: Export Notes as Markdown | ConnectOnion",
+    "description": "Put a Granola folder into your Obsidian vault as Markdown files, or add one note with a preview.",
+    "path": "/guides/granola-to-obsidian"
+  },
+  "/guides/claude-code-skills-in-codex": {
+    "title": "Use Claude Code Skills in Codex: Link One SKILL.md | ConnectOnion",
+    "description": "Codex reads SKILL.md too, but from another folder. Link a skill once and both tools use it.",
+    "path": "/guides/claude-code-skills-in-codex"
   },
   "/zh/guides/wechat-group-summary": {
     "title": "微信群聊总结 AI：用 Claude Code、Codex 整理群消息 | ConnectOnion",
@@ -1381,5 +1551,30 @@
     "title": "Codex + Obsidian 个人知识库：整理笔记的四步教程 | ConnectOnion",
     "description": "把 Obsidian 笔记库交给 Codex 或 Claude Code 整理：先备份，再定规则，每周归档一次收集箱。",
     "path": "/zh/guides/codex-obsidian-knowledge-base"
+  },
+  "/zh/guides/openclaw-email": {
+    "title": "OpenClaw 接入邮箱：Gmail、Outlook、QQ 邮箱、163 | ConnectOnion",
+    "description": "让 OpenClaw 读邮件、找出要回的几封。Gmail 和 Outlook 可以只给读取权限；QQ 邮箱和 163 要走 IMAP。",
+    "path": "/zh/guides/openclaw-email"
+  },
+  "/zh/guides/linux-onedrive-client": {
+    "title": "Linux OneDrive 客户端和命令行：同步、下载、上传 | ConnectOnion",
+    "description": "微软没有 Linux 版 OneDrive。同步自己的网盘用开源客户端，世纪互联也支持；只取别人分享的文件，用 co onedrive。",
+    "path": "/zh/guides/linux-onedrive-client"
+  },
+  "/zh/guides/dida365-cli": {
+    "title": "滴答清单 CLI：接入 Codex、Claude Code | ConnectOnion",
+    "description": "用命令读滴答清单的任务，把会议记录变成待办，确认后再写进去。TickTick 国际版也能用。",
+    "path": "/zh/guides/dida365-cli"
+  },
+  "/zh/guides/dingtalk-cli-codex": {
+    "title": "钉钉 CLI 接入 Codex、Claude Code：安装、权限、技能 | ConnectOnion",
+    "description": "钉钉官方命令行 dws 的安装、管理员开通和技能安装，以及怎样让 Codex 先预览再执行。",
+    "path": "/zh/guides/dingtalk-cli-codex"
+  },
+  "/zh/guides/codex-feishu-notify": {
+    "title": "Codex 完成通知、Claude Code 完成通知：发到飞书 | ConnectOnion",
+    "description": "任务做完，飞书机器人发消息给你。Codex 用 notify，Claude Code 用钩子，各配一次。",
+    "path": "/zh/guides/codex-feishu-notify"
   }
 }
