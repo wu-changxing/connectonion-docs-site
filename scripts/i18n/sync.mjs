@@ -12,10 +12,12 @@ const json = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')
 const strings = Object.fromEntries(['en', ...LOCALES].map((l) => [l, { ui: json(`content/${l}/ui.json`) ?? {}, nav: json(`content/${l}/nav.json`) ?? {} }]))
 
 const english = new Set(englishRoutes())
+// Pages written for one language, with no English page: { "/guides/wechat-group-summary": "zh" }.
+const localOnly = json('lib/local-only-docs.json') ?? {}
 const pages = new Map()
 const add = ({ locale, route }) => pages.set(route, (pages.get(route) ?? new Set()).add(locale))
 for (const page of handWrittenPages()) {
-  if (!english.has(page.route)) throw new Error(`app/${page.locale}${page.route} translates a page that does not exist: ${page.route}`)
+  if (!english.has(page.route) && localOnly[page.route] !== page.locale) throw new Error(`app/${page.locale}${page.route} translates a page that does not exist: ${page.route}`)
   add(page)
 }
 // One [slug] page serves every blog topic and post of a language.

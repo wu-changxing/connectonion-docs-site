@@ -5,7 +5,7 @@ import { BASE_URL, LOCALES, LOCALE_INFO, homeLanguages, homeUrl } from '../lib/i
 import { isPrerelease } from '../lib/prerelease'
 import { NOTION_EN } from '../lib/guides-notion-matrix'
 import { MATRIX_GUIDES } from '../lib/guides-matrix'
-import { docLanguages, TRANSLATED_DOCS } from '../lib/translated-docs'
+import { docLanguages, isLocalOnly, TRANSLATED_DOCS } from '../lib/translated-docs'
 
 const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1.0, changeFrequency: 'daily' },
@@ -81,6 +81,14 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/claude-code-asana', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-google-sheets', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/google-workspace-cli', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/linear-cli-for-ai-agents', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/google-drive-command-line', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/jira-cli-for-ai-agents', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/google-calendar-command-line', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/send-gmail-command-line', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/send-whatsapp-message-command-line', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/openclaw-gmail', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/claude-code-google-search-console', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/codex-google-sheets', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/hermes-agent-google-sheets', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/opencode-google-sheets', priority: 0.9, changeFrequency: 'monthly' },
@@ -162,6 +170,9 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/zh/guides/connectonion-vs-crewai', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/connectonion-vs-pydantic-ai', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/zh/guides/connectonion-vs-openai-agents-sdk', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/wechat-group-summary', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/feishu-cli-codex', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/zh/guides/codex-obsidian-knowledge-base', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/what-is-an-agent-cli-harness', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/claude-code-gmail', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/ja/guides/ai-agent-gmail', priority: 0.9, changeFrequency: 'monthly' },
@@ -430,7 +441,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entries.set(post.href, { url: `${BASE_URL}${post.href}`, lastModified: post.date, changeFrequency: 'monthly', priority: 0.6 })
     }
   }
-  const englishPathOf = new Map(TRANSLATED_DOCS.flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]))
+  const englishPathOf = new Map(TRANSLATED_DOCS.filter((doc) => !isLocalOnly(doc.englishPath)).flatMap((doc) => [[doc.path, doc.englishPath], [doc.englishPath, doc.englishPath]]))
   for (const [path, englishPath] of englishPathOf) {
     // scripts/i18n/sync.mjs only lists pages it found, so the English entry is enough to check.
     const english = entries.get(englishPath)

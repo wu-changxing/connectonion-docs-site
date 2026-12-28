@@ -9,6 +9,7 @@ import { GUIDES_JA } from './guides-ja'
 import { GUIDES, guideMarkdown } from './guides'
 import { CLI_VS_MCP_I18N } from './guides-cli-vs-mcp-i18n'
 import { GUIDES_ZH } from './guides-zh'
+import { GUIDES_ZH_TERMS } from './guides-terms-zh'
 import type { Locale } from './i18n'
 import { contentPages, readDoc } from './i18n-content.mjs'
 import { ui } from './ui'
@@ -19,7 +20,7 @@ export const koreanGuides = [CLI_VS_MCP_I18N.ko, fdeKo, transformationKo]
 
 const guides = {
   en: [...GUIDES, ...SEARCH_GUIDES],
-  zh: [...Object.values(GUIDES_ZH), ...Object.values(GUIDES_ZH_SEARCH), CLI_VS_MCP_I18N.zh],
+  zh: [...Object.values(GUIDES_ZH), ...Object.values(GUIDES_ZH_SEARCH), ...Object.values(GUIDES_ZH_TERMS), CLI_VS_MCP_I18N.zh],
   ja: japaneseGuides,
   ko: koreanGuides,
 }

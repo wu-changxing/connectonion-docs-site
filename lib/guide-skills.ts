@@ -32,6 +32,7 @@ const APPS: Record<string, AppCommand> = {
   'claude-code-granola': { app: 'Granola', command: 'co granola', skill: 'co-granola' },
   'claude-code-canny': { app: 'Canny', command: 'co canny', skill: 'co-canny' },
   'claude-code-tiktok': { app: 'TikTok', command: 'co tiktok', skill: 'co-tiktok' },
+  'claude-code-google-search-console': { app: 'Google Search Console', command: 'co gsc' },
 }
 
 const ZH_NAMES: Record<string, string> = { Feishu: '飞书', WeChat: '微信', 'Synology NAS': '群晖 NAS ', 'Google Calendar': ' Google 日历' }

@@ -325,7 +325,15 @@
     "/links": "全部链接",
     "/guides/wechat-ai-agent": "微信 + 你的 AI 智能体",
     "/guides/skydive-vs-cli": "Skydive 与 CLI 对比",
-    "/guides/headless-agents": "无头智能体"
+    "/guides/headless-agents": "无头智能体",
+    "/guides/claude-code-google-search-console": "Claude Code、Codex 接入 Search Console",
+    "/guides/google-drive-command-line": "Google Drive 命令行",
+    "/guides/google-calendar-command-line": "Google Calendar 命令行",
+    "/guides/send-whatsapp-message-command-line": "用命令行发 WhatsApp 消息",
+    "/guides/send-gmail-command-line": "用命令行发 Gmail 邮件",
+    "/guides/jira-cli-for-ai-agents": "Jira CLI 对比",
+    "/guides/linear-cli-for-ai-agents": "Linear CLI 对比",
+    "/guides/openclaw-gmail": "OpenClaw 接入 Gmail"
    }
   }
  },
@@ -591,7 +599,15 @@
     "/links": "すべてのリンク",
     "/guides/wechat-ai-agent": "WeChat + AI エージェント",
     "/guides/skydive-vs-cli": "Skydive と CLI の比較",
-    "/guides/headless-agents": "ヘッドレスエージェント"
+    "/guides/headless-agents": "ヘッドレスエージェント",
+    "/guides/claude-code-google-search-console": "Claude Code・Codex + Search Console",
+    "/guides/google-drive-command-line": "Google Drive のコマンドライン",
+    "/guides/google-calendar-command-line": "Google Calendar のコマンドライン",
+    "/guides/send-whatsapp-message-command-line": "コマンドで WhatsApp メッセージを送る",
+    "/guides/send-gmail-command-line": "コマンドで Gmail を送る",
+    "/guides/jira-cli-for-ai-agents": "Jira CLI の比較",
+    "/guides/linear-cli-for-ai-agents": "Linear CLI の比較",
+    "/guides/openclaw-gmail": "OpenClaw + Gmail"
    }
   }
  },
@@ -856,7 +872,15 @@
     "/links": "전체 링크",
     "/guides/wechat-ai-agent": "WeChat + 내 AI 에이전트",
     "/guides/skydive-vs-cli": "Skydive와 CLI 비교",
-    "/guides/headless-agents": "헤드리스 에이전트"
+    "/guides/headless-agents": "헤드리스 에이전트",
+    "/guides/claude-code-google-search-console": "Claude Code·Codex + Search Console",
+    "/guides/google-drive-command-line": "Google Drive 명령줄",
+    "/guides/google-calendar-command-line": "Google Calendar 명령줄",
+    "/guides/send-whatsapp-message-command-line": "명령줄로 WhatsApp 메시지 보내기",
+    "/guides/send-gmail-command-line": "명령줄로 Gmail 보내기",
+    "/guides/jira-cli-for-ai-agents": "Jira CLI 비교",
+    "/guides/linear-cli-for-ai-agents": "Linear CLI 비교",
+    "/guides/openclaw-gmail": "OpenClaw + Gmail"
    }
   }
  },
@@ -1121,7 +1145,15 @@
     "/links": "Todos los enlaces",
     "/guides/wechat-ai-agent": "WeChat + tu agente de IA",
     "/guides/skydive-vs-cli": "Skydive frente a CLI",
-    "/guides/headless-agents": "Agentes headless"
+    "/guides/headless-agents": "Agentes headless",
+    "/guides/claude-code-google-search-console": "Claude Code o Codex + Search Console",
+    "/guides/google-drive-command-line": "Google Drive desde la terminal",
+    "/guides/google-calendar-command-line": "Google Calendar desde la terminal",
+    "/guides/send-whatsapp-message-command-line": "Enviar un mensaje de WhatsApp",
+    "/guides/send-gmail-command-line": "Enviar Gmail desde la terminal",
+    "/guides/jira-cli-for-ai-agents": "Comparativa de CLI para Jira",
+    "/guides/linear-cli-for-ai-agents": "Comparativa de CLI para Linear",
+    "/guides/openclaw-gmail": "OpenClaw + Gmail"
    }
   }
  },
@@ -1386,7 +1418,15 @@
     "/links": "Tous les liens",
     "/guides/wechat-ai-agent": "WeChat + votre agent IA",
     "/guides/skydive-vs-cli": "Skydive ou CLI",
-    "/guides/headless-agents": "Agents headless"
+    "/guides/headless-agents": "Agents headless",
+    "/guides/claude-code-google-search-console": "Claude Code ou Codex + Search Console",
+    "/guides/google-drive-command-line": "Google Drive en ligne de commande",
+    "/guides/google-calendar-command-line": "Google Calendar en ligne de commande",
+    "/guides/send-whatsapp-message-command-line": "Envoyer un message WhatsApp",
+    "/guides/send-gmail-command-line": "Envoyer un Gmail en ligne de commande",
+    "/guides/jira-cli-for-ai-agents": "Comparatif des CLI Jira",
+    "/guides/linear-cli-for-ai-agents": "Comparatif des CLI Linear",
+    "/guides/openclaw-gmail": "OpenClaw + Gmail"
    }
   }
  },
@@ -1651,7 +1691,15 @@
     "/links": "Alle Links",
     "/guides/wechat-ai-agent": "WeChat + dein KI-Agent",
     "/guides/skydive-vs-cli": "Skydive oder CLI",
-    "/guides/headless-agents": "Headless-Agenten"
+    "/guides/headless-agents": "Headless-Agenten",
+    "/guides/claude-code-google-search-console": "Claude Code oder Codex + Search Console",
+    "/guides/google-drive-command-line": "Google Drive in der Kommandozeile",
+    "/guides/google-calendar-command-line": "Google Calendar in der Kommandozeile",
+    "/guides/send-whatsapp-message-command-line": "WhatsApp-Nachricht senden",
+    "/guides/send-gmail-command-line": "Gmail in der Kommandozeile senden",
+    "/guides/jira-cli-for-ai-agents": "Jira-CLIs im Vergleich",
+    "/guides/linear-cli-for-ai-agents": "Linear-CLIs im Vergleich",
+    "/guides/openclaw-gmail": "OpenClaw + Gmail"
    }
   }
  },
@@ -1916,7 +1964,15 @@
     "/links": "Todos os links",
     "/guides/wechat-ai-agent": "WeChat + seu agente de IA",
     "/guides/skydive-vs-cli": "Skydive ou CLI",
-    "/guides/headless-agents": "Agentes headless"
+    "/guides/headless-agents": "Agentes headless",
+    "/guides/claude-code-google-search-console": "Claude Code ou Codex + Search Console",
+    "/guides/google-drive-command-line": "Google Drive pela linha de comando",
+    "/guides/google-calendar-command-line": "Google Calendar pela linha de comando",
+    "/guides/send-whatsapp-message-command-line": "Enviar mensagem no WhatsApp",
+    "/guides/send-gmail-command-line": "Enviar Gmail pela linha de comando",
+    "/guides/jira-cli-for-ai-agents": "Comparação de CLIs do Jira",
+    "/guides/linear-cli-for-ai-agents": "Comparação de CLIs do Linear",
+    "/guides/openclaw-gmail": "OpenClaw + Gmail"
    }
   }
  }

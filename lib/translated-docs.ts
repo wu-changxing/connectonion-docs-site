@@ -6,6 +6,7 @@
 import type { Metadata } from 'next'
 import { BASE_URL, LOCALE_INFO, englishPathOf, localeFromPath, type Locale } from './i18n'
 import { twitterMeta } from './social'
+import localOnlyDocs from './local-only-docs.json'
 import translatedDocs from './translated-docs.json'
 
 export type TranslatedDoc = {
@@ -17,6 +18,9 @@ export type TranslatedDoc = {
 
 const PAGES = translatedDocs as Record<string, string[]>
 const hasTranslation = (englishPath: string, locale: Locale) => Object.hasOwn(PAGES, englishPath) && PAGES[englishPath].includes(locale)
+
+/** True for a page written in one language that has no English page. */
+export const isLocalOnly = (englishPath: string) => Object.hasOwn(localOnlyDocs, englishPath)
 
 export function translatedPathsFor(englishPath: string): TranslatedDoc[] {
   if (!Object.hasOwn(PAGES, englishPath)) return []
@@ -49,15 +53,17 @@ export function localizeHref(href: string, locale: Locale): string {
  *  else that language's index of the section, else its home. */
 export function pathInLocale(pathname: string | null | undefined, target: Locale): string {
   const english = englishPathOf(pathname)
-  if (target === 'en') return english
+  if (target === 'en') return isLocalOnly(english) ? `/${english.split('/')[1]}` : english
   const page = [english, `/${english.split('/')[1]}`].find((path) => hasTranslation(path, target))
   return page ? `/${target}${page}` : LOCALE_INFO[target].path
 }
 
-/** hreflang set for an English doc and its translations; null when it has none. */
+/** hreflang set for a doc and its translations; null when it has none. A page in
+ *  one language only names itself. */
 export function docLanguages(englishPath: string): Record<string, string> | null {
   const translations = translatedPathsFor(englishPath)
   if (translations.length === 0) return null
+  if (isLocalOnly(englishPath)) return { [translations[0].hreflang]: `${BASE_URL}${translations[0].path}` }
   const english = `${BASE_URL}${englishPath}`
   return {
     en: english,

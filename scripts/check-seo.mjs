@@ -1,7 +1,7 @@
 // Validate emitted pages and discovery surfaces, including static parameters.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
 import { localeHomes } from './locale-homes.mjs'
-import { translatedDocs, translatedLangs } from './translated-docs.mjs'
+import { isLocalOnly, translatedDocs, translatedLangs } from './translated-docs.mjs'
 
 const BASE_URL = 'https://docs.connectonion.com'
 const homes = { ...localeHomes(), ...translatedLangs() }
@@ -85,9 +85,10 @@ for (const route of routes) {
   if (doc) {
     const same = docs.filter((d) => d.englishPath === doc.englishPath)
     const listed = [...head.matchAll(/hrefLang="([^"]+)" href="([^"]+)"/g)].map(([, lang, href]) => lang + ' ' + href).sort().join()
-    const wanted = [`en ${BASE_URL}${doc.englishPath}`, `x-default ${BASE_URL}${doc.englishPath}`, ...same.map((d) => `${d.hreflang} ${BASE_URL}${d.path}`)].sort().join()
+    const english = isLocalOnly(doc.englishPath) ? [] : [doc.englishPath]
+    const wanted = [...english.flatMap((path) => [`en ${BASE_URL}${path}`, `x-default ${BASE_URL}${path}`]), ...same.map((d) => `${d.hreflang} ${BASE_URL}${d.path}`)].sort().join()
     if (listed !== wanted) fail(route + ': hreflang is ' + (listed || 'missing') + ', expected ' + wanted)
-    for (const target of [doc.englishPath, ...same.map((d) => d.path)]) {
+    for (const target of [...english, ...same.map((d) => d.path)]) {
       if (!html.includes(`<a href="${target}" hrefLang=`)) fail(route + ': the language menu does not link to ' + target)
     }
   }
