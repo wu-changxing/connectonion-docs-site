@@ -1,4 +1,3 @@
-import { P1_OPENCLAW_GUIDES } from './guides-p1-openclaw'
 import { WORKSPACE_EN } from './guides-workspace'
 /**
  * Question-shaped guides: one page per thing people ask Google, Gemini or
@@ -25,6 +24,7 @@ import { TERM_GUIDES } from './guides-terms'
 
 /** `image.src` is a path under public/. */
 export type GuideStep = { name: string; text: string; code?: string; lang?: string; image?: { src: string; alt: string } }
+import { P1_OPENCLAW_GUIDES } from './guides-p1-openclaw'
 export type Guide = {
   slug: string
   /** The question, as people type it. The page H1. */

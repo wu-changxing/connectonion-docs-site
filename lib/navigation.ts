@@ -777,15 +777,6 @@ export const navigation = [
     next: { href: '/guides/openclaw-outlook', title: 'OpenClaw + Outlook' }
   },
   {
-    title: 'OpenClaw + Outlook',
-    href: '/guides/openclaw-outlook',
-    icon: HiOutlineCommandLine,
-    section: 'Guides',
-    keywords: ['openclaw outlook', 'openclaw outlook email', 'openclaw outlook calendar', 'openclaw outlook skill'],
-    prev: { href: '/guides/openclaw-gmail', title: 'OpenClaw + Gmail' },
-    next: { href: '/guides/claude-code-google-search-console', title: 'Claude Code or Codex + Search Console' }
-  },
-  {
     "title": "OpenClaw + Obsidian: plan meals from recipes",
     "href": "/guides/openclaw-obsidian",
     "icon": HiOutlineCommandLine,
@@ -835,6 +826,15 @@ export const navigation = [
       "title": "OpenClaw browser: read public pages with co"
     },
     "next": null
+  },
+  {
+    title: 'OpenClaw + Outlook',
+    href: '/guides/openclaw-outlook',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['openclaw outlook', 'openclaw outlook email', 'openclaw outlook calendar', 'openclaw outlook skill'],
+    prev: { href: '/guides/openclaw-gmail', title: 'OpenClaw + Gmail' },
+    next: { href: '/guides/claude-code-google-search-console', title: 'Claude Code or Codex + Search Console' }
   },
   {
     title: 'Claude Code or Codex + Search Console',
