@@ -3,8 +3,8 @@ title: "Hermes Agent mit Google Calendar verbinden | ConnectOnion"
 description: "Um Hermes Agent mit Google Calendar zu verbinden, führst du nach der Einrichtung co auth google aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Fass das nächste Meeting und alle direkt aufeinanderfolgenden Termine für mein tägliches Briefing zusammen.“"
 heading: "Wie verbinde ich Hermes Agent mit Google Calendar?"
 lead: "Um Hermes Agent mit Google Calendar zu verbinden, führst du nach der Einrichtung co auth google aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Fass das nächste Meeting und alle direkt aufeinanderfolgenden Termine für mein tägliches Briefing zusammen.“"
-source: "6fb7beda1394"
-anchors: ["hermes-agent-google-calendar-cli-mcp-skills","google-calendar","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-google-calendar","can-it-move-a-meeting-by-accident","related"]
+source: "dd3303d0a60a"
+anchors: ["hermes-agent-google-calendar-cli-mcp-skills","google-calendar","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-google-calendar","can-it-move-a-meeting-by-accident","related"]
 ---
 
 Um Hermes Agent mit Google Calendar zu verbinden, führst du nach der Einrichtung `co auth google` aus. Probier dann mit `hermes chat --oneshot -q` diese rein lesende Anfrage: „Fass das nächste Meeting und alle direkt aufeinanderfolgenden Termine für mein tägliches Briefing zusammen.“
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Prüfen, ob die Regel greift und nachfragt
+## 5. Prüfen, ob Hermes die co-Skills findet
 
 Achte auf Skills, die mit co- beginnen. Sieh dir das Ergebnis des einmaligen Laufs an, bevor du etwas planst. Gib für Cron den genauen, rein lesenden Befehl an und lass den Job bei Fehlern anhalten. Erlaub in einem geplanten Prompt nie Antworten oder Änderungen.
 

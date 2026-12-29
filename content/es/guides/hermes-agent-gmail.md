@@ -3,8 +3,8 @@ title: "¿Cómo conectar Hermes Agent con Gmail? | ConnectOnion"
 description: "Para conectar Hermes Agent con Gmail, ejecuta co auth google después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Agrupa los asuntos visibles en probables respuestas y boletines, sin abrir los mensajes”."
 heading: "¿Cómo conectar Hermes Agent con Gmail?"
 lead: "Para conectar Hermes Agent con Gmail, ejecuta co auth google después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Agrupa los asuntos visibles en probables respuestas y boletines, sin abrir los mensajes”."
-source: "e9030633736f"
-anchors: ["hermes-agent-gmail-cli-mcp-skills","gmail","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-gmail","why-did-a-row-number-stop-working","related"]
+source: "b5fea49feed6"
+anchors: ["hermes-agent-gmail-cli-mcp-skills","gmail","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-gmail","why-did-a-row-number-stop-working","related"]
 ---
 
 Para conectar Hermes Agent con Gmail, ejecuta `co auth google` después de la configuración inicial. Luego prueba esta petición de solo lectura con `hermes chat --oneshot -q`: “Agrupa los asuntos visibles en probables respuestas y boletines, sin abrir los mensajes”.
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Comprueba que la regla coincide y pide confirmación
+## 5. Comprueba que Hermes encuentra las skills de co
 
 Busca las skills que empiezan por co-. Revisa el resultado de una sola ejecución antes de programar nada. Para cron, indica el comando exacto de solo lectura y haz que se detenga si hay errores. Nunca autorices respuestas ni cambios en un prompt programado.
 

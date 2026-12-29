@@ -3,8 +3,8 @@ title: "Comment connecter Hermes Agent à YouTube ? | ConnectOnion"
 description: "Pour connecter Hermes Agent à YouTube, lancez co auth google après l’installation. Essayez ensuite avec hermes chat --oneshot -q, en lecture seule : « Choisis une vidéo récente pour un résumé et cite son titre. »"
 heading: "Comment connecter Hermes Agent à YouTube ?"
 lead: "Pour connecter Hermes Agent à YouTube, lancez co auth google après l’installation. Essayez ensuite avec hermes chat --oneshot -q, en lecture seule : « Choisis une vidéo récente pour un résumé et cite son titre. »"
-source: "1723b83e4d53"
-anchors: ["hermes-agent-youtube-cli-mcp-skills","youtube","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-youtube","does-a-dry-run-publish-the-video","related"]
+source: "d34220a85b6b"
+anchors: ["hermes-agent-youtube-cli-mcp-skills","youtube","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-youtube","does-a-dry-run-publish-the-video","related"]
 ---
 
 Pour connecter Hermes Agent à YouTube, lancez `co auth google` après l’installation. Essayez ensuite avec `hermes chat --oneshot -q`, en lecture seule : « Choisis une vidéo récente pour un résumé et cite son titre. »
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Vérifiez que la règle correspond et renvoie prompt
+## 5. Vérifiez que Hermes trouve les skills co
 
 Cherchez les skills co-. Relisez le résultat d’une exécution ponctuelle avant de planifier quoi que ce soit. Pour cron, indiquez la commande exacte en lecture seule et arrêtez en cas d’erreur. N’autorisez jamais de réponses ni de modifications dans un prompt planifié.
 

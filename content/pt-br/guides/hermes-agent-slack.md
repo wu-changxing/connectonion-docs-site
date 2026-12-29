@@ -3,8 +3,8 @@ title: "Como conectar o Hermes Agent ao Slack? | ConnectOnion"
 description: "Para conectar o Hermes Agent ao Slack, execute co auth slack depois da configuração inicial. Em seguida, teste este pedido somente leitura com hermes chat --oneshot -q: “Conte os canais separadamente das conversas diretas, sem mostrar os nomes.”"
 heading: "Como conectar o Hermes Agent ao Slack?"
 lead: "Para conectar o Hermes Agent ao Slack, execute co auth slack depois da configuração inicial. Em seguida, teste este pedido somente leitura com hermes chat --oneshot -q: “Conte os canais separadamente das conversas diretas, sem mostrar os nomes.”"
-source: "26cbc2bc8ed1"
-anchors: ["hermes-agent-slack-cli-mcp-skills","slack","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-slack","why-is-a-private-channel-missing","related"]
+source: "5eb0b559a384"
+anchors: ["hermes-agent-slack-cli-mcp-skills","slack","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-slack","why-is-a-private-channel-missing","related"]
 ---
 
 Para conectar o Hermes Agent ao Slack, execute `co auth slack` depois da configuração inicial. Em seguida, teste este pedido somente leitura com `hermes chat --oneshot -q`: “Conte os canais separadamente das conversas diretas, sem mostrar os nomes.”
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Verifique com um prompt se a regra se aplica
+## 5. Confira se o Hermes encontra as skills do co
 
 Procure as skills que começam com co-. Revise o resultado da execução única antes de agendar qualquer coisa. No cron, especifique o comando exato, somente leitura, e pare em caso de erro. Nunca autorize respostas ou alterações em um prompt agendado.
 

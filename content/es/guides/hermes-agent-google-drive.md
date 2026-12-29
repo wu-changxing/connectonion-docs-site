@@ -3,8 +3,8 @@ title: "¿Cómo conectar Hermes Agent con Google Drive? | ConnectOnion"
 description: "Para conectar Hermes Agent con Google Drive, ejecuta co auth google después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Lista, solo por el nombre, los documentos que parezcan de planificación para una revisión semanal”."
 heading: "¿Cómo conectar Hermes Agent con Google Drive?"
 lead: "Para conectar Hermes Agent con Google Drive, ejecuta co auth google después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Lista, solo por el nombre, los documentos que parezcan de planificación para una revisión semanal”."
-source: "55ef36e791d0"
-anchors: ["hermes-agent-google-drive-cli-mcp-skills","google-drive","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-google-drive","will-a-search-upload-local-changes","related"]
+source: "fc34bef9f168"
+anchors: ["hermes-agent-google-drive-cli-mcp-skills","google-drive","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-google-drive","will-a-search-upload-local-changes","related"]
 ---
 
 Para conectar Hermes Agent con Google Drive, ejecuta `co auth google` después de la configuración inicial. Luego prueba esta petición de solo lectura con `hermes chat --oneshot -q`: “Lista, solo por el nombre, los documentos que parezcan de planificación para una revisión semanal”.
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Comprueba que la regla coincide y pide confirmación
+## 5. Comprueba que Hermes encuentra las skills de co
 
 Busca las skills que empiezan por co-. Revisa el resultado de una sola ejecución antes de programar nada. Para cron, indica el comando exacto de solo lectura y haz que se detenga si hay errores. Nunca autorices respuestas ni cambios en un prompt programado.
 

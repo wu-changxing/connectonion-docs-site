@@ -3,8 +3,8 @@ title: "Comment connecter Hermes Agent à Telegram ? | ConnectOnion"
 description: "Pour connecter Hermes Agent à Telegram, lancez co telegram check après l’installation. Essayez ensuite avec hermes chat --oneshot -q, en lecture seule : « Résume l’état du processus d’écoute sans consommer de mise à jour. »"
 heading: "Comment connecter Hermes Agent à Telegram ?"
 lead: "Pour connecter Hermes Agent à Telegram, lancez co telegram check après l’installation. Essayez ensuite avec hermes chat --oneshot -q, en lecture seule : « Résume l’état du processus d’écoute sans consommer de mise à jour. »"
-source: "97e89d835026"
-anchors: ["hermes-agent-telegram-cli-mcp-skills","telegram","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-telegram","can-i-automate-incoming-messages","related"]
+source: "4230f4a4bbbe"
+anchors: ["hermes-agent-telegram-cli-mcp-skills","telegram","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-telegram","can-i-automate-incoming-messages","related"]
 ---
 
 Pour connecter Hermes Agent à Telegram, lancez `co telegram check` après l’installation. Essayez ensuite avec `hermes chat --oneshot -q`, en lecture seule : « Résume l’état du processus d’écoute sans consommer de mise à jour. »
@@ -43,7 +43,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Vérifiez que la règle correspond et renvoie prompt
+## 5. Vérifiez que Hermes trouve les skills co
 
 Cherchez les skills co-. Relisez le résultat d’une exécution ponctuelle avant de planifier quoi que ce soit. Pour cron, indiquez la commande exacte en lecture seule et arrêtez en cas d’erreur. N’autorisez jamais de réponses ni de modifications dans un prompt planifié.
 

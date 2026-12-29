@@ -3,8 +3,8 @@ title: "Hermes Agent mit WhatsApp verbinden | ConnectOnion"
 description: "Um Hermes Agent mit WhatsApp zu verbinden, führst du nach der Einrichtung co whatsapp listen aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Melde die Zahl der ungelesenen Nachrichten oder erklär, warum sie nicht verfügbar ist. Lass die Warteschlange unverändert.“"
 heading: "Wie verbinde ich Hermes Agent mit WhatsApp?"
 lead: "Um Hermes Agent mit WhatsApp zu verbinden, führst du nach der Einrichtung co whatsapp listen aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Melde die Zahl der ungelesenen Nachrichten oder erklär, warum sie nicht verfügbar ist. Lass die Warteschlange unverändert.“"
-source: "4ec958a3b80d"
-anchors: ["hermes-agent-whatsapp-cli-mcp-skills","whatsapp","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-whatsapp","does-linking-isolate-one-group","related"]
+source: "9796f8b0886f"
+anchors: ["hermes-agent-whatsapp-cli-mcp-skills","whatsapp","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-whatsapp","does-linking-isolate-one-group","related"]
 ---
 
 Um Hermes Agent mit WhatsApp zu verbinden, führst du nach der Einrichtung `co whatsapp listen` aus. Probier dann mit `hermes chat --oneshot -q` diese rein lesende Anfrage: „Melde die Zahl der ungelesenen Nachrichten oder erklär, warum sie nicht verfügbar ist. Lass die Warteschlange unverändert.“
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Prüfen, ob die Regel greift und nachfragt
+## 5. Prüfen, ob Hermes die co-Skills findet
 
 Achte auf Skills, die mit co- beginnen. Sieh dir das Ergebnis des einmaligen Laufs an, bevor du etwas planst. Gib für Cron den genauen, rein lesenden Befehl an und lass den Job bei Fehlern anhalten. Erlaub in einem geplanten Prompt nie Antworten oder Änderungen.
 

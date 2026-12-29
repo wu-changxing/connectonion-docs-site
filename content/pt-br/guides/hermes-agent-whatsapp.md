@@ -3,8 +3,8 @@ title: "Como conectar o Hermes Agent ao WhatsApp? | ConnectOnion"
 description: "Para conectar o Hermes Agent ao WhatsApp, execute co whatsapp listen depois da configuração inicial. Em seguida, teste este pedido somente leitura com hermes chat --oneshot -q: “Informe a contagem de não lidas ou explique por que ela não está disponível. Deixe a fila intacta.”"
 heading: "Como conectar o Hermes Agent ao WhatsApp?"
 lead: "Para conectar o Hermes Agent ao WhatsApp, execute co whatsapp listen depois da configuração inicial. Em seguida, teste este pedido somente leitura com hermes chat --oneshot -q: “Informe a contagem de não lidas ou explique por que ela não está disponível. Deixe a fila intacta.”"
-source: "4ec958a3b80d"
-anchors: ["hermes-agent-whatsapp-cli-mcp-skills","whatsapp","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-whatsapp","does-linking-isolate-one-group","related"]
+source: "9796f8b0886f"
+anchors: ["hermes-agent-whatsapp-cli-mcp-skills","whatsapp","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-whatsapp","does-linking-isolate-one-group","related"]
 ---
 
 Para conectar o Hermes Agent ao WhatsApp, execute `co whatsapp listen` depois da configuração inicial. Em seguida, teste este pedido somente leitura com `hermes chat --oneshot -q`: “Informe a contagem de não lidas ou explique por que ela não está disponível. Deixe a fila intacta.”
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Verifique com um prompt se a regra se aplica
+## 5. Confira se o Hermes encontra as skills do co
 
 Procure as skills que começam com co-. Revise o resultado da execução única antes de agendar qualquer coisa. No cron, especifique o comando exato, somente leitura, e pare em caso de erro. Nunca autorize respostas ou alterações em um prompt agendado.
 

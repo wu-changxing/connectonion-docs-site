@@ -3,8 +3,8 @@ title: "Comment connecter Hermes Agent à Google Drive ? | ConnectOnion"
 description: "Pour connecter Hermes Agent à Google Drive, lancez co auth google après l’installation. Essayez ensuite avec hermes chat --oneshot -q, en lecture seule : « Liste, d’après leur nom uniquement, les documents de planification probables pour un point hebdomadaire. »"
 heading: "Comment connecter Hermes Agent à Google Drive ?"
 lead: "Pour connecter Hermes Agent à Google Drive, lancez co auth google après l’installation. Essayez ensuite avec hermes chat --oneshot -q, en lecture seule : « Liste, d’après leur nom uniquement, les documents de planification probables pour un point hebdomadaire. »"
-source: "55ef36e791d0"
-anchors: ["hermes-agent-google-drive-cli-mcp-skills","google-drive","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-google-drive","will-a-search-upload-local-changes","related"]
+source: "fc34bef9f168"
+anchors: ["hermes-agent-google-drive-cli-mcp-skills","google-drive","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-google-drive","will-a-search-upload-local-changes","related"]
 ---
 
 Pour connecter Hermes Agent à Google Drive, lancez `co auth google` après l’installation. Essayez ensuite avec `hermes chat --oneshot -q`, en lecture seule : « Liste, d’après leur nom uniquement, les documents de planification probables pour un point hebdomadaire. »
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Vérifiez que la règle correspond et renvoie prompt
+## 5. Vérifiez que Hermes trouve les skills co
 
 Cherchez les skills co-. Relisez le résultat d’une exécution ponctuelle avant de planifier quoi que ce soit. Pour cron, indiquez la commande exacte en lecture seule et arrêtez en cas d’erreur. N’autorisez jamais de réponses ni de modifications dans un prompt planifié.
 

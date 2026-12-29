@@ -3,8 +3,8 @@ title: "Hermes Agent Feishu·Lark 연동 방법 | ConnectOnion"
 description: "Hermes Agent를 페이슈(Feishu)·라크(Lark)에 연결하려면 설정을 마친 뒤 co auth feishu를 실행하세요. 그런 다음 hermes chat --oneshot -q로 읽기 전용 요청을 시험해 보세요. “다이제스트에서 뺄 수 있게 외부로 표시된 그룹을 찾아 줘.”"
 heading: "Hermes Agent를 Feishu·Lark에 연결하는 방법"
 lead: "Hermes Agent를 Feishu·Lark에 연결하려면 설정을 마친 뒤 co auth feishu를 실행하세요. 그런 다음 hermes chat --oneshot -q로 읽기 전용 요청을 시험해 보세요. “다이제스트에서 뺄 수 있게 외부로 표시된 그룹을 찾아 줘.”"
-source: "98de2668c7ac"
-anchors: ["hermes-agent-feishu-lark-cli-mcp-skills","feishu-lark","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-feishu-lark","can-the-bot-import-my-personal-chat-history","related"]
+source: "3dc8ec8522ec"
+anchors: ["hermes-agent-feishu-lark-cli-mcp-skills","feishu-lark","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-feishu-lark","can-the-bot-import-my-personal-chat-history","related"]
 ---
 
 Hermes Agent를 Feishu·Lark에 연결하려면 설정을 마친 뒤 `co auth feishu`를 실행하세요. 그런 다음 `hermes chat --oneshot -q`로 읽기 전용 요청을 시험해 보세요. “다이제스트에서 뺄 수 있게 외부로 표시된 그룹을 찾아 줘.”
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. 프롬프트로 규칙 적용 확인하기
+## 5. Hermes가 co 스킬을 찾는지 확인하기
 
 co-로 시작하는 스킬이 있는지 보세요. 무엇이든 예약하기 전에 한 번 실행한 결과를 먼저 검토하세요. cron에는 실행할 읽기 전용 명령을 정확히 지정하고, 오류가 나면 멈추게 하세요. 예약 프롬프트에서 답장이나 변경을 절대 허용하지 마세요.
 

@@ -3,8 +3,8 @@ title: "Hermes Agent Gmail 연동 방법 | ConnectOnion"
 description: "Hermes Agent를 지메일(Gmail)에 연결하려면 설정을 마친 뒤 co auth google을 실행하세요. 그런 다음 hermes chat --oneshot -q로 읽기 전용 요청을 시험해 보세요. “메시지를 열지 말고, 보이는 제목을 답장이 필요해 보이는 것과 뉴스레터로 나눠 줘.”"
 heading: "Hermes Agent를 Gmail에 연결하는 방법"
 lead: "Hermes Agent를 Gmail에 연결하려면 설정을 마친 뒤 co auth google을 실행하세요. 그런 다음 hermes chat --oneshot -q로 읽기 전용 요청을 시험해 보세요. “메시지를 열지 말고, 보이는 제목을 답장이 필요해 보이는 것과 뉴스레터로 나눠 줘.”"
-source: "e9030633736f"
-anchors: ["hermes-agent-gmail-cli-mcp-skills","gmail","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-gmail","why-did-a-row-number-stop-working","related"]
+source: "b5fea49feed6"
+anchors: ["hermes-agent-gmail-cli-mcp-skills","gmail","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-gmail","why-did-a-row-number-stop-working","related"]
 ---
 
 Hermes Agent를 Gmail에 연결하려면 설정을 마친 뒤 `co auth google`을 실행하세요. 그런 다음 `hermes chat --oneshot -q`로 읽기 전용 요청을 시험해 보세요. “메시지를 열지 말고, 보이는 제목을 답장이 필요해 보이는 것과 뉴스레터로 나눠 줘.”
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. 프롬프트로 규칙 적용 확인하기
+## 5. Hermes가 co 스킬을 찾는지 확인하기
 
 co-로 시작하는 스킬이 있는지 보세요. 무엇이든 예약하기 전에 한 번 실행한 결과를 먼저 검토하세요. cron에는 실행할 읽기 전용 명령을 정확히 지정하고, 오류가 나면 멈추게 하세요. 예약 프롬프트에서 답장이나 변경을 절대 허용하지 마세요.
 

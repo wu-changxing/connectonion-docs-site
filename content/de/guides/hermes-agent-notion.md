@@ -3,8 +3,8 @@ title: "Hermes Agent mit Notion verbinden | ConnectOnion"
 description: "Um Hermes Agent mit Notion zu verbinden, führst du nach der Einrichtung co auth notion aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Such anhand des Titels die zuletzt bearbeiteten Meeting-Notizen für mein Briefing heraus.“"
 heading: "Wie verbinde ich Hermes Agent mit Notion?"
 lead: "Um Hermes Agent mit Notion zu verbinden, führst du nach der Einrichtung co auth notion aus. Probier dann mit hermes chat --oneshot -q diese rein lesende Anfrage: „Such anhand des Titels die zuletzt bearbeiteten Meeting-Notizen für mein Briefing heraus.“"
-source: "1c44f350ae6b"
-anchors: ["hermes-agent-notion-cli-mcp-skills","notion","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-notion","can-the-agent-edit-the-roadmap","related"]
+source: "fa0c0314c972"
+anchors: ["hermes-agent-notion-cli-mcp-skills","notion","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-notion","can-the-agent-edit-the-roadmap","related"]
 ---
 
 Um Hermes Agent mit Notion zu verbinden, führst du nach der Einrichtung `co auth notion` aus. Probier dann mit `hermes chat --oneshot -q` diese rein lesende Anfrage: „Such anhand des Titels die zuletzt bearbeiteten Meeting-Notizen für mein Briefing heraus.“
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Prüfen, ob die Regel greift und nachfragt
+## 5. Prüfen, ob Hermes die co-Skills findet
 
 Achte auf Skills, die mit co- beginnen. Sieh dir das Ergebnis des einmaligen Laufs an, bevor du etwas planst. Gib für Cron den genauen, rein lesenden Befehl an und lass den Job bei Fehlern anhalten. Erlaub in einem geplanten Prompt nie Antworten oder Änderungen.
 

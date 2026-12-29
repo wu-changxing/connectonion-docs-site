@@ -11,6 +11,7 @@ const instructions: Instructions = {
   expected: 'Look for `prompt` in the decision. This checks the rule without running the app command.',
   tested: 'Ran codex execpolicy check with a temporary rules file.',
   verify: 'Check that the rule matches with a prompt',
+  found: 'Check that Hermes finds the co skills',
   hermes: 'Hermes looks in `~/.hermes/skills`. Add `~/.claude/skills` to `skills.external_dirs` in `~/.hermes/config.yaml`, preserving existing entries.',
   discover: 'Look for co- skills. Review the one-shot result before scheduling anything. For cron, specify the exact read-only command and stop on errors. Never authorize replies or changes in a scheduled prompt.',
   opencode: 'OpenCode discovers `~/.claude/skills` automatically. Set shell permissions to ask before sends, deletes and other writes. Check discovery in a new run.',

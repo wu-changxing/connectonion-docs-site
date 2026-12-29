@@ -3,8 +3,8 @@ title: "¿Cómo conectar Hermes Agent con WhatsApp? | ConnectOnion"
 description: "Para conectar Hermes Agent con WhatsApp, ejecuta co whatsapp listen después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Informa del número de mensajes sin leer o explica por qué no está disponible. Deja la cola intacta”."
 heading: "¿Cómo conectar Hermes Agent con WhatsApp?"
 lead: "Para conectar Hermes Agent con WhatsApp, ejecuta co whatsapp listen después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Informa del número de mensajes sin leer o explica por qué no está disponible. Deja la cola intacta”."
-source: "4ec958a3b80d"
-anchors: ["hermes-agent-whatsapp-cli-mcp-skills","whatsapp","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-whatsapp","does-linking-isolate-one-group","related"]
+source: "9796f8b0886f"
+anchors: ["hermes-agent-whatsapp-cli-mcp-skills","whatsapp","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-whatsapp","does-linking-isolate-one-group","related"]
 ---
 
 Para conectar Hermes Agent con WhatsApp, ejecuta `co whatsapp listen` después de la configuración inicial. Luego prueba esta petición de solo lectura con `hermes chat --oneshot -q`: “Informa del número de mensajes sin leer o explica por qué no está disponible. Deja la cola intacta”.
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Comprueba que la regla coincide y pide confirmación
+## 5. Comprueba que Hermes encuentra las skills de co
 
 Busca las skills que empiezan por co-. Revisa el resultado de una sola ejecución antes de programar nada. Para cron, indica el comando exacto de solo lectura y haz que se detenga si hay errores. Nunca autorices respuestas ni cambios en un prompt programado.
 

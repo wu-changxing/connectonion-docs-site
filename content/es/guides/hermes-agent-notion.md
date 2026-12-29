@@ -3,8 +3,8 @@ title: "¿Cómo conectar Hermes Agent con Notion? | ConnectOnion"
 description: "Para conectar Hermes Agent con Notion, ejecuta co auth notion después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Elige por el título las notas de reunión editadas más recientemente para mi informe”."
 heading: "¿Cómo conectar Hermes Agent con Notion?"
 lead: "Para conectar Hermes Agent con Notion, ejecuta co auth notion después de la configuración inicial. Luego prueba esta petición de solo lectura con hermes chat --oneshot -q: “Elige por el título las notas de reunión editadas más recientemente para mi informe”."
-source: "1c44f350ae6b"
-anchors: ["hermes-agent-notion-cli-mcp-skills","notion","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-the-rule-matches-with-a-prompt","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-notion","can-the-agent-edit-the-roadmap","related"]
+source: "fa0c0314c972"
+anchors: ["hermes-agent-notion-cli-mcp-skills","notion","check-the-result-in-your-terminal","configure-discovery-and-approvals","check-that-hermes-finds-the-co-skills","try-this-with-hermes-agent","faq","how-do-i-connect-hermes-agent-to-notion","can-the-agent-edit-the-roadmap","related"]
 ---
 
 Para conectar Hermes Agent con Notion, ejecuta `co auth notion` después de la configuración inicial. Luego prueba esta petición de solo lectura con `hermes chat --oneshot -q`: “Elige por el título las notas de reunión editadas más recientemente para mi informe”.
@@ -47,7 +47,7 @@ skills:
     - ~/.claude/skills
 ```
 
-## 5. Comprueba que la regla coincide y pide confirmación
+## 5. Comprueba que Hermes encuentra las skills de co
 
 Busca las skills que empiezan por co-. Revisa el resultado de una sola ejecución antes de programar nada. Para cron, indica el comando exacto de solo lectura y haz que se detenga si hay errores. Nunca autorices respuestas ni cambios en un prompt programado.
 
