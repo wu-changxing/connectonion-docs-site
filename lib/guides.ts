@@ -1,4 +1,3 @@
-import { P1_PYTHON_GUIDES } from './guides-p1-python'
 import { WORKSPACE_EN } from './guides-workspace'
 /**
  * Question-shaped guides: one page per thing people ask Google, Gemini or
@@ -24,6 +23,7 @@ import { CONNECTION_GUIDES } from './guides-connections'
 import { TERM_GUIDES } from './guides-terms'
 
 /** `image.src` is a path under public/. */
+import { P1_PYTHON_GUIDES } from './guides-p1-python'
 export type GuideStep = { name: string; text: string; code?: string; lang?: string; image?: { src: string; alt: string } }
 export type Guide = {
   slug: string

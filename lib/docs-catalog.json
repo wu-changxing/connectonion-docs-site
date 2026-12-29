@@ -648,7 +648,7 @@
   },
   "/guides/python-synology": {
     "title": "Python + Synology: find large NAS files | ConnectOnion",
-    "description": "Build a ConnectOnion Python agent that lists large files in one Synology folder, proposes an archive move, and moves a file only after you approve it.",
+    "description": "Build a ConnectOnion Python agent that lists large files in one Synology folder, proposes files to archive, and copies a file only after you approve it.",
     "path": "/guides/python-synology"
   },
   "/guides/python-google-drive": {

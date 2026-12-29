@@ -5,7 +5,7 @@ export const P1_PYTHON_GUIDES: Guide[] = [
     "slug": "python-synology",
     "title": "How to review large Synology files with a Python agent",
     "seoTitle": "Python + Synology: find large NAS files | ConnectOnion",
-    "description": "Build a ConnectOnion Python agent that lists large files in one Synology folder, proposes an archive move, and moves a file only after you approve it.",
+    "description": "Build a ConnectOnion Python agent that lists large files in one Synology folder, proposes files to archive, and copies a file only after you approve it.",
     "answer": "Import `Synology` from `connectonion.useful_tools` and pass it a named NAS profile saved by `co syno login`. Give your Python agent only the methods it needs; this example reads one folder and leaves copying files to you.",
     "steps": [
       {
