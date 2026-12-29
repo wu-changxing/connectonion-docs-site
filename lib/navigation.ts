@@ -759,6 +759,80 @@ export const navigation = [
     next: { href: '/guides/openclaw-gmail', title: 'OpenClaw + Gmail' }
   },
   {
+    "title": "OpenClaw + Google Drive",
+    "href": "/guides/openclaw-google-drive",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "openclaw google drive",
+      "openclaw google drive integration",
+      "openclaw google drive skill",
+      "co gdrive"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/openclaw-google-calendar",
+      "title": "OpenClaw + Google Calendar"
+    }
+  },
+  {
+    "title": "OpenClaw + Google Calendar",
+    "href": "/guides/openclaw-google-calendar",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "openclaw google calendar",
+      "openclaw google calendar integration",
+      "openclaw morning agenda",
+      "co gcalendar"
+    ],
+    "prev": {
+      "href": "/guides/openclaw-google-drive",
+      "title": "OpenClaw + Google Drive"
+    },
+    "next": {
+      "href": "/guides/openclaw-google-sheets",
+      "title": "OpenClaw + Google Sheets"
+    }
+  },
+  {
+    "title": "OpenClaw + Google Sheets",
+    "href": "/guides/openclaw-google-sheets",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "openclaw google sheets",
+      "openclaw google sheets integration",
+      "openclaw google sheets skill",
+      "co gsheet"
+    ],
+    "prev": {
+      "href": "/guides/openclaw-google-calendar",
+      "title": "OpenClaw + Google Calendar"
+    },
+    "next": {
+      "href": "/guides/openclaw-linear",
+      "title": "OpenClaw + Linear"
+    }
+  },
+  {
+    "title": "OpenClaw + Linear",
+    "href": "/guides/openclaw-linear",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "openclaw linear",
+      "openclaw linear integration",
+      "openclaw linear digest",
+      "co linear"
+    ],
+    "prev": {
+      "href": "/guides/openclaw-google-sheets",
+      "title": "OpenClaw + Google Sheets"
+    },
+    "next": null
+  },
+  {
     title: 'OpenClaw + Gmail',
     href: '/guides/openclaw-gmail',
     icon: HiOutlineCommandLine,

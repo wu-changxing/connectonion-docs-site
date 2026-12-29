@@ -1487,6 +1487,26 @@
     "description": "Give OpenClaw one small skill that uses the co commands for Gmail, Calendar, Outlook, Notion, Linear and Jira, and limit what it may run.",
     "path": "/guides/connect-openclaw-to-apps"
   },
+  "/guides/openclaw-google-drive": {
+    "title": "OpenClaw + Google Drive: download a file | ConnectOnion",
+    "description": "Write an OpenClaw workspace skill that finds one Google Drive file by name, checks its details and downloads it into the workspace.",
+    "path": "/guides/openclaw-google-drive"
+  },
+  "/guides/openclaw-google-calendar": {
+    "title": "OpenClaw + Google Calendar: morning agenda | ConnectOnion",
+    "description": "Schedule an OpenClaw automation that reads your primary Google Calendar on weekday mornings and sends you the agenda and free slots.",
+    "path": "/guides/openclaw-google-calendar"
+  },
+  "/guides/openclaw-google-sheets": {
+    "title": "OpenClaw + Google Sheets: add approved rows | ConnectOnion",
+    "description": "Message OpenClaw to add an expense or task to a Google Sheets tracker. The agent checks existing rows and shows you the new row before writing.",
+    "path": "/guides/openclaw-google-sheets"
+  },
+  "/guides/openclaw-linear": {
+    "title": "OpenClaw + Linear: daily digest | ConnectOnion",
+    "description": "Have OpenClaw run a read-only Linear command every evening and deliver the open issues to a Slack channel, without starting an agent.",
+    "path": "/guides/openclaw-linear"
+  },
   "/guides/openclaw-gmail": {
     "title": "OpenClaw Gmail, read-only: no Google Cloud project | ConnectOnion",
     "description": "Let OpenClaw read and search your Gmail while Google itself refuses to let it send or delete. One browser sign-in, no OAuth client file.",
