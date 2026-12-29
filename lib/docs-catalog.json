@@ -661,6 +661,21 @@
     "description": "Give Claude Code one command line for Gmail, Slack, Notion, YouTube and more. Install co, link its skills, then allow only the commands you trust.",
     "path": "/guides/connect-claude-code-to-apps"
   },
+  "/guides/claude-code-google-docs": {
+    "title": "Claude Code Google Docs: append release notes | ConnectOnion",
+    "description": "Set up Claude Code permissions for the experimental co gdocs command, compare a Google Doc with your changelog, and approve a plain-text addition.",
+    "path": "/guides/claude-code-google-docs"
+  },
+  "/guides/claude-code-google-slides": {
+    "title": "Claude Code Google Slides: update slide text | ConnectOnion",
+    "description": "Use a Claude Code project skill to check Google Slides text and speaker notes, then replace a case-sensitive placeholder after reviewing the preview.",
+    "path": "/guides/claude-code-google-slides"
+  },
+  "/guides/claude-code-google-forms": {
+    "title": "Claude Code Google Forms: analyze responses | ConnectOnion",
+    "description": "Preview a new feedback form, collect its responses page by page, and run Claude Code in print mode to summarize anonymous themes for your repository.",
+    "path": "/guides/claude-code-google-forms"
+  },
   "/guides/connect-codex-to-apps": {
     "title": "Connect Codex to your apps from the CLI | ConnectOnion",
     "description": "Codex can use Gmail, Slack, Notion and YouTube through the co command, but its sandbox blocks the network. One narrow rule fixes that. Tested steps.",
