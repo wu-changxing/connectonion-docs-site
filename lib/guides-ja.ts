@@ -1,3 +1,4 @@
+import { homeIpJa } from './guides-cloud-browser-home-ip'
 import { fdeJa } from './guides-forward-deployed-engineer'
 import { transformationJa } from './guides-ai-native-enterprise-transformation'
 import { fdeGuideJa } from './guides-fde'
@@ -7,6 +8,7 @@ import type { Guide } from './guides'
 
 /** Japanese guides. Same facts, same commands as the English pages: change both when a command changes. */
 export const GUIDES_JA: Record<string, Guide> = {
+  [homeIpJa.slug]: homeIpJa,
   ...NOTION_JA,
   ...WORKSPACE_JA,
   [fdeJa.slug]: fdeJa,
