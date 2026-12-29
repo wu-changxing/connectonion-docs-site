@@ -398,6 +398,13 @@
 - [Session Reconnect](https://docs.connectonion.com/session-reconnect): WebSocket session recovery and reconnection
 - [Threat Model](https://docs.connectonion.com/threat-model): Security considerations for networked agents
 
+## Tutorials: Microsoft 365 and Dropbox
+
+- [Export Microsoft Teams meeting transcripts from the command line](https://docs.connectonion.com/guides/teams-transcript-cli): co teams-meeting finds recent Teams meetings that have transcripts and prints each one as speaker lines or WebVTT in the terminal.
+- [Use Microsoft To Do from the command line](https://docs.connectonion.com/guides/microsoft-to-do-cli): co todo lists your Microsoft To Do lists and tasks in the terminal and creates or completes tasks after showing a preview.
+- [Browse SharePoint sites and document libraries from the command line](https://docs.connectonion.com/guides/sharepoint-cli): co sharepoint searches SharePoint sites and lists their document libraries and files as JSON from the terminal, read-only.
+- [List Dropbox folders and check file metadata from the command line](https://docs.connectonion.com/guides/dropbox-cli-list-files): co dropbox lists a Dropbox folder and reads file metadata as JSON from the terminal using an access token. It does not download or change files.
+
 ## Features
 
 - [Permissions](https://docs.connectonion.com/features/permissions): Unified permission system for tools and commands

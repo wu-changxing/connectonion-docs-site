@@ -549,6 +549,26 @@
     "description": "Sage ERP 입금 조회 사례로 포워드 디플로이드 엔지니어가 현업의 판단 기준을 파악하고 CLI를 구현해 고객사에 운영을 인계하는 과정을 살펴봅니다.",
     "path": "/ko/guides/forward-deployed-engineer"
   },
+  "/guides/teams-transcript-cli": {
+    "title": "Export Microsoft Teams transcripts from the CLI | ConnectOnion",
+    "description": "co teams-meeting finds recent Teams meetings that have transcripts and prints each one as speaker lines or WebVTT in the terminal.",
+    "path": "/guides/teams-transcript-cli"
+  },
+  "/guides/microsoft-to-do-cli": {
+    "title": "Microsoft To Do CLI: add and complete tasks | ConnectOnion",
+    "description": "co todo lists your Microsoft To Do lists and tasks in the terminal and creates or completes tasks after showing a preview.",
+    "path": "/guides/microsoft-to-do-cli"
+  },
+  "/guides/sharepoint-cli": {
+    "title": "SharePoint CLI: browse sites and libraries | ConnectOnion",
+    "description": "co sharepoint searches SharePoint sites and lists their document libraries and files as JSON from the terminal, read-only.",
+    "path": "/guides/sharepoint-cli"
+  },
+  "/guides/dropbox-cli-list-files": {
+    "title": "Dropbox CLI: list folders and file metadata | ConnectOnion",
+    "description": "co dropbox lists a Dropbox folder and reads file metadata as JSON from the terminal using an access token. It does not download or change files.",
+    "path": "/guides/dropbox-cli-list-files"
+  },
   "/ko/guides/ai-native-enterprise-transformation": {
     "title": "기업 AI 네이티브 전환 가이드 | 레거시 ERP의 CLI 전환",
     "description": "사내 ERP를 유지하면서 AI 에이전트가 입금 내역을 조회하도록 설계합니다. 접근 권한, 데이터 기준 시각, 승인 절차와 장애 시 수동 복구까지 다룹니다.",

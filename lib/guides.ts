@@ -46,6 +46,8 @@ export type Guide = {
   checked?: string
 }
 
+import { MICROSOFT_FILES_TUTORIALS } from './guides-tutorials-microsoft-files'
+
 export const GUIDES_UPDATED = '2026-09-26'
 
 const COMPARED = '2026-12-18'
@@ -685,6 +687,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...WORKSPACE_EN,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
+  ...MICROSOFT_FILES_TUTORIALS,
   ...CONNECTION_GUIDES,
   ...TERM_GUIDES,
   {
