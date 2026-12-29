@@ -345,6 +345,20 @@ export const navigation = [
     next: { href: '/guides/wechat-ai-agent', title: 'WeChat + your AI agent' }
   },
   {
+    "title": "Hermes Agent + Obsidian",
+    "href": "/guides/hermes-agent-obsidian",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "hermes agent obsidian",
+      "hermes obsidian",
+      "hermes agent obsidian skill",
+      "co obsidian"
+    ],
+    "prev": null,
+    "next": null
+  },
+  {
     title: 'WeChat + your AI agent',
     href: '/guides/wechat-ai-agent',
     icon: VscComment,

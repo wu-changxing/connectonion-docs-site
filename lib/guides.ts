@@ -19,6 +19,7 @@ import { AGENT_GUIDES } from './guides-agents'
 import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
 import { WORK_GUIDES } from './guides-work'
+import { P0_HERMES_AGENT_GUIDES } from './guides-p0-hermes-agent'
 import { CONNECTION_GUIDES } from './guides-connections'
 import { TERM_GUIDES } from './guides-terms'
 
@@ -685,6 +686,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...WORKSPACE_EN,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
+  ...P0_HERMES_AGENT_GUIDES,
   ...CONNECTION_GUIDES,
   ...TERM_GUIDES,
   {
