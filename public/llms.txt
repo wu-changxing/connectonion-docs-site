@@ -455,6 +455,16 @@
 - [Audio Transcription](https://docs.connectonion.com/features/transcribe): Speech-to-text via Gemini
 - [Trust](https://docs.connectonion.com/features/trust): Multi-agent trust system — open, careful, strict presets
 
+## Tutorials: Social and chat apps
+
+- [Post to Bluesky from the command line](https://docs.connectonion.com/guides/bluesky-post-from-command-line): co bluesky post publishes a text post to Bluesky from the terminal after a preview, and co bluesky feed reads your recent posts.
+- [Post to Mastodon from the command line](https://docs.connectonion.com/guides/mastodon-post-from-command-line): co mastodon post publishes a status to your Mastodon server from the terminal, with a visibility setting and a preview before anything is posted.
+- [Post to Reddit from the command line](https://docs.connectonion.com/guides/reddit-post-from-command-line): co reddit post submits a text or link post to a subreddit from the terminal through Reddit's official API, after showing a preview.
+- [Send a LINE message from the command line](https://docs.connectonion.com/guides/line-send-message-command-line): co line sends push and reply messages from a LINE Official Account bot in the terminal, and checks the bot's settings and webhook.
+- [Send messages as a QQ bot from the command line](https://docs.connectonion.com/guides/qq-bot-send-message-command-line): co qq lists the guilds and channels of an official QQ bot and sends text messages to a channel, group or user from the terminal.
+- [Look up DingTalk colleagues from the command line](https://docs.connectonion.com/guides/dingtalk-search-colleagues-cli): co dingtalk reads your DingTalk identity and searches colleagues through the official dws CLI, returning JSON for an agent or script.
+- [Read your Android text messages from the terminal with co sms](https://docs.connectonion.com/guides/read-sms-from-terminal): Pair an Android phone running OpenOnion Messages and read its forwarded SMS in the terminal. Messages are encrypted and decrypted locally.
+
 ## Useful Tools
 
 - [Overview](https://docs.connectonion.com/useful-tools): All built-in tools

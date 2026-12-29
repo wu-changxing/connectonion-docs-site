@@ -801,6 +801,41 @@
     "description": "Connect to a Synology NAS by QuickConnect ID, check the saved profile and diagnose an empty folder list or a connection timeout.",
     "path": "/guides/synology-quickconnect-cli"
   },
+  "/guides/bluesky-post-from-command-line": {
+    "title": "Post to Bluesky from the command line | ConnectOnion",
+    "description": "co bluesky post publishes a text post to Bluesky from the terminal after a preview, and co bluesky feed reads your recent posts.",
+    "path": "/guides/bluesky-post-from-command-line"
+  },
+  "/guides/mastodon-post-from-command-line": {
+    "title": "Post to Mastodon from the command line | ConnectOnion",
+    "description": "co mastodon post publishes a status to your Mastodon server from the terminal, with a visibility setting and a preview before anything is posted.",
+    "path": "/guides/mastodon-post-from-command-line"
+  },
+  "/guides/reddit-post-from-command-line": {
+    "title": "Post to Reddit from the command line | ConnectOnion",
+    "description": "co reddit post submits a text or link post to a subreddit from the terminal through Reddit's official API, after showing a preview.",
+    "path": "/guides/reddit-post-from-command-line"
+  },
+  "/guides/line-send-message-command-line": {
+    "title": "Send a LINE message from the command line | ConnectOnion",
+    "description": "co line sends push and reply messages from a LINE Official Account bot in the terminal, and checks the bot's settings and webhook.",
+    "path": "/guides/line-send-message-command-line"
+  },
+  "/guides/qq-bot-send-message-command-line": {
+    "title": "Send QQ bot messages from the command line | ConnectOnion",
+    "description": "co qq lists the guilds and channels of an official QQ bot and sends text messages to a channel, group or user from the terminal.",
+    "path": "/guides/qq-bot-send-message-command-line"
+  },
+  "/guides/dingtalk-search-colleagues-cli": {
+    "title": "Search DingTalk colleagues from the CLI | ConnectOnion",
+    "description": "co dingtalk reads your DingTalk identity and searches colleagues through the official dws CLI, returning JSON for an agent or script.",
+    "path": "/guides/dingtalk-search-colleagues-cli"
+  },
+  "/guides/read-sms-from-terminal": {
+    "title": "Read Android SMS from the terminal | ConnectOnion",
+    "description": "Pair an Android phone running OpenOnion Messages and read its forwarded SMS in the terminal. Messages are encrypted and decrypted locally.",
+    "path": "/guides/read-sms-from-terminal"
+  },
   "/guides/codex-synology": {
     "title": "Codex and Synology NAS: Review files before upload | ConnectOnion",
     "description": "Give Codex access to one Synology project folder. Find a PDF, check the exact path and preview a revision before writing to the NAS.",
