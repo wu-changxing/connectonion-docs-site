@@ -54,10 +54,10 @@ export const navigation = [
     section: 'Guides',
     keywords: ['guides', 'how to', 'questions'],
     prev: { href: '/vibe-coding', title: 'Vibe Coding Guide' },
-    next: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' }
+    next: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP' }
   },
   {
-    title: 'ConnectOnion vs MCP',
+    title: 'CLI vs MCP',
     href: '/guides/cli-vs-mcp',
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
@@ -71,7 +71,7 @@ export const navigation = [
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
     keywords: ['skydive', 'computer use', 'token cost', 'command line'],
-    prev: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' },
+    prev: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP' },
     next: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' }
   },
   {
@@ -198,6 +198,15 @@ export const navigation = [
     section: 'Guides',
     keywords: ['browser', 'login', '2fa', 'playwright'],
     prev: { href: '/guides/ai-agent-email-address', title: 'An email address for your agent' },
+    next: { href: '/guides/playwright-detection', title: 'Playwright detection' }
+  },
+  {
+    title: 'Playwright detection',
+    href: '/guides/playwright-detection',
+    icon: HiOutlineGlobeAlt,
+    section: 'Guides',
+    keywords: ['playwright', 'detection', 'blocked click', 'browser automation'],
+    prev: { href: '/guides/ai-agent-browser', title: 'A logged-in browser for your agent' },
     next: { href: '/guides/ai-agent-whatsapp', title: 'WhatsApp for your agent' }
   },
   {
@@ -206,7 +215,7 @@ export const navigation = [
     icon: VscComment,
     section: 'Guides',
     keywords: ['whatsapp', 'qr', 'linked device'],
-    prev: { href: '/guides/ai-agent-browser', title: 'A logged-in browser for your agent' },
+    prev: { href: '/guides/playwright-detection', title: 'Playwright detection' },
     next: { href: '/guides/ai-agent-chat-apps', title: 'Telegram, Discord, Feishu, SMS' }
   },
   {
