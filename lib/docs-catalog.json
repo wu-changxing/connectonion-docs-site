@@ -49,6 +49,36 @@
     "description": "Find the official GitHub repository, PyPI package, documentation, Discord community, and ConnectOnion social accounts.",
     "path": "/links"
   },
+  "/guides/co-create-agent-project": {
+    "title": "Create an AI agent project with co create | ConnectOnion",
+    "description": "co create my-agent makes an AI agent project with agent.py and .co/host.yaml, sets up your local identity, and is ready to serve with co host.",
+    "path": "/guides/co-create-agent-project"
+  },
+  "/guides/co-doctor-commands": {
+    "title": "Troubleshoot ConnectOnion with co doctor | ConnectOnion",
+    "description": "co doctor checks your Python, keys, browser runtime and backend connection. co commands prints every command and subcommand on one line each.",
+    "path": "/guides/co-doctor-commands"
+  },
+  "/guides/co-keys-status": {
+    "title": "Check ConnectOnion credits and agent address | ConnectOnion",
+    "description": "co keys prints your ConnectOnion agent address and key location. co status shows your credit balance and which API keys are configured, and where.",
+    "path": "/guides/co-keys-status"
+  },
+  "/guides/co-env-settings": {
+    "title": "Store API keys with co env | ConnectOnion",
+    "description": "co env set saves a setting to ~/.co/keys.env, --secret encrypts it, and co env lists what is set with every value hidden.",
+    "path": "/guides/co-env-settings"
+  },
+  "/guides/co-reset-account": {
+    "title": "Reset a ConnectOnion account with co reset | ConnectOnion",
+    "description": "co reset deletes ~/.co/keys and keys.env and creates a new account. What you lose, what stays, and how to move old projects to the new account.",
+    "path": "/guides/co-reset-account"
+  },
+  "/guides/co-transfer-credits": {
+    "title": "Transfer ConnectOnion credits between agents | ConnectOnion",
+    "description": "co transfer ADDRESS 5.00 moves credits to another ConnectOnion agent after you confirm. co transfer list shows sent and received transfers.",
+    "path": "/guides/co-transfer-credits"
+  },
   "/logging": {
     "title": "Python Agent Logging and Session Records | ConnectOnion",
     "description": "Configure Agent log and quiet options; inspect plain-text activity in .co/logs and per-run session records in .co/evals.",

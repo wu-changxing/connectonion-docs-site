@@ -913,6 +913,60 @@ export const navigation = [
     next: { href: '/cli/auth', title: 'co auth' }
   },
   {
+    title: "Tutorial: create a project",
+    href: '/guides/co-create-agent-project',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co create","co create","create AI agent project","ConnectOnion project","co create template","tutorial"],
+    prev: null,
+    next: { href: '/guides/co-doctor-commands', title: "Tutorial: doctor and commands" }
+  },
+  {
+    title: "Tutorial: doctor and commands",
+    href: '/guides/co-doctor-commands',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co doctor","co commands","co doctor","co commands","ConnectOnion troubleshooting","list co commands","tutorial"],
+    prev: { href: '/guides/co-create-agent-project', title: "Tutorial: create a project" },
+    next: { href: '/guides/co-keys-status', title: "Tutorial: keys and status" }
+  },
+  {
+    title: "Tutorial: keys and status",
+    href: '/guides/co-keys-status',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co keys","co status","co keys","co status","ConnectOnion balance","agent address","tutorial"],
+    prev: { href: '/guides/co-doctor-commands', title: "Tutorial: doctor and commands" },
+    next: { href: '/guides/co-env-settings', title: "Tutorial: store settings" }
+  },
+  {
+    title: "Tutorial: store settings",
+    href: '/guides/co-env-settings',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co env","co env","keys.env","store API key CLI","co env set --secret","tutorial"],
+    prev: { href: '/guides/co-keys-status', title: "Tutorial: keys and status" },
+    next: { href: '/guides/co-reset-account', title: "Tutorial: reset an account" }
+  },
+  {
+    title: "Tutorial: reset an account",
+    href: '/guides/co-reset-account',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co reset","co reset","reset ConnectOnion account","new agent keypair","tutorial"],
+    prev: { href: '/guides/co-env-settings', title: "Tutorial: store settings" },
+    next: { href: '/guides/co-transfer-credits', title: "Tutorial: transfer credits" }
+  },
+  {
+    title: "Tutorial: transfer credits",
+    href: '/guides/co-transfer-credits',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co transfer","co transfer","send credits","ConnectOnion credits transfer","tutorial"],
+    prev: { href: '/guides/co-reset-account', title: "Tutorial: reset an account" },
+    next: null
+  },
+  {
     title: 'co auth',
     href: '/cli/auth',
     icon: HiOutlineKey,

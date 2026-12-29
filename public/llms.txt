@@ -27,6 +27,15 @@
 - [FDE란 무엇인가요? 고객사에서 AI를 개발하고 운영을 넘기는 일](https://docs.connectonion.com/ko/guides/forward-deployed-engineer) Sage ERP 입금 조회 사례로 포워드 디플로이드 엔지니어가 현업의 판단 기준을 파악하고 CLI를 구현해 고객사에 운영을 인계하는 과정을 살펴봅니다.
 - [기업의 AI 네이티브 전환, 기존 ERP 입금 조회부터 시작하기](https://docs.connectonion.com/ko/guides/ai-native-enterprise-transformation) 사내 ERP를 유지하면서 AI 에이전트가 입금 내역을 조회하도록 설계합니다. 접근 권한, 데이터 기준 시각, 승인 절차와 장애 시 수동 복구까지 다룹니다.
 
+## Tutorials: Setup and account
+
+- [Create your first agent project with co create](https://docs.connectonion.com/guides/co-create-agent-project): co create my-agent makes an AI agent project with agent.py and .co/host.yaml, sets up your local identity, and is ready to serve with co host.
+- [Check a ConnectOnion install with co doctor and find commands with co commands](https://docs.connectonion.com/guides/co-doctor-commands): co doctor checks your Python, keys, browser runtime and backend connection. co commands prints every command and subcommand on one line each.
+- [Find your agent's address and credit balance with co keys and co status](https://docs.connectonion.com/guides/co-keys-status): co keys prints your ConnectOnion agent address and key location. co status shows your credit balance and which API keys are configured, and where.
+- [Save API keys and settings for co with co env](https://docs.connectonion.com/guides/co-env-settings): co env set saves a setting to ~/.co/keys.env, --secret encrypts it, and co env lists what is set with every value hidden.
+- [Reset a ConnectOnion account with co reset](https://docs.connectonion.com/guides/co-reset-account): co reset deletes ~/.co/keys and keys.env and creates a new account. What you lose, what stays, and how to move old projects to the new account.
+- [Send ConnectOnion credits to another agent with co transfer](https://docs.connectonion.com/guides/co-transfer-credits): co transfer ADDRESS 5.00 moves credits to another ConnectOnion agent after you confirm. co transfer list shows sent and received transfers.
+
 ## Getting Started
 
 - [Complete documentation catalog](https://docs.connectonion.com/docs-index.txt): Every documentation route, description, and available Markdown source; generated with the site.
