@@ -417,6 +417,7 @@ export const AGENT_GUIDES: Guide[] = [
       ['Who can make the agent do things?', 'Anyone who can message the bot. Run `consume` with an agent that has only the access those people should have.'],
     ],
     related: [
+      ['Send approved Lark group updates from Claude Code', '/guides/claude-code-lark'],
       ['中文版：Codex、Claude Code 怎么接入飞书', '/zh/guides/claude-code-feishu'],
       ['co feishu and co lark reference', '/cli/feishu'],
       ['Connect Claude Code or Codex to Slack Without an MCP Server', '/guides/claude-code-slack'],
