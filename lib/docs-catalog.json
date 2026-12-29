@@ -666,6 +666,41 @@
     "description": "Codex can use Gmail, Slack, Notion and YouTube through the co command, but its sandbox blocks the network. One narrow rule fixes that. Tested steps.",
     "path": "/guides/connect-codex-to-apps"
   },
+  "/guides/codex-obsidian": {
+    "title": "Codex Obsidian: read specs and preview notes | ConnectOnion",
+    "description": "Let Codex look up a specification in one Obsidian folder before changing code, then preview a decision note with co obsidian.",
+    "path": "/guides/codex-obsidian"
+  },
+  "/guides/codex-discord": {
+    "title": "Codex Discord: read bug reports with a bot | ConnectOnion",
+    "description": "Connect Codex to a Discord bug-report channel through your own bot, investigate a report, and preview the bot's reply.",
+    "path": "/guides/codex-discord"
+  },
+  "/guides/codex-jira": {
+    "title": "Codex Jira: turn an issue into an implementation plan | ConnectOnion",
+    "description": "Run Codex in read-only mode to read a Jira Cloud issue and its comments, and save an implementation plan without changing Jira or your code.",
+    "path": "/guides/codex-jira"
+  },
+  "/guides/codex-linear": {
+    "title": "Codex Linear: work on an issue and preview comments | ConnectOnion",
+    "description": "Share a project-specific Linear convention with Codex through AGENTS.md, work on an assigned issue, and preview a comment after the change.",
+    "path": "/guides/codex-linear"
+  },
+  "/guides/codex-microsoft-teams": {
+    "title": "Codex Microsoft Teams: summarize an incident chat | ConnectOnion",
+    "description": "Use Codex to compare a Microsoft Teams incident chat with your code and prepare a status reply that you send yourself.",
+    "path": "/guides/codex-microsoft-teams"
+  },
+  "/guides/codex-onedrive": {
+    "title": "Codex OneDrive: download a shared file for review | ConnectOnion",
+    "description": "Give Codex a OneDrive or SharePoint sharing link, download one file into a folder outside your repository, and use it as context for a code change.",
+    "path": "/guides/codex-onedrive"
+  },
+  "/guides/codex-browser": {
+    "title": "Codex browser use: check a local web page | ConnectOnion",
+    "description": "Let Codex open a named tab in your installed Chrome, inspect a local web page, and close the browser when it is done.",
+    "path": "/guides/codex-browser"
+  },
   "/guides/connect-opencode-to-apps": {
     "title": "Connect OpenCode to your apps from the CLI | ConnectOnion",
     "description": "OpenCode finds the co skills on its own, so it can use Gmail, Slack, Notion and YouTube with no plugin or MCP server. Tested with a free model.",
@@ -1576,40 +1611,5 @@
     "title": "Codex 完成通知、Claude Code 完成通知：发到飞书 | ConnectOnion",
     "description": "任务做完，飞书机器人发消息给你。Codex 用 notify，Claude Code 用钩子，各配一次。",
     "path": "/zh/guides/codex-feishu-notify"
-  },
-  "/guides/codex-obsidian": {
-    "title": "Codex Obsidian: read specs and preview notes | ConnectOnion",
-    "description": "Let Codex look up a specification in one Obsidian folder before changing code, then preview a decision note with co obsidian.",
-    "path": "/guides/codex-obsidian"
-  },
-  "/guides/codex-discord": {
-    "title": "Codex Discord: read bug reports with a bot | ConnectOnion",
-    "description": "Connect Codex to a Discord bug-report channel through your own bot, investigate a report, and preview the bot's reply.",
-    "path": "/guides/codex-discord"
-  },
-  "/guides/codex-jira": {
-    "title": "Codex Jira: turn an issue into an implementation plan | ConnectOnion",
-    "description": "Run Codex in read-only mode to read a Jira Cloud issue and its comments, and save an implementation plan without changing Jira or your code.",
-    "path": "/guides/codex-jira"
-  },
-  "/guides/codex-linear": {
-    "title": "Codex Linear: work on an issue and preview comments | ConnectOnion",
-    "description": "Share a project-specific Linear convention with Codex through AGENTS.md, work on an assigned issue, and preview a comment after the change.",
-    "path": "/guides/codex-linear"
-  },
-  "/guides/codex-microsoft-teams": {
-    "title": "Codex Microsoft Teams: summarize an incident chat | ConnectOnion",
-    "description": "Use Codex to compare a Microsoft Teams incident chat with your code and prepare a status reply that you send yourself.",
-    "path": "/guides/codex-microsoft-teams"
-  },
-  "/guides/codex-onedrive": {
-    "title": "Codex OneDrive: download a shared file for review | ConnectOnion",
-    "description": "Give Codex a OneDrive or SharePoint sharing link, download one file into a folder outside your repository, and use it as context for a code change.",
-    "path": "/guides/codex-onedrive"
-  },
-  "/guides/codex-browser": {
-    "title": "Codex browser use: check a local web page | ConnectOnion",
-    "description": "Let Codex open a named tab in your installed Chrome, inspect a local web page, and close the browser when it is done.",
-    "path": "/guides/codex-browser"
   }
 }

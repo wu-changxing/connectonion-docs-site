@@ -13,6 +13,7 @@ import { WORKSPACE_EN } from './guides-workspace'
  */
 
 import { NOTION_EN } from './guides-notion-matrix'
+import { P0_CODEX_GUIDES } from './guides-p0-codex'
 import { SYNOLOGY_GUIDES } from './guides-synology'
 import { deepSeekEn } from './guides-deepseek'
 import { AGENT_GUIDES } from './guides-agents'
@@ -421,7 +422,6 @@ print(status)`,
         lang: 'python',
         code: `import subprocess
 import sys
-import { P0_CODEX_GUIDES } from './guides-p0-codex'
 from pathlib import Path
 from connectonion import Agent
 
@@ -682,6 +682,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...SYNOLOGY_GUIDES,
   deepSeekEn,
   ...MATRIX_GUIDES,
+  ...P0_CODEX_GUIDES,
   ...NOTION_EN,
   ...WORKSPACE_EN,
   ...AGENT_GUIDES,
@@ -913,7 +914,6 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     checked: 'Commands checked against ConnectOnion 1.9.8. The command list example runs without a connected account.',
   },
   ...COMPARISONS,
-  ...P0_CODEX_GUIDES,
 ]
 
 export function getGuide(slug: string): Guide {

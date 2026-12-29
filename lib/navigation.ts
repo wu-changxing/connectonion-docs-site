@@ -327,6 +327,137 @@ export const navigation = [
     next: { href: '/guides/connect-opencode-to-apps', title: 'OpenCode + your apps' }
   },
   {
+    "title": "Codex + Obsidian",
+    "href": "/guides/codex-obsidian",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex obsidian",
+      "codex obsidian skill",
+      "codex obsidian vault",
+      "codex obsidian plugin"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/codex-discord",
+      "title": "Codex + Discord"
+    }
+  },
+  {
+    "title": "Codex + Discord",
+    "href": "/guides/codex-discord",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex discord",
+      "codex discord bot",
+      "codex discord integration"
+    ],
+    "prev": {
+      "href": "/guides/codex-obsidian",
+      "title": "Codex + Obsidian"
+    },
+    "next": {
+      "href": "/guides/codex-jira",
+      "title": "Codex + Jira"
+    }
+  },
+  {
+    "title": "Codex + Jira",
+    "href": "/guides/codex-jira",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex jira",
+      "codex jira cloud",
+      "codex exec jira",
+      "codex jira skill"
+    ],
+    "prev": {
+      "href": "/guides/codex-discord",
+      "title": "Codex + Discord"
+    },
+    "next": {
+      "href": "/guides/codex-linear",
+      "title": "Codex + Linear"
+    }
+  },
+  {
+    "title": "Codex + Linear",
+    "href": "/guides/codex-linear",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex linear",
+      "codex linear issues",
+      "linear AGENTS.md",
+      "codex linear skill"
+    ],
+    "prev": {
+      "href": "/guides/codex-jira",
+      "title": "Codex + Jira"
+    },
+    "next": {
+      "href": "/guides/codex-microsoft-teams",
+      "title": "Codex + Microsoft Teams"
+    }
+  },
+  {
+    "title": "Codex + Microsoft Teams",
+    "href": "/guides/codex-microsoft-teams",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex microsoft teams",
+      "codex teams",
+      "read teams chats codex"
+    ],
+    "prev": {
+      "href": "/guides/codex-linear",
+      "title": "Codex + Linear"
+    },
+    "next": {
+      "href": "/guides/codex-onedrive",
+      "title": "Codex + OneDrive"
+    }
+  },
+  {
+    "title": "Codex + OneDrive",
+    "href": "/guides/codex-onedrive",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex onedrive",
+      "codex sharepoint",
+      "codex download shared file"
+    ],
+    "prev": {
+      "href": "/guides/codex-microsoft-teams",
+      "title": "Codex + Microsoft Teams"
+    },
+    "next": {
+      "href": "/guides/codex-browser",
+      "title": "Codex + browser"
+    }
+  },
+  {
+    "title": "Codex + browser",
+    "href": "/guides/codex-browser",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex browser use",
+      "codex browser",
+      "codex control browser",
+      "WTF Browser Codex"
+    ],
+    "prev": {
+      "href": "/guides/codex-onedrive",
+      "title": "Codex + OneDrive"
+    },
+    "next": null
+  },
+  {
     title: 'OpenCode + your apps',
     href: '/guides/connect-opencode-to-apps',
     icon: HiOutlineCommandLine,
@@ -2248,137 +2379,6 @@ export const navigation = [
     prev: null,
     next: null
   }
-  {
-    "title": "Codex + Obsidian",
-    "href": "/guides/codex-obsidian",
-    "icon": HiOutlineCommandLine,
-    "section": "Guides",
-    "keywords": [
-      "codex obsidian",
-      "codex obsidian skill",
-      "codex obsidian vault",
-      "codex obsidian plugin"
-    ],
-    "prev": null,
-    "next": {
-      "href": "/guides/codex-discord",
-      "title": "Codex + Discord"
-    }
-  },
-  {
-    "title": "Codex + Discord",
-    "href": "/guides/codex-discord",
-    "icon": HiOutlineCommandLine,
-    "section": "Guides",
-    "keywords": [
-      "codex discord",
-      "codex discord bot",
-      "codex discord integration"
-    ],
-    "prev": {
-      "href": "/guides/codex-obsidian",
-      "title": "Codex + Obsidian"
-    },
-    "next": {
-      "href": "/guides/codex-jira",
-      "title": "Codex + Jira"
-    }
-  },
-  {
-    "title": "Codex + Jira",
-    "href": "/guides/codex-jira",
-    "icon": HiOutlineCommandLine,
-    "section": "Guides",
-    "keywords": [
-      "codex jira",
-      "codex jira cloud",
-      "codex exec jira",
-      "codex jira skill"
-    ],
-    "prev": {
-      "href": "/guides/codex-discord",
-      "title": "Codex + Discord"
-    },
-    "next": {
-      "href": "/guides/codex-linear",
-      "title": "Codex + Linear"
-    }
-  },
-  {
-    "title": "Codex + Linear",
-    "href": "/guides/codex-linear",
-    "icon": HiOutlineCommandLine,
-    "section": "Guides",
-    "keywords": [
-      "codex linear",
-      "codex linear issues",
-      "linear AGENTS.md",
-      "codex linear skill"
-    ],
-    "prev": {
-      "href": "/guides/codex-jira",
-      "title": "Codex + Jira"
-    },
-    "next": {
-      "href": "/guides/codex-microsoft-teams",
-      "title": "Codex + Microsoft Teams"
-    }
-  },
-  {
-    "title": "Codex + Microsoft Teams",
-    "href": "/guides/codex-microsoft-teams",
-    "icon": HiOutlineCommandLine,
-    "section": "Guides",
-    "keywords": [
-      "codex microsoft teams",
-      "codex teams",
-      "read teams chats codex"
-    ],
-    "prev": {
-      "href": "/guides/codex-linear",
-      "title": "Codex + Linear"
-    },
-    "next": {
-      "href": "/guides/codex-onedrive",
-      "title": "Codex + OneDrive"
-    }
-  },
-  {
-    "title": "Codex + OneDrive",
-    "href": "/guides/codex-onedrive",
-    "icon": HiOutlineCommandLine,
-    "section": "Guides",
-    "keywords": [
-      "codex onedrive",
-      "codex sharepoint",
-      "codex download shared file"
-    ],
-    "prev": {
-      "href": "/guides/codex-microsoft-teams",
-      "title": "Codex + Microsoft Teams"
-    },
-    "next": {
-      "href": "/guides/codex-browser",
-      "title": "Codex + browser"
-    }
-  },
-  {
-    "title": "Codex + browser",
-    "href": "/guides/codex-browser",
-    "icon": HiOutlineCommandLine,
-    "section": "Guides",
-    "keywords": [
-      "codex browser use",
-      "codex browser",
-      "codex control browser",
-      "WTF Browser Codex"
-    ],
-    "prev": {
-      "href": "/guides/codex-onedrive",
-      "title": "Codex + OneDrive"
-    },
-    "next": null
-  },
 ]
 
 // Helper to get page by href
