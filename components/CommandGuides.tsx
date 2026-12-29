@@ -1,16 +1,17 @@
 import Link from 'next/link'
 import { guidesForCommand } from '../lib/command-guides'
+import { guideTitle } from '../lib/guide-files'
 import type { Locale } from '../lib/i18n'
 import { localizeHref } from '../lib/translated-docs'
-import { navTitle, ui } from '../lib/ui'
+import { ui } from '../lib/ui'
 
 /** Under a command's reference: the guides that use it. A translated page lists only guides in its language. */
 export function CommandGuides({ name, locale = 'en' }: { name: string; locale?: Locale }) {
   const guides = guidesForCommand(name, locale === 'en' ? 8 : 100)
-    .map(({ slug, title }) => ({ path: `/guides/${slug}`, title }))
-    .map(({ path, title }) => ({ href: localizeHref(path, locale), title: navTitle(locale, path, title), path }))
-    .filter(({ href, path }) => locale === 'en' || href !== path)
+    .map(({ slug, title }) => ({ slug, title, href: localizeHref(`/guides/${slug}`, locale) }))
+    .filter(({ slug, href }) => locale === 'en' || href !== `/guides/${slug}`)
     .slice(0, 8)
+    .map(({ slug, title, href }) => ({ href, title: locale === 'en' ? title : guideTitle(slug, locale) }))
   if (!guides.length) return null
   return (
     <section aria-labelledby="command-guides" className="mt-12 mb-10">
