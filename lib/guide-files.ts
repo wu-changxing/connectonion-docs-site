@@ -35,6 +35,12 @@ export function contentGuides(lang: Locale) {
   })
 }
 
+/** The title of a guide that has a page in this language. */
+export function guideTitle(slug: string, lang: Locale): string {
+  const own = lang in guides ? guides[lang as Language].find((g) => g.slug === slug) : undefined
+  return own ? own.title : readDoc(lang, `/guides/${slug}`).heading
+}
+
 function markdown(text: string) {
   return new Response(text, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } })
 }
