@@ -3,7 +3,7 @@ title: "AI エージェントに長期記憶を持たせる Memory ツール | C
 description: "ConnectOnion の Memory ツールを使うと、エージェントがセッションをまたいで記憶を保てます。事実、好み、文脈を Markdown ファイルに保存し、エージェントがツールとして自動で読み書きします。"
 heading: "メモリシステム"
 lead: "Markdown ベースの保存領域で、エージェントに長く残る記憶を持たせます。"
-source: "20a727c7b375"
+source: "4a1027acaddf"
 anchors: ["quick-start","what-is-memory","storage-strategy","installation","basic-usage","creating-a-memory-instance","adding-memory-to-an-agent","memory-methods","writememory","readmemory","listmemories","searchmemory","examples","example-1-customer-notes","example-2-project-tracker","example-3-research-assistant","example-4-multi-agent-shared-memory","advanced-patterns","memory-with-different-tools","custom-file-organization","regex-search-patterns","file-format","single-file-default","alice-notes","bob-notes","auto-split-to-directory","best-practices","1-use-descriptive-keys","2-structure-your-content","3-keep-memories-updated","4-search-before-creating","5-use-consistent-naming","limitations","storage","concurrency","search-performance","troubleshooting","memory-not-found","invalid-key-name","memory-file-not-created","customizing","related-documentation"]
 ---
 
@@ -436,6 +436,6 @@ from tools.memory import Memory      # After — customize freely
 
 ## 関連ドキュメント
 
-- [エージェントの基本](/agents)
+- [エージェントの基本](/agent)
 - [ツール](/tools)
-- [プラグイン](/plugins)
+- [プラグイン](/plugin)

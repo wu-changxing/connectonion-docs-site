@@ -227,9 +227,9 @@ R: Verifique se a senha não contém caracteres especiais que precisam de codifi
 R: A validade padrão é de 1 hora. Use o endpoint de token de atualização para sessões mais longas.
 
 ## Outros recursos
-- [Guia de uso de tokens JWT](/docs/jwt-usage)
-- [API de redefinição de senha](/docs/auth/reset-password)
-- [Limites de uso da API](/docs/rate-limits)
+- `[Guia de uso de tokens JWT](/docs/jwt-usage)`
+- `[API de redefinição de senha](/docs/auth/reset-password)`
+- `[Limites de uso da API](/docs/rate-limits)`
 
 ### Técnicas de documentação de especialista
 

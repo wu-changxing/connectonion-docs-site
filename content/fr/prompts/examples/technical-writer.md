@@ -227,9 +227,9 @@ R : Vérifiez que le mot de passe ne contient pas de caractères spéciaux à e
 R : Par défaut, il expire au bout de 1 heure. Pour des sessions plus longues, utilisez l’endpoint d’actualisation du jeton.
 
 ## Ressources supplémentaires
-- [Guide d’utilisation des jetons JWT](/docs/jwt-usage)
-- [API de réinitialisation du mot de passe](/docs/auth/reset-password)
-- [Limites de débit de l’API](/docs/rate-limits)
+- `[Guide d’utilisation des jetons JWT](/docs/jwt-usage)`
+- `[API de réinitialisation du mot de passe](/docs/auth/reset-password)`
+- `[Limites de débit de l’API](/docs/rate-limits)`
 
 ### Techniques de documentation expertes
 

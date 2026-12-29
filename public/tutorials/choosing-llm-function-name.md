@@ -197,6 +197,6 @@ is_valid = llm_do("Is this SQL valid?")  # ✅ "Do the validation"
 
 ## References
 
-- [Principle: Simple things simple](../principles.md)
+- [Principle: Simple things simple](principles.md)
 - [Python naming conventions](https://peps.python.org/pep-0008/)
 - Similar patterns: `requests.get()`, `json.loads()`, `pd.read_csv()`

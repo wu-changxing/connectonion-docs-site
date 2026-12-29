@@ -3,7 +3,7 @@ title: "Memory 工具：给 AI 智能体长期记忆 | ConnectOnion"
 description: "ConnectOnion 的 Memory 工具让智能体跨会话记住信息，把事实、偏好和上下文存成 markdown 文件。智能体把它当工具，自动读写记忆。"
 heading: "记忆系统"
 lead: "用基于 markdown 的存储，让智能体拥有持久记忆。"
-source: "20a727c7b375"
+source: "4a1027acaddf"
 anchors: ["quick-start","what-is-memory","storage-strategy","installation","basic-usage","creating-a-memory-instance","adding-memory-to-an-agent","memory-methods","writememory","readmemory","listmemories","searchmemory","examples","example-1-customer-notes","example-2-project-tracker","example-3-research-assistant","example-4-multi-agent-shared-memory","advanced-patterns","memory-with-different-tools","custom-file-organization","regex-search-patterns","file-format","single-file-default","alice-notes","bob-notes","auto-split-to-directory","best-practices","1-use-descriptive-keys","2-structure-your-content","3-keep-memories-updated","4-search-before-creating","5-use-consistent-naming","limitations","storage","concurrency","search-performance","troubleshooting","memory-not-found","invalid-key-name","memory-file-not-created","customizing","related-documentation"]
 ---
 
@@ -436,6 +436,6 @@ from tools.memory import Memory      # After — customize freely
 
 ## 相关文档
 
-- [智能体基础](/agents)
+- [智能体基础](/agent)
 - [工具](/tools)
-- [插件](/plugins)
+- [插件](/plugin)

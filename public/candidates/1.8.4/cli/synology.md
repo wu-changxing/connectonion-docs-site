@@ -5,7 +5,7 @@ read-only inspections, ordinary files and sharing links. Regression tests and
 focused journeys on one physical NAS cover file operations and sharing. Password,
 already-expired link and revocation behavior were also checked in a browser.
 This does not imply a hardware matrix or midnight-transition coverage. See the
-[release notes](../releases/1.8.4.md) for the evidence and remaining limits.
+[release notes](https://github.com/openonion/connectonion/blob/main/docs/releases/1.8.4.md) for the evidence and remaining limits.
 
 ```bash
 co syno login --name home --url https://nas.example:5001 --username alice
@@ -99,7 +99,7 @@ performs the same live work. No NAS model or DSM version has passed this task's
 live acceptance yet. File Station APIs negotiate required versions; the
 implementation targets documented DSM 6.0+ File Station behavior, with DSM 7.1+
 needed for the additional disk-health OID. See the
-[source/onboarding decision](../design-decisions/070-synology-inspections-and-durable-operations.md).
+[source/onboarding decision](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/070-synology-inspections-and-durable-operations.md).
 
 ## Command inventory
 

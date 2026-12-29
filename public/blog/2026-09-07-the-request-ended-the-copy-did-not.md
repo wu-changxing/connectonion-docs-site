@@ -96,8 +96,8 @@ continuation. Once those states had names and saved evidence, the next command
 could follow what we actually knew.
 
 Implementation details and current evidence are recorded in the
-[Synology decision](../design-decisions/070-synology-inspections-and-durable-operations.md)
-and [acceptance record](../acceptance/1.8.4-synology.md). This is a candidate
+[Synology decision](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/070-synology-inspections-and-durable-operations.md)
+and [acceptance record](https://github.com/openonion/connectonion/blob/main/docs/acceptance/1.8.4-synology.md). This is a candidate
 implementation, not a package release announcement.
 
 ## A returned link was not proof of its settings

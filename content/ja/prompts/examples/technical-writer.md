@@ -227,9 +227,9 @@ A：URL エンコードが必要な特殊文字がパスワードに含まれて
 A：有効期限のデフォルトは 1 時間です。セッションを長く保つには、リフレッシュトークンのエンドポイントを使ってください。
 
 ## 参考資料
-- [JWT トークンの使い方ガイド](/docs/jwt-usage)
-- [パスワードリセット API](/docs/auth/reset-password)
-- [API のレート制限](/docs/rate-limits)
+- `[JWT トークンの使い方ガイド](/docs/jwt-usage)`
+- `[パスワードリセット API](/docs/auth/reset-password)`
+- `[API のレート制限](/docs/rate-limits)`
 
 ### 専門家のドキュメント作成テクニック
 

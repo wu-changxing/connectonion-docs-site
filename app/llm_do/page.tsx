@@ -555,7 +555,7 @@ Output didn't match model: 2 validation errors for ComplexModel...`}
               <h2 className="heading-2">Next Steps</h2>
               
               <div className="grid md:grid-cols-3 gap-4">
-                <Link href="/agents" className="bg-white border border-gray-200 rounded-lg p-6 hover:border-gray-400 hover:shadow-sm transition-all">
+                <Link href="/agent" className="bg-white border border-gray-200 rounded-lg p-6 hover:border-gray-400 hover:shadow-sm transition-all">
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">Learn about Agents</h3>
                   <p className="text-sm text-gray-700">For multi-step workflows</p>
                 </Link>

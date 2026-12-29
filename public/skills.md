@@ -165,6 +165,6 @@ See [Skills](../concepts/skills.md) for complete documentation:
 ## Related
 
 - [Permissions](../concepts/permissions.md) - Complete permission system overview
-- [Tool Approval](tool_approval.md) - Web-based approval plugin that skills integrate with
+- [Tool Approval](useful-plugins/tool_approval.md) - Web-based approval plugin that skills integrate with
 - [Plugins](../concepts/plugins.md) - Plugin system overview
 - [Events](../concepts/events.md) - Event hooks used by skills

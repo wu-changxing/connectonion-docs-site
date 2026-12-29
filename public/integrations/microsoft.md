@@ -369,7 +369,7 @@ Both follow the same CLI pattern and save credentials in the same format.
 
 - [Google Integration](google.md) - Gmail and Google Calendar integration
 - [CLI Auth](../cli/auth.md) - Authenticate with OpenOnion first
-- [Global .co Directory](../co-directory-structure.md) - Where credentials are stored
+- [Global .co Directory](https://github.com/openonion/connectonion/blob/main/docs/co-directory-structure.md) - Where credentials are stored
 
 ---
 

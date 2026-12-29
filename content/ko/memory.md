@@ -3,7 +3,7 @@ title: "AI 에이전트 메모리 도구(Memory) | ConnectOnion"
 description: "ConnectOnion Memory 도구는 세션이 바뀌어도 유지되는 메모리를 에이전트에 제공합니다. 사실, 선호, 컨텍스트를 마크다운 파일로 저장하고, 에이전트가 도구로서 메모리를 자동으로 읽고 씁니다."
 heading: "메모리 시스템"
 lead: "마크다운 기반 저장소로 에이전트에 지속되는 메모리를 주세요."
-source: "20a727c7b375"
+source: "4a1027acaddf"
 anchors: ["quick-start","what-is-memory","storage-strategy","installation","basic-usage","creating-a-memory-instance","adding-memory-to-an-agent","memory-methods","writememory","readmemory","listmemories","searchmemory","examples","example-1-customer-notes","example-2-project-tracker","example-3-research-assistant","example-4-multi-agent-shared-memory","advanced-patterns","memory-with-different-tools","custom-file-organization","regex-search-patterns","file-format","single-file-default","alice-notes","bob-notes","auto-split-to-directory","best-practices","1-use-descriptive-keys","2-structure-your-content","3-keep-memories-updated","4-search-before-creating","5-use-consistent-naming","limitations","storage","concurrency","search-performance","troubleshooting","memory-not-found","invalid-key-name","memory-file-not-created","customizing","related-documentation"]
 ---
 
@@ -436,6 +436,6 @@ from tools.memory import Memory      # After — customize freely
 
 ## 관련 문서
 
-- [에이전트 기초](/agents)
+- [에이전트 기초](/agent)
 - [도구](/tools)
-- [플러그인](/plugins)
+- [플러그인](/plugin)

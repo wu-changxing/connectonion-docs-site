@@ -227,9 +227,9 @@ curl -X POST https://api.example.com/api/auth/login   -H "Content-Type: applicat
 答：默认有效期是 1 小时。需要更长的会话，请使用刷新 token 的接口。
 
 ## 更多资料
-- [JWT Token 使用指南](/docs/jwt-usage)
-- [密码重置 API](/docs/auth/reset-password)
-- [API 频率限制](/docs/rate-limits)
+- `[JWT Token 使用指南](/docs/jwt-usage)`
+- `[密码重置 API](/docs/auth/reset-password)`
+- `[API 频率限制](/docs/rate-limits)`
 
 ### 专业文档技巧
 

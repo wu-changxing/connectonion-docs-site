@@ -339,7 +339,7 @@ co copy ship-feature
 # → .co/skills/ship-feature/SKILL.md
 ```
 
-Unlike built-in skills, copyable skills are meant to be edited after copying. See [useful_skills/](../useful_skills/) for the full list.
+Unlike built-in skills, copyable skills are meant to be edited after copying. See [useful_skills/](https://github.com/openonion/connectonion/blob/main/docs/useful_skills/README.md) for the full list.
 
 ## Permission Patterns
 
@@ -695,7 +695,7 @@ Permission scope auto-clears at turn end. If it persists:
 
 ## Related
 
-- [Built-in Skills](../useful_skills/) - Copyable skills (ship-feature, etc.)
+- [Built-in Skills](https://github.com/openonion/connectonion/blob/main/docs/useful_skills/README.md) - Copyable skills (ship-feature, etc.)
 - [Permissions](permissions.md) - Complete permission system overview
 - [Plugins](../concepts/plugins.md) - Plugin system overview
 - [Events](../concepts/events.md) - Available event hooks
