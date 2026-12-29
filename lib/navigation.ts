@@ -336,6 +336,57 @@ export const navigation = [
     next: { href: '/guides/connect-codex-to-apps', title: 'Codex + your apps' }
   },
   {
+    "title": "Claude Code + Google Docs",
+    "href": "/guides/claude-code-google-docs",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "claude code google docs",
+      "claude code google docs cli",
+      "co gdocs"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/claude-code-google-slides",
+      "title": "Claude Code + Google Slides"
+    }
+  },
+  {
+    "title": "Claude Code + Google Slides",
+    "href": "/guides/claude-code-google-slides",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "claude code google slides",
+      "claude code google slides cli",
+      "co gslides"
+    ],
+    "prev": {
+      "href": "/guides/claude-code-google-docs",
+      "title": "Claude Code + Google Docs"
+    },
+    "next": {
+      "href": "/guides/claude-code-google-forms",
+      "title": "Claude Code + Google Forms"
+    }
+  },
+  {
+    "title": "Claude Code + Google Forms",
+    "href": "/guides/claude-code-google-forms",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "claude code google forms",
+      "claude code google forms responses",
+      "co gforms"
+    ],
+    "prev": {
+      "href": "/guides/claude-code-google-slides",
+      "title": "Claude Code + Google Slides"
+    },
+    "next": null
+  },
+  {
     title: 'Codex + your apps',
     href: '/guides/connect-codex-to-apps',
     icon: HiOutlineCommandLine,

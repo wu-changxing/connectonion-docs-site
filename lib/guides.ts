@@ -22,6 +22,7 @@ import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
 import { WORK_GUIDES } from './guides-work'
 import { CONNECTION_GUIDES } from './guides-connections'
+import { P1_GOOGLE_B_GUIDES } from './guides-p1-google'
 import { TERM_GUIDES } from './guides-terms'
 
 /** `image.src` is a path under public/. */
@@ -692,6 +693,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
   ...CONNECTION_GUIDES,
+  ...P1_GOOGLE_B_GUIDES,
   ...TERM_GUIDES,
   {
     slug: 'cli-for-ai-agents',
