@@ -261,10 +261,10 @@ export const navigation = [
     section: 'Guides',
     keywords: ['telegram', 'claude code', 'codex', 'connect'],
     prev: { href: '/guides/claude-code-slack', title: 'Slack without an MCP server' },
-    next: { href: '/guides/claude-code-discord', title: 'Discord bot for Claude Code and Codex' }
+    next: { href: '/guides/claude-code-discord', title: 'Discord bot for Claude Code' }
   },
   {
-    title: 'Discord bot for Claude Code and Codex',
+    title: 'Discord bot for Claude Code',
     href: '/guides/claude-code-discord',
     icon: VscComment,
     section: 'Guides',
@@ -278,7 +278,7 @@ export const navigation = [
     icon: HiOutlineFolderOpen,
     section: 'Guides',
     keywords: ['google drive', 'claude code', 'codex', 'connect'],
-    prev: { href: '/guides/claude-code-discord', title: 'Discord bot for Claude Code and Codex' },
+    prev: { href: '/guides/claude-code-discord', title: 'Discord bot for Claude Code' },
     next: { href: '/guides/claude-code-synology', title: 'Synology NAS files' }
   },
   {
@@ -343,6 +343,137 @@ export const navigation = [
     keywords: ["codex", "apps"],
     prev: { href: '/guides/connect-claude-code-to-apps', title: 'Claude Code + your apps' },
     next: { href: '/guides/connect-opencode-to-apps', title: 'OpenCode + your apps' }
+  },
+  {
+    "title": "Codex + Obsidian",
+    "href": "/guides/codex-obsidian",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex obsidian",
+      "codex obsidian skill",
+      "codex obsidian vault",
+      "codex obsidian plugin"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/codex-discord",
+      "title": "Codex + Discord"
+    }
+  },
+  {
+    "title": "Codex + Discord",
+    "href": "/guides/codex-discord",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex discord",
+      "codex discord bot",
+      "codex discord integration"
+    ],
+    "prev": {
+      "href": "/guides/codex-obsidian",
+      "title": "Codex + Obsidian"
+    },
+    "next": {
+      "href": "/guides/codex-jira",
+      "title": "Codex + Jira"
+    }
+  },
+  {
+    "title": "Codex + Jira",
+    "href": "/guides/codex-jira",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex jira",
+      "codex jira cloud",
+      "codex exec jira",
+      "codex jira skill"
+    ],
+    "prev": {
+      "href": "/guides/codex-discord",
+      "title": "Codex + Discord"
+    },
+    "next": {
+      "href": "/guides/codex-linear",
+      "title": "Codex + Linear"
+    }
+  },
+  {
+    "title": "Codex + Linear",
+    "href": "/guides/codex-linear",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex linear",
+      "codex linear issues",
+      "linear AGENTS.md",
+      "codex linear skill"
+    ],
+    "prev": {
+      "href": "/guides/codex-jira",
+      "title": "Codex + Jira"
+    },
+    "next": {
+      "href": "/guides/codex-microsoft-teams",
+      "title": "Codex + Microsoft Teams"
+    }
+  },
+  {
+    "title": "Codex + Microsoft Teams",
+    "href": "/guides/codex-microsoft-teams",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex microsoft teams",
+      "codex teams",
+      "read teams chats codex"
+    ],
+    "prev": {
+      "href": "/guides/codex-linear",
+      "title": "Codex + Linear"
+    },
+    "next": {
+      "href": "/guides/codex-onedrive",
+      "title": "Codex + OneDrive"
+    }
+  },
+  {
+    "title": "Codex + OneDrive",
+    "href": "/guides/codex-onedrive",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex onedrive",
+      "codex sharepoint",
+      "codex download shared file"
+    ],
+    "prev": {
+      "href": "/guides/codex-microsoft-teams",
+      "title": "Codex + Microsoft Teams"
+    },
+    "next": {
+      "href": "/guides/codex-browser",
+      "title": "Codex + browser"
+    }
+  },
+  {
+    "title": "Codex + browser",
+    "href": "/guides/codex-browser",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex browser use",
+      "codex browser",
+      "codex control browser",
+      "WTF Browser Codex"
+    ],
+    "prev": {
+      "href": "/guides/codex-onedrive",
+      "title": "Codex + OneDrive"
+    },
+    "next": null
   },
   {
     title: 'OpenCode + your apps',
@@ -423,10 +554,10 @@ export const navigation = [
     section: 'Guides',
     keywords: ["codex", "mcp", "servers", "terminal"],
     prev: { href: '/guides/claude-code-feishu', title: 'Claude Code or Codex + Feishu' },
-    next: { href: '/guides/claude-code-obsidian', title: 'Claude Code or Codex + Obsidian' }
+    next: { href: '/guides/claude-code-obsidian', title: 'Claude Code + Obsidian' }
   },
   {
-    title: 'Claude Code or Codex + Obsidian',
+    title: 'Claude Code + Obsidian',
     href: '/guides/claude-code-obsidian',
     icon: HiOutlineDocumentText,
     section: 'Guides',
@@ -440,11 +571,11 @@ export const navigation = [
     icon: HiOutlineCheckCircle,
     section: 'Guides',
     keywords: ["claude", "code", "codex", "linear"],
-    prev: { href: '/guides/claude-code-obsidian', title: 'Claude Code or Codex + Obsidian' },
-    next: { href: '/guides/claude-code-jira', title: 'Claude Code or Codex + Jira' }
+    prev: { href: '/guides/claude-code-obsidian', title: 'Claude Code + Obsidian' },
+    next: { href: '/guides/claude-code-jira', title: 'Claude Code + Jira' }
   },
   {
-    title: 'Claude Code or Codex + Jira',
+    title: 'Claude Code + Jira',
     href: '/guides/claude-code-jira',
     icon: HiOutlineCheckCircle,
     section: 'Guides',
@@ -458,7 +589,7 @@ export const navigation = [
     icon: HiOutlineCheckCircle,
     section: 'Guides',
     keywords: ["claude", "code", "codex", "asana"],
-    prev: { href: '/guides/claude-code-jira', title: 'Claude Code or Codex + Jira' },
+    prev: { href: '/guides/claude-code-jira', title: 'Claude Code + Jira' },
     next: { href: '/guides/claude-code-google-sheets', title: 'Claude Code or Codex + Google Sheets' }
   },
   {
@@ -468,24 +599,24 @@ export const navigation = [
     section: 'Guides',
     keywords: ["claude", "code", "codex", "google", "sheets"],
     prev: { href: '/guides/claude-code-asana', title: 'Claude Code or Codex + Asana' },
-    next: { href: '/guides/claude-code-microsoft-teams', title: 'Claude Code or Codex + Microsoft Teams' }
+    next: { href: '/guides/claude-code-microsoft-teams', title: 'Claude Code + Microsoft Teams' }
   },
   {
-    title: 'Claude Code or Codex + Microsoft Teams',
+    title: 'Claude Code + Microsoft Teams',
     href: '/guides/claude-code-microsoft-teams',
     icon: VscComment,
     section: 'Guides',
     keywords: ["claude", "code", "codex", "microsoft", "teams"],
     prev: { href: '/guides/claude-code-google-sheets', title: 'Claude Code or Codex + Google Sheets' },
-    next: { href: '/guides/claude-code-onedrive', title: 'Claude Code or Codex + OneDrive' }
+    next: { href: '/guides/claude-code-onedrive', title: 'Claude Code + OneDrive' }
   },
   {
-    title: 'Claude Code or Codex + OneDrive',
+    title: 'Claude Code + OneDrive',
     href: '/guides/claude-code-onedrive',
     icon: HiOutlineFolderOpen,
     section: 'Guides',
     keywords: ["claude", "code", "codex", "onedrive"],
-    prev: { href: '/guides/claude-code-microsoft-teams', title: 'Claude Code or Codex + Microsoft Teams' },
+    prev: { href: '/guides/claude-code-microsoft-teams', title: 'Claude Code + Microsoft Teams' },
     next: { href: '/guides/claude-code-onenote', title: 'Claude Code or Codex + OneNote' }
   },
   {
@@ -494,7 +625,7 @@ export const navigation = [
     icon: HiOutlineDocumentText,
     section: 'Guides',
     keywords: ["claude", "code", "codex", "onenote"],
-    prev: { href: '/guides/claude-code-onedrive', title: 'Claude Code or Codex + OneDrive' },
+    prev: { href: '/guides/claude-code-onedrive', title: 'Claude Code + OneDrive' },
     next: { href: '/guides/claude-code-granola', title: 'Claude Code or Codex + Granola' }
   },
   {

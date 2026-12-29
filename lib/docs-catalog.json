@@ -697,8 +697,8 @@
     "path": "/guides/claude-code-telegram"
   },
   "/guides/claude-code-discord": {
-    "title": "Discord Bot for Claude Code and Codex: Read Channels, Post and Manage a Server | ConnectOnion",
-    "description": "Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Server changes preview until you confirm.",
+    "title": "Discord Bot for Claude Code: Read Channels, Post and Manage a Server | ConnectOnion",
+    "description": "Set up a Discord bot with co discord setup, then let Claude Code read channels, post messages and manage a server. Server changes preview until you confirm.",
     "path": "/guides/claude-code-discord"
   },
   "/guides/claude-code-google-drive": {
@@ -740,6 +740,41 @@
     "title": "Connect Codex to your apps from the CLI | ConnectOnion",
     "description": "Codex can use Gmail, Slack, Notion and YouTube through the co command, but its sandbox blocks the network. One narrow rule fixes that. Tested steps.",
     "path": "/guides/connect-codex-to-apps"
+  },
+  "/guides/codex-obsidian": {
+    "title": "Codex Obsidian: read specs and preview notes | ConnectOnion",
+    "description": "Let Codex look up a specification in one Obsidian folder before changing code, then preview a decision note with co obsidian.",
+    "path": "/guides/codex-obsidian"
+  },
+  "/guides/codex-discord": {
+    "title": "Codex Discord: read bug reports with a bot | ConnectOnion",
+    "description": "Connect Codex to a Discord bug-report channel through your own bot, investigate a report, and preview the bot's reply.",
+    "path": "/guides/codex-discord"
+  },
+  "/guides/codex-jira": {
+    "title": "Codex Jira: turn an issue into an implementation plan | ConnectOnion",
+    "description": "Run Codex in read-only mode to read a Jira Cloud issue and its comments, and save an implementation plan without changing Jira or your code.",
+    "path": "/guides/codex-jira"
+  },
+  "/guides/codex-linear": {
+    "title": "Codex Linear: work on an issue and preview comments | ConnectOnion",
+    "description": "Share a project-specific Linear convention with Codex through AGENTS.md, work on an assigned issue, and preview a comment after the change.",
+    "path": "/guides/codex-linear"
+  },
+  "/guides/codex-microsoft-teams": {
+    "title": "Codex Microsoft Teams: summarize an incident chat | ConnectOnion",
+    "description": "Use Codex to compare a Microsoft Teams incident chat with your code and prepare a status reply that you send yourself.",
+    "path": "/guides/codex-microsoft-teams"
+  },
+  "/guides/codex-onedrive": {
+    "title": "Codex OneDrive: download a shared file for review | ConnectOnion",
+    "description": "Give Codex a OneDrive or SharePoint sharing link, download one file into a folder outside your repository, and use it as context for a code change.",
+    "path": "/guides/codex-onedrive"
+  },
+  "/guides/codex-browser": {
+    "title": "Codex browser use: check a local web page | ConnectOnion",
+    "description": "Let Codex open a named tab in your installed Chrome, inspect a local web page, and close the browser when it is done.",
+    "path": "/guides/codex-browser"
   },
   "/guides/connect-opencode-to-apps": {
     "title": "Connect OpenCode to your apps from the CLI | ConnectOnion",
@@ -948,18 +983,18 @@
     "path": "/cli/canny"
   },
   "/guides/claude-code-obsidian": {
-    "title": "Connect Claude Code or Codex to Obsidian | ConnectOnion",
-    "description": "Let Claude Code or Codex search, read and add to your Obsidian notes from the command line. No plugin, works offline, and only in the folders you name.",
+    "title": "Connect Claude Code to Obsidian | ConnectOnion",
+    "description": "Let Claude Code search, read and add to your Obsidian notes from the command line. No plugin, works offline, and only in the folders you name.",
     "path": "/guides/claude-code-obsidian"
   },
   "/guides/claude-code-linear": {
-    "title": "Connect Claude Code or Codex to Linear Without an MCP Server | ConnectOnion",
-    "description": "Give Claude Code or Codex your Linear issues with one API key. List, search, create, update and comment from the terminal, with a preview before each change.",
+    "title": "Connect Claude Code to Linear Without an MCP Server | ConnectOnion",
+    "description": "Give Claude Code your Linear issues with one API key. List, search, create, update and comment from the terminal, with a preview before each change.",
     "path": "/guides/claude-code-linear"
   },
   "/guides/claude-code-jira": {
-    "title": "Connect Claude Code or Codex to Jira | ConnectOnion",
-    "description": "Let Claude Code or Codex read Jira Cloud issues, comments and recent changes from the terminal. Read-only, with an API token you create yourself.",
+    "title": "Connect Claude Code to Jira | ConnectOnion",
+    "description": "Let Claude Code read Jira Cloud issues, comments and recent changes from the terminal. Read-only, with an API token you create yourself.",
     "path": "/guides/claude-code-jira"
   },
   "/guides/claude-code-asana": {
@@ -973,13 +1008,13 @@
     "path": "/guides/claude-code-google-sheets"
   },
   "/guides/claude-code-microsoft-teams": {
-    "title": "Connect Claude Code or Codex to Microsoft Teams | ConnectOnion",
-    "description": "Let Claude Code or Codex read your Teams chats and draft replies from the terminal. Work or school accounts only; channel messages are not included.",
+    "title": "Connect Claude Code to Microsoft Teams | ConnectOnion",
+    "description": "Let Claude Code read your Teams chats and draft replies from the terminal. Work or school accounts only; channel messages are not included.",
     "path": "/guides/claude-code-microsoft-teams"
   },
   "/guides/claude-code-onedrive": {
-    "title": "Connect Claude Code or Codex to OneDrive or SharePoint | ConnectOnion",
-    "description": "Give Claude Code or Codex a OneDrive or SharePoint sharing link. It can list the folder, download a file and upload the result from the terminal.",
+    "title": "Connect Claude Code to OneDrive or SharePoint | ConnectOnion",
+    "description": "Give Claude Code a OneDrive or SharePoint sharing link. It can list the folder, download a file and upload the result from the terminal.",
     "path": "/guides/claude-code-onedrive"
   },
   "/guides/claude-code-onenote": {

@@ -17,12 +17,12 @@ const img = (name: string, alt: string) => ({ src: `/guides-img/${name}.png`, al
 export const WORK_GUIDES: Guide[] = [
   {
     slug: 'claude-code-obsidian',
-    title: 'How to connect Claude Code or Codex to Obsidian',
-    seoTitle: 'Connect Claude Code or Codex to Obsidian | ConnectOnion',
+    title: 'How to connect Claude Code to Obsidian',
+    seoTitle: 'Connect Claude Code to Obsidian | ConnectOnion',
     description:
-      'Let Claude Code or Codex search, read and add to your Obsidian notes from the command line. No plugin, works offline, and only in the folders you name.',
+      'Let Claude Code search, read and add to your Obsidian notes from the command line. No plugin, works offline, and only in the folders you name.',
     answer:
-      'Install ConnectOnion and run `co obsidian`. It finds the vaults Obsidian knows about, so there is no plugin, API key or sign-in. Claude Code or Codex can then list notes, search titles, text, tags and links, and read a note. Adding to a note takes two steps: a preview, then a second command with the code from that preview.',
+      'Install ConnectOnion and run `co obsidian`. It finds the vaults Obsidian knows about, so there is no plugin, API key or sign-in. Claude Code can then list notes, search titles, text, tags and links, and read a note. Adding to a note takes two steps: a preview, then a second command with the code from that preview.',
     steps: [
       { name: 'Install co', text: 'Obsidian does not need to be open.', code: INSTALL },
       { name: 'Find your vault', text: 'The first command lists your vaults. The second lists the folders in one. A folder path works in place of a vault name.', code: 'co obsidian\nco obsidian ls --vault Studio' },
@@ -50,6 +50,7 @@ export const WORK_GUIDES: Guide[] = [
       ['Are my notes uploaded?', '`co obsidian` works offline. The text your agent reads goes to the AI model that agent uses.'],
     ],
     related: [
+      ['Connect Codex to Obsidian', '/guides/codex-obsidian'],
       ['co obsidian reference', '/cli/obsidian'],
       ['Connect Claude Code or Codex to Notion Without an MCP Server', '/guides/claude-code-notion'],
       ['Turn meeting notes into Linear issues', '/guides/meeting-notes-to-linear-issues'],
@@ -60,12 +61,12 @@ export const WORK_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-linear',
-    title: 'Connect Claude Code or Codex to Linear Without an MCP Server',
-    seoTitle: 'Connect Claude Code or Codex to Linear Without an MCP Server | ConnectOnion',
+    title: 'Connect Claude Code to Linear Without an MCP Server',
+    seoTitle: 'Connect Claude Code to Linear Without an MCP Server | ConnectOnion',
     description:
-      'Give Claude Code or Codex your Linear issues with one API key. List, search, create, update and comment from the terminal, with a preview before each change.',
+      'Give Claude Code your Linear issues with one API key. List, search, create, update and comment from the terminal, with a preview before each change.',
     answer:
-      'Create a personal API key in Linear and save it with `co env set LINEAR_API_KEY`. Claude Code or Codex can then use `co linear` to list your issues, read one with its comments, search, create, update and comment. Creating, updating and commenting only show a preview until the command includes `--yes`. Everything it does appears in Linear under your name.',
+      'Create a personal API key in Linear and save it with `co env set LINEAR_API_KEY`. Claude Code can then use `co linear` to list your issues, read one with its comments, search, create, update and comment. Creating, updating and commenting only show a preview until the command includes `--yes`. Everything it does appears in Linear under your name.',
     steps: [
       { name: 'Install co', text: 'You don\'t need to add an MCP server.', code: INSTALL },
       { name: 'Save a Linear API key', text: 'In Linear, open Settings, then Security & access, then Personal API keys. `--secret` stores the key encrypted.', code: 'co env set LINEAR_API_KEY lin_api_... --secret\nco linear check' },
@@ -85,6 +86,7 @@ export const WORK_GUIDES: Guide[] = [
       ['Can it close an issue?', 'Yes: `co linear update ENG-123 --state Done --yes`. State names differ between teams; `co linear states --team ENG` lists them.'],
     ],
     related: [
+      ['Connect Codex to Linear', '/guides/codex-linear'],
       ['Linear CLI', '/cli/linear'],
       ['Turn meeting notes into Linear issues', '/guides/meeting-notes-to-linear-issues'],
       ['Connect Claude Code or Codex to Jira', '/guides/claude-code-jira'],
@@ -95,12 +97,12 @@ export const WORK_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-jira',
-    title: 'How to connect Claude Code or Codex to Jira',
-    seoTitle: 'Connect Claude Code or Codex to Jira | ConnectOnion',
+    title: 'How to connect Claude Code to Jira',
+    seoTitle: 'Connect Claude Code to Jira | ConnectOnion',
     description:
-      'Let Claude Code or Codex read Jira Cloud issues, comments and recent changes from the terminal. Read-only, with an API token you create yourself.',
+      'Let Claude Code read Jira Cloud issues, comments and recent changes from the terminal. Read-only, with an API token you create yourself.',
     answer:
-      'Create an Atlassian API token, save your site address, email and token with `co env set`, then run `co jira verify`. Claude Code or Codex can then read issues, their comments and everything that changed since a date. `co jira` is read-only: it cannot create, edit or move an issue. It is in the 1.9.9 preview, not the stable release yet.',
+      'Create an Atlassian API token, save your site address, email and token with `co env set`, then run `co jira verify`. Claude Code can then read issues, their comments and everything that changed since a date. `co jira` is read-only: it cannot create, edit or move an issue. It is in the 1.9.9 preview, not the stable release yet.',
     steps: [
       { name: 'Install the preview', text: '`--pre` lets pip install a preview version.', code: PREVIEW },
       {
@@ -120,6 +122,7 @@ export const WORK_GUIDES: Guide[] = [
       ['How is this different from Jira\'s MCP server?', 'An MCP server is set up in each client. `co jira` is one read-only command that any agent with a shell can run. See [CLI vs MCP](/guides/cli-vs-mcp).'],
     ],
     related: [
+      ['Connect Codex to Jira', '/guides/codex-jira'],
       ['Jira CLI', '/cli/jira'],
       ['Connect Claude Code or Codex to Linear Without an MCP Server', '/guides/claude-code-linear'],
       ['Connect Claude Code or Codex to Asana', '/guides/claude-code-asana'],
@@ -204,12 +207,12 @@ export const WORK_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-microsoft-teams',
-    title: 'How to connect Claude Code or Codex to Microsoft Teams',
-    seoTitle: 'Connect Claude Code or Codex to Microsoft Teams | ConnectOnion',
+    title: 'How to connect Claude Code to Microsoft Teams',
+    seoTitle: 'Connect Claude Code to Microsoft Teams | ConnectOnion',
     description:
-      'Let Claude Code or Codex read your Teams chats and draft replies from the terminal. Work or school accounts only; channel messages are not included.',
+      'Let Claude Code read your Teams chats and draft replies from the terminal. Work or school accounts only; channel messages are not included.',
     answer:
-      'Sign in with a work or school account using `co auth microsoft`, then run `co teams check`. Claude Code or Codex can read your one-to-one, group and meeting chats and send a message as you after a preview. Two limits matter: personal Microsoft accounts do not work, and messages in team channels cannot be read, only the channel names.',
+      'Sign in with a work or school account using `co auth microsoft`, then run `co teams check`. Claude Code can read your one-to-one, group and meeting chats and send a message as you after a preview. Two limits matter: personal Microsoft accounts do not work, and messages in team channels cannot be read, only the channel names.',
     steps: [
       { name: 'Install co and sign in', text: 'Use the full sign-in. `--core` leaves Teams out.', code: INSTALL + '\nco auth microsoft' },
       { name: 'Check your account', text: 'This names the account type and shows which Teams permissions you have. If one is missing, your administrator may need to approve it.', code: 'co teams check' },
@@ -224,6 +227,7 @@ export const WORK_GUIDES: Guide[] = [
       ['Can it create a Teams meeting?', 'Yes, with `co outlook calendar teams`. See the [Outlook guide](/guides/claude-code-outlook).'],
     ],
     related: [
+      ['Connect Codex to Microsoft Teams', '/guides/codex-microsoft-teams'],
       ['co teams reference', '/cli/teams'],
       ['Connect Claude Code or Codex to Outlook', '/guides/claude-code-outlook'],
       ['Connect Claude Code or Codex to OneDrive', '/guides/claude-code-onedrive'],
@@ -234,12 +238,12 @@ export const WORK_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-onedrive',
-    title: 'How to connect Claude Code or Codex to OneDrive and SharePoint',
-    seoTitle: 'Connect Claude Code or Codex to OneDrive or SharePoint | ConnectOnion',
+    title: 'How to connect Claude Code to OneDrive and SharePoint',
+    seoTitle: 'Connect Claude Code to OneDrive or SharePoint | ConnectOnion',
     description:
-      'Give Claude Code or Codex a OneDrive or SharePoint sharing link. It can list the folder, download a file and upload the result from the terminal.',
+      'Give Claude Code a OneDrive or SharePoint sharing link. It can list the folder, download a file and upload the result from the terminal.',
     answer:
-      'Run `co auth microsoft`, then pass a sharing link to `co onedrive`. Claude Code or Codex can list what the folder holds, download a file and upload a new one. It works from a link, so it reaches only the folder that was shared and does not browse a whole drive. `co onedrive` is in the 1.9.9 preview, not the stable release yet.',
+      'Run `co auth microsoft`, then pass a sharing link to `co onedrive`. Claude Code can list what the folder holds, download a file and upload a new one. It works from a link, so it reaches only the folder that was shared and does not browse a whole drive. `co onedrive` is in the 1.9.9 preview, not the stable release yet.',
     steps: [
       { name: 'Install the preview and sign in', text: 'Use the full sign-in. `--core` leaves OneDrive out.', code: PREVIEW + '\nco auth microsoft' },
       { name: 'Copy a sharing link', text: 'In OneDrive or SharePoint, share the folder and copy its link. A link that only allows viewing is enough to list and download.' },
@@ -254,6 +258,7 @@ export const WORK_GUIDES: Guide[] = [
       ['Can it search my whole OneDrive?', 'No. It works with the folder or file behind a link.'],
     ],
     related: [
+      ['Connect Codex to OneDrive', '/guides/codex-onedrive'],
       ['co onedrive reference', '/cli/onedrive'],
       ['Connect Claude Code or Codex to Google Drive', '/guides/claude-code-google-drive'],
       ['Connect Claude Code or Codex to Microsoft Teams', '/guides/claude-code-microsoft-teams'],
