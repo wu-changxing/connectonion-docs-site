@@ -524,6 +524,11 @@
     "description": "Add a ConnectOnion skill to Antigravity CLI, set terminal permissions for reading apps, and reuse the skill with Gemini CLI if your organization still uses it.",
     "path": "/guides/connect-antigravity-to-apps"
   },
+  "/guides/playwright-detection": {
+    "title": "Playwright Detection: Why Your Automated Click Gets Blocked",
+    "description": "A manual click works in the same browser. Check whether Playwright reached the button, what the page saw and how the server responded.",
+    "path": "/guides/playwright-detection"
+  },
   "/guides/forward-deployed-engineer": {
     "title": "Forward Deployed Engineer (FDE) | AI Deployment Workflow",
     "description": "Follow a forward deployed engineer from a Sage ERP payment question to a tested CLI, an AI agent and a handoff the customer can run without the original engineer.",
@@ -733,7 +738,7 @@
   },
   "/guides/cli-vs-mcp": {
     "linkTitle": "CLI vs MCP for AI agents | Tool discovery and context cost",
-    "title": "CLI vs MCP for AI Agents: Which to Use | ConnectOnion",
+    "title": "CLI vs MCP: What's the Difference | ConnectOnion",
     "description": "Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.",
     "path": "/guides/cli-vs-mcp"
   },

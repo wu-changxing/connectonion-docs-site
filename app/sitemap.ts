@@ -23,6 +23,7 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/claude-code-gmail', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/ai-agent-gmail', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/ai-agent-email-address', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/playwright-detection', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/ai-agent-browser', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/ai-agent-whatsapp', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/ai-agent-chat-apps', priority: 0.9, changeFrequency: 'monthly' },
