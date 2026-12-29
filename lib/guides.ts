@@ -751,8 +751,8 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   },
   {
     slug: 'cli-vs-mcp',
-    title: 'ConnectOnion vs MCP',
-    seoTitle: 'CLI vs MCP for AI Agents: Which to Use | ConnectOnion',
+    title: "CLI vs MCP: What's the Difference",
+    seoTitle: "CLI vs MCP: What's the Difference | ConnectOnion",
     description: 'Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.',
     answer:
       'Choose a CLI when your agent can run a shell command and you want a workflow you can repeat in a terminal. Choose MCP when a client needs to discover tools from a server through a shared protocol. You can combine them with `co mcp`. The context cost depends on which tool definitions the client loads before a task and which it fetches on demand.',
