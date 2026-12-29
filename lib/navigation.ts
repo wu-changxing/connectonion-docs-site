@@ -1231,6 +1231,42 @@ export const navigation = [
     next: { href: '/cli/proxy', title: 'co proxy' }
   },
   {
+    title: "Tutorial: transcribe audio",
+    href: '/guides/co-asr-transcribe-audio',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co asr","co asr","transcribe audio command line","offline speech to text CLI","local transcription","tutorial"],
+    prev: null,
+    next: { href: '/guides/co-search-fetch-web', title: "Tutorial: search the web" }
+  },
+  {
+    title: "Tutorial: search the web",
+    href: '/guides/co-search-fetch-web',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co search","co fetch","co search","co fetch","web search command line","webpage to markdown CLI","tutorial"],
+    prev: { href: '/guides/co-asr-transcribe-audio', title: "Tutorial: transcribe audio" },
+    next: { href: '/guides/co-claude-run', title: "Tutorial: Claude Code runs" }
+  },
+  {
+    title: "Tutorial: Claude Code runs",
+    href: '/guides/co-claude-run',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co claude","co claude","Claude Code JSON output","run Claude Code from script","Claude Code in browser","tutorial"],
+    prev: { href: '/guides/co-search-fetch-web', title: "Tutorial: search the web" },
+    next: { href: '/guides/co-remote-browser-sessions', title: "Tutorial: remote browser" }
+  },
+  {
+    title: "Tutorial: remote browser",
+    href: '/guides/co-remote-browser-sessions',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co remote-browser","co proxy","co remote-browser","remote browser session","co proxy","browser on another machine","tutorial"],
+    prev: { href: '/guides/co-claude-run', title: "Tutorial: Claude Code runs" },
+    next: null
+  },
+  {
     title: 'co proxy',
     href: '/cli/proxy',
     icon: HiOutlineGlobeAlt,

@@ -346,6 +346,13 @@
 - [Teams 接入 Claude Code 或 Codex，能读会议聊天吗？](https://docs.connectonion.com/zh/guides/claude-code-microsoft-teams): 用工作或学校账号查 Teams 未读聊天，整理跨时区交接问题。能读会议聊天，频道只能列出名称。
 - [OneNote 接入 Claude Code 或 Codex，怎么整理评审纪要？](https://docs.connectonion.com/zh/guides/claude-code-onenote): 定位 OneNote 笔记本和分区，提取评审记录的文字，另建待办页。了解附件、页面搜索和写入确认的限制。
 
+## Tutorials: Web, speech, Claude Code and remote browser
+
+- [Transcribe audio from the command line with co asr](https://docs.connectonion.com/guides/co-asr-transcribe-audio): Transcribe audio to text in the terminal with co asr. Run a local CPU model that keeps audio on your machine, or use the Codex or ConnectOnion provider.
+- [Search the web and read pages as Markdown with co search and co fetch](https://docs.connectonion.com/guides/co-search-fetch-web): Search the web from the terminal with co search and read any public page as Markdown with co fetch. Choose DuckDuckGo, your own key or paid search.
+- [Run Claude Code from a script or a browser with co claude](https://docs.connectonion.com/guides/co-claude-run): co claude run sends one prompt to Claude Code and returns JSON with the result, cost and session ID. co claude lets you follow a session from a browser.
+- [Start a remote browser session with co remote-browser](https://docs.connectonion.com/guides/co-remote-browser-sessions): co remote-browser starts, lists, diagnoses and stops a browser session on another agent's machine. What it supports today and how co proxy connects.
+
 ## CLI: connect your agent
 
 - [co init](https://docs.connectonion.com/cli/init): The agent's identity: a keypair and 0x address

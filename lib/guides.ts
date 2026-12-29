@@ -19,6 +19,7 @@ import { SYNOLOGY_GUIDES } from './guides-synology'
 import { AGENTS_TUTORIALS } from './guides-tutorials-agents'
 import { deepSeekEn } from './guides-deepseek'
 import { AGENT_GUIDES } from './guides-agents'
+import { TOOLS_TUTORIALS } from './guides-tutorials-tools'
 import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
 import { AUTOMATE_TUTORIALS } from './guides-tutorials-automate'
@@ -690,6 +691,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...AGENTS_TUTORIALS,
   deepSeekEn,
   ...MATRIX_GUIDES,
+  ...TOOLS_TUTORIALS,
   ...NOTION_EN,
   ...WORKSPACE_EN,
   ...AUTOMATE_TUTORIALS,
