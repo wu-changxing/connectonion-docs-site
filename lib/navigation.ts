@@ -1366,6 +1366,42 @@ export const navigation = [
     next: { href: '/cli/youtube', title: 'co youtube' }
   },
   {
+    title: "Teams transcripts CLI",
+    href: '/guides/teams-transcript-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co teams-meeting","Teams transcript export","download Teams meeting transcript CLI","co teams-meeting","tutorial"],
+    prev: null,
+    next: { href: '/guides/microsoft-to-do-cli', title: "Microsoft To Do CLI" }
+  },
+  {
+    title: "Microsoft To Do CLI",
+    href: '/guides/microsoft-to-do-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co todo","Microsoft To Do CLI","Microsoft To Do command line","To Do tasks terminal","tutorial"],
+    prev: { href: '/guides/teams-transcript-cli', title: "Teams transcripts CLI" },
+    next: { href: '/guides/sharepoint-cli', title: "SharePoint CLI" }
+  },
+  {
+    title: "SharePoint CLI",
+    href: '/guides/sharepoint-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co sharepoint","SharePoint CLI","list SharePoint files command line","co sharepoint","tutorial"],
+    prev: { href: '/guides/microsoft-to-do-cli', title: "Microsoft To Do CLI" },
+    next: { href: '/guides/dropbox-cli-list-files', title: "Dropbox CLI" }
+  },
+  {
+    title: "Dropbox CLI",
+    href: '/guides/dropbox-cli-list-files',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co dropbox","Dropbox CLI","list Dropbox files command line","Dropbox metadata","tutorial"],
+    prev: { href: '/guides/sharepoint-cli', title: "SharePoint CLI" },
+    next: null
+  },
+  {
     title: 'co youtube',
     href: '/cli/youtube',
     icon: HiOutlinePhoto,
