@@ -2248,6 +2248,115 @@ export const navigation = [
     prev: null,
     next: null
   }
+  {
+    "title": "Cursor + your apps",
+    "href": "/guides/connect-cursor-to-apps",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "cursor skills",
+      "connect cursor to apps",
+      "cursor co cli",
+      "cursor integrations"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/cursor-jira",
+      "title": "Cursor + Jira"
+    }
+  },
+  {
+    "title": "Cursor + Jira",
+    "href": "/guides/cursor-jira",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "cursor jira",
+      "cursor jira rules",
+      "read jira in cursor"
+    ],
+    "prev": {
+      "href": "/guides/connect-cursor-to-apps",
+      "title": "Cursor + your apps"
+    },
+    "next": {
+      "href": "/guides/cursor-obsidian",
+      "title": "Cursor + Obsidian"
+    }
+  },
+  {
+    "title": "Cursor + Obsidian",
+    "href": "/guides/cursor-obsidian",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "cursor obsidian",
+      "cursor obsidian skill",
+      "cursor obsidian vault"
+    ],
+    "prev": {
+      "href": "/guides/cursor-jira",
+      "title": "Cursor + Jira"
+    },
+    "next": {
+      "href": "/guides/cursor-gmail",
+      "title": "Cursor + Gmail"
+    }
+  },
+  {
+    "title": "Cursor + Gmail",
+    "href": "/guides/cursor-gmail",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "cursor gmail",
+      "cursor gmail skill",
+      "cursor draft email reply"
+    ],
+    "prev": {
+      "href": "/guides/cursor-obsidian",
+      "title": "Cursor + Obsidian"
+    },
+    "next": {
+      "href": "/guides/cursor-linear",
+      "title": "Cursor + Linear"
+    }
+  },
+  {
+    "title": "Cursor + Linear",
+    "href": "/guides/cursor-linear",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "cursor linear",
+      "cursor linear review",
+      "cursor linear issue"
+    ],
+    "prev": {
+      "href": "/guides/cursor-gmail",
+      "title": "Cursor + Gmail"
+    },
+    "next": {
+      "href": "/guides/cursor-slack",
+      "title": "Cursor + Slack"
+    }
+  },
+  {
+    "title": "Cursor + Slack",
+    "href": "/guides/cursor-slack",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "cursor slack",
+      "cursor read slack",
+      "cursor slack thread"
+    ],
+    "prev": {
+      "href": "/guides/cursor-linear",
+      "title": "Cursor + Linear"
+    },
+    "next": null
+  },
 ]
 
 // Helper to get page by href
