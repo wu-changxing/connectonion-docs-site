@@ -19,7 +19,6 @@ import { AGENT_GUIDES } from './guides-agents'
 import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
 import { WORK_GUIDES } from './guides-work'
-import { P1_CURSOR_GUIDES } from './guides-p1-cursor'
 import { CONNECTION_GUIDES } from './guides-connections'
 import { TERM_GUIDES } from './guides-terms'
 
@@ -298,6 +297,7 @@ const COMPARISONS: Guide[] = [
   },
 ]
 
+import { P1_CURSOR_GUIDES } from './guides-p1-cursor'
 export const GUIDES: Guide[] = [
   {
     slug: 'what-is-an-agent-cli-harness',
@@ -686,7 +686,6 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...WORKSPACE_EN,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
-  ...P1_CURSOR_GUIDES,
   ...CONNECTION_GUIDES,
   ...TERM_GUIDES,
   {
@@ -747,6 +746,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     ],
     keywords: ['agent-friendly CLI', 'CLI for AI agents', 'is my CLI usable by an LLM', 'co audit', 'CLI help for agents'],
   },
+  ...P1_CURSOR_GUIDES,
   {
     slug: 'cli-vs-mcp',
     title: "CLI vs MCP: What's the Difference",
