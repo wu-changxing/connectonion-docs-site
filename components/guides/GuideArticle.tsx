@@ -105,7 +105,7 @@ export function GuideArticle({
       <div className="max-w-4xl mx-auto min-w-0">
         <GuideHeader
           title={g.title}
-          description={g.description}
+          description={g.article ? '' : g.description}
           markdown={body + related}
           docsLabel={t.docs}
           guidesLabel={t.guides}
@@ -115,11 +115,11 @@ export function GuideArticle({
         <LanguageLinks englishPath={englishPath} current={lang} label={t.also} />
         {synology && <InstallConnectOnion lang={lang} synology />}
         <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: article(body.replace(/^# .*\n/, '').replaceAll(`](${BASE}/guides-img/`, '](/guides-img/')) }} />
-        {!synology && !preview && <InstallConnectOnion lang={lang} />}
+        {!g.article && !synology && !preview && <InstallConnectOnion lang={lang} />}
         <div className="blog-prose break-words" dangerouslySetInnerHTML={{ __html: article(related) }} />
-        <p className="mt-10 text-sm text-gray-500">{t.updated} {updated}. {checked}</p>
+        {!g.article && <p className="mt-10 text-sm text-gray-500">{t.updated} {updated}. {checked}</p>}
         {/* Japanese guides link to local articles in the related section. */}
-        {lang !== 'ja' && <ContentNavigation />}
+        {!g.article && lang !== 'ja' && <ContentNavigation />}
       </div>
     </div>
   )

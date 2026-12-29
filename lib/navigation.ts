@@ -192,6 +192,15 @@ export const navigation = [
     next: { href: '/guides/ai-agent-browser', title: 'A logged-in browser for your agent' }
   },
   {
+    title: 'AI agent browser with a residential IP: a cloud browser on your home connection',
+    href: '/guides/cloud-browser-home-ip',
+    icon: HiOutlineGlobeAlt,
+    section: 'Guides',
+    keywords: ['co proxy', 'residential IP', 'home connection', 'cloud browser', 'WTF Browser'],
+    prev: null,
+    next: null
+  },
+  {
     title: 'A logged-in browser for your agent',
     href: '/guides/ai-agent-browser',
     icon: HiOutlineGlobeAlt,

@@ -460,8 +460,8 @@
     "path": "/cli/sms"
   },
   "/cli/proxy": {
-    "title": "co proxy | ConnectOnion",
-    "description": "Share this computer's internet connection with an agent you authorize, so it browses from your network.",
+    "title": "co proxy: route a cloud browser through your home connection | ConnectOnion",
+    "description": "Lend this computer's internet connection to an agent you authorize, so a browser on a server reaches sites from your home network, not a data-centre address.",
     "path": "/cli/proxy"
   },
   "/cli/server": {
@@ -605,6 +605,11 @@
     "title": "Give an AI agent its own email address | ConnectOnion",
     "description": "co init gives an AI agent its own mailbox at 0x…@mail.openonion.ai with no DNS records or email provider. Send with co email send, read with co email inbox, claim a readable name.",
     "path": "/guides/ai-agent-email-address"
+  },
+  "/guides/cloud-browser-home-ip": {
+    "title": "AI agent browser with a residential IP: run a cloud browser on your home connection | ConnectOnion",
+    "description": "Lend your home connection to a server browser with co proxy, so its traffic leaves from your home IP. No port forwards or tunnels, and your LAN stays closed.",
+    "path": "/guides/cloud-browser-home-ip"
   },
   "/guides/ai-agent-browser": {
     "title": "Give an AI agent a logged-in browser | ConnectOnion",
@@ -1067,6 +1072,11 @@
     "description": "co init 会给 AI 智能体开一个 0x…@mail.openonion.ai 邮箱，不用配 DNS，也不用找邮件服务商。用 co email send 发信，用 co email inbox 收信，还能换成好记的名字。",
     "path": "/zh/guides/ai-agent-email-address"
   },
+  "/zh/guides/cloud-browser-home-ip": {
+    "title": "云端浏览器怎么用家里的住宅 IP：用 co proxy 把 AI agent 的浏览器流量走家庭宽带 | ConnectOnion",
+    "description": "服务器上的浏览器从机房地址访问互联网。用 co proxy 把家里电脑的网络借给授权的智能体，让它的流量从家庭宽带的住宅 IP 发出，省去端口映射和隧道。",
+    "path": "/zh/guides/cloud-browser-home-ip"
+  },
   "/zh/guides/ai-agent-browser": {
     "title": "AI 智能体操作已登录的浏览器 | ConnectOnion",
     "description": "co browser 让一个真实的 Chrome 在多条命令之间一直开着。手动登录一次（包括两步验证），之后的每条命令和用引号交代的任务都在这个登录状态里运行，不用写 Playwright 脚本。",
@@ -1151,6 +1161,11 @@
     "title": "AI エージェントに専用メールアドレスを | ConnectOnion",
     "description": "co init を実行すると、AI エージェントに 0x…@mail.openonion.ai の専用メールボックスができます。DNS レコードもメールプロバイダーも不要です。co email send で送信し、co email inbox で受信を確認します。読みやすい名前も取得できます。",
     "path": "/ja/guides/ai-agent-email-address"
+  },
+  "/ja/guides/cloud-browser-home-ip": {
+    "title": "クラウドブラウザを自宅回線（住宅IP）から出す：co proxy で AIエージェントのブラウザに自宅の接続を貸す | ConnectOnion",
+    "description": "サーバー上のブラウザはデータセンターのアドレスから外に出ます。co proxy で自宅のコンピュータの接続を許可したエージェントに貸すと、その通信は自宅回線の住宅IPから出ていきます。ポート開放もトンネルも不要です。",
+    "path": "/ja/guides/cloud-browser-home-ip"
   },
   "/ja/guides/ai-agent-browser": {
     "title": "AI エージェントにログイン済みブラウザを | ConnectOnion",
