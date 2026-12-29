@@ -449,6 +449,31 @@
     "description": "A Telegram CLI for a bot you own. Send messages from a script, or let Claude Code or Codex receive and answer them. No webhook needed.",
     "path": "/cli/telegram"
   },
+  "/guides/xero-cli": {
+    "title": "Xero CLI: invoices and profit and loss | ConnectOnion",
+    "description": "co xero reads Xero invoices, contacts and the profit and loss report as JSON from the terminal, using a read-only custom connection.",
+    "path": "/guides/xero-cli"
+  },
+  "/guides/servicenow-cli": {
+    "title": "ServiceNow CLI: incidents, changes, CMDB | ConnectOnion",
+    "description": "co servicenow reads incidents, change requests, CMDB items and knowledge articles from the terminal, and opens or updates incidents after a preview.",
+    "path": "/guides/servicenow-cli"
+  },
+  "/guides/google-maps-cli": {
+    "title": "Google Maps CLI: places and travel time | ConnectOnion",
+    "description": "co maps finds places and returns travel time and distance between two addresses from the terminal, using your Google Maps API key.",
+    "path": "/guides/google-maps-cli"
+  },
+  "/guides/ticktick-cli": {
+    "title": "TickTick CLI: lists and tasks in the terminal | ConnectOnion",
+    "description": "co ticktick lists TickTick and Dida365 projects and tasks, and creates or completes tasks from the terminal after a preview.",
+    "path": "/guides/ticktick-cli"
+  },
+  "/guides/hostaway-guesty-cli": {
+    "title": "Hostaway and Guesty CLI for reservations | ConnectOnion",
+    "description": "co hostaway and co guesty read short-term rental listings and reservations as JSON from the terminal, ready for an AI agent or a script.",
+    "path": "/guides/hostaway-guesty-cli"
+  },
   "/cli/feishu": {
     "title": "Feishu CLI & Lark CLI: Bot Messages in Terminal | ConnectOnion",
     "description": "Feishu CLI and Lark CLI for your bots: scan a QR code to create the bot, read incoming messages as JSON and reply from the terminal or an AI agent.",

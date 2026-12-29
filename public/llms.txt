@@ -391,6 +391,14 @@
 - [Event System](https://docs.connectonion.com/on_events): 12 lifecycle hooks for injecting logic at any execution point
 - [Plugin System](https://docs.connectonion.com/plugin): Bundle event handlers into reusable plugins
 
+## Tutorials: Work apps
+
+- [Read Xero invoices and profit and loss from the command line](https://docs.connectonion.com/guides/xero-cli): co xero reads Xero invoices, contacts and the profit and loss report as JSON from the terminal, using a read-only custom connection.
+- [Work with ServiceNow incidents from the command line](https://docs.connectonion.com/guides/servicenow-cli): co servicenow reads incidents, change requests, CMDB items and knowledge articles from the terminal, and opens or updates incidents after a preview.
+- [Look up places and travel times from the command line](https://docs.connectonion.com/guides/google-maps-cli): co maps finds places and returns travel time and distance between two addresses from the terminal, using your Google Maps API key.
+- [Manage TickTick tasks from the command line](https://docs.connectonion.com/guides/ticktick-cli): co ticktick lists TickTick and Dida365 projects and tasks, and creates or completes tasks from the terminal after a preview.
+- [Read Hostaway or Guesty reservations from the command line](https://docs.connectonion.com/guides/hostaway-guesty-cli): co hostaway and co guesty read short-term rental listings and reservations as JSON from the terminal, ready for an AI agent or a script.
+
 ## Network
 
 - [host()](https://docs.connectonion.com/host): Make your agent remotely callable via HTTP + WebSocket + P2P relay

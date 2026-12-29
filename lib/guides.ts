@@ -20,6 +20,7 @@ import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
 import { WORK_GUIDES } from './guides-work'
 import { CONNECTION_GUIDES } from './guides-connections'
+import { WORK_APPS_TUTORIALS } from './guides-tutorials-work-apps'
 import { TERM_GUIDES } from './guides-terms'
 
 /** `image.src` is a path under public/. */
@@ -684,6 +685,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...NOTION_EN,
   ...WORKSPACE_EN,
   ...AGENT_GUIDES,
+  ...WORK_APPS_TUTORIALS,
   ...WORK_GUIDES,
   ...CONNECTION_GUIDES,
   ...TERM_GUIDES,
