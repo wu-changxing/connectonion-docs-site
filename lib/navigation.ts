@@ -795,6 +795,40 @@ export const navigation = [
     next: { href: '/guides/claude-code-google-search-console', title: 'Claude Code or Codex + Search Console' }
   },
   {
+    "title": "Connect Grok Bot to apps",
+    "href": "/guides/connect-grok-bot-to-apps",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "grok bot cli",
+      "connect grok bot to apps",
+      "grok bot integrations",
+      "grok bot skills"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/connect-antigravity-to-apps",
+      "title": "Connect Antigravity to apps"
+    }
+  },
+  {
+    "title": "Connect Antigravity to apps",
+    "href": "/guides/connect-antigravity-to-apps",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "antigravity cli skills",
+      "antigravity integrations",
+      "connect antigravity to apps",
+      "gemini cli skills"
+    ],
+    "prev": {
+      "href": "/guides/connect-grok-bot-to-apps",
+      "title": "Connect Grok Bot to apps"
+    },
+    "next": null
+  },
+  {
     title: 'Claude Code or Codex + Search Console',
     href: '/guides/claude-code-google-search-console',
     icon: HiOutlineCommandLine,

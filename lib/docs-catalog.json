@@ -544,6 +544,16 @@
     "description": "See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.",
     "path": "/guides/case-studies"
   },
+  "/guides/connect-grok-bot-to-apps": {
+    "title": "Connect Grok Bot to apps with the co CLI | ConnectOnion",
+    "description": "Choose between Grok Bot's built-in apps and the ConnectOnion CLI, install co on the computer where your Bot works, and find a guide for each connected app.",
+    "path": "/guides/connect-grok-bot-to-apps"
+  },
+  "/guides/connect-antigravity-to-apps": {
+    "title": "Antigravity CLI skills: connect your apps | ConnectOnion",
+    "description": "Add a ConnectOnion skill to Antigravity CLI, set terminal permissions for reading apps, and reuse the skill with Gemini CLI if your organization still uses it.",
+    "path": "/guides/connect-antigravity-to-apps"
+  },
   "/guides/playwright-detection": {
     "title": "Playwright Detection: Why Your Automated Click Gets Blocked",
     "description": "A manual click works in the same browser. Check whether Playwright reached the button, what the page saw and how the server responded.",
