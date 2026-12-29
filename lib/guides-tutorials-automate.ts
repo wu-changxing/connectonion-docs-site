@@ -26,7 +26,7 @@ export const AUTOMATE_TUTORIALS: Guide[] = [
       },
       {
         "name": "Validate it",
-        "text": "`check` reads the file exactly as the scheduler will.\n\n```bash\nco schedule check\n```\n\nOutput from our run:\n\n```text\n\n```"
+        "text": "`check` reads the file exactly as the scheduler will.\n\n```bash\nco schedule check\n```\n\nOutput from our run:\n\n```text\n✓ 2 entries, all valid.\nNext: co schedule list\n```"
       },
       {
         "name": "Start the agent",
