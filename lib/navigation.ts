@@ -1323,6 +1323,24 @@ export const navigation = [
     next: { href: '/cli/call', title: 'co call' }
   },
   {
+    title: "Tutorial: scheduled jobs",
+    href: '/guides/co-schedule-walkthrough',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co schedule","co schedule","schedule AI agent","schedule.yaml","cron for AI agents","tutorial"],
+    prev: null,
+    next: { href: '/guides/co-benchmark-eval-walkthrough', title: "Tutorial: test an agent" }
+  },
+  {
+    title: "Tutorial: test an agent",
+    href: '/guides/co-benchmark-eval-walkthrough',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co benchmark","co eval","co benchmark","co eval","evaluate AI agent","LLM agent test cases","tutorial"],
+    prev: { href: '/guides/co-schedule-walkthrough', title: "Tutorial: scheduled jobs" },
+    next: null
+  },
+  {
     title: 'co call',
     href: '/cli/call',
     icon: VscServerProcess,

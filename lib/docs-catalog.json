@@ -349,6 +349,16 @@
     "description": "Pass bash as an Agent tool to execute Unix or macOS commands and return stdout plus stderr as a string.",
     "path": "/useful-tools/bash"
   },
+  "/guides/co-schedule-walkthrough": {
+    "title": "Schedule recurring AI agent jobs without cron | ConnectOnion",
+    "description": "Write .co/schedule.yaml, validate it with co schedule check, and run, pause or resume recurring AI agent jobs without cron.",
+    "path": "/guides/co-schedule-walkthrough"
+  },
+  "/guides/co-benchmark-eval-walkthrough": {
+    "title": "Evaluate an AI agent with test cases | ConnectOnion",
+    "description": "Write test cases in .co/benchmarks, validate them with co benchmark check, then score a real AI agent run with co eval run and compare results.",
+    "path": "/guides/co-benchmark-eval-walkthrough"
+  },
   "/useful-tools/browser-tools": {
     "title": "BrowserAutomation | ConnectOnion",
     "description": "Natural language browser automation via Playwright. Navigate, click, type, screenshot — describe what you want, no CSS selectors needed.",

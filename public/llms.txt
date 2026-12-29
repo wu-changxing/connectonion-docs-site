@@ -379,6 +379,11 @@
 - [co ai](https://docs.connectonion.com/cli/ai): Built-in AI coding assistant that understands ConnectOnion
 - [co copy](https://docs.connectonion.com/cli/copy): Copy built-in tools, plugins, skills, and prompts to your project for customization
 
+## Tutorials: Schedules and evaluation
+
+- [Schedule recurring agent jobs with co schedule](https://docs.connectonion.com/guides/co-schedule-walkthrough): Write .co/schedule.yaml, validate it with co schedule check, and run, pause or resume recurring AI agent jobs without cron.
+- [Test an AI agent with co benchmark and co eval](https://docs.connectonion.com/guides/co-benchmark-eval-walkthrough): Write test cases in .co/benchmarks, validate them with co benchmark check, then score a real AI agent run with co eval run and compare results.
+
 ## Core Concepts
 
 - [Agent](https://docs.connectonion.com/agent): Main orchestrator class — LLM calls, tool execution, event system

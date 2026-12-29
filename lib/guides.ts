@@ -18,6 +18,7 @@ import { deepSeekEn } from './guides-deepseek'
 import { AGENT_GUIDES } from './guides-agents'
 import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
+import { AUTOMATE_TUTORIALS } from './guides-tutorials-automate'
 import { WORK_GUIDES } from './guides-work'
 import { CONNECTION_GUIDES } from './guides-connections'
 import { TERM_GUIDES } from './guides-terms'
@@ -683,6 +684,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...MATRIX_GUIDES,
   ...NOTION_EN,
   ...WORKSPACE_EN,
+  ...AUTOMATE_TUTORIALS,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
   ...CONNECTION_GUIDES,
