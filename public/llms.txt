@@ -80,6 +80,12 @@
 - [How to upload to YouTube with Claude Code or Codex](https://docs.connectonion.com/guides/claude-code-youtube): Use co youtube to upload videos, edit titles and read channel numbers from the terminal. Each upload needs a preview code, so nothing goes out by accident.
 - [Connect Claude Code or Codex to Notion Without an MCP Server](https://docs.connectonion.com/guides/claude-code-notion): Choose which Notion pages your agent may see, then let Claude Code or Codex search, read and query databases with co notion. No MCP server needed.
 - [Connect Cursor to Notion with the CLI](https://docs.connectonion.com/guides/cursor-notion): Run co auth notion to choose which pages Cursor can read. Search titles, open a roadmap and inspect a task database from the terminal.
+- [How to connect Cursor to Gmail, Slack, Jira and other apps](https://docs.connectonion.com/guides/connect-cursor-to-apps): Make ConnectOnion skills available to a local Cursor agent, check that Cursor's terminal can run co, and connect Gmail, Jira, Linear, Slack or Obsidian.
+- [How to connect Cursor to Jira](https://docs.connectonion.com/guides/cursor-jira): Add a file-scoped Cursor rule that brings recent Jira Cloud issues and comments into the editor when you work on a particular part of your code.
+- [How to connect Cursor to Obsidian](https://docs.connectonion.com/guides/cursor-obsidian): Add a manual Cursor skill that finds recently changed Obsidian meeting notes, plans work in your repository, and previews follow-up notes.
+- [How to connect Cursor to Gmail](https://docs.connectonion.com/guides/cursor-gmail): Give Cursor a manual Gmail skill to find a bug report, compare it with your code, and save an unsent reply in the same email thread.
+- [How to connect Cursor to Linear](https://docs.connectonion.com/guides/cursor-linear): Create a manual Cursor rule for reviewing work against a Linear issue, finding related issues, and previewing a follow-up issue for work left undone.
+- [How to connect Cursor to Slack](https://docs.connectonion.com/guides/cursor-slack): Use a Cursor rule to read a Slack channel and its error thread, match the reported error to your code, and write a reply for you to approve.
 - [Connect Windsurf to Notion with the CLI](https://docs.connectonion.com/guides/windsurf-notion): Run co auth notion to choose which pages Windsurf can read. Search titles, open a roadmap and inspect a task database from the terminal.
 - [Connect OpenClaw to Notion with the CLI](https://docs.connectonion.com/guides/openclaw-notion): Run co auth notion to choose which pages OpenClaw can read. Search titles, open a roadmap and inspect a task database from the terminal.
 - [Connect Grok Bot to Notion with the CLI](https://docs.connectonion.com/guides/grok-bot-notion): Run co auth notion to choose which pages Grok Bot can read. Search titles, open a roadmap and inspect a task database from the terminal.
@@ -580,12 +586,3 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 - OpenCode × Notion — [EN](https://docs.connectonion.com/guides/opencode-notion) · [中文](https://docs.connectonion.com/zh/guides/opencode-notion) · [日本語](https://docs.connectonion.com/ja/guides/opencode-notion)
 - OpenCode × Google Calendar — [EN](https://docs.connectonion.com/guides/opencode-google-calendar) · [中文](https://docs.connectonion.com/zh/guides/opencode-google-calendar) · [日本語](https://docs.connectonion.com/ja/guides/opencode-google-calendar)
 - OpenCode × YouTube — [EN](https://docs.connectonion.com/guides/opencode-youtube) · [中文](https://docs.connectonion.com/zh/guides/opencode-youtube) · [日本語](https://docs.connectonion.com/ja/guides/opencode-youtube)
-
-## Tutorials: Cursor
-
-- [How to connect Cursor to Gmail, Slack, Jira and other apps](https://docs.connectonion.com/guides/connect-cursor-to-apps): Make ConnectOnion skills available to a local Cursor agent, check that Cursor's terminal can run co, and connect Gmail, Jira, Linear, Slack or Obsidian.
-- [How to connect Cursor to Jira](https://docs.connectonion.com/guides/cursor-jira): Add a file-scoped Cursor rule that brings recent Jira Cloud issues and comments into the editor when you work on a particular part of your code.
-- [How to connect Cursor to Obsidian](https://docs.connectonion.com/guides/cursor-obsidian): Add a manual Cursor skill that finds recently changed Obsidian meeting notes, plans work in your repository, and previews follow-up notes.
-- [How to connect Cursor to Gmail](https://docs.connectonion.com/guides/cursor-gmail): Give Cursor a manual Gmail skill to find a bug report, compare it with your code, and save an unsent reply in the same email thread.
-- [How to connect Cursor to Linear](https://docs.connectonion.com/guides/cursor-linear): Create a manual Cursor rule for reviewing work against a Linear issue, finding related issues, and previewing a follow-up issue for work left undone.
-- [How to connect Cursor to Slack](https://docs.connectonion.com/guides/cursor-slack): Use a Cursor rule to read a Slack channel and its error thread, match the reported error to your code, and write a reply for you to approve.

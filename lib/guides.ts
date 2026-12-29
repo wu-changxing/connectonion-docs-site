@@ -1,4 +1,5 @@
 import { WORKSPACE_EN } from './guides-workspace'
+import { P0_CURSOR_GUIDES } from './guides-p0-cursor'
 /**
  * Question-shaped guides: one page per thing people ask Google, Gemini or
  * ChatGPT about giving an agent real access. Each page answers in its first
@@ -421,7 +422,6 @@ print(status)`,
         lang: 'python',
         code: `import subprocess
 import sys
-import { P0_CURSOR_GUIDES } from './guides-p0-cursor'
 from pathlib import Path
 from connectonion import Agent
 
@@ -684,6 +684,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...MATRIX_GUIDES,
   ...NOTION_EN,
   ...WORKSPACE_EN,
+  ...P0_CURSOR_GUIDES,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
   ...CONNECTION_GUIDES,
@@ -913,7 +914,6 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     checked: 'Commands checked against ConnectOnion 1.9.8. The command list example runs without a connected account.',
   },
   ...COMPARISONS,
-  ...P0_CURSOR_GUIDES,
 ]
 
 export function getGuide(slug: string): Guide {

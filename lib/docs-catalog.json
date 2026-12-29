@@ -701,6 +701,36 @@
     "description": "Choose which Notion pages your agent may see, then let Claude Code or Codex search, read and query databases with co notion. No MCP server needed.",
     "path": "/guides/claude-code-notion"
   },
+  "/guides/connect-cursor-to-apps": {
+    "title": "Connect Cursor to apps with co skills | ConnectOnion",
+    "description": "Make ConnectOnion skills available to a local Cursor agent, check that Cursor's terminal can run co, and connect Gmail, Jira, Linear, Slack or Obsidian.",
+    "path": "/guides/connect-cursor-to-apps"
+  },
+  "/guides/cursor-jira": {
+    "title": "Cursor Jira: check recent requirements as you edit | ConnectOnion",
+    "description": "Add a file-scoped Cursor rule that brings recent Jira Cloud issues and comments into the editor when you work on a particular part of your code.",
+    "path": "/guides/cursor-jira"
+  },
+  "/guides/cursor-obsidian": {
+    "title": "Cursor Obsidian: turn meeting notes into a plan | ConnectOnion",
+    "description": "Add a manual Cursor skill that finds recently changed Obsidian meeting notes, plans work in your repository, and previews follow-up notes.",
+    "path": "/guides/cursor-obsidian"
+  },
+  "/guides/cursor-gmail": {
+    "title": "Cursor Gmail: investigate a bug report and draft a reply | ConnectOnion",
+    "description": "Give Cursor a manual Gmail skill to find a bug report, compare it with your code, and save an unsent reply in the same email thread.",
+    "path": "/guides/cursor-gmail"
+  },
+  "/guides/cursor-linear": {
+    "title": "Cursor Linear: review your work against an issue | ConnectOnion",
+    "description": "Create a manual Cursor rule for reviewing work against a Linear issue, finding related issues, and previewing a follow-up issue for work left undone.",
+    "path": "/guides/cursor-linear"
+  },
+  "/guides/cursor-slack": {
+    "title": "Cursor Slack: trace an error reported in a thread | ConnectOnion",
+    "description": "Use a Cursor rule to read a Slack channel and its error thread, match the reported error to your code, and write a reply for you to approve.",
+    "path": "/guides/cursor-slack"
+  },
   "/guides/claude-code-feishu": {
     "title": "Connect Claude Code or Codex to Feishu or Lark | ConnectOnion",
     "description": "Scan one QR code to create a Feishu or Lark bot, then let Claude Code or Codex receive and answer its messages from your computer. No public URL.",
@@ -1576,35 +1606,5 @@
     "title": "Codex 完成通知、Claude Code 完成通知：发到飞书 | ConnectOnion",
     "description": "任务做完，飞书机器人发消息给你。Codex 用 notify，Claude Code 用钩子，各配一次。",
     "path": "/zh/guides/codex-feishu-notify"
-  },
-  "/guides/connect-cursor-to-apps": {
-    "title": "Connect Cursor to apps with co skills | ConnectOnion",
-    "description": "Make ConnectOnion skills available to a local Cursor agent, check that Cursor's terminal can run co, and connect Gmail, Jira, Linear, Slack or Obsidian.",
-    "path": "/guides/connect-cursor-to-apps"
-  },
-  "/guides/cursor-jira": {
-    "title": "Cursor Jira: check recent requirements as you edit | ConnectOnion",
-    "description": "Add a file-scoped Cursor rule that brings recent Jira Cloud issues and comments into the editor when you work on a particular part of your code.",
-    "path": "/guides/cursor-jira"
-  },
-  "/guides/cursor-obsidian": {
-    "title": "Cursor Obsidian: turn meeting notes into a plan | ConnectOnion",
-    "description": "Add a manual Cursor skill that finds recently changed Obsidian meeting notes, plans work in your repository, and previews follow-up notes.",
-    "path": "/guides/cursor-obsidian"
-  },
-  "/guides/cursor-gmail": {
-    "title": "Cursor Gmail: investigate a bug report and draft a reply | ConnectOnion",
-    "description": "Give Cursor a manual Gmail skill to find a bug report, compare it with your code, and save an unsent reply in the same email thread.",
-    "path": "/guides/cursor-gmail"
-  },
-  "/guides/cursor-linear": {
-    "title": "Cursor Linear: review your work against an issue | ConnectOnion",
-    "description": "Create a manual Cursor rule for reviewing work against a Linear issue, finding related issues, and previewing a follow-up issue for work left undone.",
-    "path": "/guides/cursor-linear"
-  },
-  "/guides/cursor-slack": {
-    "title": "Cursor Slack: trace an error reported in a thread | ConnectOnion",
-    "description": "Use a Cursor rule to read a Slack channel and its error thread, match the reported error to your code, and write a reply for you to approve.",
-    "path": "/guides/cursor-slack"
   }
 }
