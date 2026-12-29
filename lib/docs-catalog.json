@@ -266,7 +266,7 @@
   },
   "/tui/providers": {
     "title": "Autocomplete Providers — Python Terminal UI | ConnectOnion",
-    "description": "Data providers for autocomplete in Input and CommandPalette. Learn how to use Autocomplete Providers in ConnectOnion with Python examples and configuration guidance.",
+    "description": "Data providers for autocomplete in Input. Learn how to use Autocomplete Providers in ConnectOnion with Python examples and configuration guidance.",
     "path": "/tui/providers"
   },
   "/tui/status-bar": {
