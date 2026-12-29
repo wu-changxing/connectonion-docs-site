@@ -25,6 +25,7 @@ import { TERM_GUIDES } from './guides-terms'
 
 /** `image.src` is a path under public/. */
 export type GuideStep = { name: string; text: string; code?: string; lang?: string; image?: { src: string; alt: string } }
+import { P1_OPENCLAW_GUIDES } from './guides-p1-openclaw'
 export type Guide = {
   slug: string
   /** The question, as people type it. The page H1. */
@@ -681,6 +682,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     ],
     keywords: ['AI agent Telegram bot', 'AI agent Discord bot', 'Feishu bot AI agent', 'Lark bot', 'AI agent SMS', 'chat app AI agent CLI'],
   },
+  ...P1_OPENCLAW_GUIDES,
   ...APP_GUIDES,
   ...SYNOLOGY_GUIDES,
   deepSeekEn,

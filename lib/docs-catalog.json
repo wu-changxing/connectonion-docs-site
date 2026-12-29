@@ -1517,6 +1517,21 @@
     "description": "Let OpenClaw read Outlook or Microsoft 365 mail with a sign-in that cannot send, watch a shared mailbox, and check your calendar.",
     "path": "/guides/openclaw-outlook"
   },
+  "/guides/openclaw-obsidian": {
+    "title": "OpenClaw + Obsidian: plan meals from recipes | ConnectOnion",
+    "description": "Give OpenClaw a manual slash-command skill that searches your Obsidian recipe notes with co obsidian and previews a shopping list as a new note.",
+    "path": "/guides/openclaw-obsidian"
+  },
+  "/guides/openclaw-browser": {
+    "title": "OpenClaw browser: read public pages with co | ConnectOnion",
+    "description": "Share one read-only co browser skill with selected OpenClaw agents, restrict which agents see it, and answer a question from a public website in a private chat.",
+    "path": "/guides/openclaw-browser"
+  },
+  "/guides/openclaw-microsoft-teams": {
+    "title": "OpenClaw + Microsoft Teams: unread chats | ConnectOnion",
+    "description": "Set up an OpenClaw command that reads recent unread Microsoft Teams chats with co teams and lists questions waiting for you, without posting to Teams.",
+    "path": "/guides/openclaw-microsoft-teams"
+  },
   "/guides/claude-code-google-search-console": {
     "title": "Google Search Console CLI for Claude Code: CLI or MCP | ConnectOnion",
     "description": "Let Claude Code or Codex read your real Google queries, positions and indexing, then find pages that rank 8 to 20 and are worth improving.",

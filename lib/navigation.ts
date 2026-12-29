@@ -786,6 +786,57 @@ export const navigation = [
     next: { href: '/guides/openclaw-outlook', title: 'OpenClaw + Outlook' }
   },
   {
+    "title": "OpenClaw + Obsidian: plan meals from recipes",
+    "href": "/guides/openclaw-obsidian",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "openclaw obsidian",
+      "connect openclaw to obsidian",
+      "co obsidian"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/openclaw-browser",
+      "title": "OpenClaw browser: read public pages with co"
+    }
+  },
+  {
+    "title": "OpenClaw browser: read public pages with co",
+    "href": "/guides/openclaw-browser",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "openclaw browser",
+      "openclaw browser control",
+      "co browser"
+    ],
+    "prev": {
+      "href": "/guides/openclaw-obsidian",
+      "title": "OpenClaw + Obsidian: plan meals from recipes"
+    },
+    "next": {
+      "href": "/guides/openclaw-microsoft-teams",
+      "title": "OpenClaw + Microsoft Teams: unread chats"
+    }
+  },
+  {
+    "title": "OpenClaw + Microsoft Teams: unread chats",
+    "href": "/guides/openclaw-microsoft-teams",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "openclaw microsoft teams",
+      "openclaw teams",
+      "co teams"
+    ],
+    "prev": {
+      "href": "/guides/openclaw-browser",
+      "title": "OpenClaw browser: read public pages with co"
+    },
+    "next": null
+  },
+  {
     title: 'OpenClaw + Outlook',
     href: '/guides/openclaw-outlook',
     icon: HiOutlineCommandLine,
