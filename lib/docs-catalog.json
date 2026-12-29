@@ -641,6 +641,26 @@
     "description": "Compare a Synology MCP server with co syno for one task: listing shared folders. Check client support, tool permissions and the DSM account before connecting.",
     "path": "/guides/synology-mcp"
   },
+  "/guides/python-synology": {
+    "title": "Python + Synology: find large NAS files | ConnectOnion",
+    "description": "Build a ConnectOnion Python agent that lists large files in one Synology folder, proposes an archive move, and moves a file only after you approve it.",
+    "path": "/guides/python-synology"
+  },
+  "/guides/python-google-drive": {
+    "title": "Google Drive Python agent: analyze a CSV | ConnectOnion",
+    "description": "Download a Google Sheet export with ConnectOnion's GDrive tool, let a Python agent analyze the local CSV, and upload its report to Drive only after approval.",
+    "path": "/guides/python-google-drive"
+  },
+  "/guides/python-youtube": {
+    "title": "YouTube Python agent: review video titles | ConnectOnion",
+    "description": "Use ConnectOnion's YouTube tool to collect recent videos, have a Python agent suggest new titles, and apply one change after reviewing the preview.",
+    "path": "/guides/python-youtube"
+  },
+  "/guides/python-google-calendar": {
+    "title": "Google Calendar Python agent with approval | ConnectOnion",
+    "description": "Write a Python agent that finds free time in your Google Calendar and creates a focus event only after the calendar approval plugin asks you.",
+    "path": "/guides/python-google-calendar"
+  },
   "/guides/synology-without-ssh": {
     "title": "Synology NAS without SSH: Find and transfer files | ConnectOnion",
     "description": "Use File Station over HTTPS to find an invoice, download the PDF and preview an upload with the Synology CLI. SSH can stay disabled.",
