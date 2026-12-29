@@ -399,6 +399,40 @@ export const navigation = [
     next: { href: '/guides/codex-mcp-from-terminal', title: 'Codex MCP servers from the terminal' }
   },
   {
+    "title": "Claude Code + WTF Browser",
+    "href": "/guides/claude-code-browser",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "claude code browser control",
+      "claude code browser",
+      "co browser",
+      "WTF Browser"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/claude-code-lark",
+      "title": "Claude Code + Lark"
+    }
+  },
+  {
+    "title": "Claude Code + Lark",
+    "href": "/guides/claude-code-lark",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "claude code lark",
+      "claude code lark bot",
+      "lark cli",
+      "co lark"
+    ],
+    "prev": {
+      "href": "/guides/claude-code-browser",
+      "title": "Claude Code + WTF Browser"
+    },
+    "next": null
+  },
+  {
     title: 'Codex MCP servers from the terminal',
     href: '/guides/codex-mcp-from-terminal',
     icon: HiOutlineCommandLine,

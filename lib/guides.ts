@@ -20,6 +20,7 @@ import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
 import { WORK_GUIDES } from './guides-work'
 import { CONNECTION_GUIDES } from './guides-connections'
+import { P0_CLAUDE_CODE_GUIDES } from './guides-p0-claude-code'
 import { TERM_GUIDES } from './guides-terms'
 
 /** `image.src` is a path under public/. */
@@ -611,6 +612,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
       ['Can I export the login?', 'Yes. `co browser save_state <path>` writes a portable Playwright storage_state JSON, and `co browser cookies save` saves the current site\'s cookies.'],
     ],
     related: [
+      ['Check a local web app with Claude Code', '/guides/claude-code-browser'],
       ['co browser reference', '/cli/browser-command'],
       ['co proxy (use your network)', '/cli/proxy'],
     ],
@@ -686,6 +688,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
   ...CONNECTION_GUIDES,
+  ...P0_CLAUDE_CODE_GUIDES,
   ...TERM_GUIDES,
   {
     slug: 'cli-for-ai-agents',

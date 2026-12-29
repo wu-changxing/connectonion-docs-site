@@ -706,6 +706,16 @@
     "description": "Scan one QR code to create a Feishu or Lark bot, then let Claude Code or Codex receive and answer its messages from your computer. No public URL.",
     "path": "/guides/claude-code-feishu"
   },
+  "/guides/claude-code-browser": {
+    "title": "Claude Code browser control for local web apps | ConnectOnion",
+    "description": "Open one named browser tab for Claude Code, allow it to read your local web app, and close the tab when the check is finished.",
+    "path": "/guides/claude-code-browser"
+  },
+  "/guides/claude-code-lark": {
+    "title": "Claude Code + Lark: approved group updates | ConnectOnion",
+    "description": "Set up a Lark bot for Claude Code, require approval for every message, and send a short update to one group when your work is done.",
+    "path": "/guides/claude-code-lark"
+  },
   "/guides/codex-mcp-from-terminal": {
     "title": "Call Codex MCP servers from the terminal | ConnectOnion",
     "description": "Use the MCP servers and connectors you already have in Codex from any shell, script or agent with co mcp. No second login and no model call.",
