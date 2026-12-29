@@ -35,6 +35,7 @@
   "/guides/claude-code-gmail": "Claude Code・Codex + Gmail",
   "/guides/ai-agent-gmail": "エージェントと Gmail・Outlook",
   "/guides/ai-agent-email-address": "エージェント専用のメールアドレス",
+  "/guides/cloud-browser-home-ip": "クラウドブラウザを自宅回線（住宅IP）から出す",
   "/guides/ai-agent-browser": "エージェント用のログイン済みブラウザ",
   "/guides/ai-agent-whatsapp": "エージェントと WhatsApp",
   "/guides/ai-agent-chat-apps": "Telegram、Discord、Feishu、SMS",

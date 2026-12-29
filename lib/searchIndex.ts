@@ -19,6 +19,13 @@ export interface PageContent {
 // Page content database - comprehensive full-text search index
 export const pageContentIndex: PageContent[] = [
   {
+    title: 'Playwright Detection: Why Your Automated Click Gets Blocked',
+    href: '/guides/playwright-detection',
+    section: 'Guides',
+    keywords: ['Playwright detection', 'Playwright click blocked', 'browser automation tool', 'navigator.webdriver', 'WTF Browser'],
+    content: 'A manual click works in the same browser. Check whether Playwright reached the button, what the page saw and how the server responded.'
+  },
+  {
     title: 'What is a forward deployed engineer? From the finance desk to production',
     href: '/guides/forward-deployed-engineer',
     section: 'Guides',
@@ -110,7 +117,7 @@ export const pageContentIndex: PageContent[] = [
     content: '企业内部交付用什么 AI Agent 框架？从 Sage 发票查款入手，比较老旧 ERP 接入 AI Agent 方案，看看客户已有的 MCP 服务何时能直接用，何时值得写一条只读命令。'
   },
   {
-    title: 'Move a session between Claude Code and Codex or share it with a teammate',
+    title: 'Move a Claude Code Conversation to Codex (and Back) with One CLI Handoff',
     href: '/guides/claude-code-codex-handoff',
     section: 'Guides',
     keywords: ['import Codex session to Claude Code', 'transfer Codex session to Claude Code', 'Claude Code handoff to Codex', 'share Claude Code session with colleague', 'co handoff'],

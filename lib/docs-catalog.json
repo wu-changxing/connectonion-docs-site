@@ -49,6 +49,36 @@
     "description": "Find the official GitHub repository, PyPI package, documentation, Discord community, and ConnectOnion social accounts.",
     "path": "/links"
   },
+  "/guides/co-create-agent-project": {
+    "title": "Create an AI agent project with co create | ConnectOnion",
+    "description": "co create my-agent makes an AI agent project with agent.py and .co/host.yaml, sets up your local identity, and is ready to serve with co host.",
+    "path": "/guides/co-create-agent-project"
+  },
+  "/guides/co-doctor-commands": {
+    "title": "Troubleshoot ConnectOnion with co doctor | ConnectOnion",
+    "description": "co doctor checks your Python, keys, browser runtime and backend connection. co commands prints every command and subcommand on one line each.",
+    "path": "/guides/co-doctor-commands"
+  },
+  "/guides/co-keys-status": {
+    "title": "Check ConnectOnion credits and agent address | ConnectOnion",
+    "description": "co keys prints your ConnectOnion agent address and key location. co status shows your credit balance and which API keys are configured, and where.",
+    "path": "/guides/co-keys-status"
+  },
+  "/guides/co-env-settings": {
+    "title": "Store API keys with co env | ConnectOnion",
+    "description": "co env set saves a setting to ~/.co/keys.env, --secret encrypts it, and co env lists what is set with every value hidden.",
+    "path": "/guides/co-env-settings"
+  },
+  "/guides/co-reset-account": {
+    "title": "Reset a ConnectOnion account with co reset | ConnectOnion",
+    "description": "co reset deletes ~/.co/keys and keys.env and creates a new account. What you lose, what stays, and how to move old projects to the new account.",
+    "path": "/guides/co-reset-account"
+  },
+  "/guides/co-transfer-credits": {
+    "title": "Transfer ConnectOnion credits between agents | ConnectOnion",
+    "description": "co transfer ADDRESS 5.00 moves credits to another ConnectOnion agent after you confirm. co transfer list shows sent and received transfers.",
+    "path": "/guides/co-transfer-credits"
+  },
   "/logging": {
     "title": "Python Agent Logging and Session Records | ConnectOnion",
     "description": "Configure Agent log and quiet options; inspect plain-text activity in .co/logs and per-run session records in .co/evals.",
@@ -148,6 +178,41 @@
     "title": "Google Drive CLI: gdrive CLI for large files | ConnectOnion",
     "description": "A Google Drive CLI and gdrive CLI for large-file upload and download. co gdrive get resumes after an interruption. Files stay on disk, outside an MCP payload or a model context window.",
     "path": "/cli/gdrive"
+  },
+  "/guides/co-host-run-agent": {
+    "title": "Host an AI agent locally with co host | ConnectOnion",
+    "description": "co host --agent agent.py serves your AI agent over HTTP and WebSocket. co host --background runs it as a launchd or systemd service.",
+    "path": "/guides/co-host-run-agent"
+  },
+  "/guides/co-deploy-own-server": {
+    "title": "Deploy an AI agent to your own server | ConnectOnion",
+    "description": "Register a Linux server with co server add, check it with co server check, and deploy your AI agent over SSH and rsync with co deploy --to.",
+    "path": "/guides/co-deploy-own-server"
+  },
+  "/guides/co-trust-access": {
+    "title": "Control AI agent access with co trust | ConnectOnion",
+    "description": "Use co trust add, block and remove to control which agents can call yours. contacts, whitelist and blocklist live in the project's .co folder.",
+    "path": "/guides/co-trust-access"
+  },
+  "/guides/co-approvals-audit-log": {
+    "title": "Audit what your AI agent did with co approvals | ConnectOnion",
+    "description": "co approvals reads your AI agent's audit log: tool calls, remote commands and trust changes, filtered by requester or by sensitive class like money.",
+    "path": "/guides/co-approvals-audit-log"
+  },
+  "/guides/co-send-receive-files": {
+    "title": "Send files between AI agents with co send | ConnectOnion",
+    "description": "co send transfers files or folders to another AI agent with sha256 checks and resume. co receive collects them into .co/inbox/files.",
+    "path": "/guides/co-send-receive-files"
+  },
+  "/guides/co-announce-sub-skills": {
+    "title": "Share AI agent skills with co announce and co sub | ConnectOnion",
+    "description": "Publish your AI agent skills with co announce after a --dry-run preview, and install another publisher's signed skills with co sub sync.",
+    "path": "/guides/co-announce-sub-skills"
+  },
+  "/guides/co-sandbox-round-trip": {
+    "title": "AI agent sandbox from the CLI with co sandbox | ConnectOnion",
+    "description": "Create a private cloud sandbox with co sandbox, upload a file, run a command, download the result and delete it. Every change previews until --yes.",
+    "path": "/guides/co-sandbox-round-trip"
   },
   "/cli/schedule": {
     "title": "co schedule | ConnectOnion",
@@ -369,6 +434,16 @@
     "description": "Pass bash as an Agent tool to execute Unix or macOS commands and return stdout plus stderr as a string.",
     "path": "/useful-tools/bash"
   },
+  "/guides/co-schedule-walkthrough": {
+    "title": "Schedule recurring AI agent jobs without cron | ConnectOnion",
+    "description": "Write .co/schedule.yaml, validate it with co schedule check, and run, pause or resume recurring AI agent jobs without cron.",
+    "path": "/guides/co-schedule-walkthrough"
+  },
+  "/guides/co-benchmark-eval-walkthrough": {
+    "title": "Evaluate an AI agent with test cases | ConnectOnion",
+    "description": "Write test cases in .co/benchmarks, validate them with co benchmark check, then score a real AI agent run with co eval run and compare results.",
+    "path": "/guides/co-benchmark-eval-walkthrough"
+  },
   "/useful-tools/browser-tools": {
     "title": "BrowserAutomation | ConnectOnion",
     "description": "Natural language browser automation via Playwright. Navigate, click, type, screenshot — describe what you want, no CSS selectors needed.",
@@ -480,8 +555,8 @@
     "path": "/cli/sms"
   },
   "/cli/proxy": {
-    "title": "co proxy | ConnectOnion",
-    "description": "Share this computer's internet connection with an agent you authorize, so it browses from your network.",
+    "title": "co proxy: route a cloud browser through your home connection | ConnectOnion",
+    "description": "Lend this computer's internet connection to an agent you authorize, so a browser on a server reaches sites from your home network, not a data-centre address.",
     "path": "/cli/proxy"
   },
   "/cli/server": {
@@ -533,6 +608,11 @@
     "title": "ConnectOnion Case Studies | Sage ERP, WeChat and Handoff",
     "description": "See how agents check Sage invoice status, summarize a WeChat group on macOS and hand a Claude Code session to a teammate using Codex.",
     "path": "/guides/case-studies"
+  },
+  "/guides/playwright-detection": {
+    "title": "Playwright Detection: Why Your Automated Click Gets Blocked",
+    "description": "A manual click works in the same browser. Check whether Playwright reached the button, what the page saw and how the server responded.",
+    "path": "/guides/playwright-detection"
   },
   "/guides/forward-deployed-engineer": {
     "title": "Forward Deployed Engineer (FDE) | AI Deployment Workflow",
@@ -610,6 +690,11 @@
     "title": "Give an AI agent its own email address | ConnectOnion",
     "description": "co init gives an AI agent its own mailbox at 0x…@mail.openonion.ai with no DNS records or email provider. Send with co email send, read with co email inbox, claim a readable name.",
     "path": "/guides/ai-agent-email-address"
+  },
+  "/guides/cloud-browser-home-ip": {
+    "title": "AI agent browser with a residential IP: run a cloud browser on your home connection | ConnectOnion",
+    "description": "Lend your home connection to a server browser with co proxy, so its traffic leaves from your home IP. No port forwards or tunnels, and your LAN stays closed.",
+    "path": "/guides/cloud-browser-home-ip"
   },
   "/guides/ai-agent-browser": {
     "title": "Give an AI agent a logged-in browser | ConnectOnion",
@@ -743,7 +828,7 @@
   },
   "/guides/cli-vs-mcp": {
     "linkTitle": "CLI vs MCP for AI agents | Tool discovery and context cost",
-    "title": "CLI vs MCP for AI Agents: Which to Use | ConnectOnion",
+    "title": "CLI vs MCP: What's the Difference | ConnectOnion",
     "description": "Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.",
     "path": "/guides/cli-vs-mcp"
   },
@@ -1072,6 +1157,11 @@
     "description": "co init 会给 AI 智能体开一个 0x…@mail.openonion.ai 邮箱，不用配 DNS，也不用找邮件服务商。用 co email send 发信，用 co email inbox 收信，还能换成好记的名字。",
     "path": "/zh/guides/ai-agent-email-address"
   },
+  "/zh/guides/cloud-browser-home-ip": {
+    "title": "云端浏览器怎么用家里的住宅 IP：用 co proxy 把 AI agent 的浏览器流量走家庭宽带 | ConnectOnion",
+    "description": "服务器上的浏览器从机房地址访问互联网。用 co proxy 把家里电脑的网络借给授权的智能体，让它的流量从家庭宽带的住宅 IP 发出，省去端口映射和隧道。",
+    "path": "/zh/guides/cloud-browser-home-ip"
+  },
   "/zh/guides/ai-agent-browser": {
     "title": "AI 智能体操作已登录的浏览器 | ConnectOnion",
     "description": "co browser 让一个真实的 Chrome 在多条命令之间一直开着。手动登录一次（包括两步验证），之后的每条命令和用引号交代的任务都在这个登录状态里运行，不用写 Playwright 脚本。",
@@ -1156,6 +1246,11 @@
     "title": "AI エージェントに専用メールアドレスを | ConnectOnion",
     "description": "co init を実行すると、AI エージェントに 0x…@mail.openonion.ai の専用メールボックスができます。DNS レコードもメールプロバイダーも不要です。co email send で送信し、co email inbox で受信を確認します。読みやすい名前も取得できます。",
     "path": "/ja/guides/ai-agent-email-address"
+  },
+  "/ja/guides/cloud-browser-home-ip": {
+    "title": "クラウドブラウザを自宅回線（住宅IP）から出す：co proxy で AIエージェントのブラウザに自宅の接続を貸す | ConnectOnion",
+    "description": "サーバー上のブラウザはデータセンターのアドレスから外に出ます。co proxy で自宅のコンピュータの接続を許可したエージェントに貸すと、その通信は自宅回線の住宅IPから出ていきます。ポート開放もトンネルも不要です。",
+    "path": "/ja/guides/cloud-browser-home-ip"
   },
   "/ja/guides/ai-agent-browser": {
     "title": "AI エージェントにログイン済みブラウザを | ConnectOnion",
