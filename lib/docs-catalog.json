@@ -1732,6 +1732,21 @@
     "description": "Codex reads SKILL.md too, but from another folder. Link a skill once and both tools use it.",
     "path": "/guides/claude-code-skills-in-codex"
   },
+  "/guides/onenote-to-obsidian": {
+    "title": "OneNote to Obsidian: Export a Section from the Terminal | ConnectOnion",
+    "description": "Save a OneNote section as text notes in your Obsidian vault, and when Obsidian's own importer is the better choice.",
+    "path": "/guides/onenote-to-obsidian"
+  },
+  "/guides/export-slack-channel-to-csv": {
+    "title": "Export Slack Channel Messages to CSV, Replies Included | ConnectOnion",
+    "description": "Save a channel's latest 1,000 messages and their thread replies as a CSV file, through a Slack app you own.",
+    "path": "/guides/export-slack-channel-to-csv"
+  },
+  "/guides/outlook-emails-to-csv": {
+    "title": "Export Outlook Emails to CSV with the Date Received | ConnectOnion",
+    "description": "Save the date, sender, recipients and subject of your Outlook mail to a CSV file that opens in Excel.",
+    "path": "/guides/outlook-emails-to-csv"
+  },
   "/zh/guides/wechat-group-summary": {
     "title": "微信群聊总结 AI：用 Claude Code、Codex 整理群消息 | ConnectOnion",
     "description": "几百条群消息，让 Claude Code 或 Codex 整理成决定、待办和没人回的问题。只读 Mac 上的聊天记录，不往群里发消息。",
@@ -1771,5 +1786,10 @@
     "title": "Codex 完成通知、Claude Code 完成通知：发到飞书 | ConnectOnion",
     "description": "任务做完，飞书机器人发消息给你。Codex 用 notify，Claude Code 用钩子，各配一次。",
     "path": "/zh/guides/codex-feishu-notify"
+  },
+  "/zh/guides/claude-code-scheduled-tasks": {
+    "title": "Claude Code 定时任务怎么选：/loop、桌面版、云端、cron | ConnectOnion",
+    "description": "/loop、桌面版、云端、系统 cron 各适合什么，再给一个可以照抄的例子：工作日早上把日程发到飞书。",
+    "path": "/zh/guides/claude-code-scheduled-tasks"
   }
 }

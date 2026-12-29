@@ -152,6 +152,9 @@
 - [How to download all attachments from multiple Outlook emails](https://docs.connectonion.com/guides/outlook-download-all-attachments): Save the attachments of a month of Outlook mail into one folder from the terminal, with no VBA or Power Automate.
 - [How to export Granola notes to Obsidian as Markdown](https://docs.connectonion.com/guides/granola-to-obsidian): Put a Granola folder into your Obsidian vault as Markdown files, or add one note with a preview.
 - [How to use your Claude Code skills in Codex](https://docs.connectonion.com/guides/claude-code-skills-in-codex): Codex reads SKILL.md too, but from another folder. Link a skill once and both tools use it.
+- [How to move OneNote pages to Obsidian from the command line](https://docs.connectonion.com/guides/onenote-to-obsidian): Save a OneNote section as text notes in your Obsidian vault, and when Obsidian's own importer is the better choice.
+- [How to export a Slack channel's messages to CSV](https://docs.connectonion.com/guides/export-slack-channel-to-csv): Save a channel's latest 1,000 messages and their thread replies as a CSV file, through a Slack app you own.
+- [How to export Outlook emails to CSV, with the date](https://docs.connectonion.com/guides/outlook-emails-to-csv): Save the date, sender, recipients and subject of your Outlook mail to a CSV file that opens in Excel.
 - [Connect Codex to Google Sheets](https://docs.connectonion.com/guides/codex-google-sheets): Give Codex read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
 - [Connect Hermes Agent to Google Sheets](https://docs.connectonion.com/guides/hermes-agent-google-sheets): Give Hermes Agent read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
 - [Connect OpenCode to Google Sheets](https://docs.connectonion.com/guides/opencode-google-sheets): Give OpenCode read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
@@ -174,6 +177,7 @@
 - [滴答清单命令行：让 Codex 或 Claude Code 帮你加任务](https://docs.connectonion.com/zh/guides/dida365-cli): 用命令读滴答清单的任务，把会议记录变成待办，确认后再写进去。TickTick 国际版也能用。
 - [钉钉 CLI 怎么接入 Codex 和 Claude Code](https://docs.connectonion.com/zh/guides/dingtalk-cli-codex): 钉钉官方命令行 dws 的安装、管理员开通和技能安装，以及怎样让 Codex 先预览再执行。
 - [Codex 和 Claude Code 完成通知：任务做完发到飞书](https://docs.connectonion.com/zh/guides/codex-feishu-notify): 任务做完，飞书机器人发消息给你。Codex 用 notify，Claude Code 用钩子，各配一次。
+- [Claude Code 定时任务：四种方式怎么选，附每天早上发日程到飞书](https://docs.connectonion.com/zh/guides/claude-code-scheduled-tasks): /loop、桌面版、云端、系统 cron 各适合什么，再给一个可以照抄的例子：工作日早上把日程发到飞书。
 - [Codex、Claude Code 怎么接入飞书](https://docs.connectonion.com/zh/guides/claude-code-feishu): 一条命令扫码创建飞书机器人，拉进群就能让你电脑上的 Codex 或 Claude Code 收消息、回消息。不需要公网地址，也不用进开发者后台。
 - [让 Claude Code 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-claude-code-to-apps): 不用配置 MCP，让 Claude Code 通过 co 命令使用 Gmail、Slack、Notion、YouTube 等应用，并且只放行你信任的命令。
 - [让 Codex 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-codex-to-apps): Codex 可以通过 co 命令使用 Gmail、Slack、Notion 和 YouTube，但沙箱会拦住网络。加一条规则就能解决，附实测步骤。

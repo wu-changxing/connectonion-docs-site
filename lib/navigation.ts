@@ -864,6 +864,33 @@ export const navigation = [
     section: 'Guides',
     keywords: ['use claude code skills in codex', 'claude code skills codex', 'codex skills folder', 'share skills between claude code and codex'],
     prev: { href: '/guides/granola-to-obsidian', title: 'Granola to Obsidian' },
+    next: { href: '/guides/onenote-to-obsidian', title: 'OneNote to Obsidian' }
+  },
+  {
+    title: 'OneNote to Obsidian',
+    href: '/guides/onenote-to-obsidian',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['onenote to obsidian', 'export onenote to markdown', 'onenote to obsidian command line', 'import onenote section to obsidian'],
+    prev: { href: '/guides/claude-code-skills-in-codex', title: 'Claude Code skills in Codex' },
+    next: { href: '/guides/export-slack-channel-to-csv', title: 'Slack channel to CSV' }
+  },
+  {
+    title: 'Slack channel to CSV',
+    href: '/guides/export-slack-channel-to-csv',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['export slack channel messages to csv', 'export slack channel to csv', 'slack export messages excel', 'slack channel history csv'],
+    prev: { href: '/guides/onenote-to-obsidian', title: 'OneNote to Obsidian' },
+    next: { href: '/guides/outlook-emails-to-csv', title: 'Outlook emails to CSV' }
+  },
+  {
+    title: 'Outlook emails to CSV',
+    href: '/guides/outlook-emails-to-csv',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['export outlook emails to csv with date', 'outlook export csv date received', 'export outlook emails to excel with date', 'outlook emails to csv'],
+    prev: { href: '/guides/export-slack-channel-to-csv', title: 'Slack channel to CSV' },
     next: { href: '/guides/daily-email-summary-claude-code', title: 'Daily email summary' }
   },
   {
@@ -872,7 +899,7 @@ export const navigation = [
     icon: HiOutlineEnvelope,
     section: 'Guides',
     keywords: ["email", "summary", "cron", "daily"],
-    prev: { href: '/guides/claude-code-skills-in-codex', title: 'Claude Code skills in Codex' },
+    prev: { href: '/guides/outlook-emails-to-csv', title: 'Outlook emails to CSV' },
     next: { href: '/guides/meeting-notes-to-linear-issues', title: 'Meeting notes to Linear issues' }
   },
   {
