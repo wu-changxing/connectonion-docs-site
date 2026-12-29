@@ -623,7 +623,7 @@
   },
   "/guides/claude-code-discord": {
     "title": "Discord Bot for Claude Code: Read Channels, Post and Manage a Server | ConnectOnion",
-    "description": "Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Server changes preview until you confirm.",
+    "description": "Set up a Discord bot with co discord setup, then let Claude Code read channels, post messages and manage a server. Server changes preview until you confirm.",
     "path": "/guides/claude-code-discord"
   },
   "/guides/claude-code-google-drive": {
@@ -909,17 +909,17 @@
   },
   "/guides/claude-code-obsidian": {
     "title": "Connect Claude Code to Obsidian | ConnectOnion",
-    "description": "Let Claude Code or Codex search, read and add to your Obsidian notes from the command line. No plugin, works offline, and only in the folders you name.",
+    "description": "Let Claude Code search, read and add to your Obsidian notes from the command line. No plugin, works offline, and only in the folders you name.",
     "path": "/guides/claude-code-obsidian"
   },
   "/guides/claude-code-linear": {
     "title": "Connect Claude Code to Linear Without an MCP Server | ConnectOnion",
-    "description": "Give Claude Code or Codex your Linear issues with one API key. List, search, create, update and comment from the terminal, with a preview before each change.",
+    "description": "Give Claude Code your Linear issues with one API key. List, search, create, update and comment from the terminal, with a preview before each change.",
     "path": "/guides/claude-code-linear"
   },
   "/guides/claude-code-jira": {
     "title": "Connect Claude Code to Jira | ConnectOnion",
-    "description": "Let Claude Code or Codex read Jira Cloud issues, comments and recent changes from the terminal. Read-only, with an API token you create yourself.",
+    "description": "Let Claude Code read Jira Cloud issues, comments and recent changes from the terminal. Read-only, with an API token you create yourself.",
     "path": "/guides/claude-code-jira"
   },
   "/guides/claude-code-asana": {
@@ -934,12 +934,12 @@
   },
   "/guides/claude-code-microsoft-teams": {
     "title": "Connect Claude Code to Microsoft Teams | ConnectOnion",
-    "description": "Let Claude Code or Codex read your Teams chats and draft replies from the terminal. Work or school accounts only; channel messages are not included.",
+    "description": "Let Claude Code read your Teams chats and draft replies from the terminal. Work or school accounts only; channel messages are not included.",
     "path": "/guides/claude-code-microsoft-teams"
   },
   "/guides/claude-code-onedrive": {
     "title": "Connect Claude Code to OneDrive or SharePoint | ConnectOnion",
-    "description": "Give Claude Code or Codex a OneDrive or SharePoint sharing link. It can list the folder, download a file and upload the result from the terminal.",
+    "description": "Give Claude Code a OneDrive or SharePoint sharing link. It can list the folder, download a file and upload the result from the terminal.",
     "path": "/guides/claude-code-onedrive"
   },
   "/guides/claude-code-onenote": {
