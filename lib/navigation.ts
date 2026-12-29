@@ -54,10 +54,10 @@ export const navigation = [
     section: 'Guides',
     keywords: ['guides', 'how to', 'questions'],
     prev: { href: '/vibe-coding', title: 'Vibe Coding Guide' },
-    next: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' }
+    next: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP' }
   },
   {
-    title: 'ConnectOnion vs MCP',
+    title: 'CLI vs MCP',
     href: '/guides/cli-vs-mcp',
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
@@ -71,7 +71,7 @@ export const navigation = [
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
     keywords: ['skydive', 'computer use', 'token cost', 'command line'],
-    prev: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' },
+    prev: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP' },
     next: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' }
   },
   {
@@ -192,12 +192,30 @@ export const navigation = [
     next: { href: '/guides/ai-agent-browser', title: 'A logged-in browser for your agent' }
   },
   {
+    title: 'AI agent browser with a residential IP: a cloud browser on your home connection',
+    href: '/guides/cloud-browser-home-ip',
+    icon: HiOutlineGlobeAlt,
+    section: 'Guides',
+    keywords: ['co proxy', 'residential IP', 'home connection', 'cloud browser', 'WTF Browser'],
+    prev: null,
+    next: null
+  },
+  {
     title: 'A logged-in browser for your agent',
     href: '/guides/ai-agent-browser',
     icon: HiOutlineGlobeAlt,
     section: 'Guides',
     keywords: ['browser', 'login', '2fa', 'playwright'],
     prev: { href: '/guides/ai-agent-email-address', title: 'An email address for your agent' },
+    next: { href: '/guides/playwright-detection', title: 'Playwright detection' }
+  },
+  {
+    title: 'Playwright detection',
+    href: '/guides/playwright-detection',
+    icon: HiOutlineGlobeAlt,
+    section: 'Guides',
+    keywords: ['playwright', 'detection', 'blocked click', 'browser automation'],
+    prev: { href: '/guides/ai-agent-browser', title: 'A logged-in browser for your agent' },
     next: { href: '/guides/ai-agent-whatsapp', title: 'WhatsApp for your agent' }
   },
   {
@@ -206,7 +224,7 @@ export const navigation = [
     icon: VscComment,
     section: 'Guides',
     keywords: ['whatsapp', 'qr', 'linked device'],
-    prev: { href: '/guides/ai-agent-browser', title: 'A logged-in browser for your agent' },
+    prev: { href: '/guides/playwright-detection', title: 'Playwright detection' },
     next: { href: '/guides/ai-agent-chat-apps', title: 'Telegram, Discord, Feishu, SMS' }
   },
   {
@@ -893,6 +911,60 @@ export const navigation = [
     keywords: ['init', 'initialize', 'existing', 'project', '.env', 'merge', 'docs'],
     prev: { href: '/cli', title: 'All co commands' },
     next: { href: '/cli/auth', title: 'co auth' }
+  },
+  {
+    title: "Tutorial: create a project",
+    href: '/guides/co-create-agent-project',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co create","co create","create AI agent project","ConnectOnion project","co create template","tutorial"],
+    prev: null,
+    next: { href: '/guides/co-doctor-commands', title: "Tutorial: doctor and commands" }
+  },
+  {
+    title: "Tutorial: doctor and commands",
+    href: '/guides/co-doctor-commands',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co doctor","co commands","co doctor","co commands","ConnectOnion troubleshooting","list co commands","tutorial"],
+    prev: { href: '/guides/co-create-agent-project', title: "Tutorial: create a project" },
+    next: { href: '/guides/co-keys-status', title: "Tutorial: keys and status" }
+  },
+  {
+    title: "Tutorial: keys and status",
+    href: '/guides/co-keys-status',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co keys","co status","co keys","co status","ConnectOnion balance","agent address","tutorial"],
+    prev: { href: '/guides/co-doctor-commands', title: "Tutorial: doctor and commands" },
+    next: { href: '/guides/co-env-settings', title: "Tutorial: store settings" }
+  },
+  {
+    title: "Tutorial: store settings",
+    href: '/guides/co-env-settings',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co env","co env","keys.env","store API key CLI","co env set --secret","tutorial"],
+    prev: { href: '/guides/co-keys-status', title: "Tutorial: keys and status" },
+    next: { href: '/guides/co-reset-account', title: "Tutorial: reset an account" }
+  },
+  {
+    title: "Tutorial: reset an account",
+    href: '/guides/co-reset-account',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co reset","co reset","reset ConnectOnion account","new agent keypair","tutorial"],
+    prev: { href: '/guides/co-env-settings', title: "Tutorial: store settings" },
+    next: { href: '/guides/co-transfer-credits', title: "Tutorial: transfer credits" }
+  },
+  {
+    title: "Tutorial: transfer credits",
+    href: '/guides/co-transfer-credits',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co transfer","co transfer","send credits","ConnectOnion credits transfer","tutorial"],
+    prev: { href: '/guides/co-reset-account', title: "Tutorial: reset an account" },
+    next: null
   },
   {
     title: 'co auth',

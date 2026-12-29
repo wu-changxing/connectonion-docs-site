@@ -40,7 +40,7 @@ export default function GuidesPage() {
           {rest.map((g) => (
             <Link key={g.slug} href={`/guides/${g.slug}`} className="oo-card oo-card-link block p-4 sm:p-6">
               <h2 className="text-lg font-semibold text-gray-900">{g.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-gray-600">{g.answer.replace(/`/g, '')}</p>
+              <p className="mt-2 text-sm leading-relaxed text-gray-600">{g.article ? g.description : g.answer.replace(/`/g, '')}</p>
             </Link>
           ))}
         </div>
