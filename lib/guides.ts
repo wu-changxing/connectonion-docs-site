@@ -300,6 +300,7 @@ const COMPARISONS: Guide[] = [
   },
 ]
 
+import { P1_CURSOR_GUIDES } from './guides-p1-cursor'
 export const GUIDES: Guide[] = [
   {
     slug: 'what-is-an-agent-cli-harness',
@@ -749,6 +750,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     ],
     keywords: ['agent-friendly CLI', 'CLI for AI agents', 'is my CLI usable by an LLM', 'co audit', 'CLI help for agents'],
   },
+  ...P1_CURSOR_GUIDES,
   {
     slug: 'cli-vs-mcp',
     title: "CLI vs MCP: What's the Difference",
