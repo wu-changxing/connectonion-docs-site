@@ -359,6 +359,8 @@
 - [co imessage](https://docs.connectonion.com/cli/imessage): An iMessage CLI for Mac. Wait for a message, reply in the same chat or send a new one from the terminal or an AI agent. Experimental, in the 1.9.9 preview.
 - [Experimental app connections](https://docs.connectonion.com/cli/experimental-integrations): 38 experimental app connections for Claude Code, Codex and the terminal, with setup, commands and limits for each.
 - [co slack](https://docs.connectonion.com/cli/slack): A Slack workspace as an inbox via Socket Mode
+- [How to prepare a Slack decision log with Grok Bot](https://docs.connectonion.com/guides/grok-bot-slack): Use the experimental co slack commands with Grok Bot to find decisions and threads in one Slack channel, then publish a recap as your own bot only after review.
+- [How to triage Telegram questions with Grok Bot](https://docs.connectonion.com/guides/grok-bot-telegram): Collect questions sent to your Telegram bot, have Grok Bot sort and draft answers, and send approved replies yourself from your own terminal.
 - [co feishu](https://docs.connectonion.com/cli/feishu): A Feishu or Lark bot as an inbox
 - [co sms](https://docs.connectonion.com/cli/sms): An encrypted SMS inbox from a paired Android phone
 - [co browser](https://docs.connectonion.com/cli/browser-command): Drive one persistent, logged-in Chrome browser across commands

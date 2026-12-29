@@ -812,6 +812,16 @@
     "description": "An experimental Slack CLI for reading channel history, searching messages and replying in threads through an app you own. No public URL.",
     "path": "/cli/slack"
   },
+  "/guides/grok-bot-slack": {
+    "title": "Grok Bot + Slack: collect decisions from threads | ConnectOnion",
+    "description": "Use the experimental co slack commands with Grok Bot to find decisions and threads in one Slack channel, then publish a recap as your own bot only after review.",
+    "path": "/guides/grok-bot-slack"
+  },
+  "/guides/grok-bot-telegram": {
+    "title": "Grok Bot + Telegram: triage bot messages | ConnectOnion",
+    "description": "Collect questions sent to your Telegram bot, have Grok Bot sort and draft answers, and send approved replies yourself from your own terminal.",
+    "path": "/guides/grok-bot-telegram"
+  },
   "/cli/mcp": {
     "title": "MCP CLI: call MCP server tools from the terminal (co mcp) | ConnectOnion",
     "description": "An experimental MCP CLI. List and call the MCP servers you already have in Codex from any shell, with no second login and no model turn.",

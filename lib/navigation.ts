@@ -1122,6 +1122,38 @@ export const navigation = [
     next: { href: '/cli/feishu', title: 'co feishu · co lark' }
   },
   {
+    "title": "Grok Bot + Slack: collect decisions from threads",
+    "href": "/guides/grok-bot-slack",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "grok bot slack",
+      "connect grok bot to slack",
+      "co slack"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/grok-bot-telegram",
+      "title": "Grok Bot + Telegram: triage bot messages"
+    }
+  },
+  {
+    "title": "Grok Bot + Telegram: triage bot messages",
+    "href": "/guides/grok-bot-telegram",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "grok bot telegram",
+      "connect grok bot to telegram",
+      "co telegram"
+    ],
+    "prev": {
+      "href": "/guides/grok-bot-slack",
+      "title": "Grok Bot + Slack: collect decisions from threads"
+    },
+    "next": null
+  },
+  {
     title: 'co feishu · co lark',
     href: '/cli/feishu',
     icon: VscComment,
