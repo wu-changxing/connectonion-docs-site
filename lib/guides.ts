@@ -13,6 +13,7 @@ import { WORKSPACE_EN } from './guides-workspace'
  * the framework repo. Check `co <command> --help` before adding a claim.
  */
 
+import { SETUP_TUTORIALS } from './guides-tutorials-setup'
 import { NOTION_EN } from './guides-notion-matrix'
 import { SYNOLOGY_GUIDES } from './guides-synology'
 import { deepSeekEn } from './guides-deepseek'
@@ -684,6 +685,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   },
   ...APP_GUIDES,
   ...P1_INBOX_B_GUIDES,
+  ...SETUP_TUTORIALS,
   ...SYNOLOGY_GUIDES,
   deepSeekEn,
   ...MATRIX_GUIDES,
