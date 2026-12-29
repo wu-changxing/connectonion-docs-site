@@ -16,6 +16,7 @@ import { WORKSPACE_EN } from './guides-workspace'
 import { SETUP_TUTORIALS } from './guides-tutorials-setup'
 import { NOTION_EN } from './guides-notion-matrix'
 import { SYNOLOGY_GUIDES } from './guides-synology'
+import { AGENTS_TUTORIALS } from './guides-tutorials-agents'
 import { deepSeekEn } from './guides-deepseek'
 import { AGENT_GUIDES } from './guides-agents'
 import { MATRIX_GUIDES } from './guides-matrix'
@@ -685,6 +686,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...APP_GUIDES,
   ...SETUP_TUTORIALS,
   ...SYNOLOGY_GUIDES,
+  ...AGENTS_TUTORIALS,
   deepSeekEn,
   ...MATRIX_GUIDES,
   ...NOTION_EN,

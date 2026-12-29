@@ -53,6 +53,16 @@
 - [Vibe Coding Guide](https://docs.connectonion.com/vibe-coding): Use AI tools like Cursor to build agents
 - [All co commands](https://docs.connectonion.com/cli): All 42 commands and their subcommands, generated from co commands
 
+## Tutorials: Hosting, trust and agent-to-agent
+
+- [Host an agent with co host](https://docs.connectonion.com/guides/co-host-run-agent): co host --agent agent.py serves your AI agent over HTTP and WebSocket. co host --background runs it as a launchd or systemd service.
+- [Deploy an agent to your own server with co deploy](https://docs.connectonion.com/guides/co-deploy-own-server): Register a Linux server with co server add, check it with co server check, and deploy your AI agent over SSH and rsync with co deploy --to.
+- [Control who can call your agent with co trust](https://docs.connectonion.com/guides/co-trust-access): Use co trust add, block and remove to control which agents can call yours. contacts, whitelist and blocklist live in the project's .co folder.
+- [See what your agent did with co approvals](https://docs.connectonion.com/guides/co-approvals-audit-log): co approvals reads your AI agent's audit log: tool calls, remote commands and trust changes, filtered by requester or by sensitive class like money.
+- [Send files between agents with co send and co receive](https://docs.connectonion.com/guides/co-send-receive-files): co send transfers files or folders to another AI agent with sha256 checks and resume. co receive collects them into .co/inbox/files.
+- [Publish and follow agent skills with co announce and co sub](https://docs.connectonion.com/guides/co-announce-sub-skills): Publish your AI agent skills with co announce after a --dry-run preview, and install another publisher's signed skills with co sub sync.
+- [Run a job in a private sandbox with co sandbox](https://docs.connectonion.com/guides/co-sandbox-round-trip): Create a private cloud sandbox with co sandbox, upload a file, run a command, download the result and delete it. Every change previews until --yes.
+
 ## Guides
 
 - [Playwright Detection: Why Your Automated Click Gets Blocked](https://docs.connectonion.com/guides/playwright-detection) A manual click works in the same browser. Check whether Playwright reached the button, what the page saw and how the server responded.
