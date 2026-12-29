@@ -273,6 +273,38 @@ export const navigation = [
     next: { href: '/guides/claude-code-google-drive', title: 'Claude Code or Codex + Google Drive' }
   },
   {
+    "title": "OpenCode + Discord: build a FAQ from questions",
+    "href": "/guides/opencode-discord",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "opencode discord",
+      "connect opencode to discord",
+      "co discord"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/opencode-browser",
+      "title": "OpenCode browser: inspect failed page requests"
+    }
+  },
+  {
+    "title": "OpenCode browser: inspect failed page requests",
+    "href": "/guides/opencode-browser",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "opencode browser",
+      "opencode browser automation",
+      "co browser"
+    ],
+    "prev": {
+      "href": "/guides/opencode-discord",
+      "title": "OpenCode + Discord: build a FAQ from questions"
+    },
+    "next": null
+  },
+  {
     title: 'Claude Code or Codex + Google Drive',
     href: '/guides/claude-code-google-drive',
     icon: HiOutlineFolderOpen,
