@@ -64,6 +64,11 @@
     "description": "Use Microsoft Graph-backed Outlook tools to read, search, send, and manage messages from a Python agent.",
     "path": "/outlook"
   },
+  "/guides/grok-bot-outlook": {
+    "title": "Grok Bot + Outlook: review email threads | ConnectOnion",
+    "description": "Compare Grok Bot's built-in Outlook app with co outlook, then have Grok Bot prepare a read-only summary of an email exchange and related meetings.",
+    "path": "/guides/grok-bot-outlook"
+  },
   "/prompts": {
     "title": "System Prompts | ConnectOnion",
     "description": "Define your agent's personality, behavior, and approach to tasks. Learn how to use System Prompts in ConnectOnion with Python examples and configuration guidance.",
