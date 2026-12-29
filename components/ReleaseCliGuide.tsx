@@ -4,6 +4,7 @@ import path from 'node:path'
 import Link from 'next/link'
 import { CopyMarkdownButton } from './CopyMarkdownButton'
 import { CliGuideBody } from './CliGuideBody'
+import { CommandGuides } from './CommandGuides'
 import { renderBlogMarkdown } from '../lib/blog-content.mjs'
 import { PREVIEW_VERSION, STABLE_VERSION } from '../lib/version'
 
@@ -59,6 +60,7 @@ export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl, trans
         {intro}
         {name === 'synology' && <InstallConnectOnion synology />}
         {copyable ? <CliGuideBody html={renderBlogMarkdown(siteMarkdown)} /> : <div className="blog-prose break-words [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:leading-tight [&_h1]:mb-8" dangerouslySetInnerHTML={{ __html: renderBlogMarkdown(siteMarkdown) }} />}
+        <CommandGuides name={name} />
         {name !== 'synology' && name !== 'gsheet' && <InstallConnectOnion />}
       </article>
     </div>
