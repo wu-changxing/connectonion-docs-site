@@ -1,3 +1,4 @@
+import { playwrightDetection } from './guides-playwright-detection'
 import { fdeEn } from './guides-forward-deployed-engineer'
 import { transformationEn } from './guides-ai-native-enterprise-transformation'
 import { caseStudies } from './guides-case-studies'
@@ -24,6 +25,7 @@ const WECHAT_LIMIT =
 
 export const SEARCH_GUIDES: Guide[] = [
   caseStudies,
+  playwrightDetection,
   fdeEn,
   transformationEn,
   fdeGuide,
@@ -194,9 +196,9 @@ export const SEARCH_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-codex-handoff',
-    title: 'Move a session between Claude Code and Codex or share it with a teammate',
+    title: 'Move a Claude Code Conversation to Codex (and Back) with One CLI Handoff',
     description: 'Transfer a Codex session to Claude Code or go the other way. Review the redacted draft, send it to yourself or a teammate and resume in the project folder.',
-    seoTitle: 'Transfer sessions between Claude Code and Codex | ConnectOnion',
+    seoTitle: 'Move a Claude Code Conversation to Codex (and Back) with One CLI Handoff | ConnectOnion',
     answer: '**To continue a Codex session in Claude Code, send it to yourself.** Review the redacted draft, approve it, then paste the line that `send` prints into a new Claude Code conversation in the same project folder. To go the other way, start in Claude Code and paste into Codex. Even on one machine, experimental `co handoff` uses the [encrypted handoff service](https://handoff.openonion.ai). There is no offline import.',
     steps: [
       {
@@ -228,6 +230,7 @@ export const SEARCH_GUIDES: Guide[] = [
       },
     ],
     faq: [
+      ['Can I move a Claude Code conversation to Codex?', 'Yes. In the project folder, run `co handoff send you@example.com "Continue in Codex" --agent claude` with your own address. Review the redacted preview, then send it with `co handoff send you@example.com --draft <id> --yes` using the same address and the draft ID. Paste the line it prints into a new Codex chat in that folder. The handoff transfers context through the online service. Tool calls and their output stay local.'],
       ['Can I import a Codex session into Claude Code on another computer?', 'Yes. Send to yourself, then paste the line into Claude Code in the project folder on the second computer. Both devices need access to the service when sending or receiving.'],
       ['How do I share a Claude Code session with a colleague?', 'Run `co handoff send bob@example.com "Review the slugify tests" --agent claude` with their address. Review the preview and approve that draft for the same address. They can paste the line into Codex or Claude Code.'],
       ['Can I export a Claude Code conversation to Markdown?', 'There is no Markdown export command. You can copy the Markdown preview without sending it.'],

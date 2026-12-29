@@ -54,10 +54,10 @@ export const navigation = [
     section: 'Guides',
     keywords: ['guides', 'how to', 'questions'],
     prev: { href: '/vibe-coding', title: 'Vibe Coding Guide' },
-    next: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' }
+    next: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP' }
   },
   {
-    title: 'ConnectOnion vs MCP',
+    title: 'CLI vs MCP',
     href: '/guides/cli-vs-mcp',
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
@@ -71,7 +71,7 @@ export const navigation = [
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
     keywords: ['skydive', 'computer use', 'token cost', 'command line'],
-    prev: { href: '/guides/cli-vs-mcp', title: 'ConnectOnion vs MCP' },
+    prev: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP' },
     next: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' }
   },
   {
@@ -192,12 +192,30 @@ export const navigation = [
     next: { href: '/guides/ai-agent-browser', title: 'A logged-in browser for your agent' }
   },
   {
+    title: 'AI agent browser with a residential IP: a cloud browser on your home connection',
+    href: '/guides/cloud-browser-home-ip',
+    icon: HiOutlineGlobeAlt,
+    section: 'Guides',
+    keywords: ['co proxy', 'residential IP', 'home connection', 'cloud browser', 'WTF Browser'],
+    prev: null,
+    next: null
+  },
+  {
     title: 'A logged-in browser for your agent',
     href: '/guides/ai-agent-browser',
     icon: HiOutlineGlobeAlt,
     section: 'Guides',
     keywords: ['browser', 'login', '2fa', 'playwright'],
     prev: { href: '/guides/ai-agent-email-address', title: 'An email address for your agent' },
+    next: { href: '/guides/playwright-detection', title: 'Playwright detection' }
+  },
+  {
+    title: 'Playwright detection',
+    href: '/guides/playwright-detection',
+    icon: HiOutlineGlobeAlt,
+    section: 'Guides',
+    keywords: ['playwright', 'detection', 'blocked click', 'browser automation'],
+    prev: { href: '/guides/ai-agent-browser', title: 'A logged-in browser for your agent' },
     next: { href: '/guides/ai-agent-whatsapp', title: 'WhatsApp for your agent' }
   },
   {
@@ -206,7 +224,7 @@ export const navigation = [
     icon: VscComment,
     section: 'Guides',
     keywords: ['whatsapp', 'qr', 'linked device'],
-    prev: { href: '/guides/ai-agent-browser', title: 'A logged-in browser for your agent' },
+    prev: { href: '/guides/playwright-detection', title: 'Playwright detection' },
     next: { href: '/guides/ai-agent-chat-apps', title: 'Telegram, Discord, Feishu, SMS' }
   },
   {
@@ -895,6 +913,60 @@ export const navigation = [
     next: { href: '/cli/auth', title: 'co auth' }
   },
   {
+    title: "Tutorial: create a project",
+    href: '/guides/co-create-agent-project',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co create","co create","create AI agent project","ConnectOnion project","co create template","tutorial"],
+    prev: null,
+    next: { href: '/guides/co-doctor-commands', title: "Tutorial: doctor and commands" }
+  },
+  {
+    title: "Tutorial: doctor and commands",
+    href: '/guides/co-doctor-commands',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co doctor","co commands","co doctor","co commands","ConnectOnion troubleshooting","list co commands","tutorial"],
+    prev: { href: '/guides/co-create-agent-project', title: "Tutorial: create a project" },
+    next: { href: '/guides/co-keys-status', title: "Tutorial: keys and status" }
+  },
+  {
+    title: "Tutorial: keys and status",
+    href: '/guides/co-keys-status',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co keys","co status","co keys","co status","ConnectOnion balance","agent address","tutorial"],
+    prev: { href: '/guides/co-doctor-commands', title: "Tutorial: doctor and commands" },
+    next: { href: '/guides/co-env-settings', title: "Tutorial: store settings" }
+  },
+  {
+    title: "Tutorial: store settings",
+    href: '/guides/co-env-settings',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co env","co env","keys.env","store API key CLI","co env set --secret","tutorial"],
+    prev: { href: '/guides/co-keys-status', title: "Tutorial: keys and status" },
+    next: { href: '/guides/co-reset-account', title: "Tutorial: reset an account" }
+  },
+  {
+    title: "Tutorial: reset an account",
+    href: '/guides/co-reset-account',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co reset","co reset","reset ConnectOnion account","new agent keypair","tutorial"],
+    prev: { href: '/guides/co-env-settings', title: "Tutorial: store settings" },
+    next: { href: '/guides/co-transfer-credits', title: "Tutorial: transfer credits" }
+  },
+  {
+    title: "Tutorial: transfer credits",
+    href: '/guides/co-transfer-credits',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Start Here',
+    keywords: ["co transfer","co transfer","send credits","ConnectOnion credits transfer","tutorial"],
+    prev: { href: '/guides/co-reset-account', title: "Tutorial: reset an account" },
+    next: null
+  },
+  {
     title: 'co auth',
     href: '/cli/auth',
     icon: HiOutlineKey,
@@ -1222,6 +1294,42 @@ export const navigation = [
     next: { href: '/cli/proxy', title: 'co proxy' }
   },
   {
+    title: "Tutorial: transcribe audio",
+    href: '/guides/co-asr-transcribe-audio',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co asr","co asr","transcribe audio command line","offline speech to text CLI","local transcription","tutorial"],
+    prev: null,
+    next: { href: '/guides/co-search-fetch-web', title: "Tutorial: search the web" }
+  },
+  {
+    title: "Tutorial: search the web",
+    href: '/guides/co-search-fetch-web',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co search","co fetch","co search","co fetch","web search command line","webpage to markdown CLI","tutorial"],
+    prev: { href: '/guides/co-asr-transcribe-audio', title: "Tutorial: transcribe audio" },
+    next: { href: '/guides/co-claude-run', title: "Tutorial: Claude Code runs" }
+  },
+  {
+    title: "Tutorial: Claude Code runs",
+    href: '/guides/co-claude-run',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co claude","co claude","Claude Code JSON output","run Claude Code from script","Claude Code in browser","tutorial"],
+    prev: { href: '/guides/co-search-fetch-web', title: "Tutorial: search the web" },
+    next: { href: '/guides/co-remote-browser-sessions', title: "Tutorial: remote browser" }
+  },
+  {
+    title: "Tutorial: remote browser",
+    href: '/guides/co-remote-browser-sessions',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co remote-browser","co proxy","co remote-browser","remote browser session","co proxy","browser on another machine","tutorial"],
+    prev: { href: '/guides/co-claude-run', title: "Tutorial: Claude Code runs" },
+    next: null
+  },
+  {
     title: 'co proxy',
     href: '/cli/proxy',
     icon: HiOutlineGlobeAlt,
@@ -1249,6 +1357,51 @@ export const navigation = [
     next: { href: '/cli/onedrive', title: 'co onedrive' }
   },
   {
+    title: "Xero CLI",
+    href: '/guides/xero-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co xero","Xero CLI","Xero command line","Xero AI agent","co xero","tutorial"],
+    prev: null,
+    next: { href: '/guides/servicenow-cli', title: "ServiceNow CLI" }
+  },
+  {
+    title: "ServiceNow CLI",
+    href: '/guides/servicenow-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co servicenow","ServiceNow CLI","ServiceNow incidents command line","ServiceNow AI agent","tutorial"],
+    prev: { href: '/guides/xero-cli', title: "Xero CLI" },
+    next: { href: '/guides/google-maps-cli', title: "Google Maps CLI" }
+  },
+  {
+    title: "Google Maps CLI",
+    href: '/guides/google-maps-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co maps","Google Maps CLI","travel time command line","places search terminal","tutorial"],
+    prev: { href: '/guides/servicenow-cli', title: "ServiceNow CLI" },
+    next: { href: '/guides/ticktick-cli', title: "TickTick CLI" }
+  },
+  {
+    title: "TickTick CLI",
+    href: '/guides/ticktick-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co ticktick","TickTick CLI","TickTick command line","Dida365 CLI","tutorial"],
+    prev: { href: '/guides/google-maps-cli', title: "Google Maps CLI" },
+    next: { href: '/guides/hostaway-guesty-cli', title: "Hostaway and Guesty CLI" }
+  },
+  {
+    title: "Hostaway and Guesty CLI",
+    href: '/guides/hostaway-guesty-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co hostaway","co guesty","Hostaway CLI","Guesty CLI","short-term rental AI agent","tutorial"],
+    prev: { href: '/guides/ticktick-cli', title: "TickTick CLI" },
+    next: null
+  },
+  {
     title: 'co onedrive',
     href: '/cli/onedrive',
     icon: HiOutlineFolderOpen,
@@ -1274,6 +1427,42 @@ export const navigation = [
     keywords: ['NAS', 'Synology', 'share', 'password', 'expiry', 'revoke'],
     prev: { href: '/cli/mcp', title: 'co mcp' },
     next: { href: '/cli/youtube', title: 'co youtube' }
+  },
+  {
+    title: "Teams transcripts CLI",
+    href: '/guides/teams-transcript-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co teams-meeting","Teams transcript export","download Teams meeting transcript CLI","co teams-meeting","tutorial"],
+    prev: null,
+    next: { href: '/guides/microsoft-to-do-cli', title: "Microsoft To Do CLI" }
+  },
+  {
+    title: "Microsoft To Do CLI",
+    href: '/guides/microsoft-to-do-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co todo","Microsoft To Do CLI","Microsoft To Do command line","To Do tasks terminal","tutorial"],
+    prev: { href: '/guides/teams-transcript-cli', title: "Teams transcripts CLI" },
+    next: { href: '/guides/sharepoint-cli', title: "SharePoint CLI" }
+  },
+  {
+    title: "SharePoint CLI",
+    href: '/guides/sharepoint-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co sharepoint","SharePoint CLI","list SharePoint files command line","co sharepoint","tutorial"],
+    prev: { href: '/guides/microsoft-to-do-cli', title: "Microsoft To Do CLI" },
+    next: { href: '/guides/dropbox-cli-list-files', title: "Dropbox CLI" }
+  },
+  {
+    title: "Dropbox CLI",
+    href: '/guides/dropbox-cli-list-files',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co dropbox","Dropbox CLI","list Dropbox files command line","Dropbox metadata","tutorial"],
+    prev: { href: '/guides/sharepoint-cli', title: "SharePoint CLI" },
+    next: null
   },
   {
     title: 'co youtube',
@@ -1359,6 +1548,69 @@ export const navigation = [
     next: { href: '/cli/copy', title: 'co copy' }
   },
   {
+    title: "Tutorial: host an agent",
+    href: '/guides/co-host-run-agent',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co host","co host","host AI agent","agent systemd service","host.yaml","tutorial"],
+    prev: null,
+    next: { href: '/guides/co-deploy-own-server', title: "Tutorial: deploy to a server" }
+  },
+  {
+    title: "Tutorial: deploy to a server",
+    href: '/guides/co-deploy-own-server',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co deploy","co server","co deploy","deploy AI agent to server","co server","self-host AI agent","tutorial"],
+    prev: { href: '/guides/co-host-run-agent', title: "Tutorial: host an agent" },
+    next: { href: '/guides/co-trust-access', title: "Tutorial: agent access" }
+  },
+  {
+    title: "Tutorial: agent access",
+    href: '/guides/co-trust-access',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co trust","co trust","AI agent access control","agent whitelist","block agent","tutorial"],
+    prev: { href: '/guides/co-deploy-own-server', title: "Tutorial: deploy to a server" },
+    next: { href: '/guides/co-approvals-audit-log', title: "Tutorial: audit log" }
+  },
+  {
+    title: "Tutorial: audit log",
+    href: '/guides/co-approvals-audit-log',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co approvals","co approvals","AI agent audit log","agent activity log","approvals.jsonl","tutorial"],
+    prev: { href: '/guides/co-trust-access', title: "Tutorial: agent access" },
+    next: { href: '/guides/co-send-receive-files', title: "Tutorial: send files" }
+  },
+  {
+    title: "Tutorial: send files",
+    href: '/guides/co-send-receive-files',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co send","co receive","co send","co receive","send files between AI agents","agent file transfer","tutorial"],
+    prev: { href: '/guides/co-approvals-audit-log', title: "Tutorial: audit log" },
+    next: { href: '/guides/co-announce-sub-skills', title: "Tutorial: publish skills" }
+  },
+  {
+    title: "Tutorial: publish skills",
+    href: '/guides/co-announce-sub-skills',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co announce","co sub","co announce","co sub","share Claude Code skills","publish agent skills","tutorial"],
+    prev: { href: '/guides/co-send-receive-files', title: "Tutorial: send files" },
+    next: { href: '/guides/co-sandbox-round-trip', title: "Tutorial: sandboxes" }
+  },
+  {
+    title: "Tutorial: sandboxes",
+    href: '/guides/co-sandbox-round-trip',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co sandbox","co sandbox","AI agent sandbox CLI","Daytona sandbox","run code in sandbox","tutorial"],
+    prev: { href: '/guides/co-announce-sub-skills', title: "Tutorial: publish skills" },
+    next: null
+  },
+  {
     title: 'co copy',
     href: '/cli/copy',
     icon: HiOutlineDocumentDuplicate,
@@ -1384,6 +1636,24 @@ export const navigation = [
     keywords: ['audit', 'help', 'agent harness', 'score', 'preview'],
     prev: { href: '/cli/benchmark', title: 'co benchmark · co eval' },
     next: { href: '/cli/call', title: 'co call' }
+  },
+  {
+    title: "Tutorial: scheduled jobs",
+    href: '/guides/co-schedule-walkthrough',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co schedule","co schedule","schedule AI agent","schedule.yaml","cron for AI agents","tutorial"],
+    prev: null,
+    next: { href: '/guides/co-benchmark-eval-walkthrough', title: "Tutorial: test an agent" }
+  },
+  {
+    title: "Tutorial: test an agent",
+    href: '/guides/co-benchmark-eval-walkthrough',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co benchmark","co eval","co benchmark","co eval","evaluate AI agent","LLM agent test cases","tutorial"],
+    prev: { href: '/guides/co-schedule-walkthrough', title: "Tutorial: scheduled jobs" },
+    next: null
   },
   {
     title: 'co call',
