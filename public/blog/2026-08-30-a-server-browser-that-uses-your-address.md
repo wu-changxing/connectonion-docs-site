@@ -76,5 +76,5 @@ pip install connectonion==1.8.0a3
 Preview releases are opt-in; `pip install connectonion` still gives you stable
 1.7. Remote **navigation** is still switched off — `diagnose` reports
 `navigation_policy: not_enabled` until the installed-artifact acceptance suite
-finishes. The share is reachable on your own network today; carrying it across
-networks still uses a tunnel you provide.
+finishes. The current [co proxy](/cli/proxy) works across networks without
+port forwards or tunnels.

@@ -27,6 +27,15 @@
 - [FDE란 무엇인가요? 고객사에서 AI를 개발하고 운영을 넘기는 일](https://docs.connectonion.com/ko/guides/forward-deployed-engineer) Sage ERP 입금 조회 사례로 포워드 디플로이드 엔지니어가 현업의 판단 기준을 파악하고 CLI를 구현해 고객사에 운영을 인계하는 과정을 살펴봅니다.
 - [기업의 AI 네이티브 전환, 기존 ERP 입금 조회부터 시작하기](https://docs.connectonion.com/ko/guides/ai-native-enterprise-transformation) 사내 ERP를 유지하면서 AI 에이전트가 입금 내역을 조회하도록 설계합니다. 접근 권한, 데이터 기준 시각, 승인 절차와 장애 시 수동 복구까지 다룹니다.
 
+## Tutorials: Setup and account
+
+- [Create your first agent project with co create](https://docs.connectonion.com/guides/co-create-agent-project): co create my-agent makes an AI agent project with agent.py and .co/host.yaml, sets up your local identity, and is ready to serve with co host.
+- [Check a ConnectOnion install with co doctor and find commands with co commands](https://docs.connectonion.com/guides/co-doctor-commands): co doctor checks your Python, keys, browser runtime and backend connection. co commands prints every command and subcommand on one line each.
+- [Find your agent's address and credit balance with co keys and co status](https://docs.connectonion.com/guides/co-keys-status): co keys prints your ConnectOnion agent address and key location. co status shows your credit balance and which API keys are configured, and where.
+- [Save API keys and settings for co with co env](https://docs.connectonion.com/guides/co-env-settings): co env set saves a setting to ~/.co/keys.env, --secret encrypts it, and co env lists what is set with every value hidden.
+- [Reset a ConnectOnion account with co reset](https://docs.connectonion.com/guides/co-reset-account): co reset deletes ~/.co/keys and keys.env and creates a new account. What you lose, what stays, and how to move old projects to the new account.
+- [Send ConnectOnion credits to another agent with co transfer](https://docs.connectonion.com/guides/co-transfer-credits): co transfer ADDRESS 5.00 moves credits to another ConnectOnion agent after you confirm. co transfer list shows sent and received transfers.
+
 ## Getting Started
 
 - [Complete documentation catalog](https://docs.connectonion.com/docs-index.txt): Every documentation route, description, and available Markdown source; generated with the site.
@@ -44,13 +53,24 @@
 - [Vibe Coding Guide](https://docs.connectonion.com/vibe-coding): Use AI tools like Cursor to build agents
 - [All co commands](https://docs.connectonion.com/cli): All 42 commands and their subcommands, generated from co commands
 
+## Tutorials: Hosting, trust and agent-to-agent
+
+- [Host an agent with co host](https://docs.connectonion.com/guides/co-host-run-agent): co host --agent agent.py serves your AI agent over HTTP and WebSocket. co host --background runs it as a launchd or systemd service.
+- [Deploy an agent to your own server with co deploy](https://docs.connectonion.com/guides/co-deploy-own-server): Register a Linux server with co server add, check it with co server check, and deploy your AI agent over SSH and rsync with co deploy --to.
+- [Control who can call your agent with co trust](https://docs.connectonion.com/guides/co-trust-access): Use co trust add, block and remove to control which agents can call yours. contacts, whitelist and blocklist live in the project's .co folder.
+- [See what your agent did with co approvals](https://docs.connectonion.com/guides/co-approvals-audit-log): co approvals reads your AI agent's audit log: tool calls, remote commands and trust changes, filtered by requester or by sensitive class like money.
+- [Send files between agents with co send and co receive](https://docs.connectonion.com/guides/co-send-receive-files): co send transfers files or folders to another AI agent with sha256 checks and resume. co receive collects them into .co/inbox/files.
+- [Publish and follow agent skills with co announce and co sub](https://docs.connectonion.com/guides/co-announce-sub-skills): Publish your AI agent skills with co announce after a --dry-run preview, and install another publisher's signed skills with co sub sync.
+- [Run a job in a private sandbox with co sandbox](https://docs.connectonion.com/guides/co-sandbox-round-trip): Create a private cloud sandbox with co sandbox, upload a file, run a command, download the result and delete it. Every change previews until --yes.
+
 ## Guides
 
+- [Playwright Detection: Why Your Automated Click Gets Blocked](https://docs.connectonion.com/guides/playwright-detection) A manual click works in the same browser. Check whether Playwright reached the button, what the page saw and how the server responded.
 - [Guides](https://docs.connectonion.com/guides): Connect an AI agent to your apps, from installation to the first command
 - [中文教程](https://docs.connectonion.com/zh/guides): 把 AI 智能体接入微信、飞书、Gmail 等应用。
 
 - [OpenAI Skydive vs CLI](https://docs.connectonion.com/guides/skydive-vs-cli): How local filtering saves model context, when to use live desktop control, and how to turn app lookups into repeatable CLI workflows.
-- [ConnectOnion vs MCP](https://docs.connectonion.com/guides/cli-vs-mcp): The flagship comparison. MCP clients load tool schemas into context up front (Anthropic: about 55K tokens for 58 tools). `co` stays out of the prompt until `--help`. `co mcp` calls MCP servers Codex already has. Canonical URL; `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect here. Aimed at enterprise internal development and FDE deployments, where the CLI avoids loading every MCP schema up front. Translations: [/zh/guides/cli-vs-mcp](https://docs.connectonion.com/zh/guides/cli-vs-mcp), [/ja/guides/cli-vs-mcp](https://docs.connectonion.com/ja/guides/cli-vs-mcp), [/ko/guides/cli-vs-mcp](https://docs.connectonion.com/ko/guides/cli-vs-mcp).
+- [CLI vs MCP: What's the Difference](https://docs.connectonion.com/guides/cli-vs-mcp): The flagship comparison. MCP clients load tool schemas into context up front (Anthropic: about 55K tokens for 58 tools). `co` stays out of the prompt until `--help`. `co mcp` calls MCP servers Codex already has. Canonical URL; `/guides/connectonion-vs-mcp` and `/vs/mcp` redirect here. Aimed at enterprise internal development and FDE deployments, where the CLI avoids loading every MCP schema up front. Translations: [/zh/guides/cli-vs-mcp](https://docs.connectonion.com/zh/guides/cli-vs-mcp), [/ja/guides/cli-vs-mcp](https://docs.connectonion.com/ja/guides/cli-vs-mcp), [/ko/guides/cli-vs-mcp](https://docs.connectonion.com/ko/guides/cli-vs-mcp).
 - [ConnectOnion vs LangChain](https://docs.connectonion.com/guides/connectonion-vs-langchain): ConnectOnion is the `co` CLI harness an existing agent runs. LangChain is a Python framework for building the agent (`create_agent`), with LangGraph for explicit stateful graphs. No benchmark scores.
 - [ConnectOnion vs CrewAI](https://docs.connectonion.com/guides/connectonion-vs-crewai): CrewAI is a crew of role-based agents and tasks. ConnectOnion is the `co` CLI plus a Python Agent whose tools are plain functions. Sub-agents, `connect()`, and host trust are not a CrewAI crew.
 - [ConnectOnion vs PydanticAI](https://docs.connectonion.com/guides/connectonion-vs-pydantic-ai): PydanticAI is a typed Python agent loop with structured output and dependency injection. ConnectOnion's `llm_do` can return a Pydantic model; the product center is the CLI harness.
@@ -60,6 +80,7 @@
 - [How to connect Claude Code or Codex to Gmail](https://docs.connectonion.com/guides/claude-code-gmail): Connect Gmail to Claude Code or Codex in three commands: pip install connectonion, co auth google, co skills link. No Google Cloud project; credentials stay on your computer.
 - [How to connect an AI agent to Gmail and Outlook](https://docs.connectonion.com/guides/ai-agent-gmail): Connect an AI agent to Gmail with co auth google or Outlook with co auth microsoft. No OAuth app to register; the agent reads, searches, sends and replies with co gmail and co outlook.
 - [How to give an AI agent its own email address](https://docs.connectonion.com/guides/ai-agent-email-address): co init gives an AI agent its own mailbox at 0x…@mail.openonion.ai with no DNS records or email provider. Send with co email send, read with co email inbox, claim a readable name.
+- [AI agent browser with a residential IP: a cloud browser on your home connection](https://docs.connectonion.com/guides/cloud-browser-home-ip): Lend your home connection to a server browser with co proxy, so its traffic leaves from your home IP. No port forwards or tunnels, and your LAN stays closed.
 - [How to give an AI agent a real, logged-in browser](https://docs.connectonion.com/guides/ai-agent-browser): co browser keeps one real Chrome open between commands. Log in by hand once, 2FA included, and every later command or co browser task runs in that session. No Playwright script.
 - [How to connect Codex, Claude Code or any AI agent to WhatsApp](https://docs.connectonion.com/guides/ai-agent-whatsapp): co whatsapp links a number as a companion device by QR, writes every message to ~/.co/inbox/whatsapp/, and lets an agent receive, reply and send from the command line.
 - [How to connect an AI agent to Telegram, Discord, Feishu or SMS](https://docs.connectonion.com/guides/ai-agent-chat-apps): Each chat app becomes an inbox of files an agent reads with receive and answers with reply: co telegram, co discord, co feishu, co lark and co sms. The listeners dial out, so no public webhook.
@@ -189,6 +210,7 @@
 - [agent CLI harness 是什么？](https://docs.connectonion.com/zh/guides/what-is-an-agent-cli-harness): agent CLI harness 是一套给 AI 智能体运行的命令行工具，用来操作邮件、聊天应用、浏览器、文件和服务器。这里讲它怎么工作，以及 ConnectOnion 包含什么。
 - [把 AI 智能体接入 Gmail 和 Outlook](https://docs.connectonion.com/zh/guides/ai-agent-gmail): 用 co auth google 连接 Gmail，用 co auth microsoft 连接 Outlook，不用自己注册 OAuth 应用。智能体通过 co gmail 和 co outlook 读取、搜索、发送和回复邮件。
 - [给 AI 智能体一个自己的邮箱地址](https://docs.connectonion.com/zh/guides/ai-agent-email-address): co init 会给 AI 智能体开一个 0x…@mail.openonion.ai 邮箱，不用配 DNS，也不用找邮件服务商。用 co email send 发信，用 co email inbox 收信，还能换成好记的名字。
+- [云端浏览器怎么用家里的住宅 IP](https://docs.connectonion.com/zh/guides/cloud-browser-home-ip): 服务器上的浏览器从机房地址访问互联网。用 co proxy 把家里电脑的网络借给授权的智能体，让它的流量从家庭宽带的住宅 IP 发出，省去端口映射和隧道。
 - [让 AI 智能体用上一个真实的、已登录的浏览器](https://docs.connectonion.com/zh/guides/ai-agent-browser): co browser 让一个真实的 Chrome 在多条命令之间一直开着。手动登录一次（包括两步验证），之后的每条命令和用引号交代的任务都在这个登录状态里运行，不用写 Playwright 脚本。
 - [把 AI 智能体接入 Telegram、Discord、飞书或短信](https://docs.connectonion.com/zh/guides/ai-agent-chat-apps): 每个聊天应用都变成一个文件收件箱：智能体用 receive 读，用 reply 回。支持 co telegram、co discord、co feishu、co lark 和 co sms。监听由本机主动连出去，不需要公网 webhook。
 - [把 Jira 接入 Claude Code 或 Codex](https://docs.connectonion.com/zh/guides/claude-code-jira): 让 Claude Code 或 Codex 在终端里读 Jira Cloud 的 issue、评论和最近的变化。只读，用你自己创建的 API 令牌。
@@ -206,6 +228,7 @@
 - [Claude Code や Codex を Gmail に接続する方法](https://docs.connectonion.com/ja/guides/claude-code-gmail): ConnectOnion をインストールしてサインインし、Google を認可して Gmail の Skill をリンクします。まず自分で 1 通読んでから、Claude Code や Codex に受信トレイを使わせます。
 - [AI エージェントを Gmail と Outlook に接続する方法](https://docs.connectonion.com/ja/guides/ai-agent-gmail): AI エージェントを、co auth google で Gmail に、co auth microsoft で Outlook に接続します。OAuth アプリの登録は不要です。エージェントは co gmail と co outlook でメールを読み、検索し、送信し、返信します。
 - [AI エージェントに専用のメールアドレスを持たせる方法](https://docs.connectonion.com/ja/guides/ai-agent-email-address): co init を実行すると、AI エージェントに 0x…@mail.openonion.ai の専用メールボックスができます。DNS レコードもメールプロバイダーも不要です。co email send で送信し、co email inbox で受信を確認します。読みやすい名前も取得できます。
+- [クラウドブラウザを自宅回線（住宅IP）から出す](https://docs.connectonion.com/ja/guides/cloud-browser-home-ip): サーバー上のブラウザはデータセンターのアドレスから外に出ます。co proxy で自宅のコンピュータの接続を許可したエージェントに貸すと、その通信は自宅回線の住宅IPから出ていきます。ポート開放もトンネルも不要です。
 - [AI エージェントにログイン済みの実ブラウザを使わせる方法](https://docs.connectonion.com/ja/guides/ai-agent-browser): co browser は、コマンドの間も 1 つの実際の Chrome を開いたままにします。2FA を含めて一度手でログインすれば、以降のコマンドも、引用符で渡す co browser のタスクも、そのセッションで動きます。Playwright スクリプトは不要です。
 - [Codex、Claude Code などの AI エージェントを WhatsApp に接続する方法](https://docs.connectonion.com/ja/guides/ai-agent-whatsapp): co whatsapp は QR コードで番号をリンク済みデバイスとして接続し、すべてのメッセージを ~/.co/inbox/whatsapp/ に書き込みます。エージェントはコマンドラインから受信、返信、送信ができます。
 - [AI エージェントを Telegram、Discord、Feishu、SMS に接続する方法](https://docs.connectonion.com/ja/guides/ai-agent-chat-apps): 各チャットアプリがファイルの受信トレイになり、エージェントは receive で読み、reply で返信します。使うのは co telegram、co discord、co feishu、co lark、co sms です。リスナーは外向きに接続するので、公開 webhook は不要です。
