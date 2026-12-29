@@ -1294,6 +1294,51 @@ export const navigation = [
     next: { href: '/cli/onedrive', title: 'co onedrive' }
   },
   {
+    title: "Xero CLI",
+    href: '/guides/xero-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co xero","Xero CLI","Xero command line","Xero AI agent","co xero","tutorial"],
+    prev: null,
+    next: { href: '/guides/servicenow-cli', title: "ServiceNow CLI" }
+  },
+  {
+    title: "ServiceNow CLI",
+    href: '/guides/servicenow-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co servicenow","ServiceNow CLI","ServiceNow incidents command line","ServiceNow AI agent","tutorial"],
+    prev: { href: '/guides/xero-cli', title: "Xero CLI" },
+    next: { href: '/guides/google-maps-cli', title: "Google Maps CLI" }
+  },
+  {
+    title: "Google Maps CLI",
+    href: '/guides/google-maps-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co maps","Google Maps CLI","travel time command line","places search terminal","tutorial"],
+    prev: { href: '/guides/servicenow-cli', title: "ServiceNow CLI" },
+    next: { href: '/guides/ticktick-cli', title: "TickTick CLI" }
+  },
+  {
+    title: "TickTick CLI",
+    href: '/guides/ticktick-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co ticktick","TickTick CLI","TickTick command line","Dida365 CLI","tutorial"],
+    prev: { href: '/guides/google-maps-cli', title: "Google Maps CLI" },
+    next: { href: '/guides/hostaway-guesty-cli', title: "Hostaway and Guesty CLI" }
+  },
+  {
+    title: "Hostaway and Guesty CLI",
+    href: '/guides/hostaway-guesty-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Browser & Files',
+    keywords: ["co hostaway","co guesty","Hostaway CLI","Guesty CLI","short-term rental AI agent","tutorial"],
+    prev: { href: '/guides/ticktick-cli', title: "TickTick CLI" },
+    next: null
+  },
+  {
     title: 'co onedrive',
     href: '/cli/onedrive',
     icon: HiOutlineFolderOpen,
