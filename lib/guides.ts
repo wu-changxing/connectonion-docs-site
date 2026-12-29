@@ -18,6 +18,7 @@ import { deepSeekEn } from './guides-deepseek'
 import { AGENT_GUIDES } from './guides-agents'
 import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
+import { P1_INBOX_B_GUIDES } from './guides-p1-inbox'
 import { WORK_GUIDES } from './guides-work'
 import { CONNECTION_GUIDES } from './guides-connections'
 import { TERM_GUIDES } from './guides-terms'
@@ -678,6 +679,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     keywords: ['AI agent Telegram bot', 'AI agent Discord bot', 'Feishu bot AI agent', 'Lark bot', 'AI agent SMS', 'chat app AI agent CLI'],
   },
   ...APP_GUIDES,
+  ...P1_INBOX_B_GUIDES,
   ...SYNOLOGY_GUIDES,
   deepSeekEn,
   ...MATRIX_GUIDES,

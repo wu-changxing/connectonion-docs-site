@@ -759,6 +759,58 @@ export const navigation = [
     next: { href: '/guides/openclaw-gmail', title: 'OpenClaw + Gmail' }
   },
   {
+    "title": "Python + Microsoft Teams",
+    "href": "/guides/python-microsoft-teams",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "microsoft teams python agent",
+      "teams python sdk",
+      "connectonion teams"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/openclaw-jira",
+      "title": "OpenClaw + Jira"
+    }
+  },
+  {
+    "title": "OpenClaw + Jira",
+    "href": "/guides/openclaw-jira",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "openclaw jira",
+      "openclaw jira skill",
+      "co jira"
+    ],
+    "prev": {
+      "href": "/guides/python-microsoft-teams",
+      "title": "Python + Microsoft Teams"
+    },
+    "next": {
+      "href": "/guides/github-inbox-for-ai-agents",
+      "title": "GitHub inbox for AI agents"
+    }
+  },
+  {
+    "title": "GitHub inbox for AI agents",
+    "href": "/guides/github-inbox-for-ai-agents",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "github notifications ai agent",
+      "github issues ai agent",
+      "co github",
+      "github inbox cli"
+    ],
+    "prev": {
+      "href": "/guides/openclaw-jira",
+      "title": "OpenClaw + Jira"
+    },
+    "next": null
+  },
+  {
     title: 'OpenClaw + Gmail',
     href: '/guides/openclaw-gmail',
     icon: HiOutlineCommandLine,
