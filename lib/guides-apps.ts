@@ -176,8 +176,8 @@ export const APP_GUIDES: Guide[] = [
 
   {
     slug: 'claude-code-discord',
-    title: 'Discord Bot for Claude Code and Codex: Read Channels, Post and Manage a Server',
-    seoTitle: 'Discord Bot for Claude Code and Codex: Read Channels, Post and Manage a Server | ConnectOnion',
+    title: 'Discord Bot for Claude Code: Read Channels, Post and Manage a Server',
+    seoTitle: 'Discord Bot for Claude Code: Read Channels, Post and Manage a Server | ConnectOnion',
     description:
       'Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Server changes preview until you confirm.',
     answer:
@@ -217,6 +217,7 @@ export const APP_GUIDES: Guide[] = [
       ['Does it need a public address?', 'No. The bot connects out to Discord from your computer.'],
     ],
     related: [
+      ['Connect Codex to Discord', '/guides/codex-discord'],
       ['Discord CLI', '/cli/discord'],
       ['Connect Claude Code or Codex to Slack Without an MCP Server', '/guides/claude-code-slack'],
       ['Connect an AI agent to Telegram, Discord, Feishu or SMS', '/guides/ai-agent-chat-apps'],

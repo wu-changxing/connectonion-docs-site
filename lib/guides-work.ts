@@ -17,8 +17,8 @@ const img = (name: string, alt: string) => ({ src: `/guides-img/${name}.png`, al
 export const WORK_GUIDES: Guide[] = [
   {
     slug: 'claude-code-obsidian',
-    title: 'How to connect Claude Code or Codex to Obsidian',
-    seoTitle: 'Connect Claude Code or Codex to Obsidian | ConnectOnion',
+    title: 'How to connect Claude Code to Obsidian',
+    seoTitle: 'Connect Claude Code to Obsidian | ConnectOnion',
     description:
       'Let Claude Code or Codex search, read and add to your Obsidian notes from the command line. No plugin, works offline, and only in the folders you name.',
     answer:
@@ -50,6 +50,7 @@ export const WORK_GUIDES: Guide[] = [
       ['Are my notes uploaded?', '`co obsidian` works offline. The text your agent reads goes to the AI model that agent uses.'],
     ],
     related: [
+      ['Connect Codex to Obsidian', '/guides/codex-obsidian'],
       ['co obsidian reference', '/cli/obsidian'],
       ['Connect Claude Code or Codex to Notion Without an MCP Server', '/guides/claude-code-notion'],
       ['Turn meeting notes into Linear issues', '/guides/meeting-notes-to-linear-issues'],
@@ -60,8 +61,8 @@ export const WORK_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-linear',
-    title: 'Connect Claude Code or Codex to Linear Without an MCP Server',
-    seoTitle: 'Connect Claude Code or Codex to Linear Without an MCP Server | ConnectOnion',
+    title: 'Connect Claude Code to Linear Without an MCP Server',
+    seoTitle: 'Connect Claude Code to Linear Without an MCP Server | ConnectOnion',
     description:
       'Give Claude Code or Codex your Linear issues with one API key. List, search, create, update and comment from the terminal, with a preview before each change.',
     answer:
@@ -85,6 +86,7 @@ export const WORK_GUIDES: Guide[] = [
       ['Can it close an issue?', 'Yes: `co linear update ENG-123 --state Done --yes`. State names differ between teams; `co linear states --team ENG` lists them.'],
     ],
     related: [
+      ['Connect Codex to Linear', '/guides/codex-linear'],
       ['Linear CLI', '/cli/linear'],
       ['Turn meeting notes into Linear issues', '/guides/meeting-notes-to-linear-issues'],
       ['Connect Claude Code or Codex to Jira', '/guides/claude-code-jira'],
@@ -95,8 +97,8 @@ export const WORK_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-jira',
-    title: 'How to connect Claude Code or Codex to Jira',
-    seoTitle: 'Connect Claude Code or Codex to Jira | ConnectOnion',
+    title: 'How to connect Claude Code to Jira',
+    seoTitle: 'Connect Claude Code to Jira | ConnectOnion',
     description:
       'Let Claude Code or Codex read Jira Cloud issues, comments and recent changes from the terminal. Read-only, with an API token you create yourself.',
     answer:
@@ -120,6 +122,7 @@ export const WORK_GUIDES: Guide[] = [
       ['How is this different from Jira\'s MCP server?', 'An MCP server is set up in each client. `co jira` is one read-only command that any agent with a shell can run. See [CLI vs MCP](/guides/cli-vs-mcp).'],
     ],
     related: [
+      ['Connect Codex to Jira', '/guides/codex-jira'],
       ['Jira CLI', '/cli/jira'],
       ['Connect Claude Code or Codex to Linear Without an MCP Server', '/guides/claude-code-linear'],
       ['Connect Claude Code or Codex to Asana', '/guides/claude-code-asana'],
@@ -204,8 +207,8 @@ export const WORK_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-microsoft-teams',
-    title: 'How to connect Claude Code or Codex to Microsoft Teams',
-    seoTitle: 'Connect Claude Code or Codex to Microsoft Teams | ConnectOnion',
+    title: 'How to connect Claude Code to Microsoft Teams',
+    seoTitle: 'Connect Claude Code to Microsoft Teams | ConnectOnion',
     description:
       'Let Claude Code or Codex read your Teams chats and draft replies from the terminal. Work or school accounts only; channel messages are not included.',
     answer:
@@ -224,6 +227,7 @@ export const WORK_GUIDES: Guide[] = [
       ['Can it create a Teams meeting?', 'Yes, with `co outlook calendar teams`. See the [Outlook guide](/guides/claude-code-outlook).'],
     ],
     related: [
+      ['Connect Codex to Microsoft Teams', '/guides/codex-microsoft-teams'],
       ['co teams reference', '/cli/teams'],
       ['Connect Claude Code or Codex to Outlook', '/guides/claude-code-outlook'],
       ['Connect Claude Code or Codex to OneDrive', '/guides/claude-code-onedrive'],
@@ -234,8 +238,8 @@ export const WORK_GUIDES: Guide[] = [
   },
   {
     slug: 'claude-code-onedrive',
-    title: 'How to connect Claude Code or Codex to OneDrive and SharePoint',
-    seoTitle: 'Connect Claude Code or Codex to OneDrive or SharePoint | ConnectOnion',
+    title: 'How to connect Claude Code to OneDrive and SharePoint',
+    seoTitle: 'Connect Claude Code to OneDrive or SharePoint | ConnectOnion',
     description:
       'Give Claude Code or Codex a OneDrive or SharePoint sharing link. It can list the folder, download a file and upload the result from the terminal.',
     answer:
@@ -254,6 +258,7 @@ export const WORK_GUIDES: Guide[] = [
       ['Can it search my whole OneDrive?', 'No. It works with the folder or file behind a link.'],
     ],
     related: [
+      ['Connect Codex to OneDrive', '/guides/codex-onedrive'],
       ['co onedrive reference', '/cli/onedrive'],
       ['Connect Claude Code or Codex to Google Drive', '/guides/claude-code-google-drive'],
       ['Connect Claude Code or Codex to Microsoft Teams', '/guides/claude-code-microsoft-teams'],
