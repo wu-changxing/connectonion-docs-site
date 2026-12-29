@@ -1572,6 +1572,21 @@
     "description": "Give OpenClaw one small skill that uses the co commands for Gmail, Calendar, Outlook, Notion, Linear and Jira, and limit what it may run.",
     "path": "/guides/connect-openclaw-to-apps"
   },
+  "/guides/python-microsoft-teams": {
+    "title": "Microsoft Teams Python agent: read chats | ConnectOnion",
+    "description": "Build a ConnectOnion Python agent that summarizes recent Microsoft Teams chats through read-only functions, and send a reviewed follow-up from a separate script step.",
+    "path": "/guides/python-microsoft-teams"
+  },
+  "/guides/openclaw-jira": {
+    "title": "OpenClaw Jira: read-only changes digest | ConnectOnion",
+    "description": "Create an OpenClaw workspace skill that uses co jira changes to summarize updates in one Jira project and keeps track of the next starting time.",
+    "path": "/guides/openclaw-jira"
+  },
+  "/guides/github-inbox-for-ai-agents": {
+    "title": "GitHub inbox for AI agents: issues and PRs | ConnectOnion",
+    "description": "Watch a GitHub repository with the experimental co github command and hand new issues, pull requests and comments to your own agent script, without posting anything back.",
+    "path": "/guides/github-inbox-for-ai-agents"
+  },
   "/guides/openclaw-gmail": {
     "title": "OpenClaw Gmail, read-only: no Google Cloud project | ConnectOnion",
     "description": "Let OpenClaw read and search your Gmail while Google itself refuses to let it send or delete. One browser sign-in, no OAuth client file.",
