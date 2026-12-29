@@ -103,6 +103,7 @@
   "/guides/claude-code-onedrive": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/claude-code-onenote": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/claude-code-outlook": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/claude-code-scheduled-tasks": ["zh"],
   "/guides/claude-code-slack": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/claude-code-synology": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/claude-code-telegram": ["zh","ja","ko","es","fr","de","pt-br"],

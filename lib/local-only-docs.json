@@ -6,5 +6,6 @@
   "/guides/linux-onedrive-client": "zh",
   "/guides/dida365-cli": "zh",
   "/guides/dingtalk-cli-codex": "zh",
-  "/guides/codex-feishu-notify": "zh"
+  "/guides/codex-feishu-notify": "zh",
+  "/guides/claude-code-scheduled-tasks": "zh"
 }
