@@ -48,6 +48,8 @@ export type Guide = {
 
 export const GUIDES_UPDATED = '2026-09-26'
 
+import { SOCIAL_TUTORIALS } from './guides-tutorials-social'
+
 const COMPARED = '2026-12-18'
 const COMPARED_NOTE =
   'ConnectOnion claims checked against the 1.9.8 docs on this site. The other framework is described from its public documentation, linked on this page. This page does not compare accuracy, latency, or cost.'
@@ -686,6 +688,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...AGENT_GUIDES,
   ...WORK_GUIDES,
   ...CONNECTION_GUIDES,
+  ...SOCIAL_TUTORIALS,
   ...TERM_GUIDES,
   {
     slug: 'cli-for-ai-agents',

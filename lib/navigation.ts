@@ -1086,6 +1086,69 @@ export const navigation = [
     next: { href: '/cli/discord', title: 'co discord' }
   },
   {
+    title: "Bluesky CLI",
+    href: '/guides/bluesky-post-from-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Chat Apps',
+    keywords: ["co bluesky","post to Bluesky command line","Bluesky CLI","co bluesky","tutorial"],
+    prev: null,
+    next: { href: '/guides/mastodon-post-from-command-line', title: "Mastodon CLI" }
+  },
+  {
+    title: "Mastodon CLI",
+    href: '/guides/mastodon-post-from-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Chat Apps',
+    keywords: ["co mastodon","post to Mastodon command line","Mastodon CLI","toot from terminal","tutorial"],
+    prev: { href: '/guides/bluesky-post-from-command-line', title: "Bluesky CLI" },
+    next: { href: '/guides/reddit-post-from-command-line', title: "Reddit CLI" }
+  },
+  {
+    title: "Reddit CLI",
+    href: '/guides/reddit-post-from-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Chat Apps',
+    keywords: ["co reddit","post to Reddit command line","Reddit CLI","submit Reddit post terminal","tutorial"],
+    prev: { href: '/guides/mastodon-post-from-command-line', title: "Mastodon CLI" },
+    next: { href: '/guides/line-send-message-command-line', title: "LINE CLI" }
+  },
+  {
+    title: "LINE CLI",
+    href: '/guides/line-send-message-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Chat Apps',
+    keywords: ["co line","send LINE message command line","LINE CLI","LINE Messaging API terminal","tutorial"],
+    prev: { href: '/guides/reddit-post-from-command-line', title: "Reddit CLI" },
+    next: { href: '/guides/qq-bot-send-message-command-line', title: "QQ bot CLI" }
+  },
+  {
+    title: "QQ bot CLI",
+    href: '/guides/qq-bot-send-message-command-line',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Chat Apps',
+    keywords: ["co qq","QQ bot CLI","send QQ message command line","QQ bot API","tutorial"],
+    prev: { href: '/guides/line-send-message-command-line', title: "LINE CLI" },
+    next: { href: '/guides/dingtalk-search-colleagues-cli', title: "DingTalk CLI" }
+  },
+  {
+    title: "DingTalk CLI",
+    href: '/guides/dingtalk-search-colleagues-cli',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Chat Apps',
+    keywords: ["co dingtalk","DingTalk CLI","dws CLI","search DingTalk colleagues","tutorial"],
+    prev: { href: '/guides/qq-bot-send-message-command-line', title: "QQ bot CLI" },
+    next: { href: '/guides/read-sms-from-terminal', title: "Tutorial: read SMS" }
+  },
+  {
+    title: "Tutorial: read SMS",
+    href: '/guides/read-sms-from-terminal',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Chat Apps',
+    keywords: ["co sms","read SMS from terminal","SMS CLI","Android SMS to computer","co sms","tutorial"],
+    prev: { href: '/guides/dingtalk-search-colleagues-cli', title: "DingTalk CLI" },
+    next: null
+  },
+  {
     title: 'co discord',
     href: '/cli/discord',
     icon: VscComment,
