@@ -1,3 +1,4 @@
+import { homeIpEn } from './guides-cloud-browser-home-ip'
 import { WORKSPACE_EN } from './guides-workspace'
 /**
  * Question-shaped guides: one page per thing people ask Google, Gemini or
@@ -12,14 +13,19 @@ import { WORKSPACE_EN } from './guides-workspace'
  * the framework repo. Check `co <command> --help` before adding a claim.
  */
 
+import { SETUP_TUTORIALS } from './guides-tutorials-setup'
 import { NOTION_EN } from './guides-notion-matrix'
 import { SYNOLOGY_GUIDES } from './guides-synology'
+import { AGENTS_TUTORIALS } from './guides-tutorials-agents'
 import { deepSeekEn } from './guides-deepseek'
 import { AGENT_GUIDES } from './guides-agents'
+import { TOOLS_TUTORIALS } from './guides-tutorials-tools'
 import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
+import { AUTOMATE_TUTORIALS } from './guides-tutorials-automate'
 import { WORK_GUIDES } from './guides-work'
 import { CONNECTION_GUIDES } from './guides-connections'
+import { WORK_APPS_TUTORIALS } from './guides-tutorials-work-apps'
 import { TERM_GUIDES } from './guides-terms'
 
 /** `image.src` is a path under public/. */
@@ -36,6 +42,8 @@ export type Guide = {
   answer: string
   /** Independent cases instead of sequential instructions. */
   collection?: boolean
+  /** Standalone article with its own headings, without step numbers or installation boilerplate. */
+  article?: { faq: string; related: string }
   steps: GuideStep[]
   faq: [string, string][]
   related: [string, string][]
@@ -591,6 +599,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     ],
     keywords: ['AI agent email address', 'email for AI agent', 'agent mailbox', 'AI agent send email without DNS', 'agent inbox'],
   },
+  homeIpEn,
   {
     slug: 'ai-agent-browser',
     title: 'How to give an AI agent a real, logged-in browser',
@@ -680,12 +689,17 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     keywords: ['AI agent Telegram bot', 'AI agent Discord bot', 'Feishu bot AI agent', 'Lark bot', 'AI agent SMS', 'chat app AI agent CLI'],
   },
   ...APP_GUIDES,
+  ...SETUP_TUTORIALS,
   ...SYNOLOGY_GUIDES,
+  ...AGENTS_TUTORIALS,
   deepSeekEn,
   ...MATRIX_GUIDES,
+  ...TOOLS_TUTORIALS,
   ...NOTION_EN,
   ...WORKSPACE_EN,
+  ...AUTOMATE_TUTORIALS,
   ...AGENT_GUIDES,
+  ...WORK_APPS_TUTORIALS,
   ...WORK_GUIDES,
   ...MICROSOFT_FILES_TUTORIALS,
   ...CONNECTION_GUIDES,
@@ -750,8 +764,8 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   },
   {
     slug: 'cli-vs-mcp',
-    title: 'ConnectOnion vs MCP',
-    seoTitle: 'CLI vs MCP for AI Agents: Which to Use | ConnectOnion',
+    title: "CLI vs MCP: What's the Difference",
+    seoTitle: "CLI vs MCP: What's the Difference | ConnectOnion",
     description: 'Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.',
     answer:
       'Choose a CLI when your agent can run a shell command and you want a workflow you can repeat in a terminal. Choose MCP when a client needs to discover tools from a server through a shared protocol. You can combine them with `co mcp`. The context cost depends on which tool definitions the client loads before a task and which it fetches on demand.',
@@ -937,14 +951,14 @@ export function guideMarkdownParts(g: Guide, lang: keyof typeof MARKDOWN_HEADING
   const out = [`# ${g.title}`, '', g.answer, '']
   if (g.steps.some((s) => s.code?.includes('pip install'))) out.push(headings.python, '')
   g.steps.forEach((s, i) => {
-    out.push(`## ${i + 1}. ${s.name}`, '', s.text, '')
+    out.push(`## ${g.article ? '' : `${i + 1}. `}${s.name}`, '', s.text, '')
     if (s.code) out.push('```' + (s.lang || 'bash'), s.code, '```', '')
     if (s.image) out.push(`![${s.image.alt}](https://docs.connectonion.com${s.image.src})`, '')
   })
-  out.push(`## ${headings.faq}`, '')
+  out.push(`## ${g.article?.faq ?? headings.faq}`, '')
   for (const [q, a] of g.faq) out.push(`### ${q}`, '', a, '')
-  const related = [`## ${headings.related}`, '']
-  for (const [t, h] of g.related) related.push(`- [${t}](https://docs.connectonion.com${h})`)
+  const related = [`## ${g.article?.related ?? headings.related}`, '']
+  for (const [t, h] of g.related) related.push(`- [${t}](${h.startsWith('https://') ? h : `https://docs.connectonion.com${h}`})`)
   return { body: out.join('\n') + '\n', related: related.join('\n') + '\n' }
 }
 

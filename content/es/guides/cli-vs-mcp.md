@@ -1,10 +1,10 @@
 ---
 title: "CLI vs MCP para agentes de IA: herramientas y costo de contexto | ConnectOnion"
 description: "Compara los comandos de shell y las herramientas MCP para un agente de IA. Mira cómo afecta el descubrimiento a la ventana de contexto y cuándo llamar a un servidor MCP existente desde una CLI."
-heading: "ConnectOnion vs MCP"
+heading: "CLI vs MCP: diferencias para agentes de IA"
 lead: "Compara los comandos de shell y las herramientas MCP para un agente de IA. Mira cómo afecta el descubrimiento de herramientas a la ventana de contexto y cuándo llamar a un servidor MCP existente desde una CLI."
 source: "97f1872080c7"
-anchors: ["context-schemas-up-front-or-help-when-needed","composing-with-a-shell-not-a-tool-list","auth-sessions-and-what-you-can-see-locally","security-who-wrote-the-text-your-agent-reads","connectonion-can-call-mcp-and-mcp-can-call-co","when-to-use-which","cli-vs-gui-desktop-app-for-ai-agents","faq","claude-code-gui-vs-terminal-or-codex-app-vs-cli-what-affects-token-use","should-i-uninstall-mcp","where-do-the-token-numbers-come-from","does-co-mcp-replace-the-mcp-client-inside-claude-code","can-i-pipe-a-co-command","which-page-is-canonical","related"]
+anchors: ["context-schemas-up-front-or-help-when-needed","composing-with-a-shell-not-a-tool-list","auth-sessions-and-what-you-can-see-locally","security-who-wrote-the-text-your-agent-reads","connectonion-can-call-mcp-and-mcp-can-call-co","when-to-use-which","cli-vs-gui-desktop-app-for-ai-agents","faq","diferencia-entre-cli-y-mcp","claude-code-gui-vs-terminal-or-codex-app-vs-cli-what-affects-token-use","should-i-uninstall-mcp","where-do-the-token-numbers-come-from","does-co-mcp-replace-the-mcp-client-inside-claude-code","can-i-pipe-a-co-command","which-page-is-canonical","related"]
 ---
 
 Elige una CLI cuando tu agente pueda ejecutar un comando de shell y quieras un flujo de trabajo que puedas repetir en una terminal. Elige MCP cuando un cliente necesite descubrir las herramientas de un servidor mediante un protocolo compartido. Puedes combinarlos con `co mcp`. El costo de contexto depende de qué definiciones de herramientas carga el cliente antes de una tarea y cuáles pide sobre la marcha.
@@ -78,6 +78,10 @@ co gmail search "subject:invoice"
 ```
 
 ## Preguntas frecuentes
+
+### ¿Cuál es la diferencia entre CLI y MCP?
+
+Una CLI es una interfaz de línea de comandos. MCP es un protocolo que permite a un cliente consultar qué herramientas ofrece un servidor y llamarlas. Por ejemplo, para leer el correo, un agente puede ejecutar un comando en la terminal o pedirle a un servidor MCP que consulte la bandeja de entrada. Con `co mcp` también puedes llamar a esas herramientas desde la terminal.
 
 ### GUI de Claude Code vs terminal, o app de Codex vs CLI: ¿qué afecta al uso de tokens?
 
