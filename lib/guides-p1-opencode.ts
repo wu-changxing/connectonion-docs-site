@@ -90,7 +90,7 @@ export const P1_OPENCODE_GUIDES: Guide[] = [
     "title": "How to inspect a web page and its network requests with OpenCode",
     "seoTitle": "OpenCode browser: inspect failed page requests | ConnectOnion",
     "description": "Add a reusable OpenCode command that loads a documentation or staging page with co browser, records its network requests and reports missing content.",
-    "answer": "Create an OpenCode command in `.opencode/commands/` that tells OpenCode to open a URL in its own `co browser` tab, read the page and list network requests. You keep the tab open afterwards if you want to inspect the page yourself.",
+    "answer": "Create an OpenCode command in `~/.config/opencode/commands/` that tells OpenCode to open a URL in its own `co browser` tab, read the page and list network requests. You keep the tab open afterwards if you want to inspect the page yourself.",
     "steps": [
       {
         "name": "Install ConnectOnion",
