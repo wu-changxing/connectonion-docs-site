@@ -1357,6 +1357,26 @@
     "description": "Upload and download Google Drive files from a Linux or Mac terminal without creating a Google Cloud project. Compare co gdrive with rclone and Google's gwscli.",
     "path": "/guides/google-drive-command-line"
   },
+  "/guides/cursor-google-drive": {
+    "title": "Cursor + Google Drive: compare code to a spec | ConnectOnion",
+    "description": "Download a specification from Google Drive with co gdrive, compare it with your API routes in a local Cursor agent, and upload review notes yourself.",
+    "path": "/guides/cursor-google-drive"
+  },
+  "/guides/cursor-browser": {
+    "title": "Cursor browser control: test a local form | ConnectOnion",
+    "description": "Use co browser from Cursor to load a local contact form at a narrow width, enter an invalid value, and compare the displayed error with your component code.",
+    "path": "/guides/cursor-browser"
+  },
+  "/guides/cursor-outlook": {
+    "title": "Cursor + Outlook: test code with attachments | ConnectOnion",
+    "description": "Find a customer's sample file in Outlook, download the attachment with co outlook, reproduce the parser error in Cursor, and prepare a reply draft.",
+    "path": "/guides/cursor-outlook"
+  },
+  "/guides/cursor-microsoft-teams": {
+    "title": "Cursor + Microsoft Teams: use meeting chats | ConnectOnion",
+    "description": "Read a Microsoft Teams meeting chat with co teams, use the decisions while editing your UI in Cursor, and preview a summary for the same chat.",
+    "path": "/guides/cursor-microsoft-teams"
+  },
   "/guides/claude-code-figma": {
     "title": "Figma CLI for Claude Code and Codex (experimental) | ConnectOnion",
     "description": "Let Claude Code or Codex read a Figma file, its comments and components from the terminal. Read-only and experimental. When to use Figma's MCP server instead.",

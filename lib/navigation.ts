@@ -525,6 +525,74 @@ export const navigation = [
     next: { href: '/guides/claude-code-figma', title: 'Claude Code or Codex + Figma' }
   },
   {
+    "title": "Cursor + Google Drive: compare code to a spec",
+    "href": "/guides/cursor-google-drive",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "cursor google drive",
+      "cursor google drive integration",
+      "co gdrive"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/cursor-browser",
+      "title": "Cursor browser control: test a local form"
+    }
+  },
+  {
+    "title": "Cursor browser control: test a local form",
+    "href": "/guides/cursor-browser",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "cursor browser",
+      "cursor browser control",
+      "co browser"
+    ],
+    "prev": {
+      "href": "/guides/cursor-google-drive",
+      "title": "Cursor + Google Drive: compare code to a spec"
+    },
+    "next": {
+      "href": "/guides/cursor-outlook",
+      "title": "Cursor + Outlook: test code with attachments"
+    }
+  },
+  {
+    "title": "Cursor + Outlook: test code with attachments",
+    "href": "/guides/cursor-outlook",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "x"
+    ],
+    "prev": {
+      "href": "/guides/cursor-browser",
+      "title": "Cursor browser control: test a local form"
+    },
+    "next": {
+      "href": "/guides/cursor-microsoft-teams",
+      "title": "Cursor + Microsoft Teams: use meeting chats"
+    }
+  },
+  {
+    "title": "Cursor + Microsoft Teams: use meeting chats",
+    "href": "/guides/cursor-microsoft-teams",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "cursor microsoft teams",
+      "cursor teams integration",
+      "co teams"
+    ],
+    "prev": {
+      "href": "/guides/cursor-outlook",
+      "title": "Cursor + Outlook: test code with attachments"
+    },
+    "next": null
+  },
+  {
     title: 'Claude Code or Codex + Figma',
     href: '/guides/claude-code-figma',
     icon: HiOutlineCommandLine,
