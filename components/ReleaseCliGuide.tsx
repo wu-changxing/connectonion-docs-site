@@ -11,8 +11,15 @@ import { PREVIEW_VERSION, STABLE_VERSION } from '../lib/version'
 export type CliGuideName = 'browser' | 'env' | 'environment' | 'init' | 'setup' | 'skills' | 'create' | 'gmail' | 'email' | 'gdrive' | 'synology' | 'outlook' | 'onenote' | 'whatsapp' | 'schedule' | 'gcalendar' | 'telegram' | 'feishu' | 'sms' | 'proxy' | 'server' | 'youtube' | 'commands' | 'discord' | 'wiki-help' | 'rem' | 'benchmark' | 'tiktok' | 'audit' | 'search' | 'slack' | 'mcp' | 'notion' | 'jira' | 'gsheet' | 'onedrive' | 'linear' | 'asana' | 'obsidian' | 'teams' | 'wechat' | 'granola' | 'canny' | 'gsc' | 'github' | 'imessage' | 'experimental-integrations'
 
 /** A guide for a command that ships only in the current preview says so, with the exact pin. */
-export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl }: { name: CliGuideName; preview?: boolean; intro?: React.ReactNode; reviewUrl?: string }) {
-  const markdown = fs.readFileSync(path.join(process.cwd(), 'public', 'cli', `${name}.md`), 'utf8')
+export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl, transformMarkdown }: {
+  name: CliGuideName
+  preview?: boolean
+  intro?: React.ReactNode
+  reviewUrl?: string
+  transformMarkdown?: (source: string) => string
+}) {
+  const source = fs.readFileSync(path.join(process.cwd(), 'public', 'cli', `${name}.md`), 'utf8')
+  const markdown = transformMarkdown ? transformMarkdown(source) : source
   const copyable = ['init', 'setup', 'create', 'skills', 'email'].includes(name)
   const siteMarkdown = ((reviewUrl || preview) ? markdown.replace(/^> \*\*(?:Unreleased change\.|Preview [^*]+)\*\*.*\n\n/, '') : markdown)
     .replaceAll('](auth.md)', '](/cli/auth)')
@@ -40,7 +47,12 @@ export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl }: { n
           ) : (
             <Link href="/releases" className="text-green-700 underline">ConnectOnion {STABLE_VERSION}</Link>
           )}
-          <CopyMarkdownButton markdownPath={`/cli/${name}.md`} filename={`${name}.md`} floatingMobile={false} showMobileLabel={name === 'rem' || copyable} />
+          <CopyMarkdownButton
+            {...(transformMarkdown ? { content: markdown } : { markdownPath: `/cli/${name}.md` })}
+            filename={`${name}.md`}
+            floatingMobile={false}
+            showMobileLabel={name === 'rem' || copyable}
+          />
         </div>
         {/* A site-owned note above the synced guide: the guide text is copied
             verbatim from the CLI, so anything the site adds goes here, not into it. */}

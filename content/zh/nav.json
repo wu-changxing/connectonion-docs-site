@@ -34,6 +34,7 @@
   "/guides/claude-code-gmail": "Claude Code、Codex 接入 Gmail",
   "/guides/ai-agent-gmail": "智能体接入 Gmail 和 Outlook",
   "/guides/ai-agent-email-address": "给智能体一个邮箱地址",
+  "/guides/cloud-browser-home-ip": "云端浏览器怎么用家里的住宅 IP",
   "/guides/ai-agent-browser": "给智能体一个已登录的浏览器",
   "/guides/ai-agent-whatsapp": "智能体接入 WhatsApp",
   "/guides/ai-agent-chat-apps": "Telegram、Discord、飞书、短信",
