@@ -777,6 +777,20 @@ export const navigation = [
     next: { href: '/guides/claude-code-google-search-console', title: 'Claude Code or Codex + Search Console' }
   },
   {
+    "title": "Grok Bot + Outlook",
+    "href": "/guides/grok-bot-outlook",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "grok bot outlook",
+      "grok bot outlook calendar",
+      "grok bot microsoft 365",
+      "co outlook"
+    ],
+    "prev": null,
+    "next": null
+  },
+  {
     title: 'Claude Code or Codex + Search Console',
     href: '/guides/claude-code-google-search-console',
     icon: HiOutlineCommandLine,
