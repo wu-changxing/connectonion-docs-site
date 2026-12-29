@@ -1,3 +1,4 @@
+import { P1_PYTHON_GUIDES } from './guides-p1-python'
 import { WORKSPACE_EN } from './guides-workspace'
 /**
  * Question-shaped guides: one page per thing people ask Google, Gemini or
@@ -18,7 +19,6 @@ import { deepSeekEn } from './guides-deepseek'
 import { AGENT_GUIDES } from './guides-agents'
 import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
-import { P1_PYTHON_GUIDES } from './guides-p1-python'
 import { WORK_GUIDES } from './guides-work'
 import { CONNECTION_GUIDES } from './guides-connections'
 import { TERM_GUIDES } from './guides-terms'
@@ -679,7 +679,6 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     keywords: ['AI agent Telegram bot', 'AI agent Discord bot', 'Feishu bot AI agent', 'Lark bot', 'AI agent SMS', 'chat app AI agent CLI'],
   },
   ...APP_GUIDES,
-  ...P1_PYTHON_GUIDES,
   ...SYNOLOGY_GUIDES,
   deepSeekEn,
   ...MATRIX_GUIDES,
@@ -914,6 +913,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     checked: 'Commands checked against ConnectOnion 1.9.8. The command list example runs without a connected account.',
   },
   ...COMPARISONS,
+  ...P1_PYTHON_GUIDES,
 ]
 
 export function getGuide(slug: string): Guide {
