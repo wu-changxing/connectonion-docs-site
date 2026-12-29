@@ -1,5 +1,6 @@
 import { ContentNavigation } from '../ContentNavigation'
 import { CliGuideBody } from '../CliGuideBody'
+import { CommandGuides } from '../CommandGuides'
 import { InstallConnectOnion } from '../InstallConnectOnion'
 import { DocHeader } from './DocHeader'
 import { LanguageLinks } from './LanguageLinks'
@@ -87,6 +88,7 @@ export function TranslatedDoc({ doc }: { doc: Doc }) {
         <LanguageLinks englishPath={englishPath} current={locale} label={t.alsoIn} />
         {installFirst && <InstallConnectOnion lang={locale} synology={synology} />}
         <CliGuideBody html={html} />
+        {englishPath.startsWith('/cli/') && <CommandGuides name={englishPath.slice('/cli/'.length)} locale={locale} />}
         {isGuide && !installFirst && !page.body.includes('pip install --pre connectonion') && <InstallConnectOnion lang={locale} />}
         <ContentNavigation installShown={installFirst} />
       </div>
