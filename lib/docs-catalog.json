@@ -671,6 +671,21 @@
     "description": "OpenCode finds the co skills on its own, so it can use Gmail, Slack, Notion and YouTube with no plugin or MCP server. Tested with a free model.",
     "path": "/guides/connect-opencode-to-apps"
   },
+  "/guides/opencode-obsidian": {
+    "title": "OpenCode + Obsidian: search and cite notes | ConnectOnion",
+    "description": "Add a /notes command to OpenCode that searches an Obsidian folder with co obsidian and cites the note path behind each answer.",
+    "path": "/guides/opencode-obsidian"
+  },
+  "/guides/opencode-jira": {
+    "title": "OpenCode + Jira: read recent issue changes | ConnectOnion",
+    "description": "Give OpenCode a read-only Jira subagent that uses co jira changes to show what changed since your last work session.",
+    "path": "/guides/opencode-jira"
+  },
+  "/guides/opencode-linear": {
+    "title": "OpenCode + Linear: plan your assigned issues | ConnectOnion",
+    "description": "List the Linear issues assigned to you from OpenCode, plan a fix with the plan agent, and preview a comment without adding an MCP server.",
+    "path": "/guides/opencode-linear"
+  },
   "/guides/connect-hermes-agent-to-apps": {
     "title": "Connect Hermes Agent to your apps from the CLI | ConnectOnion",
     "description": "Point Hermes Agent at the co skills with one setting, so it can use Gmail, Slack, Notion and more from its shell. Includes what to know before running cron jobs.",
