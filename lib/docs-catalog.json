@@ -676,6 +676,11 @@
     "description": "Point Hermes Agent at the co skills with one setting, so it can use Gmail, Slack, Notion and more from its shell. Includes what to know before running cron jobs.",
     "path": "/guides/connect-hermes-agent-to-apps"
   },
+  "/guides/hermes-agent-obsidian": {
+    "title": "Hermes Agent + Obsidian: weekly notes digest | ConnectOnion",
+    "description": "Point Hermes Agent at selected folders of an Obsidian vault and schedule a weekly digest that remembers where the previous run stopped.",
+    "path": "/guides/hermes-agent-obsidian"
+  },
   "/guides/wechat-ai-agent": {
     "title": "Connect WeChat to Codex, Claude Code, Hermes or OpenClaw",
     "description": "Two ways to connect WeChat to an AI agent: message Codex, Claude Code, Hermes or OpenClaw from WeChat, or let the agent read your chats. What each needs.",
