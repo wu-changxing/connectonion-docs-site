@@ -666,6 +666,36 @@
     "description": "Codex can use Gmail, Slack, Notion and YouTube through the co command, but its sandbox blocks the network. One narrow rule fixes that. Tested steps.",
     "path": "/guides/connect-codex-to-apps"
   },
+  "/guides/codex-confluence": {
+    "title": "Codex Confluence: publish a change decision | ConnectOnion",
+    "description": "Have Codex read a Confluence design page in a read-only session, then turn the reviewed Git diff into a new Confluence page that you approve before publishing.",
+    "path": "/guides/codex-confluence"
+  },
+  "/guides/codex-gitlab": {
+    "title": "Codex GitLab: fix a failed pipeline | ConnectOnion",
+    "description": "Pass a GitLab CI job log to Codex, try the fix in a separate Codex worktree, review the local diff, and preview a merge request without letting Codex publish it.",
+    "path": "/guides/codex-gitlab"
+  },
+  "/guides/codex-figma": {
+    "title": "Codex Figma: map designs to components | ConnectOnion",
+    "description": "Attach a screenshot to a read-only Codex session, have Codex map Figma components to existing UI code, then fork the conversation to implement the screen.",
+    "path": "/guides/codex-figma"
+  },
+  "/guides/codex-salesforce": {
+    "title": "Codex Salesforce: generate test fixtures | ConnectOnion",
+    "description": "Use a non-interactive Codex run with a JSON Schema to inspect your Salesforce fields and produce synthetic test fixtures, then preview any approved CRM change separately.",
+    "path": "/guides/codex-salesforce"
+  },
+  "/guides/codex-shopify": {
+    "title": "Codex Shopify: check order status code | ConnectOnion",
+    "description": "Capture Shopify products and orders, pipe each snapshot into a read-only Codex run, and resume the product review to propose changes to your storefront code.",
+    "path": "/guides/codex-shopify"
+  },
+  "/guides/codex-lark": {
+    "title": "Codex Lark: investigate a bug report | ConnectOnion",
+    "description": "Read a bug report sent to your Lark bot, pipe the conversation log into a read-only Codex run, and send the drafted reply yourself after checking it.",
+    "path": "/guides/codex-lark"
+  },
   "/guides/connect-opencode-to-apps": {
     "title": "Connect OpenCode to your apps from the CLI | ConnectOnion",
     "description": "OpenCode finds the co skills on its own, so it can use Gmail, Slack, Notion and YouTube with no plugin or MCP server. Tested with a free model.",

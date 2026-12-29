@@ -327,6 +327,119 @@ export const navigation = [
     next: { href: '/guides/connect-opencode-to-apps', title: 'OpenCode + your apps' }
   },
   {
+    "title": "Codex + Confluence",
+    "href": "/guides/codex-confluence",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex confluence",
+      "codex confluence cli",
+      "co confluence"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/codex-gitlab",
+      "title": "Codex + GitLab"
+    }
+  },
+  {
+    "title": "Codex + GitLab",
+    "href": "/guides/codex-gitlab",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex gitlab",
+      "codex gitlab ci",
+      "gitlab pipeline codex",
+      "co gitlab"
+    ],
+    "prev": {
+      "href": "/guides/codex-confluence",
+      "title": "Codex + Confluence"
+    },
+    "next": {
+      "href": "/guides/codex-figma",
+      "title": "Codex + Figma"
+    }
+  },
+  {
+    "title": "Codex + Figma",
+    "href": "/guides/codex-figma",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex figma",
+      "codex figma cli",
+      "figma to code codex",
+      "co figma"
+    ],
+    "prev": {
+      "href": "/guides/codex-gitlab",
+      "title": "Codex + GitLab"
+    },
+    "next": {
+      "href": "/guides/codex-salesforce",
+      "title": "Codex + Salesforce"
+    }
+  },
+  {
+    "title": "Codex + Salesforce",
+    "href": "/guides/codex-salesforce",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex salesforce",
+      "codex salesforce cli",
+      "salesforce soql codex",
+      "co salesforce"
+    ],
+    "prev": {
+      "href": "/guides/codex-figma",
+      "title": "Codex + Figma"
+    },
+    "next": {
+      "href": "/guides/codex-shopify",
+      "title": "Codex + Shopify"
+    }
+  },
+  {
+    "title": "Codex + Shopify",
+    "href": "/guides/codex-shopify",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex shopify",
+      "codex shopify cli",
+      "shopify orders codex",
+      "co shopify"
+    ],
+    "prev": {
+      "href": "/guides/codex-salesforce",
+      "title": "Codex + Salesforce"
+    },
+    "next": {
+      "href": "/guides/codex-lark",
+      "title": "Codex + Lark"
+    }
+  },
+  {
+    "title": "Codex + Lark",
+    "href": "/guides/codex-lark",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "codex lark",
+      "codex lark bot",
+      "lark cli",
+      "co lark"
+    ],
+    "prev": {
+      "href": "/guides/codex-shopify",
+      "title": "Codex + Shopify"
+    },
+    "next": null
+  },
+  {
     title: 'OpenCode + your apps',
     href: '/guides/connect-opencode-to-apps',
     icon: HiOutlineCommandLine,
