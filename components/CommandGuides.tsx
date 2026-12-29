@@ -15,7 +15,8 @@ export function CommandGuides({ name, locale = 'en' }: { name: string; locale?: 
   if (!guides.length) return null
   return (
     <section aria-labelledby="command-guides" className="mt-12 mb-10">
-      <h2 id="command-guides" className="heading-2">{ui(locale).guides}</h2>
+      {/* Same size as the other section headings on the page, which .blog-prose sets. */}
+      <h2 id="command-guides" className="heading-2" style={{ fontSize: 'var(--oo-text-2xl)' }}>{ui(locale).guides}</h2>
       <ul className="mt-4 list-disc space-y-2 pl-6">
         {guides.map(({ href, title }) => (
           <li key={href}><Link href={href} className="underline underline-offset-4">{title}</Link></li>
