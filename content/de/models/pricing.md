@@ -10,7 +10,7 @@ anchors: ["how-managed-keys-work","add-credits-to-your-account","openai-models",
 ## So funktionieren verwaltete Schlüssel
 
 - **1.**: Lade dein Konto mit Guthaben auf: [Guthaben hier kaufen](https://o.openonion.ai/purchase) oder `co purchase` ausführen
-- **2.**: Nutze ein beliebiges Modell mit dem Präfix `co/`: `model="co/gpt-5"`
+- **2.**: Nutze ein beliebiges Modell mit dem Präfix `co/`: `model="co/gemini-3.6-flash"`
 - **3.**: Das Guthaben wird pro Token zu den offiziellen API-Preisen abgerechnet. Es verfällt nicht.
 
 ### Dein Konto mit Guthaben aufladen
@@ -21,34 +21,26 @@ Es gibt einen kostenlosen Einstieg: Gib unserem GitHub-Repo einen Stern und beko
 
 | Modell | Eingabe / 1M Tokens | Ausgabe / 1M Tokens | Ideal für |
 | --- | --- | --- | --- |
-| `gpt-5` | $1.25 | $10.00 | Programmieren, Agenten-Aufgaben |
-| `gpt-5-mini` | $0.25 | $2.00 | Schnell, günstig |
-| `gpt-5-nano` | $0.05 | $0.40 | Günstigstes OpenAI-Modell |
 | `gpt-4o` | $2.50 | $10.00 | Flaggschiff der vorigen Generation |
 | `gpt-4o-mini` | $0.15 | $0.60 | Bestes Preis-Leistungs-Verhältnis |
-| `o4-mini` | $1.10 | $4.40 | Reasoning |
 
 ## Google-Gemini-Modelle
 
 | Modell | Eingabe / 1M Tokens | Ausgabe / 1M Tokens | Ideal für |
 | --- | --- | --- | --- |
-| `gemini-3.7-flash` Standard | $0.75 | $3.75 | Standardmodell, Einführungspreis bis 2026-12-31, danach $1.50 / $7.50 |
-| `gemini-3.6-flash` | $1.50 | $7.50 | Früherer Standard, schnelles Gemini ($0.15 aus dem Cache) |
+| `gemini-3.6-flash` Standard | $1.50 | $7.50 | Standardmodell. Bis 2026-12-31: $0.75 / $3.75 |
+| `gemini-3.8-flash` | $1.50 | $7.50 | Neuestes schnelles Gemini. Bis 2026-12-31: $0.75 / $3.75 |
+| `gemini-3.7-flash` | $1.50 | $7.50 | Früheres schnelles Gemini. Bis 2026-12-31: $0.75 / $3.75 |
 | `gemini-3.5-flash` | $1.50 | $9.00 | Früheres schnelles Gemini |
-| `gemini-3-pro-preview` | $2.00 | $12.00 | Reasoning auf dem neuesten Stand |
 | `gemini-2.5-pro` | $1.25 | $10.00 | Stark multimodal, 2M Kontext |
-| `gemini-2.5-flash` | $0.15 | $0.60 | Beste Leistung für den Preis |
-| `gemini-2.0-flash` | $0.10 | $0.40 | Arbeitstier der vorigen Generation |
+| `gemini-2.5-flash` | $0.30 | $2.50 | Beste Leistung für den Preis |
 
 ## Anthropic-Claude-Modelle
 
 | Modell | Eingabe / 1M Tokens | Ausgabe / 1M Tokens | Ideal für |
 | --- | --- | --- | --- |
 | `claude-opus-4-5` | $5.00 | $25.00 | Am leistungsfähigsten |
-| `claude-sonnet-4-5` | $3.00 | $15.00 | Beste Balance |
 | `claude-haiku-4-5` | $1.00 | $5.00 | Schnellstes Claude |
-| `claude-opus-4-1` | $15.00 | $75.00 | Spezialisiertes Reasoning |
-| `claude-sonnet-4` | $3.00 | $15.00 | Vorige Generation |
 
 ## Häufige Fragen
 
