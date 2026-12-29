@@ -30,6 +30,8 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/claude-code-slack', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-telegram', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-discord', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/opencode-discord', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/guides/opencode-browser', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-google-drive', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/claude-code-synology', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/synology-mcp', priority: 0.9, changeFrequency: 'monthly' },

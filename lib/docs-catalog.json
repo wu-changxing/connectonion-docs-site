@@ -626,6 +626,16 @@
     "description": "Set up a Discord bot with co discord setup, then let Claude Code or Codex read channels, post messages and manage a server. Server changes preview until you confirm.",
     "path": "/guides/claude-code-discord"
   },
+  "/guides/opencode-discord": {
+    "title": "OpenCode + Discord: build a FAQ from questions | ConnectOnion",
+    "description": "Create an OpenCode primary agent that reads pinned messages and recent Discord history through the experimental co discord bot commands and drafts a FAQ in chat.",
+    "path": "/guides/opencode-discord"
+  },
+  "/guides/opencode-browser": {
+    "title": "OpenCode browser: inspect failed page requests | ConnectOnion",
+    "description": "Add a reusable OpenCode command that loads a documentation or staging page with co browser, records its network requests and reports missing content.",
+    "path": "/guides/opencode-browser"
+  },
   "/guides/claude-code-google-drive": {
     "title": "Google Drive CLI for Claude Code or Codex | ConnectOnion",
     "description": "Use the Google Drive CLI (gdrive CLI) from Claude Code or Codex to upload and download large files. Docs arrive as Markdown; file bytes stay out of the model context.",
