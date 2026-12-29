@@ -149,6 +149,41 @@
     "description": "A Google Drive CLI and gdrive CLI for large-file upload and download. co gdrive get resumes after an interruption. Files stay on disk, outside an MCP payload or a model context window.",
     "path": "/cli/gdrive"
   },
+  "/guides/co-host-run-agent": {
+    "title": "Host an AI agent locally with co host | ConnectOnion",
+    "description": "co host --agent agent.py serves your AI agent over HTTP and WebSocket. co host --background runs it as a launchd or systemd service.",
+    "path": "/guides/co-host-run-agent"
+  },
+  "/guides/co-deploy-own-server": {
+    "title": "Deploy an AI agent to your own server | ConnectOnion",
+    "description": "Register a Linux server with co server add, check it with co server check, and deploy your AI agent over SSH and rsync with co deploy --to.",
+    "path": "/guides/co-deploy-own-server"
+  },
+  "/guides/co-trust-access": {
+    "title": "Control AI agent access with co trust | ConnectOnion",
+    "description": "Use co trust add, block and remove to control which agents can call yours. contacts, whitelist and blocklist live in the project's .co folder.",
+    "path": "/guides/co-trust-access"
+  },
+  "/guides/co-approvals-audit-log": {
+    "title": "Audit what your AI agent did with co approvals | ConnectOnion",
+    "description": "co approvals reads your AI agent's audit log: tool calls, remote commands and trust changes, filtered by requester or by sensitive class like money.",
+    "path": "/guides/co-approvals-audit-log"
+  },
+  "/guides/co-send-receive-files": {
+    "title": "Send files between AI agents with co send | ConnectOnion",
+    "description": "co send transfers files or folders to another AI agent with sha256 checks and resume. co receive collects them into .co/inbox/files.",
+    "path": "/guides/co-send-receive-files"
+  },
+  "/guides/co-announce-sub-skills": {
+    "title": "Share AI agent skills with co announce and co sub | ConnectOnion",
+    "description": "Publish your AI agent skills with co announce after a --dry-run preview, and install another publisher's signed skills with co sub sync.",
+    "path": "/guides/co-announce-sub-skills"
+  },
+  "/guides/co-sandbox-round-trip": {
+    "title": "AI agent sandbox from the CLI with co sandbox | ConnectOnion",
+    "description": "Create a private cloud sandbox with co sandbox, upload a file, run a command, download the result and delete it. Every change previews until --yes.",
+    "path": "/guides/co-sandbox-round-trip"
+  },
   "/cli/schedule": {
     "title": "co schedule | ConnectOnion",
     "description": "An agent's recurring work: write it in .co/schedule.yaml, then see, check, run now, pause and resume it with co schedule.",

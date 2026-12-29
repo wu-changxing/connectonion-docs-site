@@ -1296,6 +1296,69 @@ export const navigation = [
     next: { href: '/cli/copy', title: 'co copy' }
   },
   {
+    title: "Tutorial: host an agent",
+    href: '/guides/co-host-run-agent',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co host","co host","host AI agent","agent systemd service","host.yaml","tutorial"],
+    prev: null,
+    next: { href: '/guides/co-deploy-own-server', title: "Tutorial: deploy to a server" }
+  },
+  {
+    title: "Tutorial: deploy to a server",
+    href: '/guides/co-deploy-own-server',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co deploy","co server","co deploy","deploy AI agent to server","co server","self-host AI agent","tutorial"],
+    prev: { href: '/guides/co-host-run-agent', title: "Tutorial: host an agent" },
+    next: { href: '/guides/co-trust-access', title: "Tutorial: agent access" }
+  },
+  {
+    title: "Tutorial: agent access",
+    href: '/guides/co-trust-access',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co trust","co trust","AI agent access control","agent whitelist","block agent","tutorial"],
+    prev: { href: '/guides/co-deploy-own-server', title: "Tutorial: deploy to a server" },
+    next: { href: '/guides/co-approvals-audit-log', title: "Tutorial: audit log" }
+  },
+  {
+    title: "Tutorial: audit log",
+    href: '/guides/co-approvals-audit-log',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co approvals","co approvals","AI agent audit log","agent activity log","approvals.jsonl","tutorial"],
+    prev: { href: '/guides/co-trust-access', title: "Tutorial: agent access" },
+    next: { href: '/guides/co-send-receive-files', title: "Tutorial: send files" }
+  },
+  {
+    title: "Tutorial: send files",
+    href: '/guides/co-send-receive-files',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co send","co receive","co send","co receive","send files between AI agents","agent file transfer","tutorial"],
+    prev: { href: '/guides/co-approvals-audit-log', title: "Tutorial: audit log" },
+    next: { href: '/guides/co-announce-sub-skills', title: "Tutorial: publish skills" }
+  },
+  {
+    title: "Tutorial: publish skills",
+    href: '/guides/co-announce-sub-skills',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co announce","co sub","co announce","co sub","share Claude Code skills","publish agent skills","tutorial"],
+    prev: { href: '/guides/co-send-receive-files', title: "Tutorial: send files" },
+    next: { href: '/guides/co-sandbox-round-trip', title: "Tutorial: sandboxes" }
+  },
+  {
+    title: "Tutorial: sandboxes",
+    href: '/guides/co-sandbox-round-trip',
+    icon: HiOutlineCommandLine,
+    section: 'CLI: Build & Ship',
+    keywords: ["co sandbox","co sandbox","AI agent sandbox CLI","Daytona sandbox","run code in sandbox","tutorial"],
+    prev: { href: '/guides/co-announce-sub-skills', title: "Tutorial: publish skills" },
+    next: null
+  },
+  {
     title: 'co copy',
     href: '/cli/copy',
     icon: HiOutlineDocumentDuplicate,
