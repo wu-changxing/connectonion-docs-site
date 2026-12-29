@@ -336,6 +336,60 @@ export const navigation = [
     next: { href: '/guides/connect-hermes-agent-to-apps', title: 'Hermes Agent + your apps' }
   },
   {
+    "title": "OpenCode + Obsidian",
+    "href": "/guides/opencode-obsidian",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "opencode obsidian",
+      "opencode obsidian plugin",
+      "opencode obsidian skill",
+      "opencode obsidian cli"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/opencode-jira",
+      "title": "OpenCode + Jira"
+    }
+  },
+  {
+    "title": "OpenCode + Jira",
+    "href": "/guides/opencode-jira",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "opencode jira",
+      "opencode jira cli",
+      "jira changes",
+      "co jira"
+    ],
+    "prev": {
+      "href": "/guides/opencode-obsidian",
+      "title": "OpenCode + Obsidian"
+    },
+    "next": {
+      "href": "/guides/opencode-linear",
+      "title": "OpenCode + Linear"
+    }
+  },
+  {
+    "title": "OpenCode + Linear",
+    "href": "/guides/opencode-linear",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "opencode linear",
+      "opencode linear cli",
+      "opencode linear mcp",
+      "co linear"
+    ],
+    "prev": {
+      "href": "/guides/opencode-jira",
+      "title": "OpenCode + Jira"
+    },
+    "next": null
+  },
+  {
     title: 'Hermes Agent + your apps',
     href: '/guides/connect-hermes-agent-to-apps',
     icon: HiOutlineCommandLine,
