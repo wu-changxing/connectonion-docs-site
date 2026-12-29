@@ -249,6 +249,26 @@
     "description": "Use fuzzy_match(query, text) to return match scores and character positions, then highlight_match to render matching text.",
     "path": "/tui/fuzzy"
   },
+  "/guides/co-asr-transcribe-audio": {
+    "title": "Transcribe audio from the command line with co asr | ConnectOnion",
+    "description": "Transcribe audio to text in the terminal with co asr. Run a local CPU model that keeps audio on your machine, or use the Codex or ConnectOnion provider.",
+    "path": "/guides/co-asr-transcribe-audio"
+  },
+  "/guides/co-search-fetch-web": {
+    "title": "Search the web from the terminal with co search | ConnectOnion",
+    "description": "Search the web from the terminal with co search and read any public page as Markdown with co fetch. Choose DuckDuckGo, your own key or paid search.",
+    "path": "/guides/co-search-fetch-web"
+  },
+  "/guides/co-claude-run": {
+    "title": "Run Claude Code from scripts with JSON output | ConnectOnion",
+    "description": "co claude run sends one prompt to Claude Code and returns JSON with the result, cost and session ID. co claude lets you follow a session from a browser.",
+    "path": "/guides/co-claude-run"
+  },
+  "/guides/co-remote-browser-sessions": {
+    "title": "Remote browser sessions with co remote-browser | ConnectOnion",
+    "description": "co remote-browser starts, lists, diagnoses and stops a browser session on another agent's machine. What it supports today and how co proxy connects.",
+    "path": "/guides/co-remote-browser-sessions"
+  },
   "/tui/input": {
     "title": "Input — Python Terminal UI | ConnectOnion",
     "description": "Smart text input with trigger-based autocomplete. Learn how to use Input in ConnectOnion with Python examples and configuration guidance.",
