@@ -1,0 +1,6 @@
+## AI Language Fix Report
+- Checked files: app/guides/openclaw-google-calendar/page.tsx, app/guides/openclaw-google-drive/page.tsx, app/guides/openclaw-google-sheets/page.tsx, app/guides/openclaw-linear/page.tsx, lib/docs-catalog.json, lib/guides-p0-openclaw.ts, lib/guides.ts, lib/navigation.ts, public/llms.txt
+- Scanner findings (scan.sh / rhythm.py): scan.sh found no zero-tolerance hits in the new OpenClaw tutorial source or page wrappers. lib/docs-catalog.json has 3 Chinese #16 hits and public/llms.txt has 4 Chinese #16 hits plus 18 #75 heading hits; those lines are unchanged Chinese catalog copy and the existing llms.txt section headings. The new tutorial source has 0 em dashes. rhythm.py skipped because the changed pages are English.
+- Flagged AI-sounding phrases removed: None found after checking the changed English OpenClaw tutorial copy.
+- Rewrites (before → after): No rewrites needed because the scan and a read of the new English tutorial copy found no AI-sounding phrases to replace.
+- Remaining warnings and why they are acceptable: The Chinese #16 matches and llms.txt headings are pre-existing catalog structure, not new English tutorial wording. The advisory blind-spot notes from scan.sh do not apply to these English command guides.
