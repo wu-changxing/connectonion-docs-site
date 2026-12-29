@@ -24,6 +24,7 @@ import { CONNECTION_GUIDES } from './guides-connections'
 import { TERM_GUIDES } from './guides-terms'
 
 /** `image.src` is a path under public/. */
+import { P1_PYTHON_GUIDES } from './guides-p1-python'
 export type GuideStep = { name: string; text: string; code?: string; lang?: string; image?: { src: string; alt: string } }
 export type Guide = {
   slug: string
@@ -916,6 +917,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     checked: 'Commands checked against ConnectOnion 1.9.8. The command list example runs without a connected account.',
   },
   ...COMPARISONS,
+  ...P1_PYTHON_GUIDES,
 ]
 
 export function getGuide(slug: string): Guide {

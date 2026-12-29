@@ -300,6 +300,80 @@ export const navigation = [
     next: { href: '/guides/synology-without-ssh', title: 'Synology without SSH' }
   },
   {
+    "title": "Python + Synology: find large NAS files",
+    "href": "/guides/python-synology",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "synology python agent",
+      "python synology",
+      "co syno",
+      "Synology SDK"
+    ],
+    "prev": null,
+    "next": {
+      "href": "/guides/python-google-drive",
+      "title": "Google Drive Python agent: analyze a CSV"
+    }
+  },
+  {
+    "title": "Google Drive Python agent: analyze a CSV",
+    "href": "/guides/python-google-drive",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "google drive python agent",
+      "python google drive",
+      "co gdrive",
+      "GDrive"
+    ],
+    "prev": {
+      "href": "/guides/python-synology",
+      "title": "Python + Synology: find large NAS files"
+    },
+    "next": {
+      "href": "/guides/python-youtube",
+      "title": "YouTube Python agent: review video titles"
+    }
+  },
+  {
+    "title": "YouTube Python agent: review video titles",
+    "href": "/guides/python-youtube",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "youtube python agent",
+      "python youtube",
+      "co youtube",
+      "YouTube SDK"
+    ],
+    "prev": {
+      "href": "/guides/python-google-drive",
+      "title": "Google Drive Python agent: analyze a CSV"
+    },
+    "next": {
+      "href": "/guides/python-google-calendar",
+      "title": "Google Calendar Python agent with approval"
+    }
+  },
+  {
+    "title": "Google Calendar Python agent with approval",
+    "href": "/guides/python-google-calendar",
+    "icon": HiOutlineCommandLine,
+    "section": "Guides",
+    "keywords": [
+      "google calendar python agent",
+      "python google calendar",
+      "co gcalendar",
+      "GoogleCalendar"
+    ],
+    "prev": {
+      "href": "/guides/python-youtube",
+      "title": "YouTube Python agent: review video titles"
+    },
+    "next": null
+  },
+  {
     title: 'Synology without SSH',
     href: '/guides/synology-without-ssh',
     icon: HiOutlineServerStack,
