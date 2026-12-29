@@ -155,6 +155,11 @@
 - [How to move OneNote pages to Obsidian from the command line](https://docs.connectonion.com/guides/onenote-to-obsidian): Save a OneNote section as text notes in your Obsidian vault, and when Obsidian's own importer is the better choice.
 - [How to export a Slack channel's messages to CSV](https://docs.connectonion.com/guides/export-slack-channel-to-csv): Save a channel's latest 1,000 messages and their thread replies as a CSV file, through a Slack app you own.
 - [How to export Outlook emails to CSV, with the date](https://docs.connectonion.com/guides/outlook-emails-to-csv): Save the date, sender, recipients and subject of your Outlook mail to a CSV file that opens in Excel.
+- [How to move Notion pages to Obsidian as Markdown files](https://docs.connectonion.com/guides/notion-to-obsidian): Save the Notion pages you choose as Markdown files in an Obsidian vault, and when Obsidian's own importer is the better choice.
+- [How to download all attachments from multiple Gmail emails](https://docs.connectonion.com/guides/gmail-download-all-attachments): Save the attachments of every matching Gmail message into one folder from the terminal, with no browser extension.
+- [How to export Gmail emails to a CSV file for Excel](https://docs.connectonion.com/guides/gmail-emails-to-csv): A short script saves the date, sender and subject of any Gmail search to a CSV file that opens in Excel.
+- [How to list all files in Google Drive and save the list as CSV](https://docs.connectonion.com/guides/google-drive-list-all-files): Get every file name, type, size and link in your Google Drive as a CSV file, and find exact duplicates.
+- [Codex scheduled tasks: the desktop app, or cron with codex exec](https://docs.connectonion.com/guides/codex-scheduled-tasks): When to use a scheduled task in the desktop app, and how to run the Codex CLI from cron, with a daily commit summary sent to Telegram.
 - [Connect Codex to Google Sheets](https://docs.connectonion.com/guides/codex-google-sheets): Give Codex read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
 - [Connect Hermes Agent to Google Sheets](https://docs.connectonion.com/guides/hermes-agent-google-sheets): Give Hermes Agent read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
 - [Connect OpenCode to Google Sheets](https://docs.connectonion.com/guides/opencode-google-sheets): Give OpenCode read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
@@ -178,6 +183,9 @@
 - [钉钉 CLI 怎么接入 Codex 和 Claude Code](https://docs.connectonion.com/zh/guides/dingtalk-cli-codex): 钉钉官方命令行 dws 的安装、管理员开通和技能安装，以及怎样让 Codex 先预览再执行。
 - [Codex 和 Claude Code 完成通知：任务做完发到飞书](https://docs.connectonion.com/zh/guides/codex-feishu-notify): 任务做完，飞书机器人发消息给你。Codex 用 notify，Claude Code 用钩子，各配一次。
 - [Claude Code 定时任务：四种方式怎么选，附每天早上发日程到飞书](https://docs.connectonion.com/zh/guides/claude-code-scheduled-tasks): /loop、桌面版、云端、系统 cron 各适合什么，再给一个可以照抄的例子：工作日早上把日程发到飞书。
+- [Notion 笔记怎么导入 Obsidian：批量存成 Markdown](https://docs.connectonion.com/zh/guides/notion-to-obsidian): 把你选好的 Notion 页面批量存成 Markdown，放进 Obsidian 笔记库。也说明什么时候该用 Obsidian 官方导入插件。
+- [OneNote 笔记怎么导入 Obsidian](https://docs.connectonion.com/zh/guides/onenote-to-obsidian): 整本笔记用 Obsidian 官方导入插件，只要一个分区的文字就用命令行，两种办法各适合什么。
+- [Codex 定时任务：桌面版，还是 cron 加 codex exec？](https://docs.connectonion.com/zh/guides/codex-scheduled-tasks): 桌面版的定时任务适合什么，命令行怎么用 cron 定时跑 codex exec，再给一个每天把提交总结发到飞书的例子。
 - [Codex、Claude Code 怎么接入飞书](https://docs.connectonion.com/zh/guides/claude-code-feishu): 一条命令扫码创建飞书机器人，拉进群就能让你电脑上的 Codex 或 Claude Code 收消息、回消息。不需要公网地址，也不用进开发者后台。
 - [让 Claude Code 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-claude-code-to-apps): 不用配置 MCP，让 Claude Code 通过 co 命令使用 Gmail、Slack、Notion、YouTube 等应用，并且只放行你信任的命令。
 - [让 Codex 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-codex-to-apps): Codex 可以通过 co 命令使用 Gmail、Slack、Notion 和 YouTube，但沙箱会拦住网络。加一条规则就能解决，附实测步骤。

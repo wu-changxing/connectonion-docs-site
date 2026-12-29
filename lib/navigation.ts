@@ -891,6 +891,51 @@ export const navigation = [
     section: 'Guides',
     keywords: ['export outlook emails to csv with date', 'outlook export csv date received', 'export outlook emails to excel with date', 'outlook emails to csv'],
     prev: { href: '/guides/export-slack-channel-to-csv', title: 'Slack channel to CSV' },
+    next: { href: '/guides/notion-to-obsidian', title: 'Notion to Obsidian' }
+  },
+  {
+    title: 'Notion to Obsidian',
+    href: '/guides/notion-to-obsidian',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['notion to obsidian', 'import notion to obsidian', 'notion to markdown', 'notion export markdown script'],
+    prev: { href: '/guides/outlook-emails-to-csv', title: 'Outlook emails to CSV' },
+    next: { href: '/guides/gmail-download-all-attachments', title: 'Download all Gmail attachments' }
+  },
+  {
+    title: 'Download all Gmail attachments',
+    href: '/guides/gmail-download-all-attachments',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['download all attachments from gmail', 'download attachments from multiple gmail emails', 'bulk download gmail attachments', 'gmail save attachments to folder'],
+    prev: { href: '/guides/notion-to-obsidian', title: 'Notion to Obsidian' },
+    next: { href: '/guides/gmail-emails-to-csv', title: 'Gmail emails to CSV' }
+  },
+  {
+    title: 'Gmail emails to CSV',
+    href: '/guides/gmail-emails-to-csv',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['export gmail emails to excel', 'export gmail emails to csv', 'gmail to excel', 'export gmail inbox to csv'],
+    prev: { href: '/guides/gmail-download-all-attachments', title: 'Download all Gmail attachments' },
+    next: { href: '/guides/google-drive-list-all-files', title: 'List all Google Drive files' }
+  },
+  {
+    title: 'List all Google Drive files',
+    href: '/guides/google-drive-list-all-files',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['list all files in google drive', 'export list of file names from google drive', 'google drive list files command line', 'google drive file list to csv'],
+    prev: { href: '/guides/gmail-emails-to-csv', title: 'Gmail emails to CSV' },
+    next: { href: '/guides/codex-scheduled-tasks', title: 'Codex scheduled tasks' }
+  },
+  {
+    title: 'Codex scheduled tasks',
+    href: '/guides/codex-scheduled-tasks',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['codex scheduled tasks', 'codex scheduled tasks cli', 'codex cron job', 'codex automations cli'],
+    prev: { href: '/guides/google-drive-list-all-files', title: 'List all Google Drive files' },
     next: { href: '/guides/daily-email-summary-claude-code', title: 'Daily email summary' }
   },
   {
@@ -899,7 +944,7 @@ export const navigation = [
     icon: HiOutlineEnvelope,
     section: 'Guides',
     keywords: ["email", "summary", "cron", "daily"],
-    prev: { href: '/guides/outlook-emails-to-csv', title: 'Outlook emails to CSV' },
+    prev: { href: '/guides/codex-scheduled-tasks', title: 'Codex scheduled tasks' },
     next: { href: '/guides/meeting-notes-to-linear-issues', title: 'Meeting notes to Linear issues' }
   },
   {
