@@ -1,3 +1,4 @@
+import { homeIpZh } from './guides-cloud-browser-home-ip'
 import { NOTION_ZH } from './guides-notion-matrix'
 import { WORKSPACE_ZH } from './guides-workspace-zh'
 import { deepSeekZh } from './guides-deepseek'
@@ -11,6 +12,7 @@ import { GUIDES_ZH_MORE } from './guides-zh-more'
 const INSTALL = 'pip install connectonion\nco init\nco skills link'
 
 export const GUIDES_ZH: Record<string, Guide> = {
+  [homeIpZh.slug]: homeIpZh,
   ...NOTION_ZH,
   ...WORKSPACE_ZH,
   [deepSeekZh.slug]: deepSeekZh,
