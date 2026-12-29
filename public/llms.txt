@@ -278,6 +278,8 @@
 - [WorkBuddy and WeChat](https://docs.connectonion.com/guides/workbuddy-wechat): Assign tasks via Claw or read your own chats on macOS. WorkBuddy terminal access is untested. Includes REM source permissions.
 - [Grok Bot and Google Drive with co gdrive](https://docs.connectonion.com/guides/grok-bot-google-drive): Download Drive files to disk so the transfer does not have to fit in the model context. No chunked upload retry claimed.
 - [Connect Grok Bot to Gmail](https://docs.connectonion.com/guides/grok-bot-gmail): Grok Bot has its own Gmail app. co gmail lists, reads, searches and drafts after co auth google.
+- [How to connect Grok Bot to your apps](https://docs.connectonion.com/guides/connect-grok-bot-to-apps): Choose between Grok Bot's built-in apps and the ConnectOnion CLI, install co on the computer where your Bot works, and find a guide for each connected app.
+- [How to connect Antigravity to your apps](https://docs.connectonion.com/guides/connect-antigravity-to-apps): Add a ConnectOnion skill to Antigravity CLI, set terminal permissions for reading apps, and reuse the skill with Gemini CLI if your organization still uses it.
 - [Grok Bot and Feishu or Lark](https://docs.connectonion.com/guides/grok-bot-feishu): No Feishu app found in Grok Bot's public docs. co feishu and co lark run a bot listener on the machine that holds the connection.
 - [Send Outlook email from the CLI](https://docs.connectonion.com/guides/send-outlook-email-cli): co outlook send, draft, schedule and reply. Prefer --draft before sending.
 - [Use Mistral models with ConnectOnion](https://docs.connectonion.com/guides/mistral-models): Model provider, not an app CLI. MISTRAL_API_KEY and model="mistral/...".
