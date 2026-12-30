@@ -1,31 +1,51 @@
 ---
-title: "WhatsApp-CLI: empfangen, antworten und senden (co whatsapp) | ConnectOnion"
-description: "Eine WhatsApp-CLI, die du per QR-Code verknüpfst. Empfange Nachrichten als JSON, antworte, sende Dateien und verwalte Gruppen im Terminal."
+title: "WhatsApp-CLI: Nachrichten im Terminal senden und empfangen (co whatsapp) | ConnectOnion"
+description: "WhatsApp-CLI zum Senden, Empfangen und Beantworten von Nachrichten im Terminal, mit JSON-Ausgabe und QR-Code. Verwende eine separate Nummer; Sperren möglich."
 heading: "WhatsApp-CLI (`co whatsapp`)"
-source: "30f9aed75d81"
-anchors: ["whatsapp-cli-quick-start","read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment","use-from-an-ai-agent"]
+source: "297eff162af1"
+anchors: ["stable-commands-198post1", "read-this-before-you-link-a-number", "why-not-the-official-api", "setup", "the-directory", "which-message-a-reply-answers", "photos-documents-and-voice-notes", "joining-a-group-its-earlier-messages", "groups-find-the-chat-id", "groups-when-the-bot-answers", "sending-needs-the-listener-running", "upgrades-reach-the-listener", "a-new-person-check-the-number-save-a-name-then-send", "reading-a-chat-back-your-own-side-included", "sending-photos-and-files", "answer-every-message-with-a-program", "the-protocol-snapshot", "environment", "preview-199a12", "sending-to-a-group-by-its-name", "mentioning-someone-in-a-group", "voice-notes-as-text", "large-file-downloads", "process-messages-without-replying", "frequently-asked-questions", "is-there-a-whatsapp-cli", "can-claude-code-or-codex-use-a-whatsapp-cli", "can-i-send-a-whatsapp-message-from-the-command-line-on-linux-or-mac", "is-there-a-ban-risk", "can-it-work-in-groups", "what-was-checked"]
 ---
 
-Mach aus einer WhatsApp-Nummer ein Verzeichnis voller Dateien. Jede Nachricht, die die Nummer empfängt, wird zu einer Zeile in einem Log und einer Datei in einer Warteschlange, auch in Gruppen, die ein Mensch erstellt und zu denen er sie hinzugefügt hat. Antworten kann alles, was eine Datei lesen kann. Es sind dieselben neun Verben wie bei `co feishu`, nur für eine andere Plattform.
+`co whatsapp` ist das Kommandozeilenwerkzeug von ConnectOnion zum Senden und Empfangen von WhatsApp-Nachrichten. Es speichert jede eingehende Nachricht als Zeile in einem Log und als Datei in einer Warteschlange. Du, ein Skript oder ein KI-Agent können sie dort lesen und beantworten.
 
-## Schnellstart für die WhatsApp CLI
-
-Verwende eine eigene Nummer nur für den Agenten. Starte `co whatsapp listen` und scanne den QR-Code unter „Verknüpfte Geräte“. Lass den Prozess laufen und starte `co whatsapp receive` in einem zweiten Terminal.
+Lies vor dem Verknüpfen den Abschnitt zum [Sperrrisiko](#read-this-before-you-link-a-number): Dies ist ein inoffizieller Client, und du solltest ausschließlich eine separate Nummer dafür verwenden. Die folgenden Befehle gelten für die stabile Version 1.9.8.post1.
 
 ```bash
 pip install 'connectonion[whatsapp]'
-brew install libmagic                  # a system library pip cannot supply; see Setup
-co whatsapp listen                     # scan the QR once; every message → ~/.co/inbox/whatsapp/
-co whatsapp receive                    # next message as one JSON line
-echo "on it" | co whatsapp reply 3EB0A1
-co whatsapp consume -- claude -p       # one command per message, stdout is the reply
+co whatsapp listen                               # after installing libmagic; scan the QR code
+co whatsapp send +61412345678 "The backup finished"   # run this and the next line in a second terminal
+co whatsapp receive -t 60
 ```
 
-In einem Projekt mit `.co/host.yaml` beantwortet `consume` nur die Absender, die dessen `trust:` zulässt, und sagt dem Befehl, wer der Absender ist (`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). Leute fügst du mit `co trust add whatsapp:+<phone>` hinzu, siehe [Wer was darf](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md).
+`send` und `reply` senden die Nachricht sofort und ohne Rückfrage. Wie du Anhänge sendest und Skripte verwendest, steht unter [WhatsApp-Nachricht über die Kommandozeile senden](/de/guides/send-whatsapp-message-command-line). Wenn ein Agent Nachrichten lesen und beantworten soll, siehe [Claude Code und WhatsApp](/guides/claude-code-whatsapp) (auf Englisch).
+
+## Befehle der stabilen Version (1.9.8.post1)
+
+| Befehl | Funktion |
+|---|---|
+| `co whatsapp listen` | Verknüpft die Nummer per QR-Code oder mit `--phone` per Kopplungscode und hält die Verbindung offen. |
+| `co whatsapp check` | Prüft das verknüpfte Gerät, die Verbindung und den Empfangsprozess, ohne etwas zu senden. |
+| `co whatsapp ls` | Listet ungelesene Nachrichten auf und lässt sie in der Warteschlange. |
+| `co whatsapp receive` | Nimmt die nächste Nachricht aus der Warteschlange und gibt sie als eine JSON-Zeile aus. |
+| `co whatsapp send` | [Sendet Text, ein Foto oder eine Datei](/de/guides/send-whatsapp-message-command-line) an eine Chat-ID, einen gespeicherten Kontakt oder eine Telefonnummer. |
+| `co whatsapp reply` | Antwortet im selben Chat auf eine empfangene Nachricht. |
+| `co whatsapp edit` | Ändert den Text einer Nachricht, die dieses Konto gesendet hat. |
+| `co whatsapp delete` | Löscht eine Nachricht für alle Teilnehmer des Chats. |
+| `co whatsapp react` | Fügt einer Nachricht eine Reaktion hinzu. |
+| `co whatsapp done` | Markiert eine empfangene Nachricht ohne Antwort als erledigt. |
+| `co whatsapp chats` | Listet die Chats, die dieser Posteingang erfasst hat, mit ihren IDs auf. |
+| `co whatsapp log` | Gibt empfangene Nachrichten als JSON aus; mit `--chat` liest du nur eine Unterhaltung. |
+| `co whatsapp lookup` | Prüft, ob eine Telefonnummer bei WhatsApp registriert ist, ohne die Person zu benachrichtigen. |
+| `co whatsapp download` | Lädt das Foto, Video, die Sprachnachricht oder das Dokument einer empfangenen Nachricht herunter. |
+| `co whatsapp group create`, `group add` | Erstellt eine Gruppe oder fügt Personen einer Gruppe hinzu, die dieses Konto verwaltet. |
+| `co whatsapp contacts add`, `ls`, `rm` | Speichert, listet oder entfernt lokale Namen für Telefonnummern. |
+| `co whatsapp consume` | Führt dein Programm für jede eingehende Nachricht aus und sendet dessen Ausgabe als Antwort. |
+
+Mit `co whatsapp <command> --help` siehst du die Optionen eines Befehls. Funktionen, die es nur in der Vorschauversion gibt, stehen unter [Vorschauversion (1.9.9a12)](#preview-199a12).
 
 ## Lies das, bevor du eine Nummer verknüpfst
 
-Damit verknüpfst du ein **weiteres Gerät**, mit demselben Verfahren wie WhatsApp Web: Das Telefon bleibt das Konto, und dies wird eines der vier Geräte, die es neben sich erlaubt. Das hat zwei Folgen, die du kennen solltest, bevor du etwas scannst.
+**Sperrrisiko.** `co whatsapp` ist ein inoffizieller Client. Er verknüpft über neonize und whatsmeow ein **weiteres Gerät**, nach demselben Prinzip wie WhatsApp Web: Das Konto bleibt auf dem Telefon, und dieses Gerät wird eines der vier zusätzlich erlaubten Geräte. Daraus ergeben sich zwei Folgen, die du kennen solltest, bevor du etwas scannst.
 
 **Nimm eine Nummer, die nur dafür da ist.** Nie eine private Nummer und nie die Hauptnummer von Angestellten. Ein verknüpftes Gerät sieht jeden Chat, in dem die Nummer ist. Mit einer privaten Nummer laufen also die privaten Unterhaltungen dieser Person durch deine Warteschlange und, wenn du einen Agenten anschließt, durch ein Modell. Kauf eine SIM oder nimm ein Ersatztelefon.
 
@@ -33,7 +53,7 @@ Damit verknüpfst du ein **weiteres Gerät**, mit demselben Verfahren wie WhatsA
 
 ## Warum nicht die offizielle API
 
-Die WhatsApp Cloud API ist der unterstützte Weg, und sie ist wirklich besser, bis du Gruppen brauchst. Sie kann keiner Gruppe beitreten, die ein Mensch erstellt hat: Einen Endpunkt zum Beitreten gibt es gar nicht. Sie kann nur selbst Gruppen erstellen, die auf 8 Teilnehmende begrenzt sind, und braucht dafür überhaupt ein Official Business Account, das nach Prüfung vergeben und über einen Lösungsanbieter beantragt wird. Wenn du willst, dass „ein Bot in der Kundengruppe sitzt, die wir schon haben, und antwortet, wenn wir ihn mit @ erwähnen“, führt mit der Cloud API kein Weg dorthin. Hiermit schon.
+Die WhatsApp Cloud API ist der unterstützte Weg, und sie ist wirklich besser, bis du Gruppen brauchst. Sie kann keiner Gruppe beitreten, die ein Mensch erstellt hat: Einen Endpunkt zum Beitreten gibt es gar nicht. Sie kann nur selbst Gruppen erstellen, die auf 8 Teilnehmende begrenzt sind, und braucht dafür einen Official Business Account, der nach Prüfung vergeben und über einen Lösungsanbieter beantragt wird. Wenn du willst, dass „ein Bot in der Kundengruppe sitzt, die wir schon haben, und antwortet, wenn wir ihn mit @ erwähnen“, führt mit der Cloud API kein Weg dorthin. Hiermit schon.
 
 Nimm die Cloud API, wann immer es geht: für Einzelnachrichten an Kunden, Benachrichtigungen und alles, was du an deine eigenen Nutzer ausliefern würdest.
 
@@ -90,7 +110,7 @@ co whatsapp check                # says what is missing, if anything
 └── log
 ```
 
-Genauso wie bei jedem anderen Provider. [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md) beschreibt die Schnittstelle, und [feishu.md](feishu.md) erklärt die Verben vollständig, weil sie sich hier gleich verhalten.
+Alle anderen Anbieter verwenden dieselbe Verzeichnisstruktur. Die [Referenz zur Feishu-CLI](/de/cli/feishu) beschreibt die Befehle ausführlich; hier verhalten sie sich genauso.
 
 `chat` ist bei einer Gruppennachricht die JID der Gruppe (`1203630000000@g.us`) und bei einer direkten die JID des Gegenübers (`447700900123@s.whatsapp.net`). `reply` landet also in beiden Fällen dort, wo gefragt wurde.
 
@@ -123,24 +143,17 @@ Ein Dokument behält seine eigene Endung (`3EB0….pdf`, nicht `.bin`), und der 
 ```bash
 co whatsapp download 3EB0C127D8F1A2B4E5F6             # → ~/.co/inbox/whatsapp/media/3EB0….pdf
 co whatsapp download 3EB0C127D8F1A2B4E5F6 --to ./files
-co whatsapp download 3EB0C127D8F1A2B4E5F6 --to ./video --max-size 2G
 ```
 
 Dafür braucht es keinen Listener: Es ist eine HTTPS-Anfrage an den Medienserver von WhatsApp und eine lokale Entschlüsselung, bei der jeder Hash geprüft wird. Der Exit-Code ist 4, wenn WhatsApp die Datei nicht mehr hat, und 1 mit einem anderen Satz, wenn die Nachricht keine Medien hat oder ankam, bevor co die Schlüssel aufbewahrte (#2853). Der Schlüssel steht in `received.jsonl`, wie der übrige Posteingang mit Modus 0700. Wer die Datei lesen kann, kann auch diese Mediendatei öffnen.
 
-**Schlägt es fehl, erfährst du es.** Eine abgelaufene oder nicht erreichbare Datei hinterlässt `{"media":{"error":"…"}}` im Eintrag und eine Zeile in `log`, aber keine Datei. Ein Dokument mit null Bytes wäre schlimmer als ein Fehler, weil es als leeres Dokument gelesen würde.
+**Wenn der Download fehlschlägt.** Eine abgelaufene oder nicht erreichbare Datei hinterlässt `{"media":{"error":"…"}}` im Eintrag und eine Zeile in `log`, aber keine Datei. Ein Dokument mit null Bytes wäre schlimmer als ein Fehler, weil es als leeres Dokument gelesen würde.
 
-**Große Dateien.** Der Listener holt bei der Ankunft nichts über 64 MB, damit ein Posteingang nicht die Festplatte füllt, auf der er liegt. Ein solcher Eintrag sagt `{"media":{"skipped":"too large to fetch on arrival","size":…,"next":"co whatsapp download <id>"}}` und behält seine Schlüssel. `co whatsapp download` streamt auf die Festplatte, statt die Datei im Arbeitsspeicher zu halten. So lässt sich ein Dokument bis zur WhatsApp-Obergrenze von 2 GB holen (so verschickt man unkomprimierte Videos). `--max-size 500M` setzt eine niedrigere Grenze. Dateien über 100 MB melden alle 100 MB den Fortschritt, und wenn eine Prüfung fehlschlägt, bleibt keine unvollständige Datei zurück (#3079).
+In der stabilen Version 1.9.8.post1 werden Dateien über 64 MB auf dieselbe Weise abgelehnt. So kann der Posteingang nicht die Festplatte füllen. Größere Downloads beschreibt der Abschnitt [Vorschauversion (1.9.9a12)](#preview-199a12).
 
 **Was `kind` bedeutet.** Es nennt, was ein Mensch gesendet hat: `text`, `image`, `audio` und so weiter. WhatsApp hängt Nachrichten auch Zustelldaten an (`messageContextInfo` bei fast jeder Gruppennachricht und eine `senderKeyDistributionMessage`, wenn jemand zum ersten Mal in einer Gruppe schreibt). Diese Daten bestimmen nie die Art. Bis #1858 taten sie es, und 46% der Gruppennachrichten eines Besitzers kamen als `kind: "messagecontextinfo"` an. Wer nur auf `text` antwortete, übersprang sie. Ein Frame, der nichts als diese Daten enthält, ist keine Nachricht und wird nicht aufgezeichnet. Vor #1837 wurde er aufgezeichnet, und weil die echte erste Nachricht des Absenders dieselbe ID hat, wurde sie dann als Duplikat verworfen.
 
-### Sprachnachrichten als Text
-
-Eine Sprachnachricht kommt als `kind: "audio"` ohne Worte an, ein Agent hat also nichts zu beantworten. Startest du den Listener mit `--transcribe`, wird jede Sprachnachricht bei der Ankunft in Text umgewandelt: Das Transkript steht in `text`, mit `transcribed: true`, bevor die Nachricht eingereiht wird. Wer sie abholt, liest sie also wie getippten Text. Standardmäßig ist das aus, weil jede Sprachnachricht ein Modell aufruft und Guthaben kostet. Schlägt die Transkription fehl, bleibt der Eintrag, wie er war, mit `media.transcript_error`, und die `.ogg`-Datei ist weiter da. Die Option bleibt bei `listen --restart` und bei automatischen Upgrades erhalten.
-
-```bash
-co whatsapp listen --transcribe
-```
+In der stabilen Version wird eine Sprachnachricht als Audiodatei mit `kind: "audio"` gespeichert. Eine Transkription direkt beim Empfang gibt es in der [Vorschauversion](#preview-199a12).
 
 ## Einer Gruppe beitreten: ihre früheren Nachrichten
 
@@ -148,28 +161,14 @@ Fügt jemand diese Nummer einer Gruppe hinzu und hat dabei in WhatsApp den Schal
 
 neonize (und whatsmeow) können diese Pakete nicht öffnen, deshalb macht co es selbst. Die Schlüsselableitung ("Group History") und die mit zlib komprimierten Daten stammen aus einem Open-Source-Client, der die sendende Seite umsetzt. Mit einem Paket von einem echten Telefon wurden sie noch nicht abgeglichen. Ist der Schlüssel falsch, schlägt die MAC-Prüfung fehl, und der Eintrag des Pakets sagt das. Geraten wird nichts.
 
-## An eine Gruppe über ihren Namen senden
+## Gruppen: die Chat-ID finden
 
-`co whatsapp group ls` fragt WhatsApp über den Listener, in welchen Gruppen dieses Konto ist, und gibt von jeder Chat-ID, Mitgliederzahl und Namen aus. In einer Gruppe, die nicht aufgelistet ist, ist das Konto nicht, und es kann dort nicht senden: Das Konto sendet als verknüpftes Gerät und muss deshalb Mitglied sein.
-
-```bash
-co whatsapp group ls --search acme
-co whatsapp group ls --json
-co whatsapp send "Acme onboarding" "Files attached below"
-```
-
-`send` versucht es zuerst mit einem gespeicherten Kontakt, einer Chat-ID und einer Telefonnummer, dann mit einem Gruppennamen. Ein genauer Name gewinnt, Groß- und Kleinschreibung egal. Sonst zählt die eine Gruppe, deren Name den Text enthält. Passen mehrere Gruppen, wird nichts gesendet, und die Kandidaten werden aufgelistet, weil sich eine Nachricht an die falsche Gruppe nicht zurücknehmen lässt. Nimm dann die Chat-ID.
-
-## Jemanden in einer Gruppe erwähnen
-
-Mit `--mention` benachrichtigt WhatsApp eine Person, genau wie wenn du auf dem Telefon nach `@` ihren Namen antippst. Gib eine Telefonnummer mit Ländervorwahl, eine Chat-ID oder den Namen eines gespeicherten Kontakts an, einmal pro Person:
+Mit `co whatsapp chats` listest du die Chats auf, die dieser Posteingang erfasst hat. Die ID einer Gruppe endet auf `@g.us`. Übergib diese ID an `send`. Die verknüpfte Nummer muss Mitglied der Gruppe sein.
 
 ```bash
-co whatsapp send "Acme onboarding" "Can you check the invoice?" --mention 61411111111
-co whatsapp reply 3EB0C4A1 "Done" --mention Priya --mention 61422222222
+co whatsapp chats
+co whatsapp send 1203630000000@g.us "Files attached below"
 ```
-
-WhatsApp benachrichtigt nur, wer in den Erwähnungen der Nachricht steht. Eine Telefonnummer, die du im Text als `@61411111111` tippst, wird für dich eingetragen, ein dort getippter gespeicherter Name oder eine LID aber nicht. `--mention` trägt alle drei ein. Für alle, die im Text noch nicht vorkommen, wird vorne `@<number>` ergänzt, damit die anderen in der Gruppe sehen, für wen die Nachricht ist. Eine Erwähnung geht mit Text, noch nicht mit einem Bild oder einer Datei, und eine Nummer und eine LID lassen sich nicht in derselben Nachricht erwähnen. Andere Posteingänge lehnen `--mention` ab und senden nichts. Der Listener muss 1.9.9a1 oder neuer sein. Ein älterer wird abgelehnt, bevor etwas gesendet wird.
 
 ## Gruppen: wann der Bot antwortet
 
@@ -263,6 +262,17 @@ Eine Bewertungskarte, ein Kartenausschnitt oder ein fertig gestalteter Reiseplan
 
 `co feishu send`, `co lark send`, `co discord send` und `co slack send` kennen dieselben beiden Optionen und lehnen sie ab, ohne etwas zu senden. Umgesetzt hat sie bisher nur WhatsApp.
 
+## Jede Nachricht mit einem Programm beantworten
+
+```bash
+echo "on it" | co whatsapp reply 3EB0A1
+co whatsapp consume -- claude -p       # one command per message; its output is sent as the reply
+```
+
+Lass `consume` nur laufen, wenn du automatischen Antworten zugestimmt hast. Alles, was das Programm in die Standardausgabe schreibt, geht an den Absender.
+
+In einem Projekt mit `.co/host.yaml` antwortet `consume` nur den Absendern, die `trust:` zulässt, und teilt dem Befehl mit, wer der Absender ist (`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). Weitere Personen fügst du mit `co trust add whatsapp:+<phone>` hinzu. Die Vertrauenseinstellungen beschreibt `co trust --help`.
+
 ## Die Protokollversion
 
 Das Extra legt `neonize` genau fest, nicht mit `>=`. Das Wheel enthält einen kompilierten Stand der Umsetzung des WhatsApp-Protokolls von whatsmeow. Eine neue Version ist also eine Protokolländerung und soll eine bewusste Entscheidung sein.
@@ -278,11 +288,86 @@ Er kann auch schneller veralten. Im November 2026 begann WhatsApp, neonize 0.4.3
 | `WHATSAPP_SESSION` | `~/.co/inbox/whatsapp/session.db` | Wo das verknüpfte Gerät gespeichert ist |
 | `CO_INBOX_HOME` | `~/.co/inbox` | Verschiebt das ganze Stammverzeichnis des Posteingangs, mit allen Providern darin |
 
-## Mit einem KI-Agenten arbeiten
+## Vorschauversion (1.9.9a12)
 
-Lass den Agenten eine Antwort entwerfen. Prüfe den Chat und den Text, bevor du den Versand erlaubst.
+Diese Funktionen gibt es nur in der Vorschauversion, geprüft mit **1.9.9a12**. Die stabile Version 1.9.8.post1 enthält sie nicht. Installiere die Vorschauversion zum Ausprobieren in einer separaten Python-Umgebung:
 
-- [AI × WhatsApp](/guides/ai-agent-whatsapp)
-- [Codex × WhatsApp](/guides/codex-whatsapp)
-- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
-- [OpenCode × WhatsApp](/guides/opencode-whatsapp)
+```bash
+pip install --pre 'connectonion[whatsapp]'
+co --version
+```
+
+### An eine Gruppe über ihren Namen senden
+
+`co whatsapp group ls` fragt WhatsApp über den Listener, in welchen Gruppen dieses Konto ist, und gibt von jeder Chat-ID, Mitgliederzahl und Namen aus. In einer Gruppe, die nicht aufgelistet ist, ist das Konto nicht, und es kann dort nicht senden: Das Konto sendet als verknüpftes Gerät und muss deshalb Mitglied sein.
+
+```bash
+co whatsapp group ls --search acme
+co whatsapp group ls --json
+co whatsapp send "Acme onboarding" "Files attached below"
+```
+
+`send` versucht es zuerst mit einem gespeicherten Kontakt, einer Chat-ID und einer Telefonnummer, dann mit einem Gruppennamen. Ein genauer Name gewinnt, Groß- und Kleinschreibung egal. Sonst zählt die eine Gruppe, deren Name den Text enthält. Passen mehrere Gruppen, wird nichts gesendet, und die Kandidaten werden aufgelistet, weil sich eine Nachricht an die falsche Gruppe nicht zurücknehmen lässt. Nimm dann die Chat-ID.
+
+### Jemanden in einer Gruppe erwähnen
+
+Mit `--mention` benachrichtigt WhatsApp eine Person, genau wie wenn du auf dem Telefon nach `@` ihren Namen antippst. Gib eine Telefonnummer mit Ländervorwahl, eine Chat-ID oder den Namen eines gespeicherten Kontakts an, einmal pro Person:
+
+```bash
+co whatsapp send "Acme onboarding" "Can you check the invoice?" --mention 61411111111
+co whatsapp reply 3EB0C4A1 "Done" --mention Priya --mention 61422222222
+```
+
+WhatsApp benachrichtigt nur, wer in den Erwähnungen der Nachricht steht. Eine Telefonnummer, die du im Text als `@61411111111` tippst, wird für dich eingetragen, ein dort getippter gespeicherter Name oder eine LID aber nicht. `--mention` trägt alle drei ein. Für alle, die im Text noch nicht vorkommen, wird vorne `@<number>` ergänzt, damit die anderen in der Gruppe sehen, für wen die Nachricht ist. Eine Erwähnung geht mit Text, noch nicht mit einem Bild oder einer Datei, und eine Nummer und eine LID lassen sich nicht in derselben Nachricht erwähnen. Andere Posteingänge lehnen `--mention` ab und senden nichts. Der Listener muss 1.9.9a1 oder neuer sein. Ein älterer wird abgelehnt, bevor etwas gesendet wird.
+
+### Sprachnachrichten als Text
+
+Eine Sprachnachricht kommt als `kind: "audio"` ohne Worte an, ein Agent hat also nichts zu beantworten. Startest du den Listener mit `--transcribe`, wird jede Sprachnachricht bei der Ankunft in Text umgewandelt: Das Transkript steht in `text`, mit `transcribed: true`, bevor die Nachricht eingereiht wird. Wer sie abholt, liest sie also wie getippten Text. Standardmäßig ist das aus, weil jede Sprachnachricht ein Modell aufruft und Guthaben kostet. Schlägt die Transkription fehl, bleibt der Eintrag, wie er war, mit `media.transcript_error`, und die `.ogg`-Datei ist weiter da. Die Option bleibt bei `listen --restart` und bei automatischen Upgrades erhalten.
+
+```bash
+co whatsapp listen --transcribe
+```
+
+### Große Dateien herunterladen
+
+**Große Dateien.** Der Listener holt bei der Ankunft nichts über 64 MB, damit ein Posteingang nicht die Festplatte füllt, auf der er liegt. Ein solcher Eintrag sagt `{"media":{"skipped":"too large to fetch on arrival","size":…,"next":"co whatsapp download <id>"}}` und behält seine Schlüssel. `co whatsapp download` streamt auf die Festplatte, statt die Datei im Arbeitsspeicher zu halten. So lässt sich ein Dokument bis zur WhatsApp-Obergrenze von 2 GB holen (so verschickt man unkomprimierte Videos). `--max-size 500M` setzt eine niedrigere Grenze. Dateien über 100 MB melden alle 100 MB den Fortschritt, und wenn eine Prüfung fehlschlägt, bleibt keine unvollständige Datei zurück (#3079).
+
+```bash
+co whatsapp download 3EB0C127D8F1A2B4E5F6 --to ./video --max-size 2G
+```
+
+### Nachrichten ohne Antwort verarbeiten
+
+`co whatsapp consume --no-reply` gibt die Ausgabe deines Programms im Terminal aus, statt sie an den Chat zu senden:
+
+```bash
+co whatsapp consume --once --no-reply -- cat
+```
+
+Ohne `--no-reply`, und in der stabilen Version immer, sendet `consume` die Ausgabe des Programms als WhatsApp-Antwort.
+
+## Häufige Fragen
+
+### Gibt es eine WhatsApp-CLI?
+
+Ja. Installiere `connectonion[whatsapp]` und sende, empfange und beantworte Nachrichten im Terminal mit `co whatsapp`. Das Werkzeug wird als weiteres Gerät mit deinem Konto verknüpft. Meta bietet außerdem die offizielle WhatsApp Cloud API an. Sie ist der unterstützte Weg für Nachrichten an Kunden.
+
+### Können Claude Code oder Codex eine WhatsApp-CLI verwenden?
+
+Ja, beide können `co whatsapp` in einer Shell ausführen. Siehe [Claude Code und WhatsApp](/guides/claude-code-whatsapp) (auf Englisch), [Codex und WhatsApp](/de/guides/codex-whatsapp) oder [einen beliebigen KI-Agenten mit WhatsApp verbinden](/de/guides/ai-agent-whatsapp). Ein MCP-Server ist nicht erforderlich. [CLI vs MCP](/de/guides/cli-vs-mcp) erklärt, wann welche Schnittstelle passt.
+
+### Kann ich unter Linux oder auf dem Mac eine WhatsApp-Nachricht über die Kommandozeile senden?
+
+Ja. Installiere das WhatsApp-Extra und libmagic, verknüpfe die Nummer einmalig und führe `co whatsapp send +61412345678 "The backup finished"` mit der vollständigen Nummer des Empfängers aus. Die [Anleitung zum Senden](/de/guides/send-whatsapp-message-command-line) behandelt auch Dateien und Shell-Skripte.
+
+### Kann meine Nummer gesperrt werden?
+
+Ja. Die Nutzungsbedingungen von WhatsApp decken diesen inoffiziellen Client nicht ab, und Meta sperrt Nummern, wenn ein privates Konto automatisiert wird. Verwende ausschließlich eine separate Nummer dafür.
+
+### Funktioniert das auch in Gruppen?
+
+Ja. Füge die verknüpfte Nummer zur Gruppe hinzu, suche mit `co whatsapp chats` die `@g.us`-ID der Gruppe und sende an diese ID. Der Empfangsprozess speichert die Nachrichten, die an diese Gruppen gesendet werden. Um eine Gruppe über ihren Namen anzusprechen, brauchst du die [Vorschauversion (1.9.9a12)](#preview-199a12).
+
+## Was geprüft wurde
+
+Die Befehle auf dieser Seite wurden unter Linux mit `--help` der stabilen Version 1.9.8.post1 und der Vorschauversion 1.9.9a12 abgeglichen. Für diese Überarbeitung wurde kein WhatsApp-Konto verknüpft und keine Nachricht gesendet.

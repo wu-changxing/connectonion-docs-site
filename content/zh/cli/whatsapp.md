@@ -1,35 +1,57 @@
 ---
-title: "WhatsApp CLI：接收、回复和发送消息（co whatsapp） | ConnectOnion"
-description: "扫二维码即可关联的 WhatsApp CLI。在终端里以 JSON 接收消息、回复、发送文件、管理群组。"
+title: "WhatsApp CLI：在终端收发 WhatsApp 消息（co whatsapp）| ConnectOnion"
+description: "WhatsApp CLI：在终端发送、接收和回复 WhatsApp 消息，支持 JSON 输出和扫码关联。存在封号风险，请使用专用号码。"
 heading: "WhatsApp CLI（`co whatsapp`）"
-source: "30f9aed75d81"
-anchors: ["whatsapp-cli-quick-start","read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment","use-from-an-ai-agent"]
+source: "297eff162af1"
+anchors: ["stable-commands-198post1", "read-this-before-you-link-a-number", "why-not-the-official-api", "setup", "the-directory", "which-message-a-reply-answers", "photos-documents-and-voice-notes", "joining-a-group-its-earlier-messages", "groups-find-the-chat-id", "groups-when-the-bot-answers", "sending-needs-the-listener-running", "upgrades-reach-the-listener", "a-new-person-check-the-number-save-a-name-then-send", "reading-a-chat-back-your-own-side-included", "sending-photos-and-files", "answer-every-message-with-a-program", "the-protocol-snapshot", "environment", "preview-199a12", "sending-to-a-group-by-its-name", "mentioning-someone-in-a-group", "voice-notes-as-text", "large-file-downloads", "process-messages-without-replying", "frequently-asked-questions", "is-there-a-whatsapp-cli", "can-claude-code-or-codex-use-a-whatsapp-cli", "can-i-send-a-whatsapp-message-from-the-command-line-on-linux-or-mac", "is-there-a-ban-risk", "can-it-work-in-groups", "what-was-checked", "use-from-an-ai-agent"]
 ---
 
-把一个 WhatsApp 号码变成由文件组成的目录。这个号码收到的每条消息，包括别人建好并把它拉进去的群里的消息，都会变成日志里的一行和队列里的一个文件；任何能读文件的程序都能回复它。九个子命令和 `co feishu` 一样，只是换了平台。
+`co whatsapp` 是 ConnectOnion 用来在终端收发 WhatsApp 消息的命令。收到的每条消息都会写进日志，并在队列里存成一个文件，你可以自己查看，也可以交给脚本或 AI 智能体处理。
 
-## WhatsApp CLI 快速上手
-
-请用专用号码。运行 `co whatsapp listen`，在手机的“已关联设备”里扫码。保持监听，在另一个终端运行 `co whatsapp receive` 收消息。
+关联号码前请先阅读[封号风险](#read-this-before-you-link-a-number)：`co whatsapp` 是非官方客户端，只应使用专用号码。下面的命令适用于稳定版 1.9.8.post1。
 
 ```bash
 pip install 'connectonion[whatsapp]'
-brew install libmagic                  # a system library pip cannot supply; see Setup
-co whatsapp listen                     # scan the QR once; every message → ~/.co/inbox/whatsapp/
-co whatsapp receive                    # next message as one JSON line
-echo "on it" | co whatsapp reply 3EB0A1
-co whatsapp consume -- claude -p       # one command per message, stdout is the reply
+co whatsapp listen    # 安装 libmagic 后运行，扫描二维码
+co whatsapp send +61412345678 "The backup finished"    # 这一行和下一行在另一个终端运行
+co whatsapp receive -t 60
 ```
 
-在带有 `.co/host.yaml` 的项目里，`consume` 只回复 `trust:` 允许的发送者，并告诉命令对方是谁（`CO_CALLER_ADDRESS`、`CO_CALLER_TRUST`）。用 `co trust add whatsapp:+<phone>` 可以添加人；见[谁可以做什么](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md)。
+`send` 和 `reply` 会立即发送消息，不会再次确认。发送图片和文件的方法见[从命令行发送 WhatsApp 消息](/zh/guides/send-whatsapp-message-command-line)；如果想让 Claude Code 读取并回复消息，见 [Claude Code 与 WhatsApp](/guides/claude-code-whatsapp)（英文）。
+
+## 稳定版命令（1.9.8.post1）
+
+| 命令 | 作用 |
+|---|---|
+| `co whatsapp listen` | 通过二维码或 `--phone` 配对码关联号码，并保持连接。 |
+| `co whatsapp check` | 检查已关联设备、连接和监听程序的状态。 |
+| `co whatsapp ls` | 列出未读消息，消息仍保留在队列中。 |
+| `co whatsapp receive` | 从队列中取出下一条消息，输出一行 JSON。 |
+| `co whatsapp send` | [发送文字、图片或文件](/zh/guides/send-whatsapp-message-command-line)。 |
+| `co whatsapp reply` | 在原聊天中回复一条收到的消息。 |
+| `co whatsapp edit` | 修改本账号已发送消息的文字。 |
+| `co whatsapp delete` | 为聊天中的所有人删除一条消息。 |
+| `co whatsapp react` | 给消息添加表情回应。 |
+| `co whatsapp done` | 把已取出的消息标为已处理，不回复。 |
+| `co whatsapp chats` | 列出这个收件箱见过的聊天及其 ID。 |
+| `co whatsapp log` | 以 JSON 输出收到的消息；用 `--chat` 查看某个聊天。 |
+| `co whatsapp lookup` | 查询号码是否注册了 WhatsApp，对方不会收到通知。 |
+| `co whatsapp download` | 下载收到的图片、视频、语音或文件。 |
+| `co whatsapp group create`, `group add` | 创建群组，或向本账号管理的群组添加成员。 |
+| `co whatsapp contacts add`, `ls`, `rm` | 在本地保存、列出或删除号码对应的联系人名称。 |
+| `co whatsapp consume` | 每收到一条消息就运行你的程序，并把程序输出作为回复发送。 |
+
+运行 `co whatsapp <command> --help` 可查看具体选项。只在预览版中提供的功能集中在[预览版（1.9.9a12）](#preview-199a12)。
 
 ## 关联号码之前请先读这一段
+
+**封号风险：** `co whatsapp` 是基于 neonize 和 whatsmeow 的非官方客户端。对普通 WhatsApp 账号做自动化操作，Meta 会封禁号码。请只使用专用号码。
 
 这里关联的是一个**配套设备**，和 WhatsApp Web 的机制相同：手机仍然是账号本体，这里会成为手机之外允许关联的四台设备之一。扫码之前，有两个后果值得先了解。
 
 **请使用专门为此准备的号码**。绝不要用个人号码，也绝不要用员工的主号码。关联的设备能看到这个号码所在的每个聊天，所以如果关联个人号码，那个人的私人对话就会经过你的队列；如果你又接上了智能体，还会经过模型。请买一张 SIM 卡，或用一部闲置手机。
 
-**WhatsApp 的条款不允许这样做**。对消费者客户端做自动化操作，违反 Business Messaging Policy，Meta 会因此封号。没有人能保证一个号码不被封。这是为了得到官方 API 做不到的那一件事而付出的代价，也正因如此，它是需要你主动选择的附加组件，而不是默认安装的内容。
+**WhatsApp 的条款不允许这样做**。对消费者客户端做自动化操作，违反 Business Messaging Policy，Meta 会因此封号。任何号码都有可能被封禁。这是为了得到官方 API 做不到的那一件事而付出的代价，也正因如此，它是需要你主动选择的附加组件，而不是默认安装的内容。
 
 ## 为什么不用官方 API
 
@@ -53,7 +75,7 @@ co whatsapp listen
 
 这个附加组件会安装 neonize，它会导入 `python-magic`，而后者只是系统库 `libmagic` 的*绑定*。pip 安装的是绑定，它所绑定的库来自操作系统。所以 `pip install 'connectonion[whatsapp]'` 会成功，但第一次运行 `co whatsapp listen` 仍然会停下，指出缺少 libmagic，并给出适合你平台的安装命令。装一次就好，之后不会再遇到。
 
-终端里会出现一个二维码。在手机上打开 **Settings → Linked devices → Link a device** 并扫码。配对信息保存在 `~/.co/inbox/whatsapp/session.db`（或 `WHATSAPP_SESSION` 指向的位置），这个文件*就是*那台关联设备：复制它就等于复制了设备，删除它就等于取消关联。它和收件箱的其他内容一起，以 0700 权限创建。
+终端会显示一个二维码。在手机上打开 **Settings → Linked devices → Link a device** 并扫码。配对信息保存在 `~/.co/inbox/whatsapp/session.db`（或 `WHATSAPP_SESSION` 指向的位置），这个文件*就是*那台关联设备：复制这个文件会复制关联设备，删除这个文件会取消关联。它和收件箱的其他内容一起，以 0700 权限创建。
 
 **人不在那块屏幕前？** 二维码大约每 20 秒变一次，必须亲眼看到才能扫。这时可以改用配对码，并写上要用来关联的那部手机的号码：
 
@@ -90,7 +112,7 @@ co whatsapp check                # says what is missing, if anything
 └── log
 ```
 
-和其他平台完全一样：接口定义见 [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md)，各个子命令的完整说明见 [feishu.md](feishu.md)，因为它们在这里的行为相同。
+目录结构与其他平台相同。共同子命令的详细说明见 [Feishu CLI 参考](/cli/feishu)。
 
 `chat` 在群消息里是群的 JID（`1203630000000@g.us`），在私聊消息里是对方的 JID（`447700900123@s.whatsapp.net`），所以不管哪种情况，`reply` 都会回到提问的地方。
 
@@ -123,24 +145,17 @@ co whatsapp check                # says what is missing, if anything
 ```bash
 co whatsapp download 3EB0C127D8F1A2B4E5F6             # → ~/.co/inbox/whatsapp/media/3EB0….pdf
 co whatsapp download 3EB0C127D8F1A2B4E5F6 --to ./files
-co whatsapp download 3EB0C127D8F1A2B4E5F6 --to ./video --max-size 2G
 ```
 
 这不需要监听程序：只是向 WhatsApp 的媒体服务器发一次 HTTPS 请求，再在本地解密，每个哈希都会核对。如果 WhatsApp 那边已经没有这个文件，它会以退出码 4 退出；如果消息没有媒体，或是在 co 开始保存密钥之前收到的，则以退出码 1 退出，并各有不同的说明（#2853）。密钥在 `received.jsonl` 里，它和收件箱的其他内容一样是 0700 权限；能读到它的人，就能打开那个文件。
 
 **失败时会如实说明**。文件过期或无法访问时，记录里会留下 `{"media":{"error":"…"}}`，`log` 里也会有一行，但不会写入文件。写一个零字节的文档比报错更糟，因为处理它的程序会以为那就是一份空文档。
 
-**大文件**。监听程序不会在到达时下载超过 64 MB 的文件，免得收件箱把所在的磁盘占满。这样的记录会写明 `{"media":{"skipped":"too large to fetch on arrival","size":…,"next":"co whatsapp download <id>"}}`，并保留它的密钥。`co whatsapp download` 会直接写入磁盘，不会把整个文件放进内存，所以最大到 WhatsApp 上限 2 GB 的文档（大家就是这样发送未压缩视频的）也能取回；`--max-size 500M` 可以设一个更低的上限。超过 100 MB 的文件，每 100 MB 打印一次进度；如果有任何检查没通过，不会留下不完整的文件（#3079）。
+在稳定版 1.9.8.post1 中，超过 64 MB 的文件也会以同样方式被拒绝。要下载更大的文件，见[预览版（1.9.9a12）](#preview-199a12)。
 
 **`kind` 的含义**。它说明一个人发的是什么：`text`、`image`、`audio` 等等。WhatsApp 还会给消息附上投递用的元数据（几乎每条群消息都有 `messageContextInfo`，有人第一次在群里发言时还有 `senderKeyDistributionMessage`）。这些元数据绝不会用来决定类型。在 #1858 之前会，结果某位用户的群消息里有 46% 以 `kind: "messagecontextinfo"` 到达，只回复 `text` 的程序就把它们跳过了。只含这种元数据的数据帧不是消息，不会记录。在 #1837 之前会记录，而因为发送者真正的第一条消息和它 ID 相同，那条真正的消息反而被当成重复丢掉了。
 
-### 语音消息转文字
-
-语音消息以 `kind: "audio"` 到达，没有文字，所以智能体无从回答。启动监听程序时加上 `--transcribe`，每条语音消息到达时都会转成文字：转写结果放在 `text` 里，并带有 `transcribed: true`，然后消息才进入队列，这样处理程序就能像读打字的消息一样读它。这个功能默认关闭，因为每条语音消息都要调用模型，会消耗额度。转写失败时，记录保持原样，并加上 `media.transcript_error`，`.ogg` 文件也仍然在那里。经过 `listen --restart` 和自动升级，这个参数都会保留。
-
-```bash
-co whatsapp listen --transcribe
-```
+稳定版会把语音消息保存为音频文件（`kind: "audio"`）。收到时自动转成文字是[预览版](#preview-199a12)的功能。
 
 ## 加入群组：之前的消息
 
@@ -148,28 +163,14 @@ co whatsapp listen --transcribe
 
 neonize（以及 whatsmeow）打不开这种包，所以由 co 自己来处理。密钥推导方式（“Group History”）和 zlib 压缩的内容格式，来自一个实现了发送端的开源客户端；目前还没有用真实手机发来的包核对过。如果密钥不对，MAC 校验会失败，那个包的记录里会写明：不会做任何猜测。
 
-## 按群名发送到群组
+## 群组：查找聊天 ID
 
-`co whatsapp group ls` 会通过监听程序询问 WhatsApp，这个账号在哪些群里，并打印每个群的聊天 ID、成员数和名称。没有列出的群，就是账号不在的群，也就不能往那里发：账号是以关联设备的身份发送的，所以必须是群成员。
-
-```bash
-co whatsapp group ls --search acme
-co whatsapp group ls --json
-co whatsapp send "Acme onboarding" "Files attached below"
-```
-
-`send` 会先按已保存的联系人、聊天 ID 和电话号码来找，然后才按群名。名称完全一致（不区分大小写）的优先；否则，就用唯一一个名称里包含这段文字的群。如果有多个群匹配，就什么都不发，并列出候选，因为发错群的消息收不回来。这时请使用聊天 ID。
-
-## 在群里 @ 某人
-
-`--mention` 会让 WhatsApp 通知某个人，和在手机上输入 `@` 后点选名字一样。可以写带国家/地区代码的电话号码、聊天 ID 或已保存的联系人名称，每个人写一次：
+运行 `co whatsapp chats`，查看这个收件箱记录过的聊天。群组 ID 以 `@g.us` 结尾，稳定版需要把这个 ID 传给 `send`。关联的号码必须是该群成员。
 
 ```bash
-co whatsapp send "Acme onboarding" "Can you check the invoice?" --mention 61411111111
-co whatsapp reply 3EB0C4A1 "Done" --mention Priya --mention 61422222222
+co whatsapp chats
+co whatsapp send 1203630000000@g.us "Files attached below"
 ```
-
-WhatsApp 只会通知消息提及列表里的人。如果在文字里把电话号码写成 `@61411111111`，会替你加进列表，但直接写的联系人名称或 LID 不会；`--mention` 三种都会加进去。如果文字里还没有出现某个人，会在开头加上 `@<number>`，这样群里的其他人就能看出消息是给谁的。提及目前只能和文字一起用，还不能和图片或文件一起用；同一条消息里也不能同时提及一个号码和一个 LID。其他收件箱会拒绝 `--mention`，什么都不发送。监听程序必须是 1.9.9a1 或更新版本；更旧的会在发送任何内容之前被拒绝。
 
 ## 群组：机器人什么时候回答
 
@@ -263,13 +264,24 @@ co whatsapp reply 3EB0C127D8F1A2B4E5F6 --image ./map.png "Here it is"
 
 `co feishu send`、`co lark send`、`co discord send` 和 `co slack send` 也接受这两个选项，但会拒绝执行，什么都不发送；目前只有 WhatsApp 实现了它们。
 
+## 用程序回复每条消息
+
+```bash
+echo "on it" | co whatsapp reply 3EB0A1
+co whatsapp consume -- claude -p
+```
+
+确定允许自动回复后，再让 `consume` 持续运行。程序写到标准输出的所有内容都会发给对方。
+
+在带有 `.co/host.yaml` 的项目里，`consume` 只回复 `trust:` 允许的发送者。添加发送者用 `co trust add whatsapp:+<phone>`，更多设置见 `co trust --help`。
+
 ## 协议快照
 
 这个附加组件把 `neonize` 固定在一个确切的版本，而不是写成 `>=`。它的 wheel 里带有 whatsmeow 的 WhatsApp 协议实现，是一份编译好的快照，所以升级版本就意味着协议变化，应该是经过考虑的决定。
 
 另一方面，这份快照会过时，而 WhatsApp 在旧快照之下改了什么时，出的错并不会说明真正的原因。`check` 会从共享库里读出快照的日期，超过六个月就会提醒。
 
-它也可能过时得更快。2026 年 11 月，WhatsApp 开始在连接时拒绝 neonize 0.4.3，提示 `Client outdated (405)`，所以现在固定在 0.10.0。因此被拒绝的监听程序会停下，显示 `WhatsApp rejected this client as outdated (405)` 和升级命令，以退出码 3 退出，而不是反复重试一个不可能成功的连接。如果已安装的 neonize 比固定的版本旧，`check` 会指出来；co 升级之后，在自己 venv 里运行的监听程序就会是这种情况。会话文件可以沿用：0.10.0 的监听程序能打开在 0.4.3 下关联的会话，不用重新扫码。
+兼容性也可能很快失效，2026 年 11 月 WhatsApp 开始在连接时拒绝 neonize 0.4.3，提示 `Client outdated (405)`，所以现在固定在 0.10.0。因此被拒绝的监听程序会停下，显示 `WhatsApp rejected this client as outdated (405)` 和升级命令，以退出码 3 退出，而不是反复重试一个不可能成功的连接。如果已安装的 neonize 比固定的版本旧，`check` 会指出来；co 升级之后，在自己 venv 里运行的监听程序就会是这种情况。会话文件可以沿用：0.10.0 的监听程序能打开在 0.4.3 下关联的会话，不用重新扫码。
 
 ## 环境变量
 
@@ -278,11 +290,93 @@ co whatsapp reply 3EB0C127D8F1A2B4E5F6 --image ./map.png "Here it is"
 | `WHATSAPP_SESSION` | `~/.co/inbox/whatsapp/session.db` | 关联设备的保存位置 |
 | `CO_INBOX_HOME` | `~/.co/inbox` | 移动整个收件箱根目录，包括其中的所有平台 |
 
+## 预览版（1.9.9a12）
+
+以下功能只在预览版中提供（已核对 1.9.9a12），稳定版 1.9.8.post1 没有这些功能。请把预览版安装在单独的 Python 环境中。
+
+```bash
+pip install --pre 'connectonion[whatsapp]'
+co --version
+```
+
+### 按群名发送
+
+`co whatsapp group ls` 会通过监听程序询问 WhatsApp，这个账号在哪些群里，并打印每个群的聊天 ID、成员数和名称。没有列出的群，就是账号不在的群，也就不能往那里发：账号是以关联设备的身份发送的，所以必须是群成员。
+
+```bash
+co whatsapp group ls --search acme
+co whatsapp group ls --json
+co whatsapp send "Acme onboarding" "Files attached below"
+```
+
+`send` 会先按已保存的联系人、聊天 ID 和电话号码来找，然后才按群名。名称完全一致（不区分大小写）的优先；否则，就用唯一一个名称里包含这段文字的群。如果有多个群匹配，就什么都不发，并列出候选，因为发错群的消息收不回来。这时请使用聊天 ID。
+
+### 在群里 @ 某人
+
+`--mention` 会让 WhatsApp 通知某个人，和在手机上输入 `@` 后点选名字一样。可以写带国家/地区代码的电话号码、聊天 ID 或已保存的联系人名称，每个人写一次：
+
+```bash
+co whatsapp send "Acme onboarding" "Can you check the invoice?" --mention 61411111111
+co whatsapp reply 3EB0C4A1 "Done" --mention Priya --mention 61422222222
+```
+
+WhatsApp 只会通知消息提及列表里的人。如果在文字里把电话号码写成 `@61411111111`，会替你加进列表，但直接写的联系人名称或 LID 不会；`--mention` 三种都会加进去。如果文字里还没有出现某个人，会在开头加上 `@<number>`，这样群里的其他人就能看出消息是给谁的。提及目前只能和文字一起用，还不能和图片或文件一起用；同一条消息里也不能同时提及一个号码和一个 LID。其他收件箱会拒绝 `--mention`，什么都不发送。监听程序必须是 1.9.9a1 或更新版本；更旧的会在发送任何内容之前被拒绝。
+
+### 语音消息转文字
+
+语音消息以 `kind: "audio"` 到达，没有文字，所以智能体无从回答。启动监听程序时加上 `--transcribe`，每条语音消息到达时都会转成文字：转写结果放在 `text` 里，并带有 `transcribed: true`，然后消息才进入队列，这样处理程序就能像读打字的消息一样读它。这个功能默认关闭，因为每条语音消息都要调用模型，会消耗额度。转写失败时，记录保持原样，并加上 `media.transcript_error`，`.ogg` 文件也仍然在那里。经过 `listen --restart` 和自动升级，这个参数都会保留。
+
+```bash
+co whatsapp listen --transcribe
+```
+
+### 下载大文件
+
+**大文件**。监听程序不会在到达时下载超过 64 MB 的文件，免得收件箱把所在的磁盘占满。这样的记录会写明 `{"media":{"skipped":"too large to fetch on arrival","size":…,"next":"co whatsapp download <id>"}}`，并保留它的密钥。`co whatsapp download` 会直接写入磁盘，不会把整个文件放进内存，所以最大到 WhatsApp 上限 2 GB 的文档（大家就是这样发送未压缩视频的）也能取回；`--max-size 500M` 可以设一个更低的上限。超过 100 MB 的文件，每 100 MB 打印一次进度；如果有任何检查没通过，不会留下不完整的文件（#3079）。
+
+```bash
+co whatsapp download 3EB0C127D8F1A2B4E5F6 --to ./video --max-size 2G
+```
+
+### 处理消息但不回复
+
+加上 `--no-reply` 后，程序输出只显示在终端里。不加这个选项，或者使用稳定版时，输出会直接作为 WhatsApp 回复发出。
+
+```bash
+co whatsapp consume --once --no-reply -- cat
+```
+
+## 常见问题
+
+### WhatsApp 有命令行工具吗？
+
+有。安装 `connectonion[whatsapp]` 后，可以用 `co whatsapp` 在终端发送、接收和回复消息。如果需要通过官方支持的渠道给客户发消息，请使用 Meta 的 WhatsApp Cloud API。
+
+### Claude Code 或 Codex 能用这个命令行工具吗？
+
+能，两者都可以在终端运行 `co whatsapp`。参见 [Claude Code 与 WhatsApp](/guides/claude-code-whatsapp)（英文）、[Codex 与 WhatsApp](/zh/guides/codex-whatsapp) 和[将 AI 智能体连接到 WhatsApp](/zh/guides/ai-agent-whatsapp)。这不需要 MCP 服务器，两者的区别见 [CLI 与 MCP 对比](/zh/guides/cli-vs-mcp)。
+
+### 可以在 Linux 或 Mac 命令行发送 WhatsApp 消息吗？
+
+可以。安装 WhatsApp 附加组件和 libmagic，关联一次号码，然后运行 `co whatsapp send +61412345678 "The backup finished"`，号码要带国家或地区代码。详见[发送指南](/zh/guides/send-whatsapp-message-command-line)。
+
+### 会不会被封号？
+
+会。WhatsApp 的条款不涵盖这个非官方客户端，Meta 会封禁自动化使用普通账号的号码。请只使用专用号码。
+
+### 支持群组吗？
+
+支持。把关联的号码拉进群，用 `co whatsapp chats` 找到以 `@g.us` 结尾的群组 ID，再向这个 ID 发送。[预览版（1.9.9a12）](#preview-199a12)还支持按群名发送。
+
+## 核对情况
+
+本文命令已在 Linux 上对照稳定版 1.9.8.post1 和预览版 1.9.9a12 的 `--help` 核对。此次修订没有关联 WhatsApp 账号，也没有发送消息。
+
 ## 让 AI 智能体处理消息
 
 先让智能体拟一条回复，核对聊天对象和内容后再让它发送。
 
-- [AI × WhatsApp](/guides/ai-agent-whatsapp)
-- [Codex × WhatsApp](/guides/codex-whatsapp)
-- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
-- [OpenCode × WhatsApp](/guides/opencode-whatsapp)
+- [AI × WhatsApp](/zh/guides/ai-agent-whatsapp)
+- [Codex × WhatsApp](/zh/guides/codex-whatsapp)
+- [Hermes Agent × WhatsApp](/zh/guides/hermes-agent-whatsapp)
+- [OpenCode × WhatsApp](/zh/guides/opencode-whatsapp)

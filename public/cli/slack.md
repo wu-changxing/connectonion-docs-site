@@ -163,6 +163,8 @@ a second time; look at the thread first.
 provider; they check support before requiring credentials, exit `1` with
 `co slack <verb> is not implemented. WhatsApp is the only provider with it so far; ... Next: co slack send`.
 
+To send messages from WhatsApp, see [send a WhatsApp message from the command line](/guides/send-whatsapp-message-command-line). `co whatsapp` is an unofficial client: WhatsApp's terms do not cover it, Meta can ban numbers that automate it, and you should use only a dedicated number.
+
 ## Reading the workspace
 
 The inbox only has what arrived while a listener ran, and only what was

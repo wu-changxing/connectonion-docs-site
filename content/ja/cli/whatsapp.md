@@ -1,29 +1,51 @@
 ---
-title: "WhatsApp CLI：受信・返信・送信（co whatsapp）| ConnectOnion"
-description: "QR コードでリンクする WhatsApp CLI です。ターミナルから、メッセージを JSON で受信し、返信、ファイルの送信、グループの管理ができます。"
+title: "WhatsApp CLI：ターミナルからメッセージを送受信する（co whatsapp）| ConnectOnion"
+description: "WhatsApp CLI でターミナルからメッセージを送受信・返信できます。JSON 出力と QR コードでのリンクに対応。凍結のおそれがあるため、専用番号を使ってください。"
 heading: "WhatsApp CLI（`co whatsapp`）"
-source: "30f9aed75d81"
-anchors: ["whatsapp-cli-quick-start","read-this-before-you-link-a-number","why-not-the-official-api","setup","the-directory","which-message-a-reply-answers","photos-documents-and-voice-notes","voice-notes-as-text","joining-a-group-its-earlier-messages","sending-to-a-group-by-its-name","mentioning-someone-in-a-group","groups-when-the-bot-answers","sending-needs-the-listener-running","upgrades-reach-the-listener","a-new-person-check-the-number-save-a-name-then-send","reading-a-chat-back-your-own-side-included","sending-photos-and-files","the-protocol-snapshot","environment","use-from-an-ai-agent"]
+source: "297eff162af1"
+anchors: ["stable-commands-198post1", "read-this-before-you-link-a-number", "why-not-the-official-api", "setup", "the-directory", "which-message-a-reply-answers", "photos-documents-and-voice-notes", "joining-a-group-its-earlier-messages", "groups-find-the-chat-id", "groups-when-the-bot-answers", "sending-needs-the-listener-running", "upgrades-reach-the-listener", "a-new-person-check-the-number-save-a-name-then-send", "reading-a-chat-back-your-own-side-included", "sending-photos-and-files", "answer-every-message-with-a-program", "the-protocol-snapshot", "environment", "preview-199a12", "sending-to-a-group-by-its-name", "mentioning-someone-in-a-group", "voice-notes-as-text", "large-file-downloads", "process-messages-without-replying", "frequently-asked-questions", "is-there-a-whatsapp-cli", "can-claude-code-or-codex-use-a-whatsapp-cli", "can-i-send-a-whatsapp-message-from-the-command-line-on-linux-or-mac", "is-there-a-ban-risk", "can-it-work-in-groups", "what-was-checked", "use-from-an-ai-agent"]
 ---
 
-WhatsApp の電話番号を、ファイルのディレクトリに変えます。その番号に届くメッセージは、人が作ってその番号を追加したグループのものも含めて、ログの 1 行と、キューの 1 ファイルになります。ファイルを読めるものなら、何でも返信できます。9 つのサブコマンドは `co feishu` と同じで、対象のプラットフォームだけが違います。
+`co whatsapp` は、ConnectOnion で WhatsApp のメッセージをターミナルから送受信するためのコマンドです。届いたメッセージはログとキューにファイルとして保存されるので、自分で確認しても、スクリプトや AI エージェントに読ませてもかまいません。
 
-## WhatsApp CLI のクイックスタート
-
-専用の番号を使います。`co whatsapp listen` を実行し、「リンク済みデバイス」で QR コードを読み取ります。そのまま別の端末で `co whatsapp receive` を実行します。
+この CLI は非公式のクライアントです。番号をリンクする前に[アカウント凍結のリスク](#read-this-before-you-link-a-number)を確認し、必ず専用の番号を用意してください。以下は安定版 1.9.8.post1 の手順です。
 
 ```bash
 pip install 'connectonion[whatsapp]'
-brew install libmagic                  # a system library pip cannot supply; see Setup
-co whatsapp listen                     # scan the QR once; every message → ~/.co/inbox/whatsapp/
-co whatsapp receive                    # next message as one JSON line
-echo "on it" | co whatsapp reply 3EB0A1
-co whatsapp consume -- claude -p       # one command per message, stdout is the reply
+co whatsapp listen    # インストール後、libmagic を入れて QR コードを読み取る
+co whatsapp send +61412345678 "The backup finished"    # ここから下は別のターミナルで実行
+co whatsapp receive -t 60
 ```
 
-`.co/host.yaml` のあるプロジェクトでは、`consume` は `trust:` が認めた送信者にだけ答え、送信者が誰かをコマンドに伝えます（`CO_CALLER_ADDRESS`、`CO_CALLER_TRUST`）。人を追加するには `co trust add whatsapp:+<phone>` を使います。[誰が何をできるか](https://github.com/openonion/connectonion/blob/main/docs/network/who-may-do-what.md)を参照してください。
+`send` と `reply` は確認を挟まず、すぐにメッセージを送ります。写真やファイルを送る方法は[コマンドラインから WhatsApp メッセージを送る](/ja/guides/send-whatsapp-message-command-line)をご覧ください。Claude Code に読み取りと返信を任せる場合は、[Claude Code と WhatsApp](/guides/claude-code-whatsapp)（英語）を参照してください。
+
+## 安定版 1.9.8.post1 のコマンド
+
+| コマンド | 動作 |
+|---|---|
+| `co whatsapp listen` | QR コード、または `--phone` のペアリングコードで番号をリンクし、接続を維持します。 |
+| `co whatsapp check` | リンク済みデバイス、接続、リスナーの状態を確認します。 |
+| `co whatsapp ls` | 未読メッセージを一覧表示します。メッセージはキューに残ります。 |
+| `co whatsapp receive` | キューから次のメッセージを取り出し、JSON を 1 行で表示します。 |
+| `co whatsapp send` | [テキスト、写真、ファイルを送信](/ja/guides/send-whatsapp-message-command-line)します。 |
+| `co whatsapp reply` | 受信したメッセージに、同じチャットで返信します。 |
+| `co whatsapp edit` | 自分が送ったメッセージのテキストを書き換えます。 |
+| `co whatsapp delete` | チャットの全員に対してメッセージを削除します。 |
+| `co whatsapp react` | メッセージにリアクションを付けます。 |
+| `co whatsapp done` | 取り出したメッセージを、返信せずに処理済みにします。 |
+| `co whatsapp chats` | この受信トレイが記録したチャットと、その ID を表示します。 |
+| `co whatsapp log` | 受信メッセージを JSON で表示します。`--chat` で会話を絞り込めます。 |
+| `co whatsapp lookup` | 相手に通知せず、電話番号が WhatsApp を使っているか調べます。 |
+| `co whatsapp download` | 受信した写真、動画、ボイスメッセージ、文書をダウンロードします。 |
+| `co whatsapp group create`, `group add` | グループを作成するか、自分が管理するグループにメンバーを追加します。 |
+| `co whatsapp contacts add`, `ls`, `rm` | 電話番号に付ける名前を、ローカルで保存、表示、削除します。 |
+| `co whatsapp consume` | メッセージごとに自分のプログラムを実行し、その出力を返信として送ります。 |
+
+各コマンドのオプションは `co whatsapp <command> --help` で確認できます。プレビュー版だけの機能は[プレビュー版（1.9.9a12）](#preview-199a12)にまとめています。
 
 ## 番号をリンクする前に読んでください
+
+**アカウント凍結のリスクがあります。** `co whatsapp` は neonize と whatsmeow を使う非公式のクライアントで、通常のアカウントを自動操作すると Meta に番号を凍結されることがあります。必ず専用の番号だけを使ってください。
 
 ここでリンクするのは**コンパニオンデバイス**で、WhatsApp Web と同じ仕組みです。アカウントの本体はスマートフォンのままで、これは本体とは別に認められている 4 台のうちの 1 台になります。読み取りの前に知っておくべきことが 2 つあります。
 
@@ -90,7 +112,7 @@ co whatsapp check                # says what is missing, if anything
 └── log
 ```
 
-ほかのプロバイダーとまったく同じです。インターフェースは [DD-063](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/063-one-directory-three-verbs.md) に、サブコマンドの詳しい説明は [feishu.md](feishu.md) にあります。ここでも動作は同じです。
+ディレクトリの構成はほかのプロバイダーと同じです。共通するサブコマンドの詳細は、[Feishu CLI のリファレンス](/cli/feishu)にあります。
 
 `chat` は、グループのメッセージではグループの JID（`1203630000000@g.us`）、ダイレクトメッセージでは相手の JID（`447700900123@s.whatsapp.net`）です。どちらの場合も、`reply` は質問された場所に届きます。
 
@@ -123,24 +145,17 @@ co whatsapp check                # says what is missing, if anything
 ```bash
 co whatsapp download 3EB0C127D8F1A2B4E5F6             # → ~/.co/inbox/whatsapp/media/3EB0….pdf
 co whatsapp download 3EB0C127D8F1A2B4E5F6 --to ./files
-co whatsapp download 3EB0C127D8F1A2B4E5F6 --to ./video --max-size 2G
 ```
 
 リスナーは要りません。WhatsApp のメディアサーバーへの HTTPS リクエスト 1 回と、ローカルでの復号だけで、ハッシュはすべて検証します。WhatsApp にもうファイルがなければ、終了コード 4 で終わります。メディアのないメッセージと、co が鍵を保存するようになる前に受信したメッセージでは、それぞれ別の説明を表示して終了コード 1 で終わります（#2853）。鍵は `received.jsonl` にあり、受信トレイのほかのファイルと同じくモード 0700 で守られています。これを読める人は、そのファイルを開けます。
 
 **失敗したときは、そう伝えます。** 期限切れや取得できないファイルでは、記録に `{"media":{"error":"…"}}` と、`log` に 1 行を残し、ファイルは書き込みません。0 バイトの文書は、エラーより困ります。受け取る側が、中身のない文書として読んでしまうからです。
 
-**大きなファイル。** 受信トレイが置かれたディスクを埋めてしまわないように、リスナーは 64 MB を超えるものを、届いた時点では取得しません。その記録には `{"media":{"skipped":"too large to fetch on arrival","size":…,"next":"co whatsapp download <id>"}}` と入り、鍵も残ります。`co whatsapp download` は、ファイル全体をメモリに載せずに、ディスクへ順に書き込みます。そのため、WhatsApp の上限である 2 GB までの文書（無圧縮の動画を送るときに使われる方法です）を取得できます。`--max-size 500M` で、より低い上限を設定できます。100 MB を超えるファイルでは、100 MB ごとに進み具合を表示します。検証に失敗した場合、途中までのファイルは残りません（#3079）。
+安定版 1.9.8.post1 では、64 MB を超えるファイルも同じように拒否されます。より大きなファイルのダウンロードについては、[プレビュー版（1.9.9a12）](#preview-199a12)をご覧ください。
 
 **`kind` の意味。** 人が送ったものの種類を表します。`text`、`image`、`audio` などです。WhatsApp は、メッセージに配信用のメタデータも付けます（ほぼすべてのグループメッセージに付く `messageContextInfo` と、誰かがグループに初めて投稿したときの `senderKeyDistributionMessage`）。このメタデータが種類の名前になることはありません。#1858 より前はなっていて、ある所有者のグループメッセージの 46% が `kind: "messagecontextinfo"` として届き、`text` にだけ答える処理はそれを飛ばしていました。このメタデータしか含まないフレームはメッセージではなく、記録しません。#1837 より前は記録していました。その人の本当の最初のメッセージが同じ ID を持つため、本物のほうが重複として捨てられていました。
 
-### ボイスメッセージをテキストにする
-
-ボイスメッセージは、文字のない `kind: "audio"` として届くので、エージェントには答える材料がありません。リスナーを `--transcribe` 付きで起動すると、届いた時点でボイスメッセージを文字に起こします。メッセージがキューに入る前に、文字起こしが `text` に入り、`transcribed: true` が付きます。受け取る側は、入力されたテキストと同じように読めます。ボイスメッセージごとにモデルを呼び出してクレジットを使うので、設定しない限りオフです。文字起こしに失敗すると、記録は元のまま `media.transcript_error` が付き、`.ogg` ファイルも残ります。このフラグは、`listen --restart` と自動アップグレードの後も引き継がれます。
-
-```bash
-co whatsapp listen --transcribe
-```
+安定版では、ボイスメッセージは音声ファイル（`kind: "audio"`）として保存されます。受信時の文字起こしは[プレビュー版](#preview-199a12)の機能です。
 
 ## グループへの参加：それより前のメッセージ
 
@@ -148,28 +163,14 @@ co whatsapp listen --transcribe
 
 neonize（と whatsmeow）はこのまとまりを開けないので、co が自分で処理します。鍵の導出（「Group History」）と zlib で圧縮されたペイロードの扱いは、送信側を実装しているオープンソースのクライアントに基づいています。実際のスマートフォンから届いたものとは、まだ照合していません。鍵が間違っていれば MAC の検証に失敗し、記録にもそう書かれます。推測で補うことはありません。
 
-## グループ名で送る
+## グループ：チャット ID を調べる
 
-`co whatsapp group ls` は、このアカウントが参加しているグループをリスナー経由で WhatsApp に問い合わせ、それぞれのチャット ID、メンバー数、名前を表示します。一覧にないグループは、アカウントが参加していないグループなので、送信できません。リンク済みデバイスとして送るため、アカウントがメンバーである必要があります。
-
-```bash
-co whatsapp group ls --search acme
-co whatsapp group ls --json
-co whatsapp send "Acme onboarding" "Files attached below"
-```
-
-`send` は、まず保存済みの連絡先、チャット ID、電話番号として調べ、その次にグループ名として調べます。大文字と小文字を区別せずに完全一致する名前が優先されます。なければ、その文字列を名前に含むグループが 1 つだけのときに、そこへ送ります。複数のグループが一致する場合は、何も送らずに候補を一覧にします。間違ったグループに送ったメッセージは、取り戻せないためです。その場合はチャット ID を使ってください。
-
-## グループで誰かをメンションする
-
-`--mention` を使うと、WhatsApp がその人に通知します。スマートフォンで `@` の後に名前をタップするのと同じです。国番号付きの電話番号、チャット ID、保存済みの連絡先名のどれかを、1 人につき 1 回指定します。
+`co whatsapp chats` を実行すると、この受信トレイが記録したチャットが表示されます。グループの ID は `@g.us` で終わります。安定版では、この ID を `send` に渡してください。リンクした番号がグループに参加している必要があります。
 
 ```bash
-co whatsapp send "Acme onboarding" "Can you check the invoice?" --mention 61411111111
-co whatsapp reply 3EB0C4A1 "Done" --mention Priya --mention 61422222222
+co whatsapp chats
+co whatsapp send 1203630000000@g.us "Files attached below"
 ```
-
-WhatsApp が通知するのは、メッセージのメンションの一覧にある人だけです。本文に `@61411111111` のように書いた電話番号は、自動で一覧に入ります。保存済みの名前や LID を本文に書いても入りません。`--mention` なら、3 つとも一覧に入ります。まだ本文に表れていない人については、`@<number>` を本文の先頭に加えるので、グループのほかの人にも誰宛てかがわかります。メンションを付けられるのはテキストで、画像やファイルにはまだ付けられません。また、番号と LID を同じメッセージでメンションすることはできません。ほかの受信トレイは `--mention` を拒否し、何も送りません。リスナーは 1.9.9a1 以降で動いている必要があります。それより古ければ、送信前に拒否します。
 
 ## グループ：ボットが答えるとき
 
@@ -263,6 +264,17 @@ co whatsapp reply 3EB0C127D8F1A2B4E5F6 --image ./map.png "Here it is"
 
 `co feishu send`、`co lark send`、`co discord send`、`co slack send` も同じ 2 つのオプションを受け取りますが、拒否して何も送りません。今のところ、実装しているのは WhatsApp だけです。
 
+## プログラムですべてのメッセージに返信する
+
+```bash
+echo "on it" | co whatsapp reply 3EB0A1
+co whatsapp consume -- claude -p
+```
+
+自動返信を許可した場合にだけ、`consume` を実行したままにしてください。プログラムが標準出力に書き出した内容は、そのまま送信者に届きます。
+
+`.co/host.yaml` のあるプロジェクトでは、`consume` は `trust:` が認めた送信者にだけ返信します。送信者を追加するには `co trust add whatsapp:+<phone>` を使います。詳しくは `co trust --help` を参照してください。
+
 ## プロトコルのスナップショット
 
 追加パッケージは、`neonize` を `>=` ではなく、正確なバージョンで固定しています。この wheel には、whatsmeow による WhatsApp プロトコルの実装を、ある時点でコンパイルしたものが入っています。バージョンを上げることはプロトコルを変えることなので、意図して行うべきです。
@@ -278,11 +290,93 @@ co whatsapp reply 3EB0C127D8F1A2B4E5F6 --image ./map.png "Here it is"
 | `WHATSAPP_SESSION` | `~/.co/inbox/whatsapp/session.db` | リンク済みデバイスの保存場所 |
 | `CO_INBOX_HOME` | `~/.co/inbox` | 受信トレイ全体の場所を変えます。すべてのプロバイダーが対象です |
 
+## プレビュー版（1.9.9a12）
+
+以下の機能はプレビュー版専用です（1.9.9a12 で確認）。安定版 1.9.8.post1 では使えません。試す場合は、別の Python 環境にインストールしてください。
+
+```bash
+pip install --pre 'connectonion[whatsapp]'
+co --version
+```
+
+### グループ名で送る
+
+`co whatsapp group ls` は、このアカウントが参加しているグループをリスナー経由で WhatsApp に問い合わせ、それぞれのチャット ID、メンバー数、名前を表示します。一覧にないグループは、アカウントが参加していないグループなので、送信できません。リンク済みデバイスとして送るため、アカウントがメンバーである必要があります。
+
+```bash
+co whatsapp group ls --search acme
+co whatsapp group ls --json
+co whatsapp send "Acme onboarding" "Files attached below"
+```
+
+`send` は、まず保存済みの連絡先、チャット ID、電話番号として調べ、その次にグループ名として調べます。大文字と小文字を区別せずに完全一致する名前が優先されます。なければ、その文字列を名前に含むグループが 1 つだけのときに、そこへ送ります。複数のグループが一致する場合は、何も送らずに候補を一覧にします。間違ったグループに送ったメッセージは、取り戻せないためです。その場合はチャット ID を使ってください。
+
+### グループで誰かをメンションする
+
+`--mention` を使うと、WhatsApp がその人に通知します。スマートフォンで `@` の後に名前をタップするのと同じです。国番号付きの電話番号、チャット ID、保存済みの連絡先名のどれかを、1 人につき 1 回指定します。
+
+```bash
+co whatsapp send "Acme onboarding" "Can you check the invoice?" --mention 61411111111
+co whatsapp reply 3EB0C4A1 "Done" --mention Priya --mention 61422222222
+```
+
+WhatsApp が通知するのは、メッセージのメンションの一覧にある人だけです。本文に `@61411111111` のように書いた電話番号は、自動で一覧に入ります。保存済みの名前や LID を本文に書いても入りません。`--mention` なら、3 つとも一覧に入ります。まだ本文に表れていない人については、`@<number>` を本文の先頭に加えるので、グループのほかの人にも誰宛てかがわかります。メンションを付けられるのはテキストで、画像やファイルにはまだ付けられません。また、番号と LID を同じメッセージでメンションすることはできません。ほかの受信トレイは `--mention` を拒否し、何も送りません。リスナーは 1.9.9a1 以降で動いている必要があります。それより古ければ、送信前に拒否します。
+
+### ボイスメッセージをテキストにする
+
+ボイスメッセージは、文字のない `kind: "audio"` として届くので、エージェントには答える材料がありません。リスナーを `--transcribe` 付きで起動すると、届いた時点でボイスメッセージを文字に起こします。メッセージがキューに入る前に、文字起こしが `text` に入り、`transcribed: true` が付きます。受け取る側は、入力されたテキストと同じように読めます。ボイスメッセージごとにモデルを呼び出してクレジットを使うので、設定しない限りオフです。文字起こしに失敗すると、記録は元のまま `media.transcript_error` が付き、`.ogg` ファイルも残ります。このフラグは、`listen --restart` と自動アップグレードの後も引き継がれます。
+
+```bash
+co whatsapp listen --transcribe
+```
+
+### 大きなファイルのダウンロード
+
+**大きなファイル。** 受信トレイが置かれたディスクを埋めてしまわないように、リスナーは 64 MB を超えるものを、届いた時点では取得しません。その記録には `{"media":{"skipped":"too large to fetch on arrival","size":…,"next":"co whatsapp download <id>"}}` と入り、鍵も残ります。`co whatsapp download` は、ファイル全体をメモリに載せずに、ディスクへ順に書き込みます。そのため、WhatsApp の上限である 2 GB までの文書（無圧縮の動画を送るときに使われる方法です）を取得できます。`--max-size 500M` で、より低い上限を設定できます。100 MB を超えるファイルでは、100 MB ごとに進み具合を表示します。検証に失敗した場合、途中までのファイルは残りません（#3079）。
+
+```bash
+co whatsapp download 3EB0C127D8F1A2B4E5F6 --to ./video --max-size 2G
+```
+
+### 返信せずにメッセージを処理する
+
+`--no-reply` を付けると、プログラムの出力はチャットに送られず、ターミナルに表示されます。このオプションがない場合と、安定版を使っている場合は、出力がそのまま WhatsApp に送信されます。
+
+```bash
+co whatsapp consume --once --no-reply -- cat
+```
+
+## よくある質問
+
+### WhatsApp の CLI はありますか？
+
+ConnectOnion の `connectonion[whatsapp]` をインストールすると、ターミナルでメッセージの送受信と返信ができます。公式にサポートされている方法で顧客に連絡する場合は、Meta の WhatsApp Cloud API を使ってください。
+
+### Claude Code や Codex から使えますか？
+
+どちらもシェルから `co whatsapp` を実行できます。[Claude Code と WhatsApp](/guides/claude-code-whatsapp)（英語）、[Codex と WhatsApp](/ja/guides/codex-whatsapp)、[AI エージェントと WhatsApp を接続する](/ja/guides/ai-agent-whatsapp)を参照してください。MCP サーバーは不要です。両者の違いは [CLI と MCP の比較](/ja/guides/cli-vs-mcp)で説明しています。
+
+### Linux や Mac のコマンドラインから送信できますか？
+
+できます。WhatsApp 用の追加パッケージと libmagic をインストールして番号をリンクし、`co whatsapp send +61412345678 "The backup finished"` のように国番号付きの番号を指定します。詳しくは[送信ガイド](/ja/guides/send-whatsapp-message-command-line)をご覧ください。
+
+### アカウントが凍結されることはありますか？
+
+あります。WhatsApp の規約はこの非公式クライアントを認めておらず、通常のアカウントを自動化すると Meta が番号を凍結します。専用の番号だけを使ってください。
+
+### グループでも使えますか？
+
+リンクした番号をグループに追加し、`co whatsapp chats` で `@g.us` で終わる ID を調べれば送信できます。グループ名を指定して送るには[プレビュー版（1.9.9a12）](#preview-199a12)が必要です。
+
+## 確認した内容
+
+Linux 上で、安定版 1.9.8.post1 とプレビュー版 1.9.9a12 の `--help` を確認しました。今回の改訂では WhatsApp アカウントをリンクしておらず、メッセージも送信していません。
+
 ## AI エージェントから使う
 
 返信の下書きを頼み、宛先と本文を確認してから送信を許可します。
 
-- [AI × WhatsApp](/guides/ai-agent-whatsapp)
-- [Codex × WhatsApp](/guides/codex-whatsapp)
-- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
-- [OpenCode × WhatsApp](/guides/opencode-whatsapp)
+- [AI × WhatsApp](/ja/guides/ai-agent-whatsapp)
+- [Codex × WhatsApp](/ja/guides/codex-whatsapp)
+- [Hermes Agent × WhatsApp](/ja/guides/hermes-agent-whatsapp)
+- [OpenCode × WhatsApp](/ja/guides/opencode-whatsapp)

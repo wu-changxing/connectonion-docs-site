@@ -1,3 +1,4 @@
+import { claudeCodeWhatsApp } from './guides-claude-code-whatsapp'
 import { homeIpEn } from './guides-cloud-browser-home-ip'
 import { WORKSPACE_EN } from './guides-workspace'
 /**
@@ -648,12 +649,14 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     ],
     faq: [
       ['Does the agent answer in groups?', 'A group message counts as addressed when it @-mentions the linked number, replies to something it said, or contains its number. Set `mention_only` on the channel and the agent answers only those; leave it off and it answers everything in the group.'],
-      ['Is this the official WhatsApp Business API?', 'No. It links a companion device, the same mechanism as WhatsApp Web, so it sees every chat that number is in. Use a number meant for the agent.'],
+      ['Is this the official WhatsApp Business API?', "No. `co whatsapp` is an unofficial client. It links a companion device through neonize and whatsmeow, the same mechanism as WhatsApp Web, so it sees every chat that number is in. WhatsApp's terms do not cover this. Automated use of the consumer client is against the Business Messaging Policy, and Meta bans numbers for it. Use only a dedicated number."],
+      ['Do I need a WhatsApp MCP server?', "No. `co whatsapp` is an ordinary command, and any agent with a shell can run it. If you already use an MCP server, you can keep it. See [MCP vs CLI](/guides/cli-vs-mcp)."],
       ['Can it edit or delete what it sent?', 'Yes. `co whatsapp edit` replaces the text of a message this account sent, `co whatsapp delete` deletes one for everyone, and `co whatsapp react` reacts to any message.'],
       ['Can it create groups?', 'Yes. `co whatsapp group create` starts a group with the people you name, and `co whatsapp group add` adds people to a group the account administers.'],
     ],
     related: [
       ['WhatsApp CLI', '/cli/whatsapp'],
+      ['Claude Code and WhatsApp', '/guides/claude-code-whatsapp'],
       ['Connect an AI agent to Telegram, Discord, Feishu or SMS', '/guides/ai-agent-chat-apps'],
     ],
     keywords: ['connect Codex to WhatsApp', 'Claude Code WhatsApp', 'AI agent WhatsApp', 'WhatsApp bot AI agent', 'WhatsApp CLI'],
@@ -677,7 +680,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     faq: [
       ['Do I need a server or public URL?', 'No. The Telegram, Discord and Feishu listeners dial out to the platform, so they run on a laptop behind NAT.'],
       ['Does it use OpenOnion credits?', 'Telegram, Discord and Feishu call the platform directly with your own bot, so no OpenOnion credit or credential is involved.'],
-      ['Which verbs are the same across apps?', '`listen`, `receive`, `send`, `reply`, `done`, `check`, `ls`, `chats`, `log` and `consume`, on Telegram, Discord, Feishu and Lark (and WhatsApp).'],
+      ['Which verbs are the same across apps?', '`listen`, `receive`, `send`, `reply`, `done`, `check`, `ls`, `chats`, `log` and `consume`, on Telegram, Discord, Feishu and Lark (and WhatsApp). To send messages from WhatsApp, see [send a WhatsApp message from the command line](/guides/send-whatsapp-message-command-line). `co whatsapp` is an unofficial client: WhatsApp\'s terms do not cover it, Meta can ban numbers that automate it, and you should use only a dedicated number.'],
       ['Which parts are experimental?', '`co discord` as a whole, and Telegram\'s listen, receive and reply. Both were tested against fakes and not yet a live bot, and they say so in their help.'],
     ],
     related: [
@@ -707,6 +710,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   ...CONNECTION_GUIDES,
   ...SOCIAL_TUTORIALS,
   ...TERM_GUIDES,
+  claudeCodeWhatsApp,
   {
     slug: 'cli-for-ai-agents',
     title: 'How to tell if a CLI works for an AI agent',
@@ -766,111 +770,41 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
     keywords: ['agent-friendly CLI', 'CLI for AI agents', 'is my CLI usable by an LLM', 'co audit', 'CLI help for agents'],
   },
   {
-    slug: 'cli-vs-mcp',
-    title: "CLI vs MCP: What's the Difference",
-    seoTitle: "CLI vs MCP: What's the Difference | ConnectOnion",
-    description: 'Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.',
-    answer:
-      'Choose a CLI when your agent can run a shell command and you want a workflow you can repeat in a terminal. Choose MCP when a client needs to discover tools from a server through a shared protocol. You can combine them with `co mcp`. The context cost depends on which tool definitions the client loads before a task and which it fetches on demand.',
+    slug: "cli-vs-mcp",
+    title: "MCP vs CLI: What's the Difference for AI Agents?",
+    seoTitle: "MCP vs CLI: What's the Difference for AI Agents | ConnectOnion",
+    description: "MCP vs CLI for AI agents: compare setup, discovery, security and reuse, see when to use each for internal tools, and learn how to combine them.",
+    answer: "If your AI agent can run shell commands, start with a CLI: you can run, read and repeat the same commands yourself. Use MCP when the agent client connects to tools through a server protocol, especially when it has no shell access or your organization already provides an approved MCP server. Many teams use both.",
+    article: {"faq": "FAQ", "related": "Related"},
     steps: [
-      {
-        name: 'Context: schemas up front, or --help when needed',
-        text: 'An MCP client that loads every tool definition pays for those schemas on every turn, whether the agent uses them or not. Anthropic\'s [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) (Nov 2025) says most clients "load all tool definitions upfront directly into context", and [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) records about 55K tokens for 58 tools before the conversation started. ConnectOnion\'s discovery is the shell. The agent runs `co`, then `co gmail --help`, then the one subcommand it needs. The help text is not in the prompt until that process prints it. A skill is optional: it helps only after someone has installed it into that agent\'s own folder. Clients are changing this. Claude Code\'s [MCP docs](https://code.claude.com/docs/en/mcp) now describe tool search as on by default, so measure your own client before you count tokens.',
-        code: 'co\nco gmail --help\nco gmail\n# Connect Gmail first:\n# Next: co auth google',
-      },
-      {
-        name: 'Composing with a shell, not a tool list',
-        text: 'A `co` command prints text. The [harness guide](/guides/what-is-an-agent-cli-harness) describes that output as something you can read, pipe, and log, and that you can run the same command the agent ran. Claude Code, Codex, and Cursor already have a shell tool, so they do not need an MCP server entry to reach Gmail or the browser. `co skills link` only adds a shortcut for Claude Code and Codex. It is not required. A script can pipe the same output: `co gmail inbox --unread` is an ordinary command.',
-        code: 'pip install connectonion\nco init\nco skills link',
-      },
-      {
-        name: 'Auth, sessions, and what you can see locally',
-        text: '`co auth google` and `co auth microsoft` save credentials on your computer. The [Gmail guide](/guides/claude-code-gmail) documents that you do not create a cloud project for that consent, and the token stays in the env file the CLI selected. `co browser` keeps one real Chrome profile between commands, so a login you finish by hand, including 2FA, is still there for the next command. When something looks wrong, you run the command yourself and read stdout and stderr. `co audit` scores a program\'s `--help` the way an agent would. The Python agent also writes `.co/logs/`. Write actions that this site documents as previews, including [`co mcp`](/cli/mcp) calls that are not read-only and `co youtube` uploads, print what they would do and wait for `--yes` (or, for YouTube, the digest of that preview).',
-      },
-      {
-        name: 'Security: who wrote the text your agent reads',
-        text: 'An MCP client passes each tool\'s description to the model. Invariant Labs showed in [April 2025](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) that a server can hide instructions there, "invisible to users but visible to AI models", and can change the description after you approved it. The [MCP specification](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) tells clients to treat tool annotations as untrusted unless the server is trusted, and says a person should be able to deny a call. So connect only servers you trust.\n\nA CLI has a smaller version of the same problem. The help text comes from a package on your computer, so you can read it and it changes only when you upgrade. You still have to trust that package. Neither choice protects you from what the tool fetches: an email or a web page can contain instructions too. Give the agent read-only commands where you can, and check anything that sends or deletes.',
-      },
-      {
-        name: 'ConnectOnion can call MCP, and MCP can call co',
-        text: '[`co mcp`](/cli/mcp) is the bridge the other way. It is experimental and uses Codex\'s app-server. `co mcp ls` lists the servers Codex already has, `co mcp tools` lists one server\'s tools, and `co mcp call` runs one tool. Codex holds the credential. co does not log in a second time and does not spend a model turn on the call. A read-only tool runs and prints JSON. Anything else prints the action and runs only with `--yes`. On the machine recorded in that page (2026-10-11), `codex_apps` listed 537 tools. An MCP client that already has a shell tool can run `co` beside its servers. The two are not exclusive.',
-        code: 'co mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails \'{"query": "newer_than:7d"}\'',
-      },
-      {
-        name: 'When to use which',
-        text: 'Use the row that matches the thing you already have. This is not a quality ranking.\n\n| You have | Use |\n| --- | --- |\n| Claude Code, Codex, Cursor, or a script, and you want Gmail, a browser, or chat without loading every schema | `co` |\n| A client whose tool list is MCP, and the server you want is already connected there | MCP, inside that client |\n| Connectors already enabled in Codex, and you want one tool from the terminal with no model turn | `co mcp` |\n| Both a shell and MCP servers | Run `co` from the shell, and keep the MCP servers for the client that speaks MCP |\n\nThe other framework pages ([LangChain](/guides/connectonion-vs-langchain), [CrewAI](/guides/connectonion-vs-crewai), [PydanticAI](/guides/connectonion-vs-pydantic-ai), [OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk)) compare libraries you embed in a Python program. They are not substitutes for this page.',
-      },
-      {
-        name: 'CLI vs GUI / desktop app for AI agents',
-        text: 'Use a graphical user interface (GUI) to review an invoice layout or check a chart by eye. For a daily search, a command-line interface (CLI) is the gold standard. Once [Gmail is connected](/guides/claude-code-gmail), the agent can look up one operation with `--help` and run it directly. The same command works in a script even if a button moves.\n\nWhere do the tokens go? With [screenshot-based computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool), the model processes an image to find the search box and may need another to read the results. Each image costs input tokens. A CLI can filter by [subject](https://support.google.com/mail/answer/7190?hl=en) before the model sees anything. The model gets a short list of matches as text, saving the image tokens. Printing entire email threads can erase that advantage.',
-        code: 'co gmail search --help\nco gmail search "subject:invoice"',
-      },
-      {
-        name: 'CLI or MCP for enterprise internal tools?',
-        text: 'A forward deployed engineer (FDE) can test both paths with the same invoice. In the [Sage ERP case](/guides/case-studies), the customer replaced screenshot navigation with a CLI. For a team with shell access to an approved export, we prefer an atomic lookup. The executable command is the skill, `--help` supplies the prompt on demand, and the model reads just the status. Finance can repeat the lookup in a terminal.\n\nIf an approved connector or MCP tool already returns that field under the right permissions, reuse it. If the screen is the only option, stop when the status field disappears. Try an unknown invoice on each path. A lookup failure must never put it on the reminder list.',
-      },
+      {"name": "MCP vs CLI at a glance", "text": "| | CLI (command-line interface) | MCP (Model Context Protocol) |\n|---|---|---|\n| How the agent calls it | Runs a command in a shell and reads the output | Calls a named tool on an MCP server with structured arguments |\n| How it learns what is available | Runs `--help` for the command it needs | Gets tool definitions from the server, either up front or through tool search |\n| Setup | Install the command and sign in on the computer where the agent runs | Add a server to the MCP client and authorize it |\n| Testing and reuse | Run the same command in a terminal, script or scheduled job | Use the same server from different clients that support MCP |\n| Best fit | Coding agents, internal scripts and forward deployed engineering work | Chat clients without a shell, hosted services and centrally managed connectors |"},
+      {"name": "How each one finds the tools it needs", "text": "An MCP client that loads every tool definition sends those schemas to the model on every turn. Anthropic's article \"Code execution with MCP\" (November 2025) says most clients \"load all tool definitions upfront directly into context\". Its \"Advanced tool use\" article records about 55K tokens for 58 tools before the conversation started. Some clients now defer this loading: Claude Code's MCP documentation describes tool search as on by default.\n\nWith ConnectOnion, the agent starts at `co` and reads the help for the command it needs. You can run the same sequence yourself:\n\n```bash\npip install connectonion\nco --help\nco gmail --help\n```\n\nThe help text enters the conversation only after the command prints it. A skill linked with `co skills link` can help Claude Code or Codex find these commands, but it is optional.\n\nIf ConnectOnion isn't initialized yet, use `co init --no-host --no-rem` to initialize only the basics. A plain `co init` also starts a background Host and builds a REM notebook; each flag turns off one of those."},
+      {"name": "Running and repeating a task", "text": "A `co` command prints text that you can read, pipe into another program or save in a log. Once [Gmail is connected](/guides/claude-code-gmail), an agent can search mail with the command below. If you want the same search every morning, put that command in a script.\n\n```bash\nco gmail search --help\nco gmail search \"subject:invoice\"\n```\n\nClaude Code, Codex and Cursor already have shell tools, so they don't need an MCP server to run `co`. The [agent CLI harness guide](/guides/what-is-an-agent-cli-harness) explains how this works."},
+      {"name": "Credentials and local inspection", "text": "`co auth google` and `co auth microsoft` save credentials on your computer under your user account. When a command fails, run it yourself and read its standard output and error. Sign in yourself in your own terminal; don't paste credentials into the agent's prompt.\n\nA browser is still useful when an internal system has no command or API for the task. ConnectOnion's `co browser` opens the [WTF Browser](/cli/browser-command), and the browser session persists between commands."},
+      {"name": "Security", "text": "An MCP client sends each tool's description to the model. Invariant Labs showed in April 2025 that a server can hide instructions in a tool description and change that description after the user approved it. The MCP specification tells clients to treat tool annotations as untrusted unless the server is trusted, and says a person should be able to deny a call. Connect only to MCP servers you trust.\n\nA CLI's help text comes from software installed on your computer. You can read it, and it changes when you upgrade the software, but you still need to trust the package. Whichever interface you choose, an email, chat message or web page that the agent retrieves can contain instructions. Treat that content as data, start with read-only commands, and require approval for anything that sends or deletes."},
+      {"name": "Using CLI and MCP together", "text": "The experimental [`co mcp`](/cli/mcp) command calls MCP servers that are already configured in Codex. `co mcp ls` lists those servers, `co mcp tools` lists one server's tools, and `co mcp call` runs one tool. Codex keeps the credentials. Read-only tools run directly; other tools print a preview and run only with `--yes`. On the machine recorded on the `co mcp` page (2026-10-11), `codex_apps` listed 537 tools.\n\n```bash\nco mcp ls\nco mcp tools codex_apps\nco mcp call codex_apps gmail.search_emails '{\"query\": \"newer_than:7d\"}'\n```"},
+      {"name": "CLI, MCP or a graphical interface for enterprise tools?", "text": "A forward deployed engineer (FDE) can test the options with the same invoice. In the [Sage ERP case](/guides/case-studies), the customer replaced navigating by screenshots with a CLI. If the team has approved access to an internal system or export, expose a read-only lookup: finance staff can run the command themselves, and the agent reads the same result.\n\nIf an approved MCP tool or connector already returns the invoice status under the right permissions, reuse that connector. Use a graphical interface when a person needs to review a layout or a chart. When screenshot-based automation is the only way into a system, have the agent stop if the expected field disappears. In every case, a failed lookup should be reported as a failure, so an unknown invoice doesn't end up on a reminder list."},
     ],
     faq: [
-      [
-        'What is the difference between MCP and CLI for AI agents?',
-        'A Model Context Protocol (MCP) client discovers tools on a server and calls them with structured arguments. With a command-line interface (CLI), the agent runs a shell command and reads its output.',
-      ],
-      [
-        'How many tokens does MCP use vs CLI?',
-        'For Gmail and Google Calendar, ConnectOnion counted 59,157 / 61,281 tokens for all MCP tool definitions in compact JSON (`cl100k_base` / `o200k_base`). The full CLI path (root help, command index, group help and relevant subcommand help) took 16,386 / 16,240 tokens. Reading only the relevant subcommand `--help` pages took 598 / 559 tokens. The benchmark counted text along alternative discovery paths without running a model.',
-      ],
-      [
-        'Why does MCP token overhead vary?',
-        'Tool descriptions and input schemas take up context when the client sends them to the model. Clients can cache schemas and defer loading tools until needed. Some show only selected tools, while a CLI user who knows the command can skip help entirely. In the browser benchmark, reading the command index along with CLI help took more tokens than all Playwright MCP definitions, but reading only `co fetch --help` took fewer.',
-      ],
-      [
-        'When should you use a CLI instead of MCP?',
-        'Use a CLI when the agent has shell access and you want to rerun its work in a terminal or script. For example, you can test a Gmail search in your terminal and reuse the same command in a daily report.',
-      ],
-      [
-        'When does MCP still make sense?',
-        'Use MCP when your client loads MCP servers and the server you need is already connected. If you also need terminal access, `co mcp call` can run a tool on an MCP server configured in Codex.',
-      ],
-      [
-        'Can Claude Code or Codex use a CLI harness instead of MCP?',
-        'Yes, if the agent can run shell commands and the CLI is installed. With Gmail connected to ConnectOnion, ask the agent to read `co gmail search --help` and then run `co gmail search "subject:invoice"`.',
-      ],
-      [
-        'Claude Code GUI vs terminal, or Codex app vs CLI — what affects token use?',
-        'Separate where you review the work from how the agent does it. A desktop app can display the result of a shell command. In that case the agent gets text, just as it would in a terminal. Screenshots add to the input only when the agent actually receives them.',
-      ],
-      [
-        'Should I uninstall MCP?',
-        'No. Use MCP when the client in front of you loads MCP servers and that is how that product exposes the tool. Use `co` when the agent has a shell and you do not want every schema in the prompt. `co mcp` exists so a ConnectOnion command can call an MCP server Codex already logged into.',
-      ],
-      [
-        'Where do the token numbers come from?',
-        'The 55K-token and 150,000-to-2,000 figures are Anthropic\'s measurements of MCP clients, linked above, not a ConnectOnion benchmark. The "about 5 KB" for bare `co` and "about a thousand tokens" for one `--help` are this site\'s description of the ConnectOnion CLI. This page does not publish a head-to-head of answer quality.',
-      ],
-      [
-        'Does co mcp replace the MCP client inside Claude Code?',
-        'No. The co mcp page says Claude\'s own connectors are reached through a Claude turn, and `co mcp` does not call them. It calls MCP servers Codex exposes through `codex app-server`.',
-      ],
-      [
-        'Can I pipe a co command?',
-        'Yes. The output is text on stdout, the same text the agent sees. Read-only `co mcp call` prints the tool\'s JSON unchanged, which is what a pipe would read.',
-      ],
-      [
-        'Which page is canonical?',
-        'This one: https://docs.connectonion.com/guides/cli-vs-mcp. The paths /guides/connectonion-vs-mcp and /vs/mcp redirect here.',
-      ],
+      ["What is the difference between MCP and CLI for AI agents?", "With MCP, the agent calls tools that a server describes through a standard protocol. With a CLI, the agent runs a shell command and reads its output."],
+      ["MCP vs CLI for AI agents: which should I use?", "Use a CLI if the agent has shell access and you want to test and reuse the workflow in a terminal. Use MCP if the client has no shell access or already connects to the server you need. Agents with a shell can use both."],
+      ["Is a CLI cheaper in tokens than MCP?", "It depends on the client and the task. For Gmail and Google Calendar, ConnectOnion previously counted 59,157 / 61,281 tokens for all MCP tool definitions in compact JSON (`cl100k_base` / `o200k_base`). The full CLI path (root help, command index, group help and relevant subcommand help) took 16,386 / 16,240 tokens. Reading only the relevant subcommand `--help` pages took 598 / 559 tokens. That count compared text along alternative discovery paths without running a model. In an earlier browser comparison, reading the command index together with CLI help took more tokens than all Playwright MCP definitions, while reading only `co fetch --help` took fewer. Clients that cache or defer tool loading can use fewer tokens for MCP, and a CLI that prints entire email threads can use many more. Measure your own workload."],
+      ["Where do the token numbers come from?", "The 55K-token figure comes from Anthropic's \"Advanced tool use\" article. The Gmail, Calendar and browser figures come from ConnectOnion's earlier text counts, carried over from the previous version of this page. None of them compares the quality of agents' answers."],
+      ["Which is safer, MCP or a CLI?", "Neither is automatically safer. Both depend on trusting the software and on limiting what the agent may do. Apply the same permissions and approval rules to both."],
+      ["Does it matter whether I use Claude Code or Codex in a desktop app or a terminal?", "A desktop app can display the result of a shell command, and in that case the agent still receives text. Screenshots add to the input only when the agent receives them."],
+      ["Does co mcp replace the MCP client inside Claude Code?", "No. `co mcp` calls MCP servers exposed by Codex through `codex app-server`. It does not call Claude's own connectors."],
+      ["Is this different from choosing an agent framework?", "Yes. Frameworks such as [LangChain](/guides/connectonion-vs-langchain), [CrewAI](/guides/connectonion-vs-crewai), [PydanticAI](/guides/connectonion-vs-pydantic-ai) and the [OpenAI Agents SDK](/guides/connectonion-vs-openai-agents-sdk) are libraries you use to build agents. This page compares the interfaces an agent uses to reach other tools."],
+      ["What was checked for this rewrite?", "The `co` commands were checked against the help text of stable ConnectOnion 1.9.8.post1 and preview 1.9.9a12 on Linux. No mailbox or MCP account was connected, and no token measurements were rerun."],
     ],
     related: [
-      ['Choosing an agent framework for FDEs', '/guides/fde-agent-framework'],
-      ['Headless agents and the invoice test', '/guides/headless-agents'],
-      ['co mcp', '/cli/mcp'],
-      ['What is an agent CLI harness?', '/guides/what-is-an-agent-cli-harness'],
-      ['All co commands', '/cli'],
-      ['ConnectOnion vs LangChain', '/guides/connectonion-vs-langchain'],
+      ["Choosing an agent framework for FDEs", "/guides/fde-agent-framework"],
+      ["Headless agents and the invoice test", "/guides/headless-agents"],
+      ["co mcp", "/cli/mcp"],
+      ["WhatsApp CLI", "/cli/whatsapp"],
+      ["All co commands", "/cli"],
     ],
     keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP context window', 'MCP token cost', 'co mcp', 'progressive disclosure', 'Claude Code MCP'],
-    updated: '2026-12-25',
-    checked: COMPARED_NOTE,
+    updated: '2026-12-30',
   },
   {
     slug: 'skydive-vs-cli',
