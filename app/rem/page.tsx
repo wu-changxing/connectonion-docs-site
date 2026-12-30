@@ -76,6 +76,7 @@ export default function Page() {
             </p>
             <div className={styles.heroActions}>
               <Link className={styles.primaryAction} href="/rem/demo">Explore a sample notebook <span aria-hidden="true">↗</span></Link>
+              <a className={styles.secondaryAction} href="https://rem.openonion.ai/download/">Download REM for Mac <span aria-hidden="true">↗</span></a>
               <a className={styles.secondaryAction} href="#start">Get started <span aria-hidden="true">↓</span></a>
             </div>
           </div>

@@ -8,7 +8,7 @@ anchors: ["experience-title","truth-title","start","sources-and-storage","stable
 
 co rem 把你的邮件和编程会话整理成本地笔记，内容围绕人、项目和决定，每一条都能追溯到来源。整理过程只用你自己的 Codex 额度。开源、免费。
 
-[浏览示例笔记本](/rem/demo) [开始使用](#start)
+[浏览示例笔记本](/rem/demo) [下载 Mac 版 REM](https://rem.openonion.ai/download/) [开始使用](#start)
 
 早间阅读器 本地快照 · 虚构的笔记本
 
