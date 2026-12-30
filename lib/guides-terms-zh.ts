@@ -288,6 +288,31 @@ const TERM_GUIDES_ZH: Guide[] = [
     updated: '2026-12-29',
     checked: 'co 命令已对照 ConnectOnion 1.9.8 的帮助核对。桌面版和 codex exec 对照的是 OpenAI 2026 年 12 月 29 日的官方文档。',
   },
+  {
+    slug: 'codex-send-email',
+    title: '让 Codex 发邮件：先写草稿，你同意了才发',
+    seoTitle: 'Codex 发送邮件：Gmail 草稿加批准规则 | ConnectOnion',
+    description: 'Codex 用你的 Gmail 写好草稿，发送前停下来等你批准。附一份可以照抄的规则文件。',
+    answer: '让 Codex 用 `co gmail draft` 写草稿，再用 Codex 的规则文件把发送那一步设成必须问你，直接发送的命令设成禁止。这样写草稿不用一次次批准，发送那条命令会停下来等你。',
+    steps: [
+      { name: '连上 Gmail', text: '`co skills link` 把 co 的用法告诉 Codex。', code: 'pip install connectonion\nco init\nco auth google\nco skills link' },
+      { name: '写规则', text: '新建 `~/.codex/rules/gmail.rules`，写入下面的内容，再重启 Codex。', lang: 'python', code: 'prefix_rule(\n    pattern = ["co", "gmail", "draft", ["create", "list", "preview", "review"]],\n    decision = "allow",\n)\nprefix_rule(\n    pattern = ["co", "gmail", "draft", "send"],\n    decision = "prompt",\n    justification = "发送前先给我看收件人和正文",\n)\nprefix_rule(\n    pattern = ["co", "gmail", ["send", "reply"]],\n    decision = "forbidden",\n    justification = "请用 co gmail draft create 写草稿",\n)' },
+      { name: '检查规则', text: '这条命令只检查，不会发邮件。结果应该是 `forbidden`。', code: 'codex execpolicy check --pretty --rules ~/.codex/rules/gmail.rules -- co gmail send a@example.com "测试" "你好"' },
+      { name: '直接说要写什么', text: '比如：“给 li@example.com 写一封邮件，说报价周五前给。先存草稿，再给我看收件人和正文。”' },
+      { name: '看过再批准', text: 'Codex 会依次运行这三条，最后一条停下来等你。批准前先看它列出的收件人和正文，因为批准窗口里只有草稿 ID 和确认码。', code: 'co gmail draft create li@example.com "报价时间" "李工，您好。报价会在周五前发给您。"\nco gmail draft review <草稿 ID>\nco gmail draft send <草稿 ID> --confirm <确认码>' },
+    ],
+    faq: [
+      ['为什么用草稿，不直接发？', '`co gmail send` 会立刻发出，没有预览。草稿可以先看，也可以到 Gmail 的草稿箱里自己改、自己发。确认码只对看过的那一版有效，草稿改过就要重新 review。'],
+      ['有了规则就一定不会乱发吗？', '不能只靠规则。规则按命令的开头匹配，命令写进脚本或换了开头，就匹配不上。这时靠 Codex 的沙盒：默认不联网，要联网得先问你。所以别给 Codex 开完全访问，也别批准看不懂的命令。'],
+      ['写草稿为什么要设成 allow？', '沙盒不联网，`co` 连不上 Gmail。`allow` 的命令在沙盒外运行，不再询问，所以这里只放写草稿和查看。'],
+      ['怎么加附件？', '`co gmail draft attach <草稿 ID> 报价.pdf`。它不在规则里，Codex 可能会先问你。加完要重新 review。'],
+      ['QQ 邮箱和 163 能用吗？', '这套命令只支持 Gmail。QQ 邮箱和 163 看 [OpenClaw 接入邮箱](/zh/guides/openclaw-email)。Outlook 用 `co auth microsoft` 和 `co outlook`，规则要另写。'],
+    ],
+    related: [['Gmail 命令行', '/zh/cli/gmail'], ['Codex 接入 Gmail', '/zh/guides/codex-gmail'], ['Codex 定时任务', '/zh/guides/codex-scheduled-tasks']],
+    keywords: ['codex 发送邮件', 'codex 发邮件', 'codex gmail', 'codex 自动发邮件'],
+    updated: '2026-12-30',
+    checked: 'co 命令已对照 ConnectOnion 1.9.8 的帮助核对。规则文件对照的是 OpenAI 的官方文档，2026 年 12 月 30 日。',
+  },
 ]
 
 export const GUIDES_ZH_TERMS: Record<string, Guide> = Object.fromEntries(TERM_GUIDES_ZH.map((g) => [g.slug, g]))

@@ -1772,6 +1772,21 @@
     "description": "When to use a scheduled task in the desktop app, and how to run the Codex CLI from cron, with a daily commit summary sent to Telegram.",
     "path": "/guides/codex-scheduled-tasks"
   },
+  "/guides/asana-export-comments-csv": {
+    "title": "Export Asana Comments to CSV: Every Task in a Project | ConnectOnion",
+    "description": "Save every comment in an Asana project to a CSV file, with its task, author and time.",
+    "path": "/guides/asana-export-comments-csv"
+  },
+  "/guides/export-discord-channel-messages": {
+    "title": "Export Discord Channel Messages to CSV with Your Own Bot | ConnectOnion",
+    "description": "Save a server channel's history as a CSV file through a bot you own, without your personal token.",
+    "path": "/guides/export-discord-channel-messages"
+  },
+  "/guides/telegram-bot-get-chat-id": {
+    "title": "Get a Telegram Chat ID for Your Bot: Private or Group | ConnectOnion",
+    "description": "Find the chat ID your bot needs, for a private chat or a group, without opening a getUpdates link.",
+    "path": "/guides/telegram-bot-get-chat-id"
+  },
   "/zh/guides/wechat-group-summary": {
     "title": "微信群聊总结 AI：用 Claude Code、Codex 整理群消息 | ConnectOnion",
     "description": "几百条群消息，让 Claude Code 或 Codex 整理成决定、待办和没人回的问题。只读 Mac 上的聊天记录，不往群里发消息。",
@@ -1831,5 +1846,10 @@
     "title": "Codex 定时任务怎么设：桌面版和命令行 cron | ConnectOnion",
     "description": "桌面版的定时任务适合什么，命令行怎么用 cron 定时跑 codex exec，再给一个每天把提交总结发到飞书的例子。",
     "path": "/zh/guides/codex-scheduled-tasks"
+  },
+  "/zh/guides/codex-send-email": {
+    "title": "Codex 发送邮件：Gmail 草稿加批准规则 | ConnectOnion",
+    "description": "Codex 用你的 Gmail 写好草稿，发送前停下来等你批准。附一份可以照抄的规则文件。",
+    "path": "/zh/guides/codex-send-email"
   }
 }
