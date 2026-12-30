@@ -6,7 +6,7 @@ source: "4846bdc0c2ef"
 anchors: ["identity-amp-account","mail-amp-calendar","chat-apps","browser-amp-network","files-amp-media","coding-agents-amp-memory","build-amp-test","run-amp-ship"]
 ---
 
-ConnectOnion はエージェント CLI ハーネスです。最上位のコマンドは 42 個で、すべて `co` で始まります。1.8.9 のプレビュー版では `co audit` が加わります。このページは 1.8.8 の `co commands` から生成したもので、説明はその概要文の訳です。ターミナルで `co commands` を実行すれば同じ一覧が出ます。各コマンドの詳細は `--help` を付けて確認してください。
+ConnectOnion はエージェント CLI ハーネスです。最上位のコマンドは 42 個で、すべて `co` で始まります。このページは 1.8.8 の `co commands` から生成したもので、説明はその概要文の訳です。ターミナルで `co commands` を実行すれば同じ一覧が出ます。各コマンドの詳細は `--help` を付けて確認してください。
 
 ```bash
 pip install connectonion
@@ -38,7 +38,7 @@ co commands      # this page, in your terminal
 | [`co email`](/cli/email) | エージェントのアドレスでメールを送受信します。 | send · inbox · read · addresses · default · name · share · unshare · upgrade · sent |
 | [`co gmail`](/cli/gmail) | 自分の Gmail アカウントでメールを送受信します。 | inbox · read · reply · send · sent · search · mark · archive · star · attachments · download · unanswered · draft · label |
 | [`co outlook`](/cli/outlook) | 自分の Outlook アカウントを使います。メール、予約送信、連絡先、予定表に対応します。 | send · inbox · read · download · reply · scheduled · cancel · sent · search · contact · calendar |
-| [`co onenote`](/cli/onenote) | ノートブックとページを番号付きで一覧にし、ページを読む、または作成します。プレビュー版 1.8.9b21。 | ls · pages · read · create |
+| [`co onenote`](/cli/onenote) | ノートブックとページを番号付きで一覧にし、ページを読む、または作成します。 | ls · pages · read · create |
 | [`co gcalendar`](/cli/gcalendar) | Google カレンダーの予定と Meet のリンクを扱います。 | list · today · read · meetings · free · create · meet · update · delete |
 
 ## チャットアプリ
@@ -78,7 +78,7 @@ co commands      # this page, in your terminal
 | [`co skills`](/cli/skills) | 既存の SKILL.md ファイルを検索、コピー、一覧、リンクします。作成やベンチマークはしません。 | discover · copy · manifest · list · link |
 | [`co sub`](/cli/sub) | 公開スキルをフォローします。最初に co sub sync <0xaddress> を一度実行し、以後は co sub で保存済みの公開元をすべて更新します。 | sync · list · remove |
 | `co announce` | ~/.co/agent.json と SKILL.md の本文（publish:true）をリレーに公開します。 | — |
-| [`co rem`](/cli/rem) | 任意で使う 1.9.0 プレビュー版：許可したメールとコーディングセッションから作る、エージェントのメモリです。 | init · investigate · open · list · show · search · start · stop · status · sync · logs · doctor · advanced · scan · map-skills · stub · reflect · reflections · propose · review · abstract · capture · sources · config |
+| [`co rem`](/cli/rem) | 実験的な機能：許可したメールとコーディングセッションから作る、エージェントのメモリです。 | init · investigate · open · list · show · search · start · stop · status · sync · logs · doctor · advanced · scan · map-skills · stub · reflect · reflections · propose · review · abstract · capture · sources · config |
 
 ## 開発とテスト
 
@@ -87,7 +87,7 @@ co commands      # this page, in your terminal
 | [`co ai`](/cli/ai) | AI コーディングエージェントを起動するか、プロンプトを 1 回だけ実行します。 | — |
 | [`co create`](/cli/create) | 新しいプロジェクトを作成します。 | — |
 | [`co copy`](/cli/copy) | 組み込みのツールやプラグインをコピーしてカスタマイズします。 | — |
-| [`co audit`](/cli/audit) | プレビュー版（1.8.9）：CLI がエージェントハーネスに向いているかを調べます。--help ページを実行し、使い方、例、説明のあるフラグ、すべてのサブコマンドにたどり着けるかを採点します。 | — |
+| [`co audit`](/cli/audit) | CLI がエージェントハーネスに向いているかを調べます。--help ページを実行し、使い方、例、説明のあるフラグ、すべてのサブコマンドにたどり着けるかを採点します。 | — |
 | [`co benchmark`](/cli/benchmark) | スキルを編集する前に、評価の基準を書きます。 | list · check |
 | [`co eval`](/cli/benchmark) | 実際のエージェントでベンチマークを実行し、採点レポートを確認します。 | run · report · legacy |
 
@@ -95,7 +95,7 @@ co commands      # this page, in your terminal
 
 | コマンド | 内容 | サブコマンド |
 | --- | --- | --- |
-| [`co deploy`](/deploy) | ConnectOnion Cloud にデプロイします。--to を付けると自分のサーバーにデプロイします。 | — |
+| [`co deploy`](/deploy) | --to を付けて自分のサーバーにデプロイします。ConnectOnion Cloud は終了しました。 | — |
 | [`co server`](/cli/server) | デプロイ先のサーバーを登録、一覧、事前チェックします。 | add · ls · check · new · ssh · fix-key · forget · destroy |
 | [`co schedule`](/cli/schedule) | このエージェントの定期作業を .co/schedule.yaml で管理します。表示、チェック、即時実行、一時停止、再開ができます。 | list · check · run · pause · resume |
 

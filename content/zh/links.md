@@ -2,7 +2,7 @@
 title: "ConnectOnion 官方链接与源代码 | ConnectOnion"
 description: "ConnectOnion 的官方 GitHub 仓库、PyPI 包、文档、Discord 社区和社交账号，都在这里。"
 heading: "ConnectOnion 链接"
-source: "131895729dac"
+source: "f33c249c14d7"
 anchors: ["core-platform","community","social","resources","support"]
 ---
 
@@ -56,7 +56,7 @@ anchors: ["core-platform","community","social","resources","support"]
 哪里坏了、缺了什么，或者有话想说，都可以告诉我们。
 
 - 报告问题 提交
-- 邮件联系 即将开放
+- 邮件 [aaron@openonion.ai](mailto:aaron@openonion.ai)
 
 开源。·社区驱动。·由 ConnectOnion 团队用心打造。
 

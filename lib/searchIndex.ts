@@ -389,11 +389,11 @@ export const pageContentIndex: PageContent[] = [
 
   // Roadmap
   {
-    title: 'Coming Soon Features',
+    title: 'Roadmap',
     href: '/roadmap',
     section: 'Roadmap',
-    keywords: ['roadmap', 'future', 'upcoming', 'features', 'soon', 'planned'],
-    content: 'Upcoming ConnectOnion features. Multi-agent coordination. Network protocol implementation. Enhanced debugging tools. Community requested features.'
+    keywords: ['roadmap', 'stable', 'preview', 'next release', 'upcoming', 'planned'],
+    content: 'What is stable in ConnectOnion today, what the 1.9.9 preview adds, and what comes in 1.9.10 and 2.0.'
   }
 ]
 

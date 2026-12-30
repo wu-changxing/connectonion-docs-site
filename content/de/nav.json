@@ -192,7 +192,7 @@
   "/xray": "Decorator @xray",
   "/xray/trace": "trace(): Ablauf sichtbar machen",
   "/releases": "Release-Kanäle",
-  "/roadmap": "Kommende Funktionen",
+  "/roadmap": "Roadmap",
   "/links": "Alle Links",
   "/guides/wechat-ai-agent": "WeChat + dein KI-Agent",
   "/guides/skydive-vs-cli": "Skydive oder CLI",

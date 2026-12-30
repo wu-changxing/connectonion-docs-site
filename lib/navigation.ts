@@ -2655,16 +2655,16 @@ export const navigation = [
     difficulty: 'Policy',
     keywords: ['release', 'version', 'stable', 'alpha', 'beta', 'rc', 'preview', 'lts', 'pypi'],
     prev: { href: '/blog/headless-does-not-mean-unconfigured', title: 'Headless Does Not Mean Unconfigured' },
-    next: { href: '/roadmap', title: 'Coming Soon Features' }
+    next: { href: '/roadmap', title: 'Roadmap' }
   },
   // ─── Roadmap ─────────────────────────────────────────────────────
   {
-    title: 'Coming Soon Features',
+    title: 'Roadmap',
     href: '/roadmap',
     icon: HiOutlineRocketLaunch,
     section: 'Roadmap',
     difficulty: 'Preview',
-    keywords: ['roadmap', 'future', 'upcoming', 'features', 'soon'],
+    keywords: ['roadmap', 'stable', 'preview', 'next release', 'upcoming', 'plans'],
     prev: { href: '/releases', title: 'Release Channels' },
     next: { href: '/links', title: 'All Links' }
   },
@@ -2675,7 +2675,7 @@ export const navigation = [
     icon: HiOutlineLink,
     section: 'Connect',
     keywords: ['links', 'social', 'media', 'discord', 'github', 'twitter', 'instagram', 'tiktok', 'youtube', 'contact'],
-    prev: { href: '/roadmap', title: 'Coming Soon Features' },
+    prev: { href: '/roadmap', title: 'Roadmap' },
     next: null
   },
   // ─── Admin ───────────────────────────────────────────────────────

@@ -86,7 +86,7 @@ const sections: LinkSection[] = [
     epigraph: 'Something broken, missing, or on your mind — tell us.',
     rows: [
       { title: 'Report Issues', url: 'https://github.com/openonion/connectonion/issues', icon: HiOutlineBugAnt, action: 'FILE', external: true, available: true },
-      { title: 'Email Contact', url: 'mailto:contact@connectonion.com', icon: HiOutlineEnvelope, action: 'SOON', external: true, available: false }
+      { title: 'Email', url: 'mailto:aaron@openonion.ai', icon: HiOutlineEnvelope, action: 'WRITE', external: true, available: true }
     ]
   }
 ]

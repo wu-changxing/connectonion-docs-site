@@ -192,7 +192,7 @@
   "/xray": "@xray 데코레이터",
   "/xray/trace": "trace() 시각적 흐름",
   "/releases": "릴리스 채널",
-  "/roadmap": "출시 예정 기능",
+  "/roadmap": "로드맵",
   "/links": "전체 링크",
   "/guides/wechat-ai-agent": "WeChat + 내 AI 에이전트",
   "/guides/skydive-vs-cli": "Skydive와 CLI 비교",

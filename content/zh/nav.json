@@ -193,7 +193,7 @@
   "/xray": "@xray 装饰器",
   "/xray/trace": "trace() 可视化流程",
   "/releases": "发布渠道",
-  "/roadmap": "即将推出的功能",
+  "/roadmap": "路线图",
   "/links": "全部链接",
   "/guides/wechat-ai-agent": "微信 + 你的 AI 智能体",
   "/guides/skydive-vs-cli": "Skydive 与 CLI 对比",

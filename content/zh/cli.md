@@ -6,7 +6,7 @@ source: "4846bdc0c2ef"
 anchors: ["identity-amp-account","mail-amp-calendar","chat-apps","browser-amp-network","files-amp-media","coding-agents-amp-memory","build-amp-test","run-amp-ship"]
 ---
 
-ConnectOnion 是智能体的 CLI 工具集：42 条顶层命令，统一以 `co` 开头，1.8.9 预览版里还有 `co audit`。这一页根据 1.8.8 上 `co commands` 的输出生成，说明一栏译自原文。在终端运行 `co commands` 可以看到同一份清单，在任意命令后面加 `--help` 可以看它的帮助。
+ConnectOnion 是智能体的 CLI 工具集：42 条顶层命令，统一以 `co` 开头。这一页根据 1.8.8 上 `co commands` 的输出生成，说明一栏译自原文。在终端运行 `co commands` 可以看到同一份清单，在任意命令后面加 `--help` 可以看它的帮助。
 
 ```bash
 pip install connectonion
@@ -38,7 +38,7 @@ co commands      # this page, in your terminal
 | [`co email`](/cli/email) | 用智能体自己的地址收发邮件 | send · inbox · read · addresses · default · name · share · unshare · upgrade · sent |
 | [`co gmail`](/cli/gmail) | 用你的 Gmail 账号收发邮件。 | inbox · read · reply · send · sent · search · mark · archive · star · attachments · download · unanswered · draft · label |
 | [`co outlook`](/cli/outlook) | 你的 Outlook 账号：邮件、定时发送、联系人和日历。 | send · inbox · read · download · reply · scheduled · cancel · sent · search · contact · calendar |
-| [`co onenote`](/cli/onenote) | 按编号列出笔记本和页面；读取或新建页面。预览版 1.8.9b21。 | ls · pages · read · create |
+| [`co onenote`](/cli/onenote) | 按编号列出笔记本和页面；读取或新建页面。 | ls · pages · read · create |
 | [`co gcalendar`](/cli/gcalendar) | Google 日历的日程和 Meet 链接。 | list · today · read · meetings · free · create · meet · update · delete |
 
 ## 聊天应用
@@ -78,7 +78,7 @@ co commands      # this page, in your terminal
 | [`co skills`](/cli/skills) | 发现、复制、列出和链接现有的 SKILL.md 文件；不负责编写或测评。 | discover · copy · manifest · list · link |
 | [`co sub`](/cli/sub) | 关注公开的技能：co sub sync <0xaddress> 同步一次；co sub 刷新所有已保存的发布者 | sync · list · remove |
 | `co announce` | 把 ~/.co/agent.json 和 SKILL.md 正文（publish:true）发布到中继。 | — |
-| [`co rem`](/cli/rem) | 需要主动启用的 1.9.0 预览功能：智能体的记忆，来自你批准的邮件和编程会话。 | init · investigate · open · list · show · search · start · stop · status · sync · logs · doctor · advanced · scan · map-skills · stub · reflect · reflections · propose · review · abstract · capture · sources · config |
+| [`co rem`](/cli/rem) | 实验功能：智能体的记忆，来自你批准的邮件和编程会话。 | init · investigate · open · list · show · search · start · stop · status · sync · logs · doctor · advanced · scan · map-skills · stub · reflect · reflections · propose · review · abstract · capture · sources · config |
 
 ## 构建与测试
 
@@ -87,7 +87,7 @@ co commands      # this page, in your terminal
 | [`co ai`](/cli/ai) | 启动 AI 编程智能体，或运行一次性提示词。 | — |
 | [`co create`](/cli/create) | 新建项目。 | — |
 | [`co copy`](/cli/copy) | 复制内置的工具或插件来改造。 | — |
-| [`co audit`](/cli/audit) | 预览版（1.8.9）：一个 CLI 适合给智能体用吗？运行它的 --help 页面并打分：用法、示例、参数是否写进文档、每条子命令能否找到。 | — |
+| [`co audit`](/cli/audit) | 一个 CLI 适合给智能体用吗？运行它的 --help 页面并打分：用法、示例、参数是否写进文档、每条子命令能否找到。 | — |
 | [`co benchmark`](/cli/benchmark) | 修改技能之前，先写好评测标准。 | list · check |
 | [`co eval`](/cli/benchmark) | 用真正的 Agent 跑评测，查看打分报告。 | run · report · legacy |
 
@@ -95,7 +95,7 @@ co commands      # this page, in your terminal
 
 | 命令 | 作用 | 子命令 |
 | --- | --- | --- |
-| [`co deploy`](/deploy) | 部署到 ConnectOnion Cloud；加 --to 则部署到你自己的服务器。 | — |
+| [`co deploy`](/deploy) | 用 --to 部署到你自己的服务器。ConnectOnion Cloud 已停用。 | — |
 | [`co server`](/cli/server) | 登记、列出和预检可以部署的服务器 | add · ls · check · new · ssh · fix-key · forget · destroy |
 | [`co schedule`](/cli/schedule) | 这个智能体自己的定时工作，来自 .co/schedule.yaml：查看、检查、立即运行某一项、暂停或恢复。 | list · check · run · pause · resume |
 

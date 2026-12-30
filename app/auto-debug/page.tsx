@@ -6,7 +6,7 @@
 
 'use client'
 
-import { HiOutlineCommandLine, HiOutlineBolt, HiOutlineClock, HiOutlineCodeBracket, HiOutlineBugAnt, HiOutlineCpuChip, HiOutlineCheck, HiOutlineExclamationTriangle, HiOutlineArrowPath, HiOutlineChartBar } from 'react-icons/hi2'
+import { HiOutlineCommandLine, HiOutlineBolt, HiOutlineClock, HiOutlineCodeBracket, HiOutlineBugAnt, HiOutlineCpuChip, HiOutlineCheck, HiOutlineExclamationTriangle } from 'react-icons/hi2'
 import CodeWithResult from '../../components/CodeWithResult'
 import { ContentNavigation } from '../../components/ContentNavigation'
 import { PageHeader } from '../../components/PageHeader'
@@ -26,7 +26,7 @@ export default function AutoDebugPage() {
             iconColor="icon-ui"
             title="Interactive Debugging"
             description="Debug your AI agents like code. Pause at breakpoints, inspect state, modify variables, and explore 'what if' scenarios."
-            markdownPath="/debug/auto_debug.md"
+            markdownPath="/auto-debug.md"
             markdownFilename="auto-debug.md"
           />
 
@@ -35,15 +35,11 @@ export default function AutoDebugPage() {
             <div className="flex items-start gap-3">
               <HiOutlineClock className="w-5 h-5 icon-ui mt-1 flex-shrink-0" />
               <div>
-                <p className="font-semibold text-gray-900 mb-4">Feature Status — v0.3.2+</p>
+                <p className="font-semibold text-gray-900 mb-4">Feature Status</p>
                 <div className="grid md:grid-cols-2 gap-3 text-sm">
                   <div className="flex items-start gap-2">
                     <HiOutlineCheck className="w-4 h-4 icon-ui mt-0.5" />
-                    <span className="text-gray-700"><strong>Available:</strong> Continue, Edit variables (Python REPL), Quit, Source display</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <HiOutlineClock className="w-4 h-4 icon-ui mt-0.5" />
-                    <span className="text-gray-700"><strong>In progress:</strong> Ask AI, View trace, Step mode, Universal commands</span>
+                    <span className="text-gray-700"><strong>Available:</strong> Continue, Edit variables (Python REPL), Why this tool, Quit, Source display</span>
                   </div>
                 </div>
               </div>
@@ -121,9 +117,8 @@ Context:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >`}
             className="mb-8"
           />
@@ -145,9 +140,8 @@ What do you want to do?
 {`What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >`}
             </pre>
           </div>
@@ -177,6 +171,10 @@ What do you want to do?
                 <li className="flex items-start gap-2">
                   <code className="bg-gray-100 px-2 py-0.5 rounded text-green-700">e</code>
                   <span>Edit variables</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <code className="bg-gray-100 px-2 py-0.5 rounded text-green-700">w</code>
+                  <span>Ask why this tool was chosen</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <code className="bg-gray-100 px-2 py-0.5 rounded text-green-700">q</code>
@@ -275,103 +273,18 @@ Available variables: query, result, tool_args
               </div>
             </div>
 
-            {/* Coming Soon Features */}
+            {/* Why this tool */}
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
                   <HiOutlineCpuChip className="w-6 h-6 text-gray-600" />
                 </div>
-                <h3 className="heading-3">Ask AI for Help</h3>
-                <span className="text-sm bg-gray-100 text-gray-500 border border-gray-200 px-3 py-1 rounded-full">🚧 Coming Nov 2</span>
+                <h3 className="heading-3">Ask Why the Agent Chose This Tool</h3>
               </div>
 
               <p className="text-gray-700 mb-6">
-                Get context-aware help from AI about what's happening. The AI knows your code, execution state, and history:
+                Press <code className="bg-gray-100 px-2 py-1 rounded">w</code>. A model reads the prompt, the arguments and the result, then explains the choice. It uses model credit.
               </p>
-
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                <pre className="text-gray-700 font-mono text-sm">
-{`> a
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-AI Help Mode - Ask questions about execution
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-ai> why did it only find 1 email?
-
-🤖 AI: The search used query="John" which is broad.
-The API might be limiting results, or there's actually
-only 1 email from someone named John.
-
-You can test with modified results to see how the
-agent handles multiple emails.
-
-ai> how can I test with more emails?
-
-🤖 AI: Switch to Python mode and modify:
-result = ["email1@ex.com", "email2@ex.com", "email3@ex.com"]
-
-ai> /menu    [Back to menu]
-ai> /continue [Resume execution]`}
-                </pre>
-              </div>
-            </div>
-
-            {/* View Trace */}
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <HiOutlineChartBar className="w-6 h-6 text-gray-600" />
-                </div>
-                <h3 className="heading-3">View Execution Trace</h3>
-                <span className="text-sm bg-gray-100 text-gray-500 border border-gray-200 px-3 py-1 rounded-full">🚧 Coming Nov 2</span>
-              </div>
-
-              <p className="text-gray-700 mb-6">
-                See the complete execution history with timeline, messages, and agent state:
-              </p>
-
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                <pre className="text-gray-700 font-mono text-sm">
-{`Timeline:
-  [0] user_input: "Send email to John"
-  [1] llm_call: 234ms → 2 tool calls requested
-  [2] tool: search_emails ✓ 123ms ← YOU ARE HERE
-  [3] (pending) tool: send_email
-
-Total: 323ms • 2 steps • 1 iteration`}
-                </pre>
-              </div>
-            </div>
-
-            {/* Step Mode */}
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <HiOutlineArrowPath className="w-6 h-6 text-gray-600" />
-                </div>
-                <h3 className="heading-3">Toggle Step Mode</h3>
-                <span className="text-sm bg-gray-100 text-gray-500 border border-gray-200 px-3 py-1 rounded-full">🚧 Coming Nov 2</span>
-              </div>
-
-              <p className="text-gray-700 mb-6">
-                Pause at <strong>EVERY tool</strong>, not just <code className="bg-gray-100 px-2 py-1 rounded">@xray</code> tools:
-              </p>
-
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                <p className="text-gray-700 text-sm mb-4">Press <code className="bg-gray-100 px-2 py-1 rounded">s</code> in menu to enable:</p>
-                <pre className="text-gray-700 font-mono text-sm">
-{`✓ Step mode enabled - will pause at EVERY tool
-
-→ Tool: validate_input(...)    [No @xray, but pauses!]
-← Result: Valid
-[BREAKPOINT]
-
-→ Tool: fetch_data(...)
-← Result: 50 records
-[BREAKPOINT]`}
-                </pre>
-              </div>
             </div>
           </div>
         </section>
@@ -420,6 +333,7 @@ Local Variables:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
 
 > e    [Test empty result scenario]
@@ -464,7 +378,7 @@ Agent: "Sorry, no purple shoes under $100 are available."
                 </li>
               </ul>
               <p className="text-gray-700 mt-4 text-sm">
-                Skip simple utilities and pure functions. Or use step mode to see everything!
+                Skip simple utilities and pure functions.
               </p>
             </div>
 
@@ -486,22 +400,6 @@ Agent: "Sorry, no purple shoes under $100 are available."
               <p className="text-gray-700 mt-4 text-sm">
                 <strong>Time-travel debugging:</strong> Change one variable, see entire agent behavior change.
               </p>
-            </div>
-
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">3. Use Step Mode for Complex Workflows</h3>
-              <p className="text-gray-700 mb-4">When you don't know which tool is causing problems:</p>
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-700">
-{`# Normal: Only @xray breakpoints
-agent.auto_debug()
-
-# Deep dive: See every tool
-agent.auto_debug(step=True)
-
-# Or toggle during session
-> s    [Enable step mode]
-> s    [Disable step mode]`}
-              </div>
             </div>
           </div>
         </section>
@@ -576,10 +474,6 @@ agent.auto_debug(step=True)
               {
                 q: "How do I continue execution?",
                 a: "Press 'c' or Enter from the menu, or type '/continue' from any mode."
-              },
-              {
-                q: "What's the difference between @xray and step mode?",
-                a: "@xray breakpoints pause only at marked tools (selective). Step mode pauses at EVERY tool (comprehensive)."
               },
               {
                 q: "Can I still use agent.input() directly?",

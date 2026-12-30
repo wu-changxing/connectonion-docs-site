@@ -2,7 +2,7 @@
 title: "ConnectOnion 공식 링크와 소스 코드 | ConnectOnion"
 description: "공식 GitHub 저장소, PyPI 패키지, 문서, Discord 커뮤니티, ConnectOnion 소셜 계정을 찾아보세요."
 heading: "ConnectOnion 링크."
-source: "131895729dac"
+source: "f33c249c14d7"
 anchors: ["core-platform","community","social","resources","support"]
 ---
 
@@ -56,7 +56,7 @@ ConnectOnion으로 만드는 사람들. 묻고, 나누고, 토론하세요.
 고장 났거나, 빠졌거나, 하고 싶은 말이 있다면 알려 주세요.
 
 - 이슈 제보하기
-- 이메일 문의 준비 중
+- 이메일 [aaron@openonion.ai](mailto:aaron@openonion.ai)
 
 오픈소스.·커뮤니티 중심.·ConnectOnion 팀이 만들었습니다.
 

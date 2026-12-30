@@ -898,7 +898,7 @@
   },
   "/cli/audit": {
     "title": "Is your CLI fit for an AI agent? (co audit) | ConnectOnion",
-    "description": "co audit runs any CLI's --help pages, including every subcommand, and scores them for an agent. Preview in 1.8.9.",
+    "description": "co audit runs any CLI's --help pages, including every subcommand, and scores them for an agent.",
     "path": "/cli/audit"
   },
   "/guides/cli-for-ai-agents": {

@@ -3,15 +3,13 @@ title: "Depuración interactiva de agentes de IA | ConnectOnion"
 description: "Depura tus agentes de IA como si fueran código. Haz pausas en puntos de interrupción, inspecciona el estado, modifica variables y explora escenarios hipotéticos."
 heading: "Depuración interactiva"
 lead: "Depura tus agentes de IA como si fueran código. Haz pausas en puntos de interrupción, inspecciona el estado, modifica variables y explora escenarios hipotéticos."
-source: "0d1fbbde1478"
-anchors: ["60-second-quick-start","the-interactive-menu","method-1-arrow-keys-beginner-friendly","method-2-shortcuts-power-user","available-features","continue-execution","edit-variables-python-repl","ask-ai-for-help","view-execution-trace","toggle-step-mode","complete-user-journey","best-practices","1-strategic-xray-placement","2-test-edge-cases-in-python-mode","3-use-step-mode-for-complex-workflows","when-to-use","perfect-for","not-for","frequently-asked-questions","how-do-i-continue-execution","whats-the-difference-between-xray-and-step-mode","can-i-still-use-agentinput-directly","is-this-slow","works-in-jupyter-notebooks","ready-to-debug-like-a-pro"]
+source: "4c4da9bdf8c1"
+anchors: ["60-second-quick-start","the-interactive-menu","method-1-arrow-keys-beginner-friendly","method-2-shortcuts-power-user","available-features","continue-execution","edit-variables-python-repl","ask-why-the-agent-chose-this-tool","complete-user-journey","best-practices","1-strategic-xray-placement","2-test-edge-cases-in-python-mode","when-to-use","perfect-for","not-for","frequently-asked-questions","how-do-i-continue-execution","can-i-still-use-agentinput-directly","is-this-slow","works-in-jupyter-notebooks","ready-to-debug-like-a-pro"]
 ---
 
-Estado de las funciones — v0.3.2+
+Estado de las funciones
 
-**Disponible:** Continuar, Editar variables (REPL de Python), Salir, Mostrar el código fuente
-
-**En desarrollo:** Preguntar a la IA, Ver la traza, Modo paso a paso, Comandos universales
+**Disponible:** Continuar, Editar variables (REPL de Python), Por qué esta herramienta, Salir, Mostrar el código fuente
 
 **Lo más importante:** usa las flechas para moverte por los menús o pulsa `c` para continuar. ¡Con eso ya puedes empezar!
 
@@ -74,9 +72,8 @@ Context:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >
 ```
 
@@ -88,9 +85,8 @@ En cada punto de interrupción de `@xray` verás este menú:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >
 ```
 
@@ -103,6 +99,7 @@ What do you want to do?
 
 - `c` Continuar la ejecución
 - `e` Editar variables
+- `w` Preguntar por qué se eligió esta herramienta
 - `q` Salir de la depuración
 
 **Los dos métodos hacen exactamente lo mismo**: ¡usa el que te resulte más natural!
@@ -170,72 +167,9 @@ Available variables: query, result, tool_args
 
 **Prueba cualquier escenario:** resultados vacíos, conjuntos de datos grandes, errores, casos límite… ¡Solo tienes que modificar las variables y ver cómo responde tu agente!
 
-### Pedir ayuda a la IA
+### Preguntar por qué el agente eligió esta herramienta
 
-🚧 Disponible el 2 de noviembre
-
-Recibe ayuda de la IA según el contexto de lo que está pasando. La IA conoce tu código, el estado de la ejecución y el historial:
-
-```
-> a
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-AI Help Mode - Ask questions about execution
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-ai> why did it only find 1 email?
-
-🤖 AI: The search used query="John" which is broad.
-The API might be limiting results, or there's actually
-only 1 email from someone named John.
-
-You can test with modified results to see how the
-agent handles multiple emails.
-
-ai> how can I test with more emails?
-
-🤖 AI: Switch to Python mode and modify:
-result = ["email1@ex.com", "email2@ex.com", "email3@ex.com"]
-
-ai> /menu    [Back to menu]
-ai> /continue [Resume execution]
-```
-
-### Ver la traza de ejecución
-
-🚧 Disponible el 2 de noviembre
-
-Consulta el historial de ejecución completo con cronología, mensajes y estado del agente:
-
-```
-Timeline:
-  [0] user_input: "Send email to John"
-  [1] llm_call: 234ms → 2 tool calls requested
-  [2] tool: search_emails ✓ 123ms ← YOU ARE HERE
-  [3] (pending) tool: send_email
-
-Total: 323ms • 2 steps • 1 iteration
-```
-
-### Activar o desactivar el modo paso a paso
-
-🚧 Disponible el 2 de noviembre
-
-Haz una pausa en **CADA herramienta**, no solo en las que tienen `@xray`:
-
-Pulsa `s` en el menú para activarlo:
-
-```
-✓ Step mode enabled - will pause at EVERY tool
-
-→ Tool: validate_input(...)    [No @xray, but pauses!]
-← Result: Valid
-[BREAKPOINT]
-
-→ Tool: fetch_data(...)
-← Result: 50 records
-[BREAKPOINT]
-```
+Pulsa `w`. Un modelo lee el prompt, los argumentos y el resultado, y explica la elección. Consume crédito de modelo.
 
 ## Recorrido completo
 
@@ -280,6 +214,7 @@ Local Variables:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
 
 > e    [Test empty result scenario]
@@ -309,19 +244,13 @@ Añade `@xray` a:
 - Lógica de negocio compleja
 - Herramientas que fallan a menudo o tienen efectos secundarios importantes
 
-Omite las utilidades sencillas y las funciones puras. ¡O usa el modo paso a paso para verlo todo!
+Omite las utilidades sencillas y las funciones puras.
 
 ### 2. Prueba casos límite en el modo Python
 
 >>> # Resultados vacíos >>> result = [] >>> # Conjunto de datos grande >>> result = [item for item in range(10000)] >>> # Respuestas de error >>> result = {"error": "API timeout", "retry_after": 60} >>> # Unicode/caracteres especiales >>> result = {"name": "用户名", "emoji": "🎉"}
 
 **Depuración con viajes en el tiempo:** cambia una variable y observa cómo cambia el comportamiento de todo el agente.
-
-### 3. Usa el modo paso a paso en flujos complejos
-
-Cuando no sabes qué herramienta está causando problemas:
-
-# Normal: solo los puntos de interrupción de @xray agent.auto_debug() # A fondo: ver todas las herramientas agent.auto_debug(step=True) # O cambiarlo durante la sesión > s [Activar el modo paso a paso] > s [Desactivar el modo paso a paso]
 
 ## Cuándo usarlo
 
@@ -345,10 +274,6 @@ Cuando no sabes qué herramienta está causando problemas:
 ### ¿Cómo continúo la ejecución?
 
 Pulsa 'c' o Enter en el menú, o escribe '/continue' desde cualquier modo.
-
-### ¿Qué diferencia hay entre @xray y el modo paso a paso?
-
-Los puntos de interrupción de @xray solo hacen una pausa en las herramientas marcadas (selectivo). El modo paso a paso hace una pausa en CADA herramienta (exhaustivo).
 
 ### ¿Puedo seguir usando agent.input() directamente?
 

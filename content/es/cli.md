@@ -6,7 +6,7 @@ source: "4846bdc0c2ef"
 anchors: ["identity-amp-account","mail-amp-calendar","chat-apps","browser-amp-network","files-amp-media","coding-agents-amp-memory","build-amp-test","run-amp-ship"]
 ---
 
-ConnectOnion es el kit CLI para agentes: 42 comandos de primer nivel con un único prefijo, `co`, más `co audit` en la preview 1.8.9. Esta página se genera a partir de `co commands` en la 1.8.8, con los mismos resúmenes, aquí traducidos. Ejecuta `co commands` para ver la misma lista en tu terminal, o añade `--help` a cualquier comando.
+ConnectOnion es el kit CLI para agentes: 42 comandos de primer nivel con un único prefijo, `co`. Esta página se genera a partir de `co commands` en la 1.8.8, con los mismos resúmenes, aquí traducidos. Ejecuta `co commands` para ver la misma lista en tu terminal, o añade `--help` a cualquier comando.
 
 ```bash
 pip install connectonion
@@ -38,7 +38,7 @@ co commands      # this page, in your terminal
 | [`co email`](/cli/email) | Envía y lee correo desde la dirección del agente | send · inbox · read · addresses · default · name · share · unshare · upgrade · sent |
 | [`co gmail`](/cli/gmail) | Envía y lee correo desde tu cuenta de Gmail. | inbox · read · reply · send · sent · search · mark · archive · star · attachments · download · unanswered · draft · label |
 | [`co outlook`](/cli/outlook) | Tu cuenta de Outlook: correo, envíos programados, contactos y calendario. | send · inbox · read · download · reply · scheduled · cancel · sent · search · contact · calendar |
-| [`co onenote`](/cli/onenote) | Lista cuadernos y páginas por número; lee o crea una página. Preview 1.8.9b21. | ls · pages · read · create |
+| [`co onenote`](/cli/onenote) | Lista cuadernos y páginas por número; lee o crea una página. | ls · pages · read · create |
 | [`co gcalendar`](/cli/gcalendar) | Eventos de Google Calendar y enlaces de Meet. | list · today · read · meetings · free · create · meet · update · delete |
 
 ## Apps de chat
@@ -78,7 +78,7 @@ co commands      # this page, in your terminal
 | [`co skills`](/cli/skills) | Descubre, copia, lista y enlaza archivos SKILL.md existentes; no los escribe ni los evalúa. | discover · copy · manifest · list · link |
 | [`co sub`](/cli/sub) | Sigue skills públicas: co sub sync <0xaddress> una vez; co sub actualiza a todos los autores guardados | sync · list · remove |
 | `co announce` | Publica en el relay ~/.co/agent.json y el contenido de los SKILL.md (publish:true). | — |
-| [`co rem`](/cli/rem) | Preview 1.9.0 opcional: la memoria de tu agente, a partir del correo y las sesiones de programación que apruebes. | init · investigate · open · list · show · search · start · stop · status · sync · logs · doctor · advanced · scan · map-skills · stub · reflect · reflections · propose · review · abstract · capture · sources · config |
+| [`co rem`](/cli/rem) | Experimental: la memoria de tu agente, a partir del correo y las sesiones de programación que apruebes. | init · investigate · open · list · show · search · start · stop · status · sync · logs · doctor · advanced · scan · map-skills · stub · reflect · reflections · propose · review · abstract · capture · sources · config |
 
 ## Crear y probar
 
@@ -87,7 +87,7 @@ co commands      # this page, in your terminal
 | [`co ai`](/cli/ai) | Inicia el agente de programación con IA o ejecuta un prompt suelto. | — |
 | [`co create`](/cli/create) | Crea un proyecto nuevo. | — |
 | [`co copy`](/cli/copy) | Copia herramientas y plugins integrados para personalizarlos. | — |
-| [`co audit`](/cli/audit) | Preview (1.8.9): ¿sirve una CLI para un agente? Ejecuta sus páginas --help y las puntúa: uso, ejemplos, opciones documentadas y acceso a todos los subcomandos. | — |
+| [`co audit`](/cli/audit) | ¿sirve una CLI para un agente? Ejecuta sus páginas --help y las puntúa: uso, ejemplos, opciones documentadas y acceso a todos los subcomandos. | — |
 | [`co benchmark`](/cli/benchmark) | Escribe el estándar ANTES de editar una skill. | list · check |
 | [`co eval`](/cli/benchmark) | Ejecuta un benchmark con el Agent real y revisa los informes puntuados. | run · report · legacy |
 
@@ -95,7 +95,7 @@ co commands      # this page, in your terminal
 
 | Comando | Qué hace | Subcomandos |
 | --- | --- | --- |
-| [`co deploy`](/deploy) | Despliega en ConnectOnion Cloud o, con --to, en un servidor tuyo. | — |
+| [`co deploy`](/deploy) | Despliega en un servidor tuyo, con --to. ConnectOnion Cloud ya no está disponible. | — |
 | [`co server`](/cli/server) | Registra, lista y comprueba de antemano los servidores en los que puedes desplegar | add · ls · check · new · ssh · fix-key · forget · destroy |
 | [`co schedule`](/cli/schedule) | El trabajo recurrente de este agente, definido en .co/schedule.yaml: consúltalo, compruébalo, ejecuta una entrada ahora, ponla en pausa o reanúdala. | list · check · run · pause · resume |
 

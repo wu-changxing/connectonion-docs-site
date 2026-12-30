@@ -2,7 +2,7 @@
 title: "ConnectOnion 公式リンクとソースコード | ConnectOnion"
 description: "ConnectOnion 公式の GitHub リポジトリ、PyPI パッケージ、ドキュメント、Discord コミュニティ、SNS アカウントをまとめています。"
 heading: "ConnectOnion のリンク集"
-source: "131895729dac"
+source: "f33c249c14d7"
 anchors: ["core-platform","community","social","resources","support"]
 ---
 
@@ -56,7 +56,7 @@ ConnectOnion で開発している人たちの場です。質問、共有、議�
 不具合、足りないもの、気になることがあれば教えてください。
 
 - 不具合の報告 送る
-- メールでの問い合わせ 近日公開
+- メール [aaron@openonion.ai](mailto:aaron@openonion.ai)
 
 オープンソース。·コミュニティ主導。·ConnectOnion チームが作っています。
 
