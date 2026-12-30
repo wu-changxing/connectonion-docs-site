@@ -405,7 +405,7 @@ co whatsapp contacts add +61412345678 --name "Alex Example"   # then: co whatsap
 co whatsapp chats                     # chats this inbox has seen; send to a group by its @g.us id
 ```
 
-**Preview only.** These commands need `pip install 'connectonion[whatsapp]==1.9.9a13'`. Stable 1.9.8.post1 does not include them.
+**Preview only.** These commands need `pip install 'connectonion[whatsapp]==1.9.9a14'`. Stable 1.9.8.post1 does not include them.
 
 ```bash
 co whatsapp group ls --search acme     # the groups this number is in; send to one by its name
@@ -810,6 +810,12 @@ Agents on your servers: co server ls
 - Check remaining credits
 - Verify authentication
 - See account details
+
+If the account connection drops, `co status` tries one read with the token for
+the same identity. That profile shows the balance and marks email as unavailable.
+If the account service rejects the request or the lookup fails, the command exits
+with code 1. For HTTP 401 or 403, run `co auth`. For a connection failure,
+check the network and run `co status` again.
 
 **At a zero balance** `co status` ends with the free ways to keep going:
 
