@@ -25,7 +25,7 @@
   "/quickstart": "Schnellstart",
   "/vibe-coding": "Anleitung zum Vibe Coding",
   "/guides": "Alle Anleitungen",
-  "/guides/cli-vs-mcp": "ConnectOnion vs MCP",
+  "/guides/cli-vs-mcp": "MCP vs CLI",
   "/guides/what-is-an-agent-cli-harness": "Was ist ein Agent-CLI-Harness?",
   "/guides/connectonion-vs-langchain": "ConnectOnion vs LangChain",
   "/guides/connectonion-vs-crewai": "ConnectOnion vs CrewAI",

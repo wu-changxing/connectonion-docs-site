@@ -54,10 +54,10 @@ export const navigation = [
     section: 'Guides',
     keywords: ['guides', 'how to', 'questions'],
     prev: { href: '/vibe-coding', title: 'Vibe Coding Guide' },
-    next: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP' }
+    next: { href: '/guides/cli-vs-mcp', title: 'MCP vs CLI' }
   },
   {
-    title: 'CLI vs MCP',
+    title: 'MCP vs CLI',
     href: '/guides/cli-vs-mcp',
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
@@ -71,7 +71,7 @@ export const navigation = [
     icon: HiOutlineArrowsRightLeft,
     section: 'Guides',
     keywords: ['skydive', 'computer use', 'token cost', 'command line'],
-    prev: { href: '/guides/cli-vs-mcp', title: 'CLI vs MCP' },
+    prev: { href: '/guides/cli-vs-mcp', title: 'MCP vs CLI' },
     next: { href: '/guides/what-is-an-agent-cli-harness', title: 'What is an agent CLI harness?' }
   },
   {

@@ -25,7 +25,7 @@
   "/quickstart": "快速开始",
   "/vibe-coding": "Vibe Coding 指南",
   "/guides": "全部指南",
-  "/guides/cli-vs-mcp": "ConnectOnion 与 MCP 对比",
+  "/guides/cli-vs-mcp": "MCP 与 CLI 对比",
   "/guides/what-is-an-agent-cli-harness": "什么是智能体的 CLI 工具集？",
   "/guides/connectonion-vs-langchain": "ConnectOnion 与 LangChain 对比",
   "/guides/connectonion-vs-crewai": "ConnectOnion 与 CrewAI 对比",

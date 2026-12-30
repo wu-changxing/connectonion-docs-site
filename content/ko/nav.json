@@ -25,7 +25,7 @@
   "/quickstart": "빠른 시작",
   "/vibe-coding": "바이브 코딩 가이드",
   "/guides": "전체 가이드",
-  "/guides/cli-vs-mcp": "ConnectOnion과 MCP 비교",
+  "/guides/cli-vs-mcp": "MCP와 CLI 비교",
   "/guides/what-is-an-agent-cli-harness": "에이전트 CLI 하네스란?",
   "/guides/connectonion-vs-langchain": "ConnectOnion과 LangChain 비교",
   "/guides/connectonion-vs-crewai": "ConnectOnion과 CrewAI 비교",

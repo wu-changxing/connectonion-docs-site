@@ -3,27 +3,21 @@ title: "CLI WhatsApp : envoyer et recevoir des messages dans le terminal (co wha
 description: "CLI WhatsApp pour envoyer, recevoir et répondre à des messages dans le terminal, avec sortie JSON et liaison par QR code. Utilisez un numéro dédié : risque de bannissement."
 heading: "CLI WhatsApp (`co whatsapp`)"
 source: "297eff162af1"
-anchors: ["whatsapp-cli-quick-start", "stable-commands-198post1", "read-this-before-you-link-a-number", "why-not-the-official-api", "setup", "the-directory", "which-message-a-reply-answers", "photos-documents-and-voice-notes", "joining-a-group-its-earlier-messages", "groups-find-the-chat-id", "groups-when-the-bot-answers", "sending-needs-the-listener-running", "upgrades-reach-the-listener", "a-new-person-check-the-number-save-a-name-then-send", "reading-a-chat-back-your-own-side-included", "sending-photos-and-files", "the-protocol-snapshot", "environment", "preview-199a12", "sending-to-a-group-by-its-name", "mentioning-someone-in-a-group", "voice-notes-as-text", "large-file-downloads", "process-messages-without-replying", "use-from-an-ai-agent"]
+anchors: ["stable-commands-198post1", "read-this-before-you-link-a-number", "why-not-the-official-api", "setup", "the-directory", "which-message-a-reply-answers", "photos-documents-and-voice-notes", "joining-a-group-its-earlier-messages", "groups-find-the-chat-id", "groups-when-the-bot-answers", "sending-needs-the-listener-running", "upgrades-reach-the-listener", "a-new-person-check-the-number-save-a-name-then-send", "reading-a-chat-back-your-own-side-included", "sending-photos-and-files", "answer-every-message-with-a-program", "the-protocol-snapshot", "environment", "preview-199a12", "sending-to-a-group-by-its-name", "mentioning-someone-in-a-group", "voice-notes-as-text", "large-file-downloads", "process-messages-without-replying", "frequently-asked-questions", "is-there-a-whatsapp-cli", "can-claude-code-or-codex-use-a-whatsapp-cli", "can-i-send-a-whatsapp-message-from-the-command-line-on-linux-or-mac", "is-there-a-ban-risk", "can-it-work-in-groups", "what-was-checked"]
 ---
 
-Transformez un numéro WhatsApp en dossier de fichiers. Chaque message que reçoit le numéro, y compris dans les groupes créés par une personne qui l’y a ajouté, devient une ligne dans un journal et un fichier dans une file ; tout ce qui sait lire un fichier peut y répondre. Ce sont les neuf mêmes verbes que `co feishu`, sur une autre plateforme.
+`co whatsapp` est l'outil en ligne de commande de ConnectOnion pour envoyer et recevoir des messages WhatsApp. Il enregistre chaque message reçu sous la forme d'une ligne de journal et d'un fichier dans une file d'attente. Vous, un script ou un agent d'IA pouvez ensuite le lire et y répondre.
 
-## Démarrage rapide de WhatsApp CLI
-
-Utilisez un numéro dédié. Lancez `co whatsapp listen` et scannez le code QR dans Appareils connectés. Laissez tourner le processus et lancez `co whatsapp receive` dans un autre terminal.
+Avant d'associer un numéro, lisez la section sur le [risque de bannissement](#read-this-before-you-link-a-number) : il s'agit d'un client non officiel, et vous devez utiliser uniquement un numéro dédié. Les commandes ci-dessous correspondent à la version stable 1.9.8.post1.
 
 ```bash
 pip install 'connectonion[whatsapp]'
-brew install libmagic                  # a system library pip cannot supply; see Setup
-co whatsapp listen                     # scan the QR once; every message → ~/.co/inbox/whatsapp/
-co whatsapp receive                    # next message as one JSON line
-echo "on it" | co whatsapp reply 3EB0A1
-co whatsapp consume -- claude -p       # one command per message, stdout is the reply
+co whatsapp listen                               # after installing libmagic; scan the QR code
+co whatsapp send +61412345678 "The backup finished"   # run this and the next line in a second terminal
+co whatsapp receive -t 60
 ```
 
-Dans un projet qui contient `.co/host.yaml`, `consume` ne répond qu’aux expéditeurs admis par son `trust:` et indique à la commande qui est l’expéditeur (`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). Ajoutez des personnes avec `co trust add whatsapp:+<phone>` ; voir `co trust --help`.
-
-`send` et `reply` envoient le message immédiatement, sans demander de confirmation. Pour les pièces jointes, consultez [l'envoi de messages WhatsApp en ligne de commande](/guides/send-whatsapp-message-command-line) (en anglais). Pour confier la lecture et les réponses à un agent, voir [Claude Code et WhatsApp](/guides/claude-code-whatsapp) (en anglais).
+`send` et `reply` envoient le message immédiatement, sans demander de confirmation. Pour les pièces jointes et les scripts, consultez [l'envoi de messages WhatsApp en ligne de commande](/guides/send-whatsapp-message-command-line) (en anglais). Pour qu'un agent lise les messages et y réponde, consultez [Claude Code et WhatsApp](/guides/claude-code-whatsapp) (en anglais).
 
 ## Commandes de la version stable (1.9.8.post1)
 
@@ -33,7 +27,7 @@ Dans un projet qui contient `.co/host.yaml`, `consume` ne répond qu’aux expé
 | `co whatsapp check` | Vérifie l'appareil associé, la connexion et le processus d'écoute, sans rien envoyer. |
 | `co whatsapp ls` | Affiche les messages non lus en les laissant dans la file d'attente. |
 | `co whatsapp receive` | Retire le message suivant de la file d'attente et l'affiche sur une ligne JSON. |
-| `co whatsapp send` | Envoie du texte, une photo ou un fichier vers un identifiant de conversation, un contact enregistré ou un numéro de téléphone. |
+| `co whatsapp send` | [Envoie du texte, une photo ou un fichier](/guides/send-whatsapp-message-command-line) vers un identifiant de conversation, un contact enregistré ou un numéro de téléphone. |
 | `co whatsapp reply` | Répond à un message reçu, dans la même conversation. |
 | `co whatsapp edit` | Modifie le texte d'un message envoyé par ce compte. |
 | `co whatsapp delete` | Supprime un message pour tous les participants de la conversation. |
@@ -51,9 +45,7 @@ Exécutez `co whatsapp <command> --help` pour afficher les options d'une command
 
 ## À lire avant d’associer un numéro
 
-**Risque de bannissement :** `co whatsapp` est un client non officiel fondé sur neonize et whatsmeow. Utilisez uniquement un numéro dédié.
-
-Cette commande associe un **appareil connecté**, par le même mécanisme que WhatsApp Web : le téléphone reste le compte, et ceci devient l’un des quatre appareils qu’il autorise à ses côtés. Cela a deux conséquences à connaître avant de scanner quoi que ce soit.
+**Risque de bannissement.** `co whatsapp` est un client non officiel. Il associe un **appareil supplémentaire** par l'intermédiaire de neonize et de whatsmeow, selon le même mécanisme que WhatsApp Web : le compte reste sur le téléphone, et cet ordinateur devient l'un des quatre appareils supplémentaires autorisés. Avant de scanner quoi que ce soit, il faut connaître deux conséquences.
 
 **Utilisez un numéro réservé à cet usage.** Jamais un numéro personnel, jamais le numéro principal d’un employé. Un appareil connecté voit toutes les discussions du numéro : le brancher sur un numéro personnel fait donc passer les conversations privées de cette personne par votre file et, si vous y raccordez un agent, par un modèle. Achetez une carte SIM ou utilisez un téléphone de rechange.
 
@@ -118,7 +110,7 @@ co whatsapp check                # says what is missing, if anything
 └── log
 ```
 
-Les autres fournisseurs utilisent la même structure de répertoire. La [référence Feishu](/cli/feishu) décrit les commandes communes.
+Tous les autres fournisseurs utilisent la même structure de répertoire. La [référence de la CLI Feishu](/fr/cli/feishu) décrit les commandes en détail, et elles fonctionnent ici de la même manière.
 
 `chat` est le JID du groupe (`1203630000000@g.us`) pour un message de groupe et celui du correspondant (`447700900123@s.whatsapp.net`) pour un message direct : dans les deux cas, `reply` arrive donc là où la question a été posée.
 
@@ -157,9 +149,11 @@ Aucun processus d’écoute n’est nécessaire : il s’agit d’une requête 
 
 **En cas d’échec, c’est dit.** Un fichier expiré ou injoignable laisse `{"media":{"error":"…"}}` dans l’enregistrement et une ligne dans `log`, et n’écrit aucun fichier : un document de zéro octet est pire qu’une erreur, car un consommateur le lit comme un document vide.
 
-**Fichiers volumineux.** Dans la version stable 1.9.8.post1, les fichiers de plus de 64 Mo sont refusés.
+Dans la version stable 1.9.8.post1, les fichiers de plus de 64 Mo sont refusés de la même manière, afin que la boîte de réception ne remplisse pas le disque. Pour télécharger des fichiers plus volumineux, consultez [Version préliminaire (1.9.9a12)](#preview-199a12).
 
 **Ce que signifie `kind`.** Il nomme ce qu’une personne a envoyé : `text`, `image`, `audio`, etc. WhatsApp joint aussi des métadonnées de livraison aux messages (`messageContextInfo` sur presque tous les messages de groupe, et un `senderKeyDistributionMessage` la première fois que quelqu’un écrit dans un groupe). Ces métadonnées ne déterminent jamais le type. Jusqu’à #1858, elles le faisaient : 46 % des messages de groupe d’un propriétaire arrivaient avec `kind: "messagecontextinfo"`, et un consommateur qui ne répondait qu’à `text` les sautait. Une trame qui ne porte que ces métadonnées n’est pas un message et n’est pas enregistrée. Avant #1837, elle l’était, et comme le vrai premier message de l’expéditeur partage son ID, il était ensuite écarté comme doublon.
+
+Dans la version stable, un message vocal est enregistré comme fichier audio avec `kind: "audio"`. La transcription dès la réception est disponible dans la [version préliminaire](#preview-199a12).
 
 ## Rejoindre un groupe : ses messages antérieurs
 
@@ -169,7 +163,12 @@ neonize (tout comme whatsmeow) ne sait pas ouvrir ces paquets : co le fait donc
 
 ## Groupes : trouver l'identifiant de la conversation
 
-Dans la version stable, exécutez `co whatsapp chats` et envoyez à l'identifiant du groupe, qui se termine par `@g.us`.
+Exécutez `co whatsapp chats` pour afficher les conversations enregistrées par cette boîte de réception. L'identifiant d'un groupe se termine par `@g.us`. Passez cet identifiant à `send`. Le numéro associé doit être membre du groupe.
+
+```bash
+co whatsapp chats
+co whatsapp send 1203630000000@g.us "Files attached below"
+```
 
 ## Groupes : quand le bot répond
 
@@ -181,7 +180,7 @@ Tant que la connexion n’est pas établie, le numéro n’est pas encore connu�
 
 WhatsApp autorise une seule connexion par appareil connecté. Il n’y a aucun point d’accès REST vers lequel publier : chaque octet passe par le socket que tient `co whatsapp listen`, et un second processus qui ouvrirait la même session présenterait la même identité d’appareil et prendrait la connexion au processus d’écoute.
 
-`co whatsapp send` et `co whatsapp reply` ne se connectent donc pas. Elles écrivent le texte dans `outbox/`, le processus d’écoute le récupère et l’envoie, et la réponse revient par le même chemin. S’il n’y en a aucun en cours, elles en démarrent d’abord un en arrière-plan, comme le fait `receive` (#1860). Avant cela, 5 des 7 envois en échec d’un propriétaire étaient une attente de 30 secondes d’un processus d’écoute que personne n’avait démarré. Si le processus d’écoute ne peut pas démarrer, ou démarre et ne répond jamais, `send` le dit :
+`co whatsapp send` et `co whatsapp reply` ne se connectent donc pas. Ces deux commandes écrivent le texte dans `outbox/`, le processus d’écoute le récupère et l’envoie, et la réponse revient par le même chemin. S’il n’y en a aucun en cours, elles en démarrent d’abord un en arrière-plan, comme le fait `receive` (#1860). Avant cela, 5 des 7 envois en échec d’un propriétaire étaient une attente de 30 secondes d’un processus d’écoute que personne n’avait démarré. Si le processus d’écoute ne peut pas démarrer, ou démarre et ne répond jamais, `send` le dit :
 
 ```
 No listener answered in 30s, so nothing was sent. WhatsApp allows one connection
@@ -263,6 +262,17 @@ Une fiche de notation, une capture de carte ou un itinéraire mis en page étaie
 
 `co feishu send`, `co lark send`, `co discord send` et `co slack send` acceptent les deux mêmes options et les refusent sans rien envoyer ; seul WhatsApp les implémente pour l’instant.
 
+## Répondre à chaque message avec un programme
+
+```bash
+echo "on it" | co whatsapp reply 3EB0A1
+co whatsapp consume -- claude -p       # one command per message; its output is sent as the reply
+```
+
+Ne laissez `consume` s'exécuter que si vous avez approuvé les réponses automatiques. Tout ce que le programme écrit sur la sortie standard est envoyé à l'expéditeur.
+
+Dans un projet contenant `.co/host.yaml`, `consume` ne répond qu'aux expéditeurs autorisés par `trust:` et indique à la commande qui est l'expéditeur (`CO_CALLER_ADDRESS`, `CO_CALLER_TRUST`). Ajoutez des personnes avec `co trust add whatsapp:+<phone>` ; les paramètres de confiance sont décrits dans `co trust --help`.
+
 ## L’instantané du protocole
 
 L’extra épingle `neonize` à une version exacte plutôt qu’avec `>=`. Le wheel contient un instantané compilé de l’implémentation du protocole WhatsApp par whatsmeow : un changement de version est donc un changement de protocole et mérite d’être volontaire.
@@ -328,17 +338,36 @@ co whatsapp download 3EB0C127D8F1A2B4E5F6 --to ./video --max-size 2G
 
 ### Traiter un message sans répondre
 
-Dans la version préliminaire 1.9.9a12, cette commande affiche la sortie dans le terminal sans répondre dans la conversation. Dans la version stable, `consume` envoie toujours la sortie comme réponse.
+`co whatsapp consume --no-reply` affiche la sortie de votre programme dans le terminal au lieu de l'envoyer dans la conversation :
 
 ```bash
 co whatsapp consume --once --no-reply -- cat
 ```
 
-## Utilisation avec un agent IA
+Sans `--no-reply`, et toujours dans la version stable, `consume` envoie la sortie du programme comme réponse WhatsApp.
 
-Demandez à l’agent de rédiger une réponse. Vérifiez la conversation et le texte avant d’autoriser l’envoi.
+## Questions fréquentes
 
-- [AI × WhatsApp](/guides/ai-agent-whatsapp)
-- [Codex × WhatsApp](/guides/codex-whatsapp)
-- [Hermes Agent × WhatsApp](/guides/hermes-agent-whatsapp)
-- [OpenCode × WhatsApp](/guides/opencode-whatsapp)
+### Existe-t-il une CLI pour WhatsApp ?
+
+Oui. Installez `connectonion[whatsapp]` et utilisez `co whatsapp` pour envoyer et recevoir des messages et y répondre depuis un terminal. L'outil est associé à votre compte comme appareil supplémentaire. Meta propose aussi la WhatsApp Cloud API officielle, qui est la solution prise en charge pour écrire à des clients.
+
+### Claude Code ou Codex peuvent-ils utiliser une CLI WhatsApp ?
+
+Oui, tous les deux peuvent exécuter `co whatsapp` dans un shell. Consultez [Claude Code et WhatsApp](/guides/claude-code-whatsapp) (en anglais), [Codex et WhatsApp](/fr/guides/codex-whatsapp) ou [connecter n'importe quel agent d'IA à WhatsApp](/fr/guides/ai-agent-whatsapp). Aucun serveur MCP n'est nécessaire ; [CLI vs MCP](/fr/guides/cli-vs-mcp) explique dans quels cas utiliser chaque interface.
+
+### Puis-je envoyer un message WhatsApp en ligne de commande sous Linux ou sur Mac ?
+
+Oui. Installez l'extension WhatsApp et libmagic, associez le numéro une seule fois, puis exécutez `co whatsapp send +61412345678 "The backup finished"` avec le numéro complet du destinataire. Le [guide d'envoi](/guides/send-whatsapp-message-command-line) (en anglais) traite aussi des fichiers et des scripts shell.
+
+### Le numéro risque-t-il d'être banni ?
+
+Oui. Les conditions de WhatsApp ne couvrent pas ce client non officiel, et Meta bannit les numéros qui automatisent le client grand public. Utilisez uniquement un numéro dédié.
+
+### Est-ce que cela fonctionne dans les groupes ?
+
+Oui. Ajoutez le numéro associé au groupe, trouvez l'identifiant `@g.us` du groupe avec `co whatsapp chats` et envoyez le message à cet identifiant. Le processus d'écoute enregistre les messages envoyés à ces groupes. Pour envoyer un message à un groupe en indiquant son nom, il faut la [version préliminaire (1.9.9a12)](#preview-199a12).
+
+## Ce qui a été vérifié
+
+Les commandes de cette page ont été vérifiées sous Linux avec `--help` de la version stable 1.9.8.post1 et de la version préliminaire 1.9.9a12. Pour cette révision, aucun compte WhatsApp n'a été associé et aucun message n'a été envoyé.

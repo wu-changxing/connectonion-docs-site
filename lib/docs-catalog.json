@@ -909,6 +909,7 @@
   "/guides/cli-vs-mcp": {
     "title": "MCP vs CLI: What's the Difference for AI Agents | ConnectOnion",
     "description": "MCP vs CLI for AI agents: compare setup, discovery, security and reuse, see when to use each for internal tools, and learn how to combine them.",
+    "linkTitle": "MCP vs CLI: What's the Difference for AI Agents",
     "path": "/guides/cli-vs-mcp"
   },
   "/zh/guides/case-studies": {
@@ -922,8 +923,8 @@
     "path": "/zh/guides/fde-agent-framework"
   },
   "/zh/guides/cli-vs-mcp": {
-    "title": "CLI vs MCP：智能体如何发现工具 | ConnectOnion",
-    "description": "比较 AI 智能体使用 shell 命令和 MCP 工具的差别。看工具发现如何影响上下文窗口，以及何时从 CLI 调用已有的 MCP server。",
+    "title": "MCP 与 CLI：AI 智能体该用哪个 | ConnectOnion",
+    "description": "从安装配置、工具发现、安全性和复用几个方面比较 MCP 与 CLI，了解内部工具适合用哪种方式，以及如何把两者结合起来。",
     "path": "/zh/guides/cli-vs-mcp"
   },
   "/zh/guides/wechat-ai-agent": {
@@ -947,13 +948,13 @@
     "path": "/ja/guides/fde-agent-framework"
   },
   "/ja/guides/cli-vs-mcp": {
-    "title": "CLI vs MCP：エージェントのツール発見 | ConnectOnion",
-    "description": "AI エージェントがシェルコマンドと MCP ツールを使う違いを比較します。発見方法がコンテキストウィンドウに与える影響と、CLI から既存の MCP サーバーを呼ぶ場面を示します。",
+    "title": "MCP と CLI の違い：AI エージェントではどちらを使うか | ConnectOnion",
+    "description": "AI エージェント向けに、MCP と CLI のセットアップ、ツールの探し方、セキュリティ、再利用性を比較します。社内ツールでの使い分けと、両者を組み合わせる方法も説明します。",
     "path": "/ja/guides/cli-vs-mcp"
   },
   "/ko/guides/cli-vs-mcp": {
-    "title": "CLI vs MCP: 에이전트 도구 탐색 | ConnectOnion",
-    "description": "AI 에이전트가 셸 명령과 MCP 도구를 쓰는 차이를 비교합니다. 도구 탐색이 컨텍스트 창에 미치는 영향과, CLI에서 기존 MCP 서버를 호출할 때를 설명합니다.",
+    "title": "MCP와 CLI의 차이: AI 에이전트에는 무엇을 쓸까 | ConnectOnion",
+    "description": "AI 에이전트를 위한 MCP와 CLI를 설치, 도구 탐색, 보안, 재사용 측면에서 비교합니다. 내부 도구에 각각 언제 쓰고 어떻게 함께 쓰는지 설명합니다.",
     "path": "/ko/guides/cli-vs-mcp"
   },
   "/guides/connectonion-vs-langchain": {
