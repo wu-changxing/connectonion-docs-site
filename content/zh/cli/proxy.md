@@ -90,8 +90,10 @@ CONNECT 93.184.216.34:443      ← final Laptop dial
 一台 Google Cloud 服务器上的浏览器，以私有出口策略启动，没有直连回退，通过悉尼的一台笔记本电脑访问外网：
 
 ```text
-the server's own address        34.21.243.229
-what the site saw               129.94.43.159   (the laptop's)
+the server's own address        203.0.113.10
+what the site saw               198.51.100.24   (the laptop's)
 ```
+
+这里的地址是示例。
 
 同样的请求，不用共享时显示的是服务器的地址，而这正是这条命令存在的原因。

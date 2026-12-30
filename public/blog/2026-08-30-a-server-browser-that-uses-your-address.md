@@ -14,9 +14,11 @@ server running the paid Chromium 151, a laptop in Sydney lending its
 connection:
 
 ```text
-the server's own address        34.21.243.229
-what the site saw               129.94.43.159
+the server's own address        203.0.113.10
+what the site saw               198.51.100.24
 ```
+
+The addresses here are examples. The measured ones belonged to real machines.
 
 ## Lending a connection, not a network
 

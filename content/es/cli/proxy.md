@@ -90,8 +90,10 @@ Así, el WTF Browser remoto obtiene el DNS y el límite de IP públicas del Lapt
 Un navegador en un servidor de Google Cloud, lanzado con la política de salida privada y sin alternativa directa, que sale a internet a través de un portátil en Sídney:
 
 ```text
-the server's own address        34.21.243.229
-what the site saw               129.94.43.159   (the laptop's)
+the server's own address        203.0.113.10
+what the site saw               198.51.100.24   (the laptop's)
 ```
+
+Las direcciones son ejemplos.
 
 La misma solicitud sin la conexión compartida muestra la dirección del servidor, y esa es toda la razón de ser de este comando.

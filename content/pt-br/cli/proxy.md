@@ -90,8 +90,10 @@ Isso dá ao WTF Browser remoto o DNS e o limite de IP público do laptop, sem co
 Um navegador em um servidor do Google Cloud, iniciado com a política de saída privada e sem recurso à conexão direta, saindo por um laptop em Sydney:
 
 ```text
-the server's own address        34.21.243.229
-what the site saw               129.94.43.159   (the laptop's)
+the server's own address        203.0.113.10
+what the site saw               198.51.100.24   (the laptop's)
 ```
+
+Os endereços são exemplos.
 
 A mesma solicitação sem o compartilhamento informa o endereço do servidor, e essa é toda a razão de existir deste comando.

@@ -90,8 +90,10 @@ Le WTF Browser distant bénéficie ainsi du DNS et de la limite d’IP publique 
 Un navigateur sur un serveur Google Cloud, lancé avec la politique de sortie privée et sans repli direct, qui sort par un ordinateur portable à Sydney :
 
 ```text
-the server's own address        34.21.243.229
-what the site saw               129.94.43.159   (the laptop's)
+the server's own address        203.0.113.10
+what the site saw               198.51.100.24   (the laptop's)
 ```
+
+Les adresses sont des exemples.
 
 La même requête sans le partage renvoie l’adresse du serveur, et c’est toute la raison d’être de cette commande.
