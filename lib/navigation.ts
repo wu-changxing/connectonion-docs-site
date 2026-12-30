@@ -936,6 +936,33 @@ export const navigation = [
     section: 'Guides',
     keywords: ['codex scheduled tasks', 'codex scheduled tasks cli', 'codex cron job', 'codex automations cli'],
     prev: { href: '/guides/google-drive-list-all-files', title: 'List all Google Drive files' },
+    next: { href: '/guides/asana-export-comments-csv', title: 'Export Asana comments' }
+  },
+  {
+    title: 'Export Asana comments',
+    href: '/guides/asana-export-comments-csv',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['asana export comments', 'export asana comments to csv', 'asana export project with comments', 'asana comments to excel'],
+    prev: { href: '/guides/codex-scheduled-tasks', title: 'Codex scheduled tasks' },
+    next: { href: '/guides/export-discord-channel-messages', title: 'Export a Discord channel' }
+  },
+  {
+    title: 'Export a Discord channel',
+    href: '/guides/export-discord-channel-messages',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['discord export channel messages', 'export discord channel to csv', 'discord channel history export', 'export discord messages bot'],
+    prev: { href: '/guides/asana-export-comments-csv', title: 'Export Asana comments' },
+    next: { href: '/guides/telegram-bot-get-chat-id', title: 'Get a Telegram chat ID' }
+  },
+  {
+    title: 'Get a Telegram chat ID',
+    href: '/guides/telegram-bot-get-chat-id',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['telegram bot get chat id', 'telegram get group chat id', 'find telegram chat id', 'telegram chat id command line'],
+    prev: { href: '/guides/export-discord-channel-messages', title: 'Export a Discord channel' },
     next: { href: '/guides/daily-email-summary-claude-code', title: 'Daily email summary' }
   },
   {
@@ -944,7 +971,7 @@ export const navigation = [
     icon: HiOutlineEnvelope,
     section: 'Guides',
     keywords: ["email", "summary", "cron", "daily"],
-    prev: { href: '/guides/codex-scheduled-tasks', title: 'Codex scheduled tasks' },
+    prev: { href: '/guides/telegram-bot-get-chat-id', title: 'Get a Telegram chat ID' },
     next: { href: '/guides/meeting-notes-to-linear-issues', title: 'Meeting notes to Linear issues' }
   },
   {
