@@ -466,6 +466,10 @@ other are boxed end to end ([Encryption](#encryption)).
 
 The prompt is the normal path. These remain for people who want them. `co handoff open` takes the handoff id, or the handoff email saved as a file.
 `co handoff inbox` checks your co agent mailbox and direct agent messages.
+On supported servers the mail service sends just the possible handoffs from
+the same page. A first introduction can have any subject. Older servers send
+the full page and the CLI checks it locally. An interrupted full inbox mail
+read gets one retry. Sending and accepting a handoff are separate operations.
 If mail is slow, `co handoff inbox --agent-only` checks just the direct messages.
 An empty result in that mode says nothing about email. Run the full command
 for a first handoff from a new contact. Both modes save received briefs locally.
