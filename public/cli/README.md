@@ -405,7 +405,7 @@ co whatsapp contacts add +61412345678 --name "Alex Example"   # then: co whatsap
 co whatsapp chats                     # chats this inbox has seen; send to a group by its @g.us id
 ```
 
-**Preview (1.9.9a12) only.** These commands need `pip install --pre 'connectonion[whatsapp]'`. Stable 1.9.8.post1 does not include them.
+**Preview only.** These commands need `pip install 'connectonion[whatsapp]==1.9.9a13'`. Stable 1.9.8.post1 does not include them.
 
 ```bash
 co whatsapp group ls --search acme     # the groups this number is in; send to one by its name
@@ -728,7 +728,7 @@ co outlook contact search nadia                       # find by name/email
 **Subcommands:**
 - `co outlook` / `co outlook inbox` - numbered inbox table (`--last/-n`, `--unread/-u`)
 - `co outlook read <#> --listing <listing-id>` - print one message's body; add `--mark-read` to consume it. Numbers need the token their listing printed (15 minutes, same account); full message IDs need none
-- `co outlook send <to> <subject> <message>` - send, with `--cc`, `--bcc`, repeatable `--attach FILE` (~3MB Graph limit), and `--at` to schedule (`+30m`, `+2h`, or UTC ISO time — Exchange holds delivery)
+- `co outlook send <to> <subject> <message>` - send, with `--cc`, `--bcc`, repeatable `--attach FILE` (25MB in total), and `--at` to schedule (`+30m`, `+2h`, or UTC ISO time — Exchange holds delivery)
 - `co outlook sent` - list recently sent emails
 - `co outlook search <query>` - search subject and body
 - `co outlook contact add <name> <email>` - save a contact
