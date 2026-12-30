@@ -1,6 +1,6 @@
 # Every co command
 
-ConnectOnion is the agent CLI harness: 42 top-level commands, one `co` prefix, plus `co audit` in the 1.8.9 preview. This page is generated from `co commands` on 1.8.8, the summaries verbatim. Run `co commands` for the same list in your terminal, or add `--help` to any command.
+ConnectOnion is the agent CLI harness: 42 top-level commands, one `co` prefix. This page is generated from `co commands` on 1.8.8, the summaries verbatim. Run `co commands` for the same list in your terminal, or add `--help` to any command.
 
 ```bash
 pip install connectonion
@@ -32,7 +32,7 @@ co commands      # this page, in your terminal
 | [`co email`](/cli/email) | Send and read email from the agent's address | send · inbox · read · addresses · default · name · share · unshare · upgrade · sent |
 | [`co gmail`](/cli/gmail) | Send and read email from your Gmail account. | inbox · read · reply · send · sent · search · mark · archive · star · attachments · download · unanswered · draft · label |
 | [`co outlook`](/cli/outlook) | Your Outlook account: mail, scheduled sends, contacts and calendar. | send · inbox · read · download · reply · scheduled · cancel · sent · search · contact · calendar |
-| [`co onenote`](/cli/onenote) | List notebooks and pages by number; read or create a page. Preview 1.8.9b21. | ls · pages · read · create |
+| [`co onenote`](/cli/onenote) | List notebooks and pages by number; read or create a page. | ls · pages · read · create |
 | [`co gcalendar`](/cli/gcalendar) | Google Calendar events and Meet links. | list · today · read · meetings · free · create · meet · update · delete |
 
 ## Chat apps
@@ -72,7 +72,7 @@ co commands      # this page, in your terminal
 | [`co skills`](/cli/skills) | Discover, copy, list and link existing SKILL.md files; does not author or benchmark them. | discover · copy · manifest · list · link |
 | [`co sub`](/cli/sub) | Follow public skills: co sub sync <0xaddress> once; co sub refreshes all saved publishers | sync · list · remove |
 | `co announce` | Publish ~/.co/agent.json + SKILL.md bodies (publish:true) to the relay. | — |
-| [`co rem`](/cli/rem) | Opt-in 1.9.0 preview: your agent's memory, from approved mail and coding sessions. | init · investigate · open · list · show · search · start · stop · status · sync · logs · doctor · advanced · scan · map-skills · stub · reflect · reflections · propose · review · abstract · capture · sources · config |
+| [`co rem`](/cli/rem) | Experimental: your agent's memory, from approved mail and coding sessions. | init · investigate · open · list · show · search · start · stop · status · sync · logs · doctor · advanced · scan · map-skills · stub · reflect · reflections · propose · review · abstract · capture · sources · config |
 
 ## Build & test
 
@@ -81,7 +81,7 @@ co commands      # this page, in your terminal
 | [`co ai`](/cli/ai) | Start AI coding agent or run one-shot prompt. | — |
 | [`co create`](/cli/create) | Create new project. | — |
 | [`co copy`](/cli/copy) | Copy built-in tools/plugins to customize. | — |
-| [`co audit`](/cli/audit) | Preview (1.8.9): Is a CLI fit for an agent harness? Runs its --help pages and scores them: usage, examples, documented flags, every subcommand reachable. | — |
+| [`co audit`](/cli/audit) | Is a CLI fit for an agent harness? Runs its --help pages and scores them: usage, examples, documented flags, every subcommand reachable. | — |
 | [`co benchmark`](/cli/benchmark) | Author the standard BEFORE editing a skill. | list · check |
 | [`co eval`](/cli/benchmark) | Run a benchmark with the real Agent and inspect scored reports. | run · report · legacy |
 
@@ -89,7 +89,7 @@ co commands      # this page, in your terminal
 
 | Command | What it does | Subcommands |
 |---|---|---|
-| [`co deploy`](/deploy) | Deploy to ConnectOnion Cloud, or with --to onto a server you own. | — |
+| [`co deploy`](/deploy) | Deploy to a server you own, with `--to`. ConnectOnion Cloud is retired. | — |
 | [`co server`](/cli/server) | Register, list and preflight the servers you can deploy to | add · ls · check · new · ssh · fix-key · forget · destroy |
 | [`co schedule`](/cli/schedule) | This agent's own recurring work, from .co/schedule.yaml: see it, check it, run an entry now, pause or resume one. | list · check · run · pause · resume |
 

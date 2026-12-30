@@ -2,7 +2,7 @@
 title: "Offizielle ConnectOnion-Links und Quellcode | ConnectOnion"
 description: "Hier findest du das offizielle GitHub-Repository, das PyPI-Paket, die Dokumentation, die Discord-Community und die Social-Media-Konten von ConnectOnion."
 heading: "ConnectOnion-Links."
-source: "131895729dac"
+source: "f33c249c14d7"
 anchors: ["core-platform","community","social","resources","support"]
 ---
 
@@ -56,7 +56,7 @@ Längere Texte: Blogbeiträge, Beispiele, Referenz.
 Ist etwas kaputt, fehlt etwas oder liegt dir etwas auf dem Herzen? Sag es uns.
 
 - Probleme melden MELDEN
-- Kontakt per E-Mail BALD
+- E-Mail [aaron@openonion.ai](mailto:aaron@openonion.ai)
 
 Open Source.·Von der Community getragen.·Gemacht vom ConnectOnion-Team.
 

@@ -3,15 +3,13 @@ title: "交互式调试 AI 智能体：断点、改变量 | ConnectOnion"
 description: "像调试代码一样调试 AI 智能体：在断点处暂停，查看状态，修改变量，试试各种“如果……会怎样”的情况。"
 heading: "交互式调试"
 lead: "像调试代码一样调试 AI 智能体：在断点处暂停，查看状态，修改变量，试试各种“如果……会怎样”的情况。"
-source: "0d1fbbde1478"
-anchors: ["60-second-quick-start","the-interactive-menu","method-1-arrow-keys-beginner-friendly","method-2-shortcuts-power-user","available-features","continue-execution","edit-variables-python-repl","ask-ai-for-help","view-execution-trace","toggle-step-mode","complete-user-journey","best-practices","1-strategic-xray-placement","2-test-edge-cases-in-python-mode","3-use-step-mode-for-complex-workflows","when-to-use","perfect-for","not-for","frequently-asked-questions","how-do-i-continue-execution","whats-the-difference-between-xray-and-step-mode","can-i-still-use-agentinput-directly","is-this-slow","works-in-jupyter-notebooks","ready-to-debug-like-a-pro"]
+source: "4c4da9bdf8c1"
+anchors: ["60-second-quick-start","the-interactive-menu","method-1-arrow-keys-beginner-friendly","method-2-shortcuts-power-user","available-features","continue-execution","edit-variables-python-repl","ask-why-the-agent-chose-this-tool","complete-user-journey","best-practices","1-strategic-xray-placement","2-test-edge-cases-in-python-mode","when-to-use","perfect-for","not-for","frequently-asked-questions","how-do-i-continue-execution","can-i-still-use-agentinput-directly","is-this-slow","works-in-jupyter-notebooks","ready-to-debug-like-a-pro"]
 ---
 
-功能状态：v0.3.2+
+功能状态
 
-**可用**：继续执行、编辑变量（Python REPL）、退出、显示源代码
-
-**开发中**：询问 AI、查看执行轨迹、单步模式、通用命令
+**可用**：继续执行、编辑变量（Python REPL）、询问为什么选这个工具、退出、显示源代码
 
 **最重要的一点**：用方向键在菜单里移动，或按 `c` 继续执行。知道这些就可以开始了！
 
@@ -74,9 +72,8 @@ Context:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >
 ```
 
@@ -88,9 +85,8 @@ What do you want to do?
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >
 ```
 
@@ -103,6 +99,7 @@ What do you want to do?
 
 - `c` 继续执行
 - `e` 编辑变量
+- `w` 询问为什么选这个工具
 - `q` 退出调试
 
 **两种方法的效果完全一样**，哪种顺手就用哪种！
@@ -170,72 +167,9 @@ Available variables: query, result, tool_args
 
 **任何情况都能测**：空结果、大数据集、出错情况、边界情况。改一下变量，就能看到智能体怎么应对！
 
-### 向 AI 求助
+### 问智能体为什么选这个工具
 
-🚧 11 月 2 日推出
-
-让 AI 结合当前上下文解释正在发生什么。AI 了解你的代码、执行状态和历史：
-
-```
-> a
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-AI Help Mode - Ask questions about execution
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-ai> why did it only find 1 email?
-
-🤖 AI: The search used query="John" which is broad.
-The API might be limiting results, or there's actually
-only 1 email from someone named John.
-
-You can test with modified results to see how the
-agent handles multiple emails.
-
-ai> how can I test with more emails?
-
-🤖 AI: Switch to Python mode and modify:
-result = ["email1@ex.com", "email2@ex.com", "email3@ex.com"]
-
-ai> /menu    [Back to menu]
-ai> /continue [Resume execution]
-```
-
-### 查看执行轨迹
-
-🚧 11 月 2 日推出
-
-查看完整的执行历史，包括时间线、消息和智能体状态：
-
-```
-Timeline:
-  [0] user_input: "Send email to John"
-  [1] llm_call: 234ms → 2 tool calls requested
-  [2] tool: search_emails ✓ 123ms ← YOU ARE HERE
-  [3] (pending) tool: send_email
-
-Total: 323ms • 2 steps • 1 iteration
-```
-
-### 切换单步模式
-
-🚧 11 月 2 日推出
-
-在**每一个工具**处暂停，而不只是带 `@xray` 的工具：
-
-在菜单里按 `s` 开启：
-
-```
-✓ Step mode enabled - will pause at EVERY tool
-
-→ Tool: validate_input(...)    [No @xray, but pauses!]
-← Result: Valid
-[BREAKPOINT]
-
-→ Tool: fetch_data(...)
-← Result: 50 records
-[BREAKPOINT]
-```
+按 `w`。模型会读提示词、参数和结果，再解释为什么选它。这会用掉模型额度。
 
 ## 完整的使用过程
 
@@ -280,6 +214,7 @@ Local Variables:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
 
 > e    [Test empty result scenario]
@@ -309,19 +244,13 @@ Agent: "Sorry, no purple shoes under $100 are available."
 - 复杂的业务逻辑
 - 经常失败或有重要副作用的工具
 
-简单的辅助函数和纯函数可以跳过。想看到全部过程，就用单步模式！
+简单的辅助函数和纯函数可以跳过。
 
 ### 2. 在 Python 模式里测试边界情况
 
 >>> # 空结果 >>> result = [] >>> # 大数据集 >>> result = [item for item in range(10000)] >>> # 错误响应 >>> result = {"error": "API timeout", "retry_after": 60} >>> # Unicode/特殊字符 >>> result = {"name": "用户名", "emoji": "🎉"}
 
 **时间旅行式调试**：改一个变量，就能看到智能体的整个行为随之改变。
-
-### 3. 复杂流程用单步模式
-
-不知道是哪个工具出了问题时：
-
-# 普通：只在 @xray 断点暂停 agent.auto_debug() # 深入：查看每个工具 agent.auto_debug(step=True) # 或者在会话中切换 > s [Enable step mode] > s [Disable step mode]
 
 ## 什么时候用
 
@@ -345,10 +274,6 @@ Agent: "Sorry, no purple shoes under $100 are available."
 ### 怎么继续执行？
 
 在菜单里按 'c' 或 Enter，或在任何模式下输入 '/continue'。
-
-### @xray 和单步模式有什么区别？
-
-@xray 断点只在标记过的工具处暂停（有选择）。单步模式在每一个工具处都暂停（全面）。
 
 ### 还能直接用 agent.input() 吗？
 

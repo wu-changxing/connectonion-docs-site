@@ -33,9 +33,8 @@ At every `@xray` breakpoint, you see this menu:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >
 ```
 
@@ -46,6 +45,7 @@ What do you want to do?
 ### Method 2: Shortcuts (Power user)
 *   `c`: Continue execution
 *   `e`: Edit variables
+*   `w`: Ask why this tool was chosen (uses model credit)
 *   `q`: Quit debugging
 
 ## Available Features
@@ -102,7 +102,6 @@ agent.auto_debug()
 
 1.  **Strategic @xray Placement**: Add `@xray` to API calls, complex logic, and tools that often fail.
 2.  **Test Edge Cases in Python Mode**: Test empty results, large datasets, error responses, etc.
-3.  **Use Step Mode for Complex Workflows**: When you don't know which tool is causing problems.
 
 ## When to Use
 
@@ -123,9 +122,6 @@ agent.auto_debug()
 
 **How do I continue execution?**
 Press 'c' or Enter from the menu, or type '/continue' from any mode.
-
-**What's the difference between @xray and step mode?**
-@xray breakpoints pause only at marked tools (selective). Step mode pauses at EVERY tool (comprehensive).
 
 **Can I still use agent.input() directly?**
 Yes - .auto_debug() is optional. Use it only when you need interactive debugging.

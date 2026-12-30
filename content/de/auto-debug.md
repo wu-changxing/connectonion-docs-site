@@ -3,15 +3,13 @@ title: "KI-Agenten interaktiv debuggen | ConnectOnion"
 description: "Debugge deine KI-Agenten wie Code. Halte an Breakpoints an, sieh dir den Zustand an, ändere Variablen und spiel Was-wäre-wenn-Szenarien durch."
 heading: "Interaktives Debuggen"
 lead: "Debugge deine KI-Agenten wie Code. Halte an Breakpoints an, sieh dir den Zustand an, ändere Variablen und spiel Was-wäre-wenn-Szenarien durch."
-source: "0d1fbbde1478"
-anchors: ["60-second-quick-start","the-interactive-menu","method-1-arrow-keys-beginner-friendly","method-2-shortcuts-power-user","available-features","continue-execution","edit-variables-python-repl","ask-ai-for-help","view-execution-trace","toggle-step-mode","complete-user-journey","best-practices","1-strategic-xray-placement","2-test-edge-cases-in-python-mode","3-use-step-mode-for-complex-workflows","when-to-use","perfect-for","not-for","frequently-asked-questions","how-do-i-continue-execution","whats-the-difference-between-xray-and-step-mode","can-i-still-use-agentinput-directly","is-this-slow","works-in-jupyter-notebooks","ready-to-debug-like-a-pro"]
+source: "4c4da9bdf8c1"
+anchors: ["60-second-quick-start","the-interactive-menu","method-1-arrow-keys-beginner-friendly","method-2-shortcuts-power-user","available-features","continue-execution","edit-variables-python-repl","ask-why-the-agent-chose-this-tool","complete-user-journey","best-practices","1-strategic-xray-placement","2-test-edge-cases-in-python-mode","when-to-use","perfect-for","not-for","frequently-asked-questions","how-do-i-continue-execution","can-i-still-use-agentinput-directly","is-this-slow","works-in-jupyter-notebooks","ready-to-debug-like-a-pro"]
 ---
 
-Stand der Funktionen: v0.3.2+
+Stand der Funktionen
 
-**Verfügbar:** Fortsetzen, Variablen bearbeiten (Python REPL), Beenden, Quellcode anzeigen
-
-**In Arbeit:** KI fragen, Trace ansehen, Schrittmodus, überall gültige Befehle
+**Verfügbar:** Fortsetzen, Variablen bearbeiten (Python REPL), Grund für die Toolwahl, Beenden, Quellcode anzeigen
 
 **Das Wichtigste:** Bewege dich mit den Pfeiltasten durch die Menüs oder drück `c`, um fortzufahren. Mehr musst du zum Start nicht wissen!
 
@@ -74,9 +72,8 @@ Context:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >
 ```
 
@@ -88,9 +85,8 @@ An jedem Breakpoint mit `@xray` siehst du dieses Menü:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >
 ```
 
@@ -103,6 +99,7 @@ What do you want to do?
 
 - `c` Ausführung fortsetzen
 - `e` Variablen bearbeiten
+- `w` Fragen, warum dieses Tool gewählt wurde
 - `q` Debuggen beenden
 
 **Beide Wege tun genau dasselbe.** Nimm einfach den, der dir mehr liegt!
@@ -170,72 +167,9 @@ Available variables: query, result, tool_args
 
 **Teste jedes Szenario:** leere Ergebnisse, große Datenmengen, Fehlerfälle, Grenzfälle. Ändere einfach die Variablen und sieh dir an, wie dein Agent damit umgeht!
 
-### Die KI um Hilfe bitten
+### Fragen, warum der Agent dieses Tool gewählt hat
 
-🚧 Kommt am 2. November
-
-Hol dir von der KI Hilfe, die zur aktuellen Lage passt. Sie kennt deinen Code, den Zustand der Ausführung und den Verlauf:
-
-```
-> a
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-AI Help Mode - Ask questions about execution
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-ai> why did it only find 1 email?
-
-🤖 AI: The search used query="John" which is broad.
-The API might be limiting results, or there's actually
-only 1 email from someone named John.
-
-You can test with modified results to see how the
-agent handles multiple emails.
-
-ai> how can I test with more emails?
-
-🤖 AI: Switch to Python mode and modify:
-result = ["email1@ex.com", "email2@ex.com", "email3@ex.com"]
-
-ai> /menu    [Back to menu]
-ai> /continue [Resume execution]
-```
-
-### Trace der Ausführung ansehen
-
-🚧 Kommt am 2. November
-
-Sieh dir den gesamten Ausführungsverlauf an, mit Zeitachse, Nachrichten und Zustand des Agenten:
-
-```
-Timeline:
-  [0] user_input: "Send email to John"
-  [1] llm_call: 234ms → 2 tool calls requested
-  [2] tool: search_emails ✓ 123ms ← YOU ARE HERE
-  [3] (pending) tool: send_email
-
-Total: 323ms • 2 steps • 1 iteration
-```
-
-### Schrittmodus umschalten
-
-🚧 Kommt am 2. November
-
-Halte bei **JEDEM Tool** an, nicht nur bei Tools mit `@xray`:
-
-Zum Einschalten drückst du im Menü `s`:
-
-```
-✓ Step mode enabled - will pause at EVERY tool
-
-→ Tool: validate_input(...)    [No @xray, but pauses!]
-← Result: Valid
-[BREAKPOINT]
-
-→ Tool: fetch_data(...)
-← Result: 50 records
-[BREAKPOINT]
-```
+Drück `w`. Ein Modell liest Prompt, Argumente und Ergebnis und erklärt die Wahl. Das verbraucht Modellguthaben.
 
 ## Der ganze Ablauf an einem Beispiel
 
@@ -280,6 +214,7 @@ Local Variables:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
 
 > e    [Test empty result scenario]
@@ -309,19 +244,13 @@ Setz `@xray` vor:
 - komplexe Geschäftslogik
 - Tools, die oft fehlschlagen oder wichtige Nebenwirkungen haben
 
-Einfache Hilfsfunktionen und reine Funktionen kannst du auslassen. Oder du nimmst den Schrittmodus und siehst alles!
+Einfache Hilfsfunktionen und reine Funktionen kannst du auslassen.
 
 ### 2. Grenzfälle im Python-Modus testen
 
 >>> # Empty results >>> result = [] >>> # Large dataset >>> result = [item for item in range(10000)] >>> # Error responses >>> result = {"error": "API timeout", "retry_after": 60} >>> # Unicode/special characters >>> result = {"name": "用户名", "emoji": "🎉"}
 
 **Debuggen wie auf Zeitreise:** Ändere eine Variable und sieh zu, wie sich das gesamte Verhalten des Agenten ändert.
-
-### 3. Den Schrittmodus für komplexe Abläufe nutzen
-
-Wenn du nicht weißt, welches Tool Probleme macht:
-
-# Normal: Only @xray breakpoints agent.auto_debug() # Deep dive: See every tool agent.auto_debug(step=True) # Or toggle during session > s [Enable step mode] > s [Disable step mode]
 
 ## Wann du es einsetzt
 
@@ -345,10 +274,6 @@ Wenn du nicht weißt, welches Tool Probleme macht:
 ### Wie setze ich die Ausführung fort?
 
 Drück im Menü 'c' oder Enter, oder gib in einem beliebigen Modus '/continue' ein.
-
-### Was ist der Unterschied zwischen @xray und dem Schrittmodus?
-
-Breakpoints mit @xray halten nur bei markierten Tools an (gezielt). Der Schrittmodus hält bei JEDEM Tool an (vollständig).
 
 ### Kann ich agent.input() weiterhin direkt verwenden?
 

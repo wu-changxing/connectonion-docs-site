@@ -620,7 +620,7 @@ Skills are copyable markdown workflows invoked with /skill-name. Install with: c
 - [ConnectOnion 1.9.7rc42](https://docs.connectonion.com/releases/1.9.7rc42): Opt-in preview for exchanging reviewed REM Markdown across two devices
 - [ConnectOnion 1.9.7rc41](https://docs.connectonion.com/releases/1.9.7rc41): Opt-in preview with authorized ordinary SSH devices and device context-flow policy
 - [ConnectOnion 1.9.7rc40](https://docs.connectonion.com/releases/1.9.7rc40): Opt-in preview with REM snapshot recovery and Today navigation fixes
-- [Roadmap](https://docs.connectonion.com/roadmap): Upcoming features
+- [Roadmap](https://docs.connectonion.com/roadmap): What is stable today, what is in preview, and what is planned next
 
 ## Agent and app guides (English, 中文, 日本語)
 

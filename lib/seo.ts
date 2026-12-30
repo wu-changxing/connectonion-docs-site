@@ -261,8 +261,8 @@ export const pageSEO: Record<string, PageSEO> = {
     section: 'Integrations',
   },
   '/roadmap': {
-    title: 'Roadmap - Upcoming Features | ConnectOnion',
-    description: 'See what is coming next for ConnectOnion. Planned features, improvements, and community-requested enhancements.',
+    title: 'ConnectOnion Roadmap: Stable, Preview and Next Releases',
+    description: 'What ConnectOnion does today in the stable release, what the 1.9.9 preview adds, and what is planned for 1.9.10 and 2.0.',
     path: '/roadmap',
     section: 'Other',
   },

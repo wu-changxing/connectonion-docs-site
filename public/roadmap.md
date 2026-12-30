@@ -1,27 +1,47 @@
 # Roadmap
 
-ConnectOnion keeps stable maintenance separate from the next feature train.
-Current stable is 1.7.0 and the latest opt-in feature preview is 1.8.0a1.
-Normal pip installs never select the preview without explicit opt-in.
-See [Release Channels](/releases) for installation and version meanings.
+What you can use today, what is in preview, and what comes next.
+Checked on 30 December 2026.
 
-## 1.7 stable contract
+## Stable: 1.9.8
 
-1. One authenticated OIP browser connection and one React state owner.
-2. Native Codex and Claude Code adapters with exact provider resume.
-3. Running, completed, failed, expanded, and mobile coding-tool cards.
-4. Published-wheel installation and real `co ai` browser acceptance.
-5. Alpha, beta, release-candidate, then stable promotion based on evidence.
-6. Reader-before-writer old/new and rollback checks over Direct and Relay.
+`pip install connectonion` installs this version.
 
-The 1.7 candidate was promoted from accepted RC12 product source after every gate passed.
-The 1.7.x line now carries maintenance fixes; new remote-browser and
-hosted-execution feature work continues in 1.8 previews.
+- [One `co` command](/cli) for mail, calendars, chat apps, files and notes.
+- [co rem](/cli/rem), a notebook about your people and projects, built from the
+  mail, chats and coding sessions you approve.
+- [`co deploy --to`](/deploy), which puts an agent on a server you own.
+  ConnectOnion Cloud, our hosted deploy, was retired on 21 December 2026.
 
-## Longer-term work
+[Read the 1.9.8 notes](/releases/1.9.8)
 
-- secure agent-to-agent networking and relay transport;
-- production deployment, health monitoring, and environment management;
-- stronger interactive debugging and time-travel inspection;
-- Microsoft OAuth and additional managed integrations;
-- documentation and tutorial expansion.
+## In preview: 1.9.9
+
+You can install a preview now, but a normal install never picks one.
+
+- **New commands:** Google Sheets, Jira, OneDrive, Google Search Console and
+  GitHub, plus writing to Notion.
+- **Experimental connections:** Airtable, Figma, HubSpot, Trello and more.
+- **A paid default browser:** `co browser` opens the WTF Browser and charges
+  your balance, except on Windows. `co browser config system` keeps your own
+  Chrome, free.
+- **Fixes** for mail, calendars, Google Drive, handoff and co rem.
+
+Stable 1.9.9 follows once this work is finished. We do not set a date.
+[Install a preview](/releases)
+
+## Next: 1.9.10
+
+More new connections. They wait for 1.9.10 so that 1.9.9 can finish what it has.
+
+## Later: 2.0
+
+co rem starts routine work by itself, at a set time or when something happens.
+It asks you only for an approval, a decision, or work you do together.
+[Follow 2.0 on GitHub](https://github.com/openonion/connectonion/milestone/9)
+
+## Missing something?
+
+Plans change with what people ask for.
+[Open an issue](https://github.com/openonion/connectonion/issues) or write to
+aaron@openonion.ai.

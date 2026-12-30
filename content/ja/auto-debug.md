@@ -3,15 +3,13 @@ title: "AI エージェントの対話式デバッグ | ConnectOnion"
 description: "AI エージェントをコードと同じようにデバッグできます。ブレークポイントで止め、状態を調べ、変数を書き換えて、「もしこうだったら」を試せます。"
 heading: "対話式デバッグ"
 lead: "AI エージェントをコードと同じようにデバッグできます。ブレークポイントで止め、状態を調べ、変数を書き換えて、「もしこうだったら」を試せます。"
-source: "0d1fbbde1478"
-anchors: ["60-second-quick-start","the-interactive-menu","method-1-arrow-keys-beginner-friendly","method-2-shortcuts-power-user","available-features","continue-execution","edit-variables-python-repl","ask-ai-for-help","view-execution-trace","toggle-step-mode","complete-user-journey","best-practices","1-strategic-xray-placement","2-test-edge-cases-in-python-mode","3-use-step-mode-for-complex-workflows","when-to-use","perfect-for","not-for","frequently-asked-questions","how-do-i-continue-execution","whats-the-difference-between-xray-and-step-mode","can-i-still-use-agentinput-directly","is-this-slow","works-in-jupyter-notebooks","ready-to-debug-like-a-pro"]
+source: "4c4da9bdf8c1"
+anchors: ["60-second-quick-start","the-interactive-menu","method-1-arrow-keys-beginner-friendly","method-2-shortcuts-power-user","available-features","continue-execution","edit-variables-python-repl","ask-why-the-agent-chose-this-tool","complete-user-journey","best-practices","1-strategic-xray-placement","2-test-edge-cases-in-python-mode","when-to-use","perfect-for","not-for","frequently-asked-questions","how-do-i-continue-execution","can-i-still-use-agentinput-directly","is-this-slow","works-in-jupyter-notebooks","ready-to-debug-like-a-pro"]
 ---
 
-機能の状況：v0.3.2 以降
+機能の状況
 
-**利用できるもの：** 実行の続行、変数の編集（Python REPL）、終了、ソースの表示
-
-**開発中：** AI に質問、トレースの表示、ステップモード、共通コマンド
+**利用できるもの：** 実行の続行、変数の編集（Python REPL）、ツールを選んだ理由、終了、ソースの表示
 
 **いちばん大事なこと：** 矢印キーでメニューを移動するか、`c` を押して続行します。始めるのに必要な知識はこれだけです。
 
@@ -74,9 +72,8 @@ Context:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >
 ```
 
@@ -88,9 +85,8 @@ What do you want to do?
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >
 ```
 
@@ -103,6 +99,7 @@ What do you want to do?
 
 - `c` 実行を続ける
 - `e` 変数を編集する
+- `w` ツールを選んだ理由を聞く
 - `q` デバッグを終了する
 
 **どちらの方法でも結果はまったく同じです。** 使いやすいほうを選んでください。
@@ -170,72 +167,9 @@ Available variables: query, result, tool_args
 
 **どんな状況も試せます：** 空の結果、大きなデータセット、エラー、境界値など、変数を書き換えるだけで、エージェントがどう対応するかを確かめられます。
 
-### AI に助けてもらう
+### そのツールを選んだ理由を聞く
 
-🚧 11 月 2 日に公開予定
-
-いま何が起きているのか、状況を踏まえて AI が教えてくれます。AI はコード、実行の状態、履歴を把握しています。
-
-```
-> a
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-AI Help Mode - Ask questions about execution
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-ai> why did it only find 1 email?
-
-🤖 AI: The search used query="John" which is broad.
-The API might be limiting results, or there's actually
-only 1 email from someone named John.
-
-You can test with modified results to see how the
-agent handles multiple emails.
-
-ai> how can I test with more emails?
-
-🤖 AI: Switch to Python mode and modify:
-result = ["email1@ex.com", "email2@ex.com", "email3@ex.com"]
-
-ai> /menu    [Back to menu]
-ai> /continue [Resume execution]
-```
-
-### 実行トレースを見る
-
-🚧 11 月 2 日に公開予定
-
-タイムライン、メッセージ、エージェントの状態を含む、実行履歴の全体を確認できます。
-
-```
-Timeline:
-  [0] user_input: "Send email to John"
-  [1] llm_call: 234ms → 2 tool calls requested
-  [2] tool: search_emails ✓ 123ms ← YOU ARE HERE
-  [3] (pending) tool: send_email
-
-Total: 323ms • 2 steps • 1 iteration
-```
-
-### ステップモードを切り替える
-
-🚧 11 月 2 日に公開予定
-
-`@xray` の付いたツールだけでなく、**すべてのツール**で止まります。
-
-メニューで `s` を押すと有効になります。
-
-```
-✓ Step mode enabled - will pause at EVERY tool
-
-→ Tool: validate_input(...)    [No @xray, but pauses!]
-← Result: Valid
-[BREAKPOINT]
-
-→ Tool: fetch_data(...)
-← Result: 50 records
-[BREAKPOINT]
-```
+`w` を押します。モデルがプロンプト、引数、結果を読み、選んだ理由を説明します。モデルのクレジットを使います。
 
 ## デバッグの流れを通して見る
 
@@ -280,6 +214,7 @@ Local Variables:
 What do you want to do?
   → Continue execution 🚀       [c or Enter]
     Edit values 🔍             [e]
+    Why this tool? 🤔          [w]
     Quit debugging 🚫          [q]
 
 > e    [Test empty result scenario]
@@ -309,19 +244,13 @@ Agent: "Sorry, no purple shoes under $100 are available."
 - 複雑なビジネスロジック
 - よく失敗するツールや、重要な副作用のあるツール
 
-単純なユーティリティや純粋関数には不要です。すべてを見たいときは、ステップモードを使ってください。
+単純なユーティリティや純粋関数には不要です。
 
 ### 2. Python モードで境界値を試す
 
 >>> # Empty results >>> result = [] >>> # Large dataset >>> result = [item for item in range(10000)] >>> # Error responses >>> result = {"error": "API timeout", "retry_after": 60} >>> # Unicode/special characters >>> result = {"name": "用户名", "emoji": "🎉"}
 
 **タイムトラベルデバッグ：** 変数を 1 つ変えるだけで、エージェント全体の振る舞いの変化を確かめられます。
-
-### 3. 複雑なワークフローではステップモードを使う
-
-どのツールが問題を起こしているのかわからないときは、次のようにします。
-
-# Normal: Only @xray breakpoints agent.auto_debug() # Deep dive: See every tool agent.auto_debug(step=True) # Or toggle during session > s [Enable step mode] > s [Disable step mode]
 
 ## 使いどころ
 
@@ -345,10 +274,6 @@ Agent: "Sorry, no purple shoes under $100 are available."
 ### 実行を続けるには？
 
 メニューで 'c' か Enter を押すか、どのモードでも '/continue' と入力します。
-
-### @xray とステップモードの違いは？
-
-@xray のブレークポイントは、印を付けたツールでだけ止まります（選択的）。ステップモードはすべてのツールで止まります（網羅的）。
 
 ### agent.input() をそのまま使ってもいい？
 

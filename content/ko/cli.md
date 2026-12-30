@@ -6,7 +6,7 @@ source: "4846bdc0c2ef"
 anchors: ["identity-amp-account","mail-amp-calendar","chat-apps","browser-amp-network","files-amp-media","coding-agents-amp-memory","build-amp-test","run-amp-ship"]
 ---
 
-ConnectOnion은 에이전트 CLI 하네스입니다. `co`로 시작하는 최상위 명령어가 42개 있고, 1.8.9 프리뷰에는 `co audit`가 추가됩니다. 이 페이지는 1.8.8의 `co commands`로 생성했고, 요약도 그 출력을 그대로 옮긴 것입니다. 터미널에서 `co commands`를 실행하면 같은 목록을 볼 수 있고, 어떤 명령어든 `--help`를 붙이면 자세한 설명이 나옵니다.
+ConnectOnion은 에이전트 CLI 하네스입니다. `co`로 시작하는 최상위 명령어가 42개 있습니다. 이 페이지는 1.8.8의 `co commands`로 생성했고, 요약도 그 출력을 그대로 옮긴 것입니다. 터미널에서 `co commands`를 실행하면 같은 목록을 볼 수 있고, 어떤 명령어든 `--help`를 붙이면 자세한 설명이 나옵니다.
 
 ```bash
 pip install connectonion
@@ -38,7 +38,7 @@ co commands      # this page, in your terminal
 | [`co email`](/cli/email) | 에이전트의 주소로 이메일을 보내고 읽습니다 | send · inbox · read · addresses · default · name · share · unshare · upgrade · sent |
 | [`co gmail`](/cli/gmail) | 내 Gmail 계정으로 이메일을 보내고 읽습니다. | inbox · read · reply · send · sent · search · mark · archive · star · attachments · download · unanswered · draft · label |
 | [`co outlook`](/cli/outlook) | 내 Outlook 계정: 메일, 예약 발송, 연락처, 캘린더. | send · inbox · read · download · reply · scheduled · cancel · sent · search · contact · calendar |
-| [`co onenote`](/cli/onenote) | 전자 필기장과 페이지를 번호로 나열하고, 페이지를 읽거나 만듭니다. 프리뷰 1.8.9b21. | ls · pages · read · create |
+| [`co onenote`](/cli/onenote) | 전자 필기장과 페이지를 번호로 나열하고, 페이지를 읽거나 만듭니다. | ls · pages · read · create |
 | [`co gcalendar`](/cli/gcalendar) | Google Calendar 일정과 Meet 링크. | list · today · read · meetings · free · create · meet · update · delete |
 
 ## 채팅 앱
@@ -78,7 +78,7 @@ co commands      # this page, in your terminal
 | [`co skills`](/cli/skills) | 기존 SKILL.md 파일을 찾고, 복사하고, 나열하고, 링크합니다. 스킬을 작성하거나 벤치마크하지는 않습니다. | discover · copy · manifest · list · link |
 | [`co sub`](/cli/sub) | 공개 스킬을 구독합니다. co sub sync <0xaddress>를 한 번만 실행하면 되고, 이후 co sub가 저장된 게시자를 모두 새로 고칩니다 | sync · list · remove |
 | `co announce` | ~/.co/agent.json과 SKILL.md 본문(publish:true)을 릴레이에 게시합니다. | — |
-| [`co rem`](/cli/rem) | 선택해서 쓰는 1.9.0 프리뷰: 승인한 메일과 코딩 세션으로 만드는 에이전트의 메모리. | init · investigate · open · list · show · search · start · stop · status · sync · logs · doctor · advanced · scan · map-skills · stub · reflect · reflections · propose · review · abstract · capture · sources · config |
+| [`co rem`](/cli/rem) | 실험적 기능: 승인한 메일과 코딩 세션으로 만드는 에이전트의 메모리. | init · investigate · open · list · show · search · start · stop · status · sync · logs · doctor · advanced · scan · map-skills · stub · reflect · reflections · propose · review · abstract · capture · sources · config |
 
 ## 빌드와 테스트
 
@@ -87,7 +87,7 @@ co commands      # this page, in your terminal
 | [`co ai`](/cli/ai) | AI 코딩 에이전트를 시작하거나 프롬프트 하나를 실행합니다. | — |
 | [`co create`](/cli/create) | 새 프로젝트를 만듭니다. | — |
 | [`co copy`](/cli/copy) | 내장 도구와 플러그인을 복사해 수정합니다. | — |
-| [`co audit`](/cli/audit) | 프리뷰(1.8.9): CLI가 에이전트 하네스에 적합한지 확인합니다. --help 페이지를 실행해 사용법, 예제, 문서화된 플래그, 모든 하위 명령어에 도달할 수 있는지를 채점합니다. | — |
+| [`co audit`](/cli/audit) | CLI가 에이전트 하네스에 적합한지 확인합니다. --help 페이지를 실행해 사용법, 예제, 문서화된 플래그, 모든 하위 명령어에 도달할 수 있는지를 채점합니다. | — |
 | [`co benchmark`](/cli/benchmark) | 스킬을 수정하기 전에 기준부터 작성합니다. | list · check |
 | [`co eval`](/cli/benchmark) | 실제 에이전트로 벤치마크를 실행하고 채점 보고서를 살펴봅니다. | run · report · legacy |
 
@@ -95,7 +95,7 @@ co commands      # this page, in your terminal
 
 | 명령어 | 하는 일 | 하위 명령어 |
 | --- | --- | --- |
-| [`co deploy`](/deploy) | ConnectOnion Cloud에 배포합니다. --to를 쓰면 내 서버에 배포합니다. | — |
+| [`co deploy`](/deploy) | --to로 내 서버에 배포합니다. ConnectOnion Cloud는 종료되었습니다. | — |
 | [`co server`](/cli/server) | 배포할 수 있는 서버를 등록하고, 나열하고, 사전 점검합니다 | add · ls · check · new · ssh · fix-key · forget · destroy |
 | [`co schedule`](/cli/schedule) | .co/schedule.yaml에 정의한 이 에이전트의 반복 작업: 보고, 점검하고, 항목을 바로 실행하고, 일시 중지하거나 재개합니다. | list · check · run · pause · resume |
 
