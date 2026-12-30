@@ -39,6 +39,8 @@ command exits 3 when no token is set, and 1 with Telegram's reason and
 `Next: co telegram check` when Telegram refuses, so scripts can tell whether
 the message was accepted.
 
+To send messages from WhatsApp, see [send a WhatsApp message from the command line](/guides/send-whatsapp-message-command-line). `co whatsapp` is an unofficial client: WhatsApp's terms do not cover it, Meta can ban numbers that automate it, and you should use only a dedicated number.
+
 ## Use it as an agent tool
 
 ```python

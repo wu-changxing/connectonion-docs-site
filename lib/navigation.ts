@@ -765,6 +765,14 @@ export const navigation = [
     section: 'Guides',
     keywords: ['whatsapp cli', 'send whatsapp message from command line', 'whatsapp command line linux', 'whatsapp cli linux'],
     prev: { href: '/guides/send-telegram-message-command-line', title: 'Send a Telegram message' },
+    next: { href: '/guides/claude-code-whatsapp', title: 'How to use WhatsApp from Claude Code with the command line' }
+  },
+  {
+    title: 'How to use WhatsApp from Claude Code with the command line',
+    href: '/guides/claude-code-whatsapp',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    prev: { href: '/guides/send-whatsapp-message-command-line', title: 'Send a WhatsApp message' },
     next: { href: '/guides/connect-openclaw-to-apps', title: 'Connect OpenClaw to apps' }
   },
   {
@@ -773,7 +781,7 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'Guides',
     keywords: ['openclaw integrations', 'connect openclaw to', 'openclaw skill', 'openclaw jira', 'openclaw linear'],
-    prev: { href: '/guides/send-whatsapp-message-command-line', title: 'Send a WhatsApp message' },
+    prev: { href: '/guides/claude-code-whatsapp', title: 'How to use WhatsApp from Claude Code with the command line' },
     next: { href: '/guides/openclaw-gmail', title: 'OpenClaw + Gmail' }
   },
   {

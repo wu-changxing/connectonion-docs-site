@@ -110,6 +110,7 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/guides/send-teams-message-command-line', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/send-telegram-message-command-line', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/send-whatsapp-message-command-line', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/guides/claude-code-whatsapp', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/connect-openclaw-to-apps', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/openclaw-gmail', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/guides/openclaw-outlook', priority: 0.9, changeFrequency: 'monthly' },

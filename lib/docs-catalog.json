@@ -907,9 +907,8 @@
     "path": "/guides/cli-for-ai-agents"
   },
   "/guides/cli-vs-mcp": {
-    "linkTitle": "CLI vs MCP for AI agents | Tool discovery and context cost",
-    "title": "CLI vs MCP: What's the Difference | ConnectOnion",
-    "description": "Compare shell commands and MCP tools for an AI agent. See how discovery affects the context window and when to call an existing MCP server from a CLI.",
+    "title": "MCP vs CLI: What's the Difference for AI Agents | ConnectOnion",
+    "description": "MCP vs CLI for AI agents: compare setup, discovery, security and reuse, see when to use each for internal tools, and learn how to combine them.",
     "path": "/guides/cli-vs-mcp"
   },
   "/zh/guides/case-studies": {
@@ -1851,5 +1850,10 @@
     "title": "Codex 发送邮件：Gmail 草稿加批准规则 | ConnectOnion",
     "description": "Codex 用你的 Gmail 写好草稿，发送前停下来等你批准。附一份可以照抄的规则文件。",
     "path": "/zh/guides/codex-send-email"
+  },
+  "/guides/claude-code-whatsapp": {
+    "title": "Claude Code WhatsApp CLI: Read and Reply to Messages | ConnectOnion",
+    "description": "Connect Claude Code to WhatsApp with co whatsapp. Link a dedicated number, read chats and draft replies, and approve every message before it is sent.",
+    "path": "/guides/claude-code-whatsapp"
   }
 }

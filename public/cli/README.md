@@ -402,6 +402,12 @@ co whatsapp listen                     # scan the QR once; every message → ~/.
 echo "on it" | co whatsapp reply 3EB0A1
 co whatsapp lookup +61412345678       # on WhatsApp? who? sends nothing
 co whatsapp contacts add +61412345678 --name "Alex Example"   # then: co whatsapp send "Alex Example" "Hi"
+co whatsapp chats                     # chats this inbox has seen; send to a group by its @g.us id
+```
+
+**Preview (1.9.9a12) only.** These commands need `pip install --pre 'connectonion[whatsapp]'`. Stable 1.9.8.post1 does not include them.
+
+```bash
 co whatsapp group ls --search acme     # the groups this number is in; send to one by its name
 co whatsapp send "Acme onboarding" "Can you check?" --mention 61411111111   # notifies them
 co whatsapp listen --transcribe       # voice notes arrive as text (each one costs credits)
