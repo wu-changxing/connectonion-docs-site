@@ -323,7 +323,7 @@ After `co skills copy`, the `co_ai` skill loader (`cli/co_ai/skills/loader.py::d
 
 - [co copy](copy.md) — Copy built-in tools/plugins/skills/prompts (different command, similar idea)
 - [Skills overview](../features/skills.md) — How skills extend an agent
-- [Skills plugin](../useful_plugins/skills.md) — Runtime auto-discovery
+- [Skills plugin](/useful-plugins/skills) — Runtime auto-discovery
 
 
 In preview 1.9.3rc26, rerunning initialization also refreshes a bundled skill

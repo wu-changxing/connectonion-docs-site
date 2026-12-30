@@ -411,4 +411,4 @@ co auth
 
 - [`co auth`](/cli/auth): verwaltete Schlüssel für den Agenten, der Browseraufgaben erledigt
 - [Bibliothek der Browser-Tools](/useful-tools/browser-tools): `BrowserAutomation` in deinen eigenen Agenten
-- [Vorlagen](/tutorials/templates): ein Projekt anlegen, dessen Agent diese CLI steuert
+- [Vorlagen](https://github.com/openonion/connectonion/blob/main/docs/templates/README.md): ein Projekt anlegen, dessen Agent diese CLI steuert

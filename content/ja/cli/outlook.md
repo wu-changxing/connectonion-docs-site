@@ -6,7 +6,7 @@ source: "28e7ff50cf52"
 anchors: ["quick-start","poll-a-shared-mailbox-without-writing-to-it","listen-for-new-mail","more-than-one-microsoft-account","setup","commands","co-outlook-contact-manage-contacts","co-outlook-show-the-inbox","co-outlook-inbox-list-received-email","co-outlook-read-ltgt-read-one-message","co-outlook-reply-ltgt-ltmessagegt-reply","co-outlook-send-lttogt-ltsubjectgt-ltmessagegt-send","co-outlook-sent-list-sent-email","co-outlook-search-ltquerygt-search","co-outlook-scheduled-co-outlook-cancel-ltgt-manage-scheduled-sends","co-outlook-calendar-your-calendar","same-functions-in-your-agent","troubleshooting"]
 ---
 
-Outlook アカウントのメール、連絡先、予定表を、ターミナルから管理できます。エージェントが [Outlook ツール](../useful_tools/outlook.md) と [Microsoft カレンダーツール](../useful_tools/microsoft_calendar.md) で得るのと同じ Microsoft Graph へのアクセスを、コマンドにしたものです。
+Outlook アカウントのメール、連絡先、予定表を、ターミナルから管理できます。エージェントが [Outlook ツール](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md) と [Microsoft カレンダーツール](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/microsoft_calendar.md) で得るのと同じ Microsoft Graph へのアクセスを、コマンドにしたものです。
 
 Outlook は、メール、予定表、連絡先の 3 つの画面を持つ 1 つの製品です。`co outlook --help` も同じように、**Mail**、**Send**、**Scheduled sends**、**Contacts**、**Calendar** に分かれています。
 
@@ -347,7 +347,7 @@ co outlook calendar create "Standup" 2026-09-10T09:00:00+10:00 2026-09-10T09:15:
 
 ## 同じ機能をエージェントで使う
 
-CLI は [Outlook ツール](../useful_tools/outlook.md) の薄いラッパーなので、`co outlook` でできることは、すべてエージェントでもできます。
+CLI は [Outlook ツール](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md) の薄いラッパーなので、`co outlook` でできることは、すべてエージェントでもできます。
 
 ```python
 from connectonion import Agent, Outlook

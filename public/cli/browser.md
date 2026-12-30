@@ -636,5 +636,5 @@ co auth
 ## See Also
 
 - [`co auth`](auth.md) — managed keys for the browser task agent
-- [Browser tools library](../useful_tools/browser_tools.md) — `BrowserAutomation` used in your own agents
-- [Templates](../templates/README.md) — scaffold a project whose agent drives this CLI
+- [Browser tools library](/useful-tools/browser-tools) — `BrowserAutomation` used in your own agents
+- [Templates](https://github.com/openonion/connectonion/blob/main/docs/templates/README.md) — scaffold a project whose agent drives this CLI

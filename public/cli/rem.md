@@ -920,7 +920,7 @@ line's shares). The same rows are under `stages` in `--json`, each sentence whol
 | `co rem list people --aliases` | Existing identity roster: page, title, aliases, addresses, relationship summary. |
 | `co rem list people --review` | Pages held for review: titled by an address the owner never wrote to, or only ever wrote to. |
 | `co rem investigate person "Alice Ng"` | Name the kind, then the page (title or alias, case and spaces ignored; two matches are refused with both names). Read the existing page, gather sources, digest oversized material, fill that same page through the Skill. `org`, `project`, `skill`, `decision` work the same way. |
-| `co rem investigate tag "AI Agent"` | Write or append that tag's page (`knowledge/<tag>.md`) from every page carrying it; `topic` is the same word. `co rem investigate tags` does every due tag page ([details](rem-tags.md)). |
+| `co rem investigate tag "AI Agent"` | Write or append that tag's page (`knowledge/<tag>.md`) from every page carrying it; `topic` is the same word. `co rem investigate tags` does every due tag page ([details](https://github.com/openonion/connectonion/blob/main/docs/cli/rem-tags.md)). |
 | `co rem investigate` | What is left to investigate, by category, most useful first. No model. |
 | `co rem investigate people --limit 3` | Investigate the next three people, the last 14 days' correspondents first (`--recent-days`): a person investigated before reads only the mail since then ([details](rem-people-pages.md)). `--list` prints the order and the cost and runs nothing. `projects`, `orgs`, `skills` take unfinished pages, most mail or sessions first. |
 | `co rem investigate me` | Fill your own page from what you sent and your coding sessions of the last 30 days. |
@@ -938,7 +938,7 @@ line's shares). The same rows are under `stages` in `--json`, each sentence whol
 | `co rem sync` | The whole update: one batch of new material; then the day's first run investigates unfinished pages, most recent first, and every later run updates only the people and projects with something new. What the schedule runs (`sync --scheduled`). |
 | `co rem catchup --only collect [--source NAME] [--with ADDRESS] [--dry-run]` | Read one batch of approved new material only, using the existing extraction/page updates. No investigation, deepen, abstract or translation. Dry run reads metadata only. |
 | `co rem map [people\|orgs\|projects\|knowledge] --source NAME [--dry-run]` | Make pages for what one source holds, without a model (#3331). Each source yields its own kinds of page: gmail/outlook people and orgs, wechat people, codex/claude-code projects; `co rem sources` lists them. A person already on a page from another source gets the new handle on that page; nothing is removed or rewritten. A kind the source doesn't yield is refused (exit 2, nothing written). `co rem map people` maps people from every enabled source. Next: `co rem investigate people --source NAME --new`. |
-| `co rem map devices [--dry-run]` | Preview or write private device pages and their matching policies for this machine and devices named by local SSH files. No SSH connection or model call. `co rem init` runs the same discovery during its map stage. Open **Devices**, choose a device, and review its **Policy**. [SSH discovery and device policy](../rem-policy.md#review-a-discovered-device) (#3506, #3542). |
+| `co rem map devices [--dry-run]` | Preview or write private device pages and their matching policies for this machine and devices named by local SSH files. No SSH connection or model call. `co rem init` runs the same discovery during its map stage. Open **Devices**, choose a device, and review its **Policy**. [SSH discovery and device policy](https://github.com/openonion/connectonion/blob/main/docs/rem-policy.md#review-a-discovered-device) (#3506, #3542). |
 | `co rem investigate people --source NAME [--new\|--existing\|--all] [--limit N] [--list]` | Investigate the people pages one source reaches by handle, never-investigated pages first; an investigated page is appended to (#3105). |
 | WeChat catchup (#3745) | A direct chat that matches one eligible person by saved handle can update their existing page even if the messages omit their name. Group chats and shared handles do not select a person automatically. Run `co rem catchup --nights 1` to resume. A saved checkpoint can include a page still waiting for review. Its retry keeps the original messages. New messages must first sync to WeChat on this Mac. |
 | Adding a source onboards it (#3331) | `co rem sources add NAME` maps an approved source at once. Each night maps the local sources that grow on their own (WeChat contacts). A widened source (`--since`, `--chat`, `--project`) is mapped again. The people pages it made, or gave a new handle, go first in the investigation queue until investigated; a page investigated before is appended to. `co rem sources` and `co rem status` show per source when it was mapped, what it made and what still waits. Mail and coding sources are also mapped by `co rem init` and `co rem map`, not at night: a mail map is a 180-day metadata scan over the network. |
@@ -1685,7 +1685,7 @@ its own page; none is the generic list.
   component. You run the command in a terminal; the reader has no run button
   yet (#3086).
 
-The design rules are in [rem-visual-system.md](rem-visual-system.md).
+The design rules are in [rem-visual-system.md](https://github.com/openonion/connectonion/blob/main/docs/cli/rem-visual-system.md).
 
 **The Investigate button (#3105).** A person's, organisation's and project's head
 has one button whose verb never changes: **Investigate** (调查), or **Up to date**
@@ -2142,7 +2142,7 @@ pinned to that edge: it comes into view with the draft.
   Done threads stay out of both night-run draft queues. The schedule prepares one local reply draft per mail thread
   waiting on you, with no nightly count (D-104), and every failed item named in status. Missing originals are fetched
   from already-consented mailboxes. Owner-last answers and promised work receive
-  [morning outcomes](../rem-night-outcomes.md). Drafts use the `rem-reply-draft` skill: it reads who you both are (your page, their page,
+  [morning outcomes](https://github.com/openonion/connectonion/blob/main/docs/rem-night-outcomes.md). Drafts use the `rem-reply-draft` skill: it reads who you both are (your page, their page,
   the relationship, how they write), decides on each ask in the latest message, and
   writes in your register for that relationship, using your own `email-writing`
   skill when one is installed under `~/.claude`, `~/.codex`, `~/.cursor` or `~/.co`.
@@ -2455,7 +2455,7 @@ pinned to that edge: it comes into view with the draft.
   by a rule. Sessions keeps its count
   without an explanatory subtitle; Projects keeps its factual summary at body
   size and drops the sentences describing its sort order and board axes. The
-  [category heading audit](rem-heading-audit.md) records each keep/drop decision
+  [category heading audit](https://github.com/openonion/connectonion/blob/main/docs/cli/rem-heading-audit.md) records each keep/drop decision
   and inventories the former All records paths.
 <details><summary>Day plans and Microsoft To Do in earlier previews</summary>
 
@@ -4703,7 +4703,7 @@ Existing notebook pages are not automatically corrected.
 Every person, organisation, agent, device and service can have a policy file beside its page
 (`people/mira-osei.policy.md`): who they are to the owner, what flows to them by itself, what asks first
 and whose call that is, and what is never mentioned. The night writes them for whoever had activity that
-day; the owner corrects them in a sentence. [Policy files](../rem-policy.md) has the file format, the flow
+day; the owner corrects them in a sentence. [Policy files](https://github.com/openonion/connectonion/blob/main/docs/rem-policy.md) has the file format, the flow
 record, the classes and who may write which field.
 
 | Command | What it does |
@@ -4939,7 +4939,7 @@ Channels are telegram, lark, whatsapp, email, or none. REM reuses their existing
 send paths. Email is the last choice: a company mailbox is wrong for personal
 content. Nothing is sent to a guessed recipient. Open Today using the last line
 (the live reader when serving, otherwise `co rem open`). See
-[the morning data contract](../rem-night-outcomes.md#morning-message-sprint-11).
+[the morning data contract](https://github.com/openonion/connectonion/blob/main/docs/rem-night-outcomes.md#morning-message-sprint-11).
 
 ## Keys (#3137)
 

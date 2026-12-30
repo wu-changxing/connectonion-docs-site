@@ -21,4 +21,4 @@ co sms devices revoke <device-id>   # revoke one phone
 
 인박스 출력은 현재 프로세스 안에서 복호화됩니다. 암호문이 진짜였더라도 SMS 본문과 발신자 필드는 신뢰할 수 없는 입력입니다. JSON 모드는 `trusted: false`를 유지하고, 터미널 모드는 메시지 내용을 표시하기 전에 제어 문자를 제거합니다.
 
-Python API, E2EE의 경계, 수신 확인, 삭제, 보안상 한계는 [SMS 인박스 도구](../useful_tools/sms.md)를 참고하세요.
+Python API, E2EE의 경계, 수신 확인, 삭제, 보안상 한계는 [SMS 인박스 도구](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/sms.md)를 참고하세요.

@@ -103,7 +103,7 @@ performs the same live work. No NAS model or DSM version has passed this task's
 live acceptance yet. File Station APIs negotiate required versions; the
 implementation targets documented DSM 6.0+ File Station behavior, with DSM 7.1+
 needed for the additional disk-health OID. See the
-[source/onboarding decision](../design-decisions/070-synology-inspections-and-durable-operations.md).
+[source/onboarding decision](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/070-synology-inspections-and-durable-operations.md).
 
 ## Command inventory
 

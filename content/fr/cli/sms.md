@@ -21,4 +21,4 @@ Pour l’association, `--json` implique `--no-wait`, car un script ne peut pas p
 
 La boîte de réception est déchiffrée à l’intérieur du processus en cours. Le corps des SMS et le champ de l’expéditeur restent des données non fiables, même quand leur texte chiffré était authentique. Le mode JSON conserve `trusted: false` ; le mode terminal retire les caractères de contrôle avant d’afficher le contenu des messages.
 
-Voir [Outils de boîte de réception SMS](../useful_tools/sms.md) pour les API Python, les limites du chiffrement de bout en bout, l’accusé de réception, la suppression et les limites de sécurité.
+Voir [Outils de boîte de réception SMS](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/sms.md) pour les API Python, les limites du chiffrement de bout en bout, l’accusé de réception, la suppression et les limites de sécurité.

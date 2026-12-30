@@ -20,7 +20,7 @@ co fetch https://docs.python.org/3/library/json.html --prompt "What does indent 
 
 | オプション | 意味 |
 | --- | --- |
-| `--engine, -e` | `auto`（標準）、`co`、`serper`、`brave`、`ddg`。[web_search](../useful_tools/web_search.md#web_searchquery-engineauto-count10) を参照 |
+| `--engine, -e` | `auto`（標準）、`co`、`serper`、`brave`、`ddg`。[web_search](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/web_search.md#web_searchquery-engineauto-count10) を参照 |
 | `--count, -n` | 結果の件数、1～20（標準は 10） |
 | `--json` | 標準出力に `{"engine", "answer", "results": [{"title","url","snippet"}], "notes"}` を出す（`answer` は `co` のときだけ） |
 

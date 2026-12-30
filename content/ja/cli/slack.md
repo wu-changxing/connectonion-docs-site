@@ -145,7 +145,7 @@ co slack search "deploy failed" --in ops --from alice -n 10
 - **スレッド。** `thread` に返信の ID を渡すと、スレッド全体を先頭から読みます。`history` はスレッドの最初のメッセージと返信数を表示します。返信そのものは `thread` で読みます。
 - **検索はあなたとして実行されます。** Slack の `search.messages` はボットトークンを拒否します。そのため `search` は、この呼び出しにだけ `SLACK_USER_TOKEN`（`xoxp-`、スコープは `search:read`）を使います。見えるのは、ボットのチャンネルだけでなく、あなたに見えるものです。このトークンがなければ、終了コード 1 で終わり、追加方法を表示します。`--in` と `--from` は、Slack 自身の `in:#ops` と `from:@alice` になります。ほかの修飾子（`before:`、`has:link`）は、検索文の中に書けます。
 
-[co-slack スキル](../../connectonion/useful_skills/co-slack/SKILL.md)は、よくある 2 つの頼みごとの手順をエージェントに教えます。「今日 #ops で何と言っていた？」と「X についてのメッセージを探して、そのスレッドに返信して」です。
+[co-slack スキル](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-slack/SKILL.md)は、よくある 2 つの頼みごとの手順をエージェントに教えます。「今日 #ops で何と言っていた？」と「X についてのメッセージを探して、そのスレッドに返信して」です。
 
 ここにあるものは、すべて読み取り専用です。Slack が拒否した場合、エラーに理由と次に実行するものを表示し、終了コード 1 で終わります。
 

@@ -46,7 +46,7 @@ shows the Auto task summary and mode; `--json` includes all fields.
 To revoke access, use the Host console's printed
 `co trust block <address> --co-dir <host-trust-directory>` command. For `co ai`,
 `co trust block <address> --global` selects its global identity. All
-[trust commands](trust.md) accept either target option, including `unblock`.
+[trust commands](https://github.com/openonion/connectonion/blob/main/docs/cli/trust.md) accept either target option, including `unblock`.
 Removing contact or whitelist membership with
 `co trust remove <address> --co-dir <host-trust-directory>` returns it to stranger;
 an open trust policy may still admit strangers, so use **block** to deny access.

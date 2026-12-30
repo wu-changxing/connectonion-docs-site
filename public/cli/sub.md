@@ -263,4 +263,4 @@ without changing the rollback rule or CLI.
 - [co announce](../network/protocol/announce-message.md) — the publisher side: sign `agent.json` and push to the relay
 - [co setup](setup.md) — set up `~/.co/` identity and skill library
 - [co skills](skills.md) — discover and import skills you've written yourself
-- [Multi-Agent Networking](../network/README.md) — the broader relay/host/connect picture
+- [Multi-Agent Networking](https://github.com/openonion/connectonion/blob/main/docs/network/README.md) — the broader relay/host/connect picture

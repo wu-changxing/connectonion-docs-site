@@ -283,4 +283,4 @@ co eval run co-asana --agent agent.py --skill co-asana --invoke explicit --runs 
 ```
 
 The eval drives the real commands against the synthetic workspace; it never
-reaches Asana. See [examples/co-asana-evals/README.md](../../examples/co-asana-evals/README.md).
+reaches Asana. See [examples/co-asana-evals/README.md](https://github.com/openonion/connectonion/blob/main/examples/co-asana-evals/README.md).

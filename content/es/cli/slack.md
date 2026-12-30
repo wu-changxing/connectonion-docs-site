@@ -145,7 +145,7 @@ Cada mensaje se imprime con su hora local, autor, ID y número de respuestas, y 
 - **Hilos.** Si a `thread` le das el ID de una respuesta, lee el hilo completo desde su raíz. `history` muestra el primer mensaje de un hilo con su número de respuestas; las respuestas en sí están en `thread`.
 - **La búsqueda se ejecuta con tu usuario.** `search.messages` de Slack rechaza los tokens de bot, así que `search` usa `SLACK_USER_TOKEN` (`xoxp-`, permiso `search:read`) para esa única llamada y ve lo que ves tú, no solo los canales del bot. Sin ese token sale con 1 e indica cómo añadirlo. `--in` y `--from` se convierten en los `in:#ops` y `from:@alice` propios de Slack; otros modificadores (`before:`, `has:link`) pueden ir en el texto.
 
-La [skill co-slack](../../connectonion/useful_skills/co-slack/SKILL.md) guía a un agente en las dos peticiones habituales: "qué se dijo hoy en #ops" y "busca el mensaje sobre X y responde en su hilo".
+La [skill co-slack](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-slack/SKILL.md) guía a un agente en las dos peticiones habituales: "qué se dijo hoy en #ops" y "busca el mensaje sobre X y responde en su hilo".
 
 Todo lo de esta sección es de solo lectura. Cuando Slack rechaza una petición, el error dice por qué y qué ejecutar después, y el comando sale con 1:
 

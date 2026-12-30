@@ -23,7 +23,7 @@ co notion check
 
 Le jeton se renouvelle tout seul : quand Notion indique qu’il a expiré, co en demande un nouveau au service OpenOnion (Notion fait tourner ses jetons, un seul renouvellement a donc lieu à la fois) et l’enregistre. Il faut pour cela votre connexion à OpenOnion (`co auth`), comme pour Google et Microsoft. Si vous retirez la connexion dans Notion (Settings → Connections), la commande suivante le dit et nomme `co auth notion`.
 
-> Pour cette connexion, le service OpenOnion doit proposer Notion ([notion-oauth-broker.md](../integrations/notion-oauth-broker.md)). Tant que ce n’est pas le cas, ou sans connexion à OpenOnion, `co auth notion` le signale et vous demande de coller un jeton.
+> Pour cette connexion, le service OpenOnion doit proposer Notion ([notion-oauth-broker.md](https://github.com/openonion/connectonion/blob/main/docs/integrations/notion-oauth-broker.md)). Tant que ce n’est pas le cas, ou sans connexion à OpenOnion, `co auth notion` le signale et vous demande de coller un jeton.
 
 ### Coller un jeton
 

@@ -21,4 +21,4 @@ No pareamento, `--json` implica `--no-wait`, porque um script não consegue toma
 
 A saída da caixa de entrada é descriptografada dentro do processo atual. O corpo dos SMS e os campos de remetente continuam sendo entrada não confiável, mesmo quando o texto cifrado é autêntico. O modo JSON preserva `trusted: false`; o modo terminal remove os caracteres de controle antes de exibir o conteúdo das mensagens.
 
-Veja em [Ferramentas de caixa de entrada de SMS](../useful_tools/sms.md) as APIs Python, os limites da criptografia de ponta a ponta (E2EE), a confirmação de recebimento, a exclusão e as limitações de segurança.
+Veja em [Ferramentas de caixa de entrada de SMS](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/sms.md) as APIs Python, os limites da criptografia de ponta a ponta (E2EE), a confirmação de recebimento, a exclusão e as limitações de segurança.

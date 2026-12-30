@@ -6,7 +6,7 @@ source: "28e7ff50cf52"
 anchors: ["quick-start","poll-a-shared-mailbox-without-writing-to-it","listen-for-new-mail","more-than-one-microsoft-account","setup","commands","co-outlook-contact-manage-contacts","co-outlook-show-the-inbox","co-outlook-inbox-list-received-email","co-outlook-read-ltgt-read-one-message","co-outlook-reply-ltgt-ltmessagegt-reply","co-outlook-send-lttogt-ltsubjectgt-ltmessagegt-send","co-outlook-sent-list-sent-email","co-outlook-search-ltquerygt-search","co-outlook-scheduled-co-outlook-cancel-ltgt-manage-scheduled-sends","co-outlook-calendar-your-calendar","same-functions-in-your-agent","troubleshooting"]
 ---
 
-Gérez les e-mails, les contacts et le calendrier de votre compte Outlook directement dans le terminal. C’est le même accès à Microsoft Graph que celui de vos agents avec l’[outil Outlook](../useful_tools/outlook.md) et l’[outil Microsoft Calendar](../useful_tools/microsoft_calendar.md), sous forme de commandes.
+Gérez les e-mails, les contacts et le calendrier de votre compte Outlook directement dans le terminal. C’est le même accès à Microsoft Graph que celui de vos agents avec l’[outil Outlook](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md) et l’[outil Microsoft Calendar](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/microsoft_calendar.md), sous forme de commandes.
 
 Outlook est un seul produit avec trois volets (Courrier, Calendrier, Contacts), et `co outlook --help` est organisé de la même façon : **Mail**, **Send**, **Scheduled sends**, **Contacts**, **Calendar**.
 
@@ -347,7 +347,7 @@ Le code de sortie 0 correspond à une lecture, un aperçu ou une écriture réus
 
 ## Les mêmes fonctions dans votre agent
 
-La CLI est une fine couche au-dessus de l’[outil Outlook](../useful_tools/outlook.md) : tout ce que fait `co outlook`, votre agent peut le faire aussi :
+La CLI est une fine couche au-dessus de l’[outil Outlook](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/outlook.md) : tout ce que fait `co outlook`, votre agent peut le faire aussi :
 
 ```python
 from connectonion import Agent, Outlook

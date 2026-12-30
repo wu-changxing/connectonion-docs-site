@@ -23,7 +23,7 @@ co notion check
 
 El token se renueva solo: cuando Notion dice que ha caducado, co pide uno nuevo al servicio de OpenOnion (Notion rota sus tokens, así que solo se ejecuta una renovación a la vez) y lo guarda. Necesita tu sesión de OpenOnion (`co auth`), igual que Google y Microsoft. Si quitas la conexión en Notion (Settings → Connections), el siguiente comando lo dice y te indica `co auth notion`.
 
-> El inicio de sesión necesita que el servicio de OpenOnion ofrezca Notion ([notion-oauth-broker.md](../integrations/notion-oauth-broker.md)). Mientras no lo haga, o si no has iniciado sesión en OpenOnion, `co auth notion` lo dice y te pide que pegues un token.
+> El inicio de sesión necesita que el servicio de OpenOnion ofrezca Notion ([notion-oauth-broker.md](https://github.com/openonion/connectonion/blob/main/docs/integrations/notion-oauth-broker.md)). Mientras no lo haga, o si no has iniciado sesión en OpenOnion, `co auth notion` lo dice y te pide que pegues un token.
 
 ### Pegar un token
 

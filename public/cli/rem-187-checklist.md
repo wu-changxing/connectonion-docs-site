@@ -64,7 +64,7 @@ suite limits: [consolidated acceptance](../testing/rem-187-integration.md).
 - [ ] Resolve corrections/layered updates and budget/round contracts before
   treating those follow-up designs as implemented release requirements.
 
-Evidence and limitations: [comparison](../testing/artifacts/wiki187-next/README.md),
+Evidence and limitations: [comparison](https://github.com/openonion/connectonion/blob/main/docs/testing/artifacts/wiki187-next/README.md),
 [protocol](../testing/rem-quality-protocol.md). This does not authorize release.
 
 ## Organization map at initialization

@@ -411,4 +411,4 @@ co auth
 
 - [`co auth`](/cli/auth)：浏览器任务智能体使用的托管 key
 - [浏览器工具库](/useful-tools/browser-tools)：在你自己的智能体里使用 `BrowserAutomation`
-- [模板](/tutorials/templates)：搭建一个由智能体操作这套 CLI 的项目
+- [模板](https://github.com/openonion/connectonion/blob/main/docs/templates/README.md)：搭建一个由智能体操作这套 CLI 的项目

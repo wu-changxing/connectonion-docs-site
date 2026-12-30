@@ -30,9 +30,6 @@ export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl, trans
     .replace(/\]\((whatsapp|telegram)\.md(?=[)#])/g, '](/cli/$1')
     .replace(/\]\(\.\.\/integrations\/microsoft\.md(?=[)#])/g, '](/integrations/microsoft')
     .replaceAll('](../features/skills.md)', '](/features/skills)')
-    .replaceAll('](../useful_plugins/skills.md)', '](/useful-plugins/skills)')
-    .replaceAll('](../useful_tools/browser_tools.md)', '](/useful-tools/browser-tools)')
-    .replaceAll('](../templates/README.md)', '](/tutorials/templates)')
   return (
     <div className="px-4 md:px-8 py-16 md:py-24">
       <article className="max-w-4xl mx-auto min-w-0">

@@ -1324,7 +1324,7 @@ It carries everything from `b2`: `co browser config`, the paid engine called
 
 The no-loss-across-a-reconnect gate passed on 15 September, against a real
 group — the last thing between this line and stable.
-See [1.8.5b11 release notes](releases/1.8.5b11.md).
+See [1.8.5b11 release notes](https://github.com/openonion/connectonion/blob/main/docs/releases/1.8.5b11.md).
 
 </details>
 
@@ -1415,4 +1415,4 @@ Meaningful feature-train launches, phase promotions, stable releases, and
 material architecture decisions receive a new or substantially updated post.
 
 The OIP-only decision is recorded in
-[DD-053](design-decisions/053-oip-only-browser-and-native-coding-adapters.md).
+[DD-053](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/053-oip-only-browser-and-native-coding-adapters.md).

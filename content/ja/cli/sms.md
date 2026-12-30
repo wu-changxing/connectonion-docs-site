@@ -21,4 +21,4 @@ co sms devices revoke <device-id>   # revoke one phone
 
 受信トレイの出力は、現在のプロセスの中で復号されます。暗号文が本物であっても、SMS の本文と送信者の項目は信頼できない入力として扱われます。JSON モードでは `trusted: false` を保ち、ターミナルモードではメッセージの内容を表示する前に制御文字を取り除きます。
 
-Python の API、エンドツーエンド暗号化の範囲、受信確認、削除、セキュリティ上の制限については、[SMS 受信トレイのツール](../useful_tools/sms.md) をご覧ください。
+Python の API、エンドツーエンド暗号化の範囲、受信確認、削除、セキュリティ上の制限については、[SMS 受信トレイのツール](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/sms.md) をご覧ください。

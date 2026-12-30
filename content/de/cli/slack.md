@@ -145,7 +145,7 @@ Jede Nachricht erscheint mit Ortszeit, Verfasser, ID und Zahl der Antworten, dar
 - **Threads.** Gibst du `thread` die ID einer Antwort, liest es den ganzen Thread ab der ersten Nachricht. `history` zeigt die erste Nachricht eines Threads mit der Zahl der Antworten. Die Antworten selbst stehen in `thread`.
 - **Die Suche läuft in deinem Namen.** `search.messages` von Slack lehnt Bot-Tokens ab. Deshalb nutzt `search` für diesen einen Aufruf `SLACK_USER_TOKEN` (`xoxp-`, Scope `search:read`) und sieht, was du sehen kannst, nicht nur die Kanäle des Bots. Ohne dieses Token ist der Exit-Code 1, und du erfährst, wie du es ergänzt. `--in` und `--from` werden zu `in:#ops` und `from:@alice` von Slack. Andere Filter (`before:`, `has:link`) kannst du in den Text schreiben.
 
-Der [Skill co-slack](../../connectonion/useful_skills/co-slack/SKILL.md) führt einen Agenten durch die zwei häufigsten Bitten: „Was hat #ops heute gesagt?“ und „Such die Nachricht zu X und antworte in ihrem Thread“.
+Der [Skill co-slack](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-slack/SKILL.md) führt einen Agenten durch die zwei häufigsten Bitten: „Was hat #ops heute gesagt?“ und „Such die Nachricht zu X und antworte in ihrem Thread“.
 
 Alles hier liest nur. Lehnt Slack etwas ab, sagt der Fehler, warum und was du als Nächstes ausführst, und der Exit-Code ist 1:
 

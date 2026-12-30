@@ -388,6 +388,6 @@ co feishu listen --restart     # stop the running listener, start a background o
 
 群聊恢复只接收提到这个机器人的消息，不会把无关的群讨论变成智能体的任务。已知的私聊保持私聊的处理方式。已知的话题和在历史记录里发现的话题会分别翻页读取。收件箱从未见过的会话里的消息、已删除的消息，以及平台不再提供的历史记录，都不能保证恢复。这些限制同样适用于 `co feishu`。
 
-2026 年 9 月 15 日在一个真实的 Lark 租户上实测：杀掉监听程序，在 90 秒的空档里发出一条消息，再重启监听程序。结果显示 `history recovery complete: 1 new message(s)`，这条消息只入队一次，而且没有对应的 WebSocket `received` 行，说明是恢复把它送达的，而不是平台重新投递。促成这项检查的 9 月 8 日丢消息事件，原因就是上面所说的权限缺失，当时没有任何一种设置方式会授予它。见[这次运行的记录](../acceptance/1.8.5/lark-live-2026-09-15.md)。
+2026 年 9 月 15 日在一个真实的 Lark 租户上实测：杀掉监听程序，在 90 秒的空档里发出一条消息，再重启监听程序。结果显示 `history recovery complete: 1 new message(s)`，这条消息只入队一次，而且没有对应的 WebSocket `received` 行，说明是恢复把它送达的，而不是平台重新投递。促成这项检查的 9 月 8 日丢消息事件，原因就是上面所说的权限缺失，当时没有任何一种设置方式会授予它。见[这次运行的记录](https://github.com/openonion/connectonion/blob/main/docs/acceptance/1.8.5/lark-live-2026-09-15.md)。
 
 没有声称的部分：那次运行重现的是监听程序被杀掉和被冻结的情况，而不是传输中断且重连被拒绝的情况。它说明的是，平台不重新投递时，恢复会送达。

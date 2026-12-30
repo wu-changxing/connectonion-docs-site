@@ -145,7 +145,7 @@ co slack search "deploy failed" --in ops --from alice -n 10
 - **消息列。** 给 `thread` 一条回复的 ID，它会从起始消息开始读取整个消息列。`history` 显示消息列的第一条消息和回复数；回复本身要用 `thread` 查看。
 - **搜索以你的身份进行。** Slack 的 `search.messages` 不接受机器人令牌，所以 `search` 只在这一个调用里使用 `SLACK_USER_TOKEN`（`xoxp-`，scope `search:read`），看到的是你能看到的内容，而不只是机器人所在的频道。没有这个令牌时，它会以退出码 1 退出，并说明怎么添加。`--in` 和 `--from` 会转成 Slack 自己的 `in:#ops` 和 `from:@alice`；其他修饰符（`before:`、`has:link`）可以直接写在搜索文字里。
 
-[co-slack 技能](../../connectonion/useful_skills/co-slack/SKILL.md)会一步步教智能体完成两类常见请求：“#ops 今天说了什么”和“找到关于 X 的那条消息，在它的消息列里回复”。
+[co-slack 技能](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-slack/SKILL.md)会一步步教智能体完成两类常见请求：“#ops 今天说了什么”和“找到关于 X 的那条消息，在它的消息列里回复”。
 
 这里的一切都是只读的。Slack 拒绝时，错误信息会说明原因和接下来该运行什么，命令以退出码 1 退出：
 

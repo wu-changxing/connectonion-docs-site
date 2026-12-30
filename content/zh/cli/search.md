@@ -20,7 +20,7 @@ co fetch https://docs.python.org/3/library/json.html --prompt "What does indent 
 
 | 选项 | 含义 |
 | --- | --- |
-| `--engine, -e` | `auto`（默认）、`co`、`serper`、`brave`、`ddg`；见 [web_search](../useful_tools/web_search.md#web_searchquery-engineauto-count10) |
+| `--engine, -e` | `auto`（默认）、`co`、`serper`、`brave`、`ddg`；见 [web_search](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/web_search.md#web_searchquery-engineauto-count10) |
 | `--count, -n` | 1–20 条结果（默认 10） |
 | `--json` | 在 stdout 上输出 `{"engine", "answer", "results": [{"title","url","snippet"}], "notes"}`（只有 `co` 会给出 `answer`） |
 

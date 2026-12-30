@@ -21,4 +21,4 @@ co sms devices revoke <device-id>   # revoke one phone
 
 Die Ausgabe des Posteingangs wird im laufenden Prozess entschlüsselt. SMS-Texte und Absenderfelder bleiben nicht vertrauenswürdige Eingaben, selbst wenn ihr Chiffretext echt war. Der JSON-Modus behält `trusted: false` bei. Der Terminalmodus entfernt Steuerzeichen, bevor er den Inhalt einer Nachricht anzeigt.
 
-Unter [Tools für den SMS-Posteingang](../useful_tools/sms.md) findest du die Python-APIs, die Grenzen der Ende-zu-Ende-Verschlüsselung, das Bestätigen und Löschen und die Einschränkungen bei der Sicherheit.
+Unter [Tools für den SMS-Posteingang](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/sms.md) findest du die Python-APIs, die Grenzen der Ende-zu-Ende-Verschlüsselung, das Bestätigen und Löschen und die Einschränkungen bei der Sicherheit.

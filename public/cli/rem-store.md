@@ -149,4 +149,4 @@ scratch after six hours. Running tasks, active turn logs, durable turn receipts,
 run records and cited originals remain. The CLI-served live HTTP reader can
 query the current index without regenerating an embedded notebook snapshot; its
 routing and rendering are maintained separately from the store engine. See
-[the v3 decision](../design-decisions/081-sqlite-first-live-rem-reader.md).
+[the v3 decision](https://github.com/openonion/connectonion/blob/main/docs/design-decisions/081-sqlite-first-live-rem-reader.md).

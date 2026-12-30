@@ -222,7 +222,7 @@ text indented beneath:
   become Slack's own `in:#ops` and `from:@alice`; other modifiers (`before:`,
   `has:link`) can go in the text.
 
-The [co-slack skill](../../connectonion/useful_skills/co-slack/SKILL.md) walks
+The [co-slack skill](https://github.com/openonion/connectonion/blob/main/connectonion/useful_skills/co-slack/SKILL.md) walks
 an agent through the two common asks: "what did #ops say today" and "find the
 message about X and reply in its thread".
 
