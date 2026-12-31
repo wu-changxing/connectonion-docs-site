@@ -20,6 +20,8 @@ What it copies, from the tag:
   when the site does not have that version yet. A note already here is kept:
   once published, a note is edited for the site (image links, "## Install
   after publication" becomes "## Install"), and a re-sync must not undo that.
+- docs/integrations/microsoft.md -> the same path under public/, which
+  /microsoft-integration shows
 - docs/releases.md -> public/releases.md
 - PREVIEW_VERSION in lib/version.ts, when the tag is a preview
 
@@ -45,7 +47,7 @@ def version_key(name: str):
 
 def files_at(framework: Path, tag: str) -> dict:
     """{path: bytes} for the paths this script copies, as they are at `tag`."""
-    paths = ["docs/cli", "docs/releases", "docs/releases.md"]
+    paths = ["docs/cli", "docs/integrations/microsoft.md", "docs/releases", "docs/releases.md"]
     wiki_help = "connectonion/cli/commands/wiki_help.md"
     if subprocess.run(
         ["git", "-C", str(framework), "cat-file", "-e", f"{tag}:{wiki_help}"],
@@ -88,6 +90,8 @@ def main() -> int:
         body = wiki_help.decode()
         site_intro = help_page.read_text().split("\n## ", 1)[0]
         write(help_page, (site_intro + "\n## " + body.split("\n## ", 1)[1]).encode(), changed)
+
+    write(SITE / "public/integrations/microsoft.md", src["docs/integrations/microsoft.md"], changed)
 
     # Notes first, so a new version's assets follow its note in.
     added = set()
