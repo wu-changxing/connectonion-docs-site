@@ -209,6 +209,7 @@
   "/guides/synology-mcp": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/synology-quickconnect-cli": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/synology-without-ssh": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/telegram-bot-get-chat-id": ["zh"],
   "/guides/wechat-ai-agent": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/wechat-group-summary": ["zh"],
   "/guides/what-is-an-agent-cli-harness": ["zh","ja","ko","es","fr","de","pt-br"],
