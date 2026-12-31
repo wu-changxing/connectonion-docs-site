@@ -14,9 +14,9 @@ anchors: ["core-platform","community","social","resources","support"]
 
 プロトコルの本拠地です。ソースコード、パッケージ、公式ドキュメントがあります。
 
-- GitHub リポジトリ 開く
-- PyPI パッケージ インストール
-- ドキュメント 読む
+- [GitHub リポジトリ 開く](https://github.com/openonion/connectonion)
+- [PyPI パッケージ インストール](https://pypi.org/project/connectonion/)
+- [ドキュメント 読む](/)
 
 § II
 
@@ -24,8 +24,8 @@ anchors: ["core-platform","community","social","resources","support"]
 
 ConnectOnion で開発している人たちの場です。質問、共有、議論をどうぞ。
 
-- Discord サーバー 参加する
-- GitHub Discussions 見る
+- [Discord サーバー 参加する](https://discord.gg/4xfD9k8AUF)
+- [GitHub Discussions 見る](https://github.com/openonion/connectonion/discussions)
 
 § III
 
@@ -33,11 +33,11 @@ ConnectOnion で開発している人たちの場です。質問、共有、議�
 
 リリース情報、デモ、ときどき玉ねぎジョーク。
 
-- X フォローする
-- YouTube 登録する
-- LinkedIn つながる
-- Instagram フォローする
-- TikTok フォローする
+- [X フォローする](https://x.com/Aaron_OpenOnion)
+- [YouTube 登録する](https://www.youtube.com/@openonionai)
+- [LinkedIn つながる](https://www.linkedin.com/company/openonion/)
+- [Instagram フォローする](https://www.instagram.com/openonionai/)
+- [TikTok フォローする](https://www.tiktok.com/@closeonion)
 
 § IV
 
@@ -45,9 +45,9 @@ ConnectOnion で開発している人たちの場です。質問、共有、議�
 
 じっくり読むための記事です。ブログ、サンプル、リファレンスがあります。
 
-- ブログ 読む
-- サンプル 見る
-- API リファレンス 読む
+- [ブログ 読む](/blog)
+- [サンプル 見る](/examples)
+- [API リファレンス 読む](/tools)
 
 § V
 
@@ -55,7 +55,7 @@ ConnectOnion で開発している人たちの場です。質問、共有、議�
 
 不具合、足りないもの、気になることがあれば教えてください。
 
-- 不具合の報告 送る
+- [不具合の報告 送る](https://github.com/openonion/connectonion/issues)
 - メール [aaron@openonion.ai](mailto:aaron@openonion.ai)
 
 オープンソース。·コミュニティ主導。·ConnectOnion チームが作っています。

@@ -14,9 +14,9 @@ Alles auf einer Seite: Quellcode, Doku, Community und Social Media. Leicht zu ü
 
 Hier lebt das Protokoll: Quellcode, Paket und maßgebliche Doku.
 
-- GitHub-Repository ANSEHEN
-- PyPI-Paket INSTALLIEREN
-- Dokumentation LESEN
+- [GitHub-Repository ANSEHEN](https://github.com/openonion/connectonion)
+- [PyPI-Paket INSTALLIEREN](https://pypi.org/project/connectonion/)
+- [Dokumentation LESEN](/)
 
 § II
 
@@ -24,8 +24,8 @@ Hier lebt das Protokoll: Quellcode, Paket und maßgebliche Doku.
 
 Leute, die mit ConnectOnion bauen: fragen, teilen, diskutieren.
 
-- Discord-Server BEITRETEN
-- GitHub Discussions STÖBERN
+- [Discord-Server BEITRETEN](https://discord.gg/4xfD9k8AUF)
+- [GitHub Discussions STÖBERN](https://github.com/openonion/connectonion/discussions)
 
 § III
 
@@ -33,11 +33,11 @@ Leute, die mit ConnectOnion bauen: fragen, teilen, diskutieren.
 
 Release Notes, Demos und ab und zu ein Zwiebelwitz.
 
-- X FOLGEN
-- YouTube ABONNIEREN
-- LinkedIn VERNETZEN
-- Instagram FOLGEN
-- TikTok FOLGEN
+- [X FOLGEN](https://x.com/Aaron_OpenOnion)
+- [YouTube ABONNIEREN](https://www.youtube.com/@openonionai)
+- [LinkedIn VERNETZEN](https://www.linkedin.com/company/openonion/)
+- [Instagram FOLGEN](https://www.instagram.com/openonionai/)
+- [TikTok FOLGEN](https://www.tiktok.com/@closeonion)
 
 § IV
 
@@ -45,9 +45,9 @@ Release Notes, Demos und ab und zu ein Zwiebelwitz.
 
 Längere Texte: Blogbeiträge, Beispiele, Referenz.
 
-- Blog LESEN
-- Beispiele STÖBERN
-- API-Referenz LESEN
+- [Blog LESEN](/blog)
+- [Beispiele STÖBERN](/examples)
+- [API-Referenz LESEN](/tools)
 
 § V
 
@@ -55,7 +55,7 @@ Längere Texte: Blogbeiträge, Beispiele, Referenz.
 
 Ist etwas kaputt, fehlt etwas oder liegt dir etwas auf dem Herzen? Sag es uns.
 
-- Probleme melden MELDEN
+- [Probleme melden MELDEN](https://github.com/openonion/connectonion/issues)
 - E-Mail [aaron@openonion.ai](mailto:aaron@openonion.ai)
 
 Open Source.·Von der Community getragen.·Gemacht vom ConnectOnion-Team.
