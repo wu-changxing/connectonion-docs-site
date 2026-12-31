@@ -14,9 +14,9 @@ anchors: ["core-platform","community","social","resources","support"]
 
 프로토콜이 있는 곳입니다. 소스, 패키지, 공식 문서.
 
-- GitHub 저장소 방문
-- PyPI 패키지 설치
-- 문서 읽기
+- [GitHub 저장소 방문](https://github.com/openonion/connectonion)
+- [PyPI 패키지 설치](https://pypi.org/project/connectonion/)
+- [문서 읽기](/)
 
 § II
 
@@ -24,8 +24,8 @@ anchors: ["core-platform","community","social","resources","support"]
 
 ConnectOnion으로 만드는 사람들. 묻고, 나누고, 토론하세요.
 
-- Discord 서버 참여
-- GitHub Discussions 둘러보기
+- [Discord 서버 참여](https://discord.gg/4xfD9k8AUF)
+- [GitHub Discussions 둘러보기](https://github.com/openonion/connectonion/discussions)
 
 § III
 
@@ -33,11 +33,11 @@ ConnectOnion으로 만드는 사람들. 묻고, 나누고, 토론하세요.
 
 릴리스 소식과 데모, 그리고 가끔 나오는 양파 농담.
 
-- X 팔로우
-- YouTube 구독
-- LinkedIn 연결
-- Instagram 팔로우
-- TikTok 팔로우
+- [X 팔로우](https://x.com/Aaron_OpenOnion)
+- [YouTube 구독](https://www.youtube.com/@openonionai)
+- [LinkedIn 연결](https://www.linkedin.com/company/openonion/)
+- [Instagram 팔로우](https://www.instagram.com/openonionai/)
+- [TikTok 팔로우](https://www.tiktok.com/@closeonion)
 
 § IV
 
@@ -45,9 +45,9 @@ ConnectOnion으로 만드는 사람들. 묻고, 나누고, 토론하세요.
 
 더 긴 글. 블로그 글, 예제, 레퍼런스.
 
-- 블로그 읽기
-- 예제 둘러보기
-- API 레퍼런스 읽기
+- [블로그 읽기](/blog)
+- [예제 둘러보기](/examples)
+- [API 레퍼런스 읽기](/tools)
 
 § V
 
@@ -55,7 +55,7 @@ ConnectOnion으로 만드는 사람들. 묻고, 나누고, 토론하세요.
 
 고장 났거나, 빠졌거나, 하고 싶은 말이 있다면 알려 주세요.
 
-- 이슈 제보하기
+- [이슈 제보하기](https://github.com/openonion/connectonion/issues)
 - 이메일 [aaron@openonion.ai](mailto:aaron@openonion.ai)
 
 오픈소스.·커뮤니티 중심.·ConnectOnion 팀이 만들었습니다.

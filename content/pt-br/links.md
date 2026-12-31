@@ -14,9 +14,9 @@ Tudo em uma página: código-fonte, documentação, comunidade e redes sociais. 
 
 Onde o protocolo vive: código-fonte, pacote e documentação oficial.
 
-- Repositório no GitHub VISITAR
-- Pacote no PyPI INSTALAR
-- Documentação LER
+- [Repositório no GitHub VISITAR](https://github.com/openonion/connectonion)
+- [Pacote no PyPI INSTALAR](https://pypi.org/project/connectonion/)
+- [Documentação LER](/)
 
 § II
 
@@ -24,8 +24,8 @@ Onde o protocolo vive: código-fonte, pacote e documentação oficial.
 
 Pessoas que criam com o ConnectOnion: pergunte, compartilhe, discuta.
 
-- Servidor no Discord ENTRAR
-- GitHub Discussions NAVEGAR
+- [Servidor no Discord ENTRAR](https://discord.gg/4xfD9k8AUF)
+- [GitHub Discussions NAVEGAR](https://github.com/openonion/connectonion/discussions)
 
 § III
 
@@ -33,11 +33,11 @@ Pessoas que criam com o ConnectOnion: pergunte, compartilhe, discuta.
 
 Notas de versão, demos e uma piada de cebola de vez em quando.
 
-- X SEGUIR
-- YouTube INSCREVER-SE
-- LinkedIn CONECTAR
-- Instagram SEGUIR
-- TikTok SEGUIR
+- [X SEGUIR](https://x.com/Aaron_OpenOnion)
+- [YouTube INSCREVER-SE](https://www.youtube.com/@openonionai)
+- [LinkedIn CONECTAR](https://www.linkedin.com/company/openonion/)
+- [Instagram SEGUIR](https://www.instagram.com/openonionai/)
+- [TikTok SEGUIR](https://www.tiktok.com/@closeonion)
 
 § IV
 
@@ -45,9 +45,9 @@ Notas de versão, demos e uma piada de cebola de vez em quando.
 
 Textos mais longos: posts do blog, exemplos e referência.
 
-- Blog LER
-- Exemplos NAVEGAR
-- Referência da API LER
+- [Blog LER](/blog)
+- [Exemplos NAVEGAR](/examples)
+- [Referência da API LER](/tools)
 
 § V
 
@@ -55,7 +55,7 @@ Textos mais longos: posts do blog, exemplos e referência.
 
 Algo quebrado, faltando ou na sua cabeça? Conte para a gente.
 
-- Relatar problemas ABRIR
+- [Relatar problemas ABRIR](https://github.com/openonion/connectonion/issues)
 - E-mail [aaron@openonion.ai](mailto:aaron@openonion.ai)
 
 Código aberto.·Movido pela comunidade.·Feito com carinho pela equipe do ConnectOnion.

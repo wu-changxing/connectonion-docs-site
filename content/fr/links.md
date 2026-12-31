@@ -14,9 +14,9 @@ Tout est réuni sur une page : code source, documentation, communauté, réseau
 
 Là où vit le protocole : code source, paquet, documentation de référence.
 
-- Dépôt GitHub VOIR
-- Paquet PyPI INSTALLER
-- Documentation LIRE
+- [Dépôt GitHub VOIR](https://github.com/openonion/connectonion)
+- [Paquet PyPI INSTALLER](https://pypi.org/project/connectonion/)
+- [Documentation LIRE](/)
 
 § II
 
@@ -24,8 +24,8 @@ Là où vit le protocole : code source, paquet, documentation de référence.
 
 Des gens qui construisent avec ConnectOnion : posez des questions, partagez, débattez.
 
-- Serveur Discord REJOINDRE
-- Discussions GitHub PARCOURIR
+- [Serveur Discord REJOINDRE](https://discord.gg/4xfD9k8AUF)
+- [Discussions GitHub PARCOURIR](https://github.com/openonion/connectonion/discussions)
 
 § III
 
@@ -33,11 +33,11 @@ Des gens qui construisent avec ConnectOnion : posez des questions, partagez, d�
 
 Notes de version, démos et, de temps en temps, une blague sur les oignons.
 
-- X SUIVRE
-- YouTube S’ABONNER
-- LinkedIn SE CONNECTER
-- Instagram SUIVRE
-- TikTok SUIVRE
+- [X SUIVRE](https://x.com/Aaron_OpenOnion)
+- [YouTube S’ABONNER](https://www.youtube.com/@openonionai)
+- [LinkedIn SE CONNECTER](https://www.linkedin.com/company/openonion/)
+- [Instagram SUIVRE](https://www.instagram.com/openonionai/)
+- [TikTok SUIVRE](https://www.tiktok.com/@closeonion)
 
 § IV
 
@@ -45,9 +45,9 @@ Notes de version, démos et, de temps en temps, une blague sur les oignons.
 
 Des textes plus longs : articles de blog, exemples, référence.
 
-- Blog LIRE
-- Exemples PARCOURIR
-- Référence de l’API LIRE
+- [Blog LIRE](/blog)
+- [Exemples PARCOURIR](/examples)
+- [Référence de l’API LIRE](/tools)
 
 § V
 
@@ -55,7 +55,7 @@ Des textes plus longs : articles de blog, exemples, référence.
 
 Quelque chose ne marche pas, manque ou vous trotte dans la tête ? Dites-le-nous.
 
-- Signaler un problème ENVOYER
+- [Signaler un problème ENVOYER](https://github.com/openonion/connectonion/issues)
 - E-mail [aaron@openonion.ai](mailto:aaron@openonion.ai)
 
 Open source.·Porté par la communauté.·Fait par l’équipe ConnectOnion.
