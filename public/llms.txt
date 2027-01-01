@@ -164,6 +164,10 @@
 - [How to export Asana comments to a CSV file](https://docs.connectonion.com/guides/asana-export-comments-csv): Save every comment in an Asana project to a CSV file, with its task, author and time.
 - [How to export a Discord channel's messages to CSV with your own bot](https://docs.connectonion.com/guides/export-discord-channel-messages): Save a server channel's history as a CSV file through a bot you own, without your personal token.
 - [How to get your Telegram chat ID, for yourself or a group](https://docs.connectonion.com/guides/telegram-bot-get-chat-id): Find the chat ID your bot needs, for a private chat or a group, without opening a getUpdates link.
+- [How to save Gmail attachments to a Google Drive folder automatically](https://docs.connectonion.com/guides/gmail-attachments-to-google-drive): A short script copies PDF attachments from one sender into a Drive folder and skips the ones it has already saved.
+- [How to send Gmail notifications to Telegram, only for the mail you choose](https://docs.connectonion.com/guides/gmail-to-telegram): Your own bot messages you when a matching email arrives, with no forwarding address to set up.
+- [Can Claude Code send emails? Yes, and you approve each one](https://docs.connectonion.com/guides/claude-code-send-email): Claude Code writes the draft in your Gmail, and a few lines in settings.json make it ask you before it sends.
+- [How to save Gmail emails to Obsidian as Markdown notes](https://docs.connectonion.com/guides/gmail-to-obsidian): Label an email in Gmail, run one script, and it becomes a note in your vault with its subject, sender and date.
 - [Connect Codex to Google Sheets](https://docs.connectonion.com/guides/codex-google-sheets): Give Codex read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
 - [Connect Hermes Agent to Google Sheets](https://docs.connectonion.com/guides/hermes-agent-google-sheets): Give Hermes Agent read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
 - [Connect OpenCode to Google Sheets](https://docs.connectonion.com/guides/opencode-google-sheets): Give OpenCode read access to the order list first. Use the 1.9.9 preview of co gsheet to filter pending orders and check the row number before any change.
@@ -191,6 +195,7 @@
 - [OneNote 笔记怎么导入 Obsidian](https://docs.connectonion.com/zh/guides/onenote-to-obsidian): 整本笔记用 Obsidian 官方导入插件，只要一个分区的文字就用命令行，两种办法各适合什么。
 - [Codex 定时任务：桌面版，还是 cron 加 codex exec？](https://docs.connectonion.com/zh/guides/codex-scheduled-tasks): 桌面版的定时任务适合什么，命令行怎么用 cron 定时跑 codex exec，再给一个每天把提交总结发到飞书的例子。
 - [让 Codex 发邮件：先写草稿，你同意了才发](https://docs.connectonion.com/zh/guides/codex-send-email): Codex 用你的 Gmail 写好草稿，发送前停下来等你批准。附一份可以照抄的规则文件。
+- [Telegram 群 ID 怎么获取：用自己的机器人查](https://docs.connectonion.com/zh/guides/telegram-bot-get-chat-id): 把机器人拉进群，发一条命令，终端里就能看到群 ID。附私聊、群和频道 ID 的区别。
 - [Codex、Claude Code 怎么接入飞书](https://docs.connectonion.com/zh/guides/claude-code-feishu): 一条命令扫码创建飞书机器人，拉进群就能让你电脑上的 Codex 或 Claude Code 收消息、回消息。不需要公网地址，也不用进开发者后台。
 - [让 Claude Code 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-claude-code-to-apps): 不用配置 MCP，让 Claude Code 通过 co 命令使用 Gmail、Slack、Notion、YouTube 等应用，并且只放行你信任的命令。
 - [让 Codex 连接 Gmail、Slack、Notion 等应用](https://docs.connectonion.com/zh/guides/connect-codex-to-apps): Codex 可以通过 co 命令使用 Gmail、Slack、Notion 和 YouTube，但沙箱会拦住网络。加一条规则就能解决，附实测步骤。

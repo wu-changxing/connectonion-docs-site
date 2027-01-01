@@ -313,6 +313,32 @@ const TERM_GUIDES_ZH: Guide[] = [
     updated: '2026-12-30',
     checked: 'co 命令已对照 ConnectOnion 1.9.8 的帮助核对。规则文件对照的是 OpenAI 的官方文档，2026 年 12 月 30 日。',
   },
+  {
+    slug: 'telegram-bot-get-chat-id',
+    title: 'Telegram 群 ID 怎么获取：用自己的机器人查',
+    seoTitle: 'Telegram 群 ID 怎么获取：用自己的机器人查 chat ID | ConnectOnion',
+    description: '把机器人拉进群，发一条命令，终端里就能看到群 ID。附私聊、群和频道 ID 的区别。',
+    answer: '在群里发 `/start@你的机器人用户名`，再运行 `co telegram receive -t 60 | jq -r .chat`，显示的数字就是群 ID，前面的减号也是 ID 的一部分。查自己的 chat ID，就私聊机器人发一句话。接收消息是实验功能，遇到问题请写信到 [aaron@openonion.ai](mailto:aaron@openonion.ai)。',
+    steps: [
+      { name: '接上机器人', text: '还没有机器人的话，在 Telegram 里找 [@BotFather](https://t.me/BotFather)，发 `/newbot` 建一个。拿到令牌的人就能控制机器人，所以令牌不要截图，也不要写进会分享的脚本。', code: 'pip install connectonion\nco init\nco env set TELEGRAM_BOT_TOKEN <机器人的令牌>\nco telegram check' },
+      { name: '查群 ID', text: '把机器人拉进群，在群里发 `/start@你的机器人用户名`，再运行下面这条。需要先装 `jq`。', code: 'co telegram receive -t 60 | jq -r .chat' },
+      { name: '查自己的 chat ID', text: '私聊机器人，随便发一句话，再运行同一条命令。', code: 'co telegram receive -t 60 | jq -r .chat' },
+      { name: '一次看全部', text: '第一列是 ID，最后两列是最近发言的人和内容。看减号来分辨群，不要看第二列。', code: 'co telegram chats' },
+      { name: '试发一条', text: '换成你自己的 ID。', code: 'co telegram send -1001234567890 "测试"' },
+      { name: '看懂这个数字', text: '| ID 的样子 | 是什么 |\n|---|---|\n| `123456789` | 私聊，和对方的用户 ID 相同 |\n| `-123456789` | 普通群 |\n| `-1001234567890` | 超级群或频道 |' },
+    ],
+    faq: [
+      ['群里的消息收不到，怎么办？', '机器人在群里默认看不到普通消息。发 `/start@你的机器人用户名`，或者回复它的一条消息。Telegram 的 [bot FAQ](https://core.telegram.org/bots/faq) 里有说明。'],
+      ['提示 Conflict 是什么意思？', '另一个程序正在用同一个机器人收消息，或者它设了 webhook。停掉那个，或者再建一个机器人。'],
+      ['频道的 ID 怎么查？', '公开频道不用查数字。把机器人设为管理员，直接用名字：`co telegram send @频道名 "测试"`。`co` 读不到频道里的帖子，所以查不到私有频道的 ID。'],
+      ['以前能用，突然不行了，为什么？', '普通群升级成超级群以后，ID 会变。在群里再发一次 `/start@你的机器人用户名`，换成新的。'],
+      ['为什么不用网上现成的查 ID 机器人？', '那要把别人的机器人拉进你的群。用自己的机器人就不用。'],
+    ],
+    related: [['Telegram 命令行', '/zh/cli/telegram'], ['Claude Code 接入 Telegram', '/zh/guides/claude-code-telegram'], ['Codex 接入 Telegram', '/zh/guides/codex-telegram']],
+    keywords: ['telegram 群 id 获取', 'telegram 机器人 chat id', 'telegram chat id 怎么查', 'telegram 群组 id'],
+    updated: '2026-12-31',
+    checked: '命令已对照 ConnectOnion 1.9.8 的帮助核对。',
+  },
 ]
 
 export const GUIDES_ZH_TERMS: Record<string, Guide> = Object.fromEntries(TERM_GUIDES_ZH.map((g) => [g.slug, g]))

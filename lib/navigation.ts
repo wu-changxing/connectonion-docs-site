@@ -971,6 +971,42 @@ export const navigation = [
     section: 'Guides',
     keywords: ['telegram bot get chat id', 'telegram get group chat id', 'find telegram chat id', 'telegram chat id command line'],
     prev: { href: '/guides/export-discord-channel-messages', title: 'Export a Discord channel' },
+    next: { href: '/guides/gmail-attachments-to-google-drive', title: 'Gmail attachments to Drive' }
+  },
+  {
+    title: 'Gmail attachments to Drive',
+    href: '/guides/gmail-attachments-to-google-drive',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['save gmail attachments to google drive automatically', 'gmail attachments to google drive', 'auto save gmail attachments to drive', 'gmail to google drive folder'],
+    prev: { href: '/guides/telegram-bot-get-chat-id', title: 'Get a Telegram chat ID' },
+    next: { href: '/guides/gmail-to-telegram', title: 'Gmail to Telegram' }
+  },
+  {
+    title: 'Gmail to Telegram',
+    href: '/guides/gmail-to-telegram',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['gmail to telegram', 'gmail to telegram notification', 'forward gmail to telegram', 'telegram bot gmail notifications'],
+    prev: { href: '/guides/gmail-attachments-to-google-drive', title: 'Gmail attachments to Drive' },
+    next: { href: '/guides/claude-code-send-email', title: 'Claude Code sends email' }
+  },
+  {
+    title: 'Claude Code sends email',
+    href: '/guides/claude-code-send-email',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['can claude code send emails', 'claude code send email', 'claude code gmail send', 'claude code email approval'],
+    prev: { href: '/guides/gmail-to-telegram', title: 'Gmail to Telegram' },
+    next: { href: '/guides/gmail-to-obsidian', title: 'Gmail to Obsidian' }
+  },
+  {
+    title: 'Gmail to Obsidian',
+    href: '/guides/gmail-to-obsidian',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['gmail to obsidian', 'export gmail to markdown', 'save emails to obsidian', 'gmail obsidian integration'],
+    prev: { href: '/guides/claude-code-send-email', title: 'Claude Code sends email' },
     next: { href: '/guides/daily-email-summary-claude-code', title: 'Daily email summary' }
   },
   {
@@ -979,7 +1015,7 @@ export const navigation = [
     icon: HiOutlineEnvelope,
     section: 'Guides',
     keywords: ["email", "summary", "cron", "daily"],
-    prev: { href: '/guides/telegram-bot-get-chat-id', title: 'Get a Telegram chat ID' },
+    prev: { href: '/guides/gmail-to-obsidian', title: 'Gmail to Obsidian' },
     next: { href: '/guides/meeting-notes-to-linear-issues', title: 'Meeting notes to Linear issues' }
   },
   {

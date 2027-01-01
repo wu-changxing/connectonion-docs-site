@@ -1787,6 +1787,26 @@
     "description": "Find the chat ID your bot needs, for a private chat or a group, without opening a getUpdates link.",
     "path": "/guides/telegram-bot-get-chat-id"
   },
+  "/guides/gmail-attachments-to-google-drive": {
+    "title": "Save Gmail Attachments to Google Drive Automatically | ConnectOnion",
+    "description": "A short script copies PDF attachments from one sender into a Drive folder and skips the ones it has already saved.",
+    "path": "/guides/gmail-attachments-to-google-drive"
+  },
+  "/guides/gmail-to-telegram": {
+    "title": "Gmail to Telegram: Notifications for the Mail You Choose | ConnectOnion",
+    "description": "Your own bot messages you when a matching email arrives, with no forwarding address to set up.",
+    "path": "/guides/gmail-to-telegram"
+  },
+  "/guides/claude-code-send-email": {
+    "title": "Can Claude Code Send Emails? Gmail Drafts You Approve | ConnectOnion",
+    "description": "Claude Code writes the draft in your Gmail, and a few lines in settings.json make it ask you before it sends.",
+    "path": "/guides/claude-code-send-email"
+  },
+  "/guides/gmail-to-obsidian": {
+    "title": "Gmail to Obsidian: Save Emails as Markdown Notes | ConnectOnion",
+    "description": "Label an email in Gmail, run one script, and it becomes a note in your vault with its subject, sender and date.",
+    "path": "/guides/gmail-to-obsidian"
+  },
   "/zh/guides/wechat-group-summary": {
     "title": "微信群聊总结 AI：用 Claude Code、Codex 整理群消息 | ConnectOnion",
     "description": "几百条群消息，让 Claude Code 或 Codex 整理成决定、待办和没人回的问题。只读 Mac 上的聊天记录，不往群里发消息。",
@@ -1851,6 +1871,11 @@
     "title": "Codex 发送邮件：Gmail 草稿加批准规则 | ConnectOnion",
     "description": "Codex 用你的 Gmail 写好草稿，发送前停下来等你批准。附一份可以照抄的规则文件。",
     "path": "/zh/guides/codex-send-email"
+  },
+  "/zh/guides/telegram-bot-get-chat-id": {
+    "title": "Telegram 群 ID 怎么获取：用自己的机器人查 chat ID | ConnectOnion",
+    "description": "把机器人拉进群，发一条命令，终端里就能看到群 ID。附私聊、群和频道 ID 的区别。",
+    "path": "/zh/guides/telegram-bot-get-chat-id"
   },
   "/guides/claude-code-whatsapp": {
     "title": "Claude Code WhatsApp CLI: Read and Reply to Messages | ConnectOnion",
