@@ -690,13 +690,13 @@ export const TERM_GUIDES: Guide[] = [
       { name: 'Find exact duplicates', text: 'Files with the same MD5 checksum have the same content. This prints them in groups. Look at each one before you delete anything.', code: 'jq -rs \'[.[] | select(.md5)] | group_by(.md5)[] | select(length > 1)\n  | (map(.name + "  " + .link) | join("\\n")) + "\\n"\' files.jsonl' },
     ],
     faq: [
-      ['Why is the size 0 for some files?', 'Google Docs, Sheets, Slides and folders have no file size of their own.'],
+      ['Why is the size 0 for some files?', 'Folders and shortcuts have no size. For Google Docs, Sheets and Slides, the list shows the size that Drive reports, which can be 0. They can still [use storage](https://support.google.com/drive/answer/9312312).'],
       ['Does the list show the folder of each file?', 'No. It has the name, type, size, time and link. To see what is in one folder, use `--in`.'],
       ['Can Claude Code or Codex do this?', 'Yes. For example: "List my PDFs in Google Drive with co gdrive and show me the ten largest."'],
     ],
     related: [['Google Drive CLI', '/cli/gdrive'], ['Upload and download Google Drive files from the command line', '/guides/google-drive-command-line'], ['Connect Claude Code or Codex to Google Drive', '/guides/claude-code-google-drive']],
     keywords: ['list all files in google drive', 'export list of file names from google drive', 'google drive list files command line', 'google drive file list to csv'],
-    updated: '2026-12-29',
+    updated: '2027-01-01',
     checked: 'Commands checked against the help text of ConnectOnion 1.9.9a12, a preview.',
   },
   {
