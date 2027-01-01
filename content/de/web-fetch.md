@@ -3,9 +3,11 @@ title: "Web Scraping für Python-KI-Agenten: WebFetch | ConnectOnion"
 description: "Übergib WebFetch() als Agent-Tool, um Webseiten abzurufen, zu parsen und auszuwerten, oder kopiere web_fetch in dein Projekt und pass es an."
 heading: "WebFetch"
 lead: "Gib deinen Agenten Web Scraping. Webseiten abrufen, parsen und auswerten."
-source: "cb4cf54aa5ed"
+source: "119013fb6b4e"
 anchors: ["quick-start","usage","option-1-import-directly","option-2-copy-and-customize","installation","low-level-methods","fetchurl","striptagshtml","gettitlehtml","getlinkshtml","getemailshtml","getsociallinkshtml","high-level-methods-llm-powered","analyzepageurl","getcontactinfourl","composing-functions","research-agent-example","api-reference","configuration","customizing"]
 ---
+
+Um im Terminal im Web zu suchen oder eine Seite als Markdown zu lesen, nutze die [Websuche-CLI für KI-Agenten](/cli/search).
 
 ## Schnellstart
 

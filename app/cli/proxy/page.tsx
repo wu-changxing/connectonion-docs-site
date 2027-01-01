@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
@@ -74,7 +75,16 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <ReleaseCliGuide name="proxy" transformMarkdown={proxyMarkdown} />
+      <ReleaseCliGuide
+        name="proxy"
+        transformMarkdown={proxyMarkdown}
+        intro={
+          <p className="mb-6 leading-7">
+            If the remote agent only needs search results or a page as Markdown, use the{' '}
+            <Link href="/cli/search">web search CLI for AI agents</Link> rather than a full browser session.
+          </p>
+        }
+      />
     </>
   )
 }

@@ -1,9 +1,9 @@
 ---
-title: "AI エージェント向け Web 検索 CLI（co search、co fetch）| ConnectOnion"
-description: "ターミナルから検索し、どのページも Markdown で読める Web 検索 CLI です。クレジットを使う Google 検索に基づく回答か、無料の DuckDuckGo を選べます。"
-heading: "Web 検索 CLI（`co search`、`co fetch`）"
-source: "dca55f0c1c31"
-anchors: ["co-search-query","co-fetch-url"]
+title: "AI エージェント向け Web 検索 CLI：JSON 出力 | ConnectOnion"
+description: "ターミナルから Web を検索し、ページを Markdown で読めます。Google 検索に基づく Gemini の回答か、無料の DuckDuckGo の結果を、テキストまたは JSON で取得できます。"
+heading: "AI エージェント向け Web 検索 CLI：co search と co fetch"
+source: "90534edf0d80"
+anchors: ["install-and-sign-in","search-engines","co-search-query","co-fetch-url"]
 ---
 
 `co ai` の Web ツールをコマンドにしたものです。「Web を検索する」ためにシェルを呼び出すスキルは、これを実行できます。エージェントが見た内容も、そのまま確認できます。
@@ -16,11 +16,34 @@ co fetch https://docs.python.org/3/library/json.html
 co fetch https://docs.python.org/3/library/json.html --prompt "What does indent do?"
 ```
 
+## インストールとサインイン
+
+```bash
+pip install connectonion
+co auth
+```
+
+`co search` と `co fetch` は安定版の ConnectOnion に含まれます。`co auth` で OpenOnion にサインインします。`co` エンジンは `OPENONION_API_KEY` でも使えます。
+
+## 検索エンジン
+
+| エンジン | 返す内容 | 認証 | 課金 | フォールバック |
+| --- | --- | --- | --- | --- |
+| `auto`（標準） | キーがあれば Serper、次に Brave を試し、その後 `co`、最後に DuckDuckGo | 実際に答えたエンジンによる | 実際に答えたエンジンによる | これがフォールバックの順です。`auto` が常に Google の結果を返すわけではありません。 |
+| `co` | Google 検索に基づく Gemini の回答と、引用されたページ（OpenOnion `/api/v1/search`） | `co auth` または `OPENONION_API_KEY` | ConnectOnion のクレジット | なし。エンジンを指定した場合はフォールバックしません。 |
+| `serper` | Google の通常検索結果 | `SERPER_API_KEY` | 自分の Serper キー | なし。エンジンを指定した場合はフォールバックしません。 |
+| `brave` | Brave の結果 | `BRAVE_API_KEY` | 自分の Brave キー | なし。エンジンを指定した場合はフォールバックしません。 |
+| `ddg` | DuckDuckGo の HTML 結果 | なし | 無料、キー不要 | なし。エンジンを指定した場合はフォールバックしません。 |
+
+`--json` は `{engine, answer, results:[{title,url,snippet}], notes}` を出します。`co fetch URL` はページを Markdown で読みます。`--prompt` / `-p` はクレジットを使い、`--max-chars` の標準は 20000、`--json` も使えます。これは Google の公式ツールではありません。
+
+コーディングエージェント向けの手順は、[コーディングエージェント向け Google 検索 CLI](/ja/guides/google-search-cli) を見てください。
+
 ## co search QUERY
 
 | オプション | 意味 |
 | --- | --- |
-| `--engine, -e` | `auto`（標準）、`co`、`serper`、`brave`、`ddg`。[web_search](../useful_tools/web_search.md#web_searchquery-engineauto-count10) を参照 |
+| `--engine, -e` | `auto`（標準）、`co`、`serper`、`brave`、`ddg`。[web_search](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/web_search.md) を参照 |
 | `--count, -n` | 結果の件数、1～20（標準は 10） |
 | `--json` | 標準出力に `{"engine", "answer", "results": [{"title","url","snippet"}], "notes"}` を出す（`answer` は `co` のときだけ） |
 

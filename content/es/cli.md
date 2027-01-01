@@ -2,11 +2,13 @@
 title: "Todos los comandos co: el kit CLI para agentes | ConnectOnion"
 description: "Los 42 comandos co y sus subcomandos, generados a partir de co commands: Gmail, Outlook, WhatsApp, Telegram, Discord, un navegador real, Drive, SSH a tus servidores, Claude Code y más."
 heading: "Todos los comandos co"
-source: "4846bdc0c2ef"
+source: "8fb4a8d2405b"
 anchors: ["identity-amp-account","mail-amp-calendar","chat-apps","browser-amp-network","files-amp-media","coding-agents-amp-memory","build-amp-test","run-amp-ship"]
 ---
 
 ConnectOnion es el kit CLI para agentes: 42 comandos de primer nivel con un único prefijo, `co`. Esta página se genera a partir de `co commands` en la 1.8.8, con los mismos resúmenes, aquí traducidos. Ejecuta `co commands` para ver la misma lista en tu terminal, o añade `--help` a cualquier comando.
+
+Para buscar en la web o leer una página como Markdown desde un script o un agente, usa la [CLI de búsqueda web para agentes de IA](/cli/search).
 
 ```bash
 pip install connectonion

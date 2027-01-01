@@ -2,11 +2,13 @@
 title: "ブラウザ自動操作 CLI：AI エージェント用（co browser）| ConnectOnion"
 description: "AI エージェントに、ログイン済みの実際のブラウザを 1 つ渡します。2 段階認証も含めて手動で一度ログインすれば、関数の直接実行も、引用符で囲んだタスクの依頼もできます。標準で使うのはシステムの Chrome で、無料です。"
 heading: "ブラウザ自動操作 CLI（`co browser`）"
-source: "900213c093c4"
+source: "0a07c91d0005"
 anchors: ["quick-start-60-seconds","choosing-the-browser-engine","the-wtf-browser-in-applications-macos","why-use-this","how-it-works","how-a-command-is-dispatched","discovering-functions","common-functions","screenshots","scripting","sharing-the-browser-with-other-agents","headless-vs-gui","natural-language-agent","installation","sessions-amp-profile","importing-logins-from-chrome","error-messages","troubleshooting","see-also"]
 ---
 
 シェルから実際のブラウザを 1 つ操作します。ブラウザの関数を直接呼び出すことも、タスクを AI エージェントに任せることもできます。
+
+検索結果やページの Markdown だけが必要なら、ブラウザを開かずに [AI エージェント向け Web 検索 CLI](/cli/search) を使います。
 
 ## クイックスタート（60 秒）
 

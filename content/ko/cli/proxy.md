@@ -2,11 +2,13 @@
 title: "co proxy: 이 컴퓨터의 인터넷 연결을 에이전트에게 빌려주기 | ConnectOnion"
 description: "허가한 에이전트와 이 컴퓨터의 인터넷 연결을 공유해, 에이전트가 내 네트워크에서 웹을 탐색하게 하세요."
 heading: "co proxy"
-source: "04879dfb78a3"
+source: "06b8fb7cd0c6"
 anchors: ["how-it-connects","what-gets-shared-and-what-does-not","dns-and-the-two-decisions","options","security","verified"]
 ---
 
 허가한 에이전트에게 이 컴퓨터의 인터넷 연결을 빌려줍니다.
+
+원격 에이전트가 검색 결과나 페이지 마크다운만 필요하면 전체 브라우저 세션 대신 [AI 에이전트용 웹 검색 CLI](/cli/search)를 쓰세요.
 
 서버에서 실행되는 브라우저는 데이터 센터 주소로 인터넷에 접속합니다. 연결을 공유하면 그 트래픽이 대신 *여기*에서 나가게 됩니다.
 

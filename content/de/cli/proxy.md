@@ -2,11 +2,13 @@
 title: "co proxy: einem Agenten deine Internetverbindung leihen | ConnectOnion"
 description: "Teile die Internetverbindung dieses Computers mit einem Agenten, den du berechtigst, damit er über dein Netz surft."
 heading: "co proxy"
-source: "04879dfb78a3"
+source: "06b8fb7cd0c6"
 anchors: ["how-it-connects","what-gets-shared-and-what-does-not","dns-and-the-two-decisions","options","security","verified"]
 ---
 
 Leih die Internetverbindung dieses Computers einem Agenten, den du berechtigst.
+
+Wenn der entfernte Agent nur Suchergebnisse oder eine Seite als Markdown braucht, nutze die [Websuche-CLI für KI-Agenten](/cli/search) statt einer ganzen Browser-Sitzung.
 
 Ein Browser auf einem Server geht mit der Adresse eines Rechenzentrums ins Internet. Teilst du deine Verbindung, kommt sein Datenverkehr stattdessen von *hier*:
 

@@ -8,6 +8,8 @@ anchors: ["quick-start","why","which-tier-travels","commands","co-skills-discove
 
 Busca archivos de skills en todos tus agentes de programación con IA (Claude Code, Codex, Cursor, Kiro) e importa los que quieras en `~/.co/skills/` para que ConnectOnion pueda usarlos.
 
+Una skill que pide al agente buscar en la web puede ejecutar la [CLI de búsqueda web para agentes de IA](/cli/search).
+
 ## Inicio rápido
 
 ```bash

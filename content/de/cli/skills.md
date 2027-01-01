@@ -8,6 +8,8 @@ anchors: ["quick-start","why","which-tier-travels","commands","co-skills-discove
 
 Durchsuche die Skill-Dateien deiner KI-Coding-Agenten (Claude Code, Codex, Cursor, Kiro) und importiere die gewünschten nach `~/.co/skills/`, damit ConnectOnion sie nutzen kann.
 
+Ein Skill, der einem Agenten die Websuche aufträgt, kann die [Websuche-CLI für KI-Agenten](/cli/search) ausführen.
+
 ## Schnellstart
 
 ```bash

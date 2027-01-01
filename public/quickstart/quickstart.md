@@ -143,7 +143,8 @@ After connecting the services you need, imagine asking your coding agent:
 “Read the context from my Telegram bot, check the official docs, ask a
 teammate's agent to run an allowed check, then email me a summary.” The visible commands
 would be `co telegram receive`, `co search` and `co fetch`, `co call`, and
-finally `co email send` with an explicit recipient.
+finally `co email send` with an explicit recipient. For the search step, see
+the [web search CLI for AI agents](/cli/search).
 
 ![A verified co search preview answers what ConnectOnion is with GitHub and website sources](https://www.connectonion.com/aha-search.gif)
 

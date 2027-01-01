@@ -367,6 +367,7 @@
 
 - [Transcribe audio from the command line with co asr](https://docs.connectonion.com/guides/co-asr-transcribe-audio): Transcribe audio to text in the terminal with co asr. Run a local CPU model that keeps audio on your machine, or use the Codex or ConnectOnion provider.
 - [Search the web and read pages as Markdown with co search and co fetch](https://docs.connectonion.com/guides/co-search-fetch-web): Search the web from the terminal with co search and read any public page as Markdown with co fetch. Choose DuckDuckGo, your own key or paid search.
+- [Google Search CLI: How to Search from the Terminal](https://docs.connectonion.com/guides/google-search-cli): Search Google from the terminal for coding agents. Gemini answers grounded in Google Search via --engine co, Google results via a Serper key, and free DuckDuckGo. Translations: [/zh/guides/google-search-cli](https://docs.connectonion.com/zh/guides/google-search-cli), [/ja/guides/google-search-cli](https://docs.connectonion.com/ja/guides/google-search-cli), [/ko/guides/google-search-cli](https://docs.connectonion.com/ko/guides/google-search-cli).
 - [Run Claude Code from a script or a browser with co claude](https://docs.connectonion.com/guides/co-claude-run): co claude run sends one prompt to Claude Code and returns JSON with the result, cost and session ID. co claude lets you follow a session from a browser.
 - [Start a remote browser session with co remote-browser](https://docs.connectonion.com/guides/co-remote-browser-sessions): co remote-browser starts, lists, diagnoses and stops a browser session on another agent's machine. What it supports today and how co proxy connects.
 
@@ -405,7 +406,7 @@
 - [co feishu](https://docs.connectonion.com/cli/feishu): A Feishu or Lark bot as an inbox
 - [co sms](https://docs.connectonion.com/cli/sms): An encrypted SMS inbox from a paired Android phone
 - [co browser](https://docs.connectonion.com/cli/browser-command): Drive one persistent, logged-in Chrome browser across commands
-- [co search](https://docs.connectonion.com/cli/search): Web search and page fetching for agents
+- [co search](https://docs.connectonion.com/cli/search): Web search CLI for AI agents. Engines: auto (Serper, then Brave, then co, then DuckDuckGo), co (Gemini answer grounded in Google Search plus cited pages), serper, brave, and free ddg. co fetch reads a page as Markdown. Text or JSON.
 - [co proxy](https://docs.connectonion.com/cli/proxy): Lend an agent this computer's internet connection
 - [co gdrive](https://docs.connectonion.com/cli/gdrive): Google Drive files
 - [co syno](https://docs.connectonion.com/cli/synology): A Synology NAS

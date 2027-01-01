@@ -8,6 +8,8 @@ anchors: ["quick-start","why","which-tier-travels","commands","co-skills-discove
 
 AI 코딩 에이전트(Claude Code, Codex, Cursor, Kiro)에 흩어진 스킬 파일을 훑고, 원하는 것을 `~/.co/skills/`로 가져와 ConnectOnion에서 쓰세요.
 
+스킬이 에이전트에게 웹 검색을 시키면 [AI 에이전트용 웹 검색 CLI](/cli/search)를 실행하면 됩니다.
+
 ## 빠른 시작
 
 ```bash

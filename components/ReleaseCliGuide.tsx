@@ -33,6 +33,10 @@ export function ReleaseCliGuide({ name, preview = false, intro, reviewUrl, trans
     .replaceAll('](../useful_plugins/skills.md)', '](/useful-plugins/skills)')
     .replaceAll('](../useful_tools/browser_tools.md)', '](/useful-tools/browser-tools)')
     .replaceAll('](../templates/README.md)', '](/tutorials/templates)')
+    .replaceAll(
+      '](../useful_tools/web_search.md#web_searchquery-engineauto-count10)',
+      '](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/web_search.md)',
+    )
   return (
     <div className="px-4 md:px-8 py-16 md:py-24">
       <article className="max-w-4xl mx-auto min-w-0">

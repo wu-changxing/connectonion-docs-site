@@ -1416,6 +1416,15 @@ export const navigation = [
     section: 'CLI: Browser & Files',
     keywords: ["co search","co fetch","co search","co fetch","web search command line","webpage to markdown CLI","tutorial"],
     prev: { href: '/guides/co-asr-transcribe-audio', title: "Tutorial: transcribe audio" },
+    next: { href: '/guides/google-search-cli', title: "Google Search CLI" }
+  },
+  {
+    title: "Google Search CLI",
+    href: '/guides/google-search-cli',
+    icon: HiOutlineMagnifyingGlass,
+    section: 'CLI: Browser & Files',
+    keywords: ["Google Search CLI", "google search cli", "co search", "Serper", "DuckDuckGo", "Gemini"],
+    prev: { href: '/guides/co-search-fetch-web', title: "Tutorial: search the web" },
     next: { href: '/guides/co-claude-run', title: "Tutorial: Claude Code runs" }
   },
   {
@@ -1424,7 +1433,7 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'CLI: Browser & Files',
     keywords: ["co claude","co claude","Claude Code JSON output","run Claude Code from script","Claude Code in browser","tutorial"],
-    prev: { href: '/guides/co-search-fetch-web', title: "Tutorial: search the web" },
+    prev: { href: '/guides/google-search-cli', title: "Google Search CLI" },
     next: { href: '/guides/co-remote-browser-sessions', title: "Tutorial: remote browser" }
   },
   {

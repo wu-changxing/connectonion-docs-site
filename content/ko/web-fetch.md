@@ -3,9 +3,11 @@ title: "Python AI 에이전트 웹 스크래핑(WebFetch) | ConnectOnion"
 description: "WebFetch()를 Agent 도구로 넘겨 웹 페이지를 가져오고, 파싱하고, 분석하세요. web_fetch를 프로젝트에 복사해 원하는 대로 수정할 수도 있습니다."
 heading: "WebFetch"
 lead: "에이전트에 웹 스크래핑 능력을 주세요. 웹 페이지를 가져오고, 파싱하고, 분석합니다."
-source: "cb4cf54aa5ed"
+source: "119013fb6b4e"
 anchors: ["quick-start","usage","option-1-import-directly","option-2-copy-and-customize","installation","low-level-methods","fetchurl","striptagshtml","gettitlehtml","getlinkshtml","getemailshtml","getsociallinkshtml","high-level-methods-llm-powered","analyzepageurl","getcontactinfourl","composing-functions","research-agent-example","api-reference","configuration","customizing"]
 ---
+
+터미널에서 웹을 검색하거나 페이지를 마크다운으로 읽으려면 [AI 에이전트용 웹 검색 CLI](/cli/search)를 쓰세요.
 
 ## 빠른 시작
 

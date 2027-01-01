@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
 
 export const metadata = {
@@ -7,5 +8,16 @@ export const metadata = {
 }
 
 export default function Page() {
-  return <ReleaseCliGuide name="skills" preview />
+  return (
+    <ReleaseCliGuide
+      name="skills"
+      preview
+      intro={
+        <p className="mb-6 leading-7">
+          A skill that tells an agent to search the web can run the{' '}
+          <Link href="/cli/search">web search CLI for AI agents</Link>.
+        </p>
+      }
+    />
+  )
 }

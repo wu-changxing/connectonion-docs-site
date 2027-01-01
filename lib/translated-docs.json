@@ -150,6 +150,7 @@
   "/guides/feishu-cli-codex": ["zh"],
   "/guides/forward-deployed-engineer": ["zh","ja","ko"],
   "/guides/gemini-cli-notion": ["zh","ja","ko","es","fr","de","pt-br"],
+  "/guides/google-search-cli": ["zh","ja","ko"],
   "/guides/google-workspace-cli": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/grok-bot-feishu": ["zh","ja","ko","es","fr","de","pt-br"],
   "/guides/grok-bot-gmail": ["zh","ja","ko","es","fr","de","pt-br"],

@@ -1,9 +1,9 @@
 ---
-title: "CLI de búsqueda web para agentes (co search, co fetch) | ConnectOnion"
-description: "Una CLI de búsqueda web: busca desde la terminal y lee cualquier página como Markdown. Usa respuestas basadas en Google con créditos, o DuckDuckGo gratis."
-heading: "CLI de búsqueda web (`co search`, `co fetch`)"
-source: "dca55f0c1c31"
-anchors: ["co-search-query","co-fetch-url"]
+title: "CLI de búsqueda web para agentes de IA con salida JSON | ConnectOnion"
+description: "Busca en la web desde la terminal y lee páginas como Markdown. Obtén respuestas de Gemini basadas en Google Search o resultados gratuitos de DuckDuckGo, en texto o JSON."
+heading: "CLI de búsqueda web para agentes de IA: co search y co fetch"
+source: "90534edf0d80"
+anchors: ["install-and-sign-in","search-engines","co-search-query","co-fetch-url"]
 ---
 
 Las herramientas web de `co ai`, como comandos. Cualquier skill que use el shell para "buscar en la web" tiene algo que ejecutar, y tú puedes ver exactamente lo que vio el agente.
@@ -16,11 +16,34 @@ co fetch https://docs.python.org/3/library/json.html
 co fetch https://docs.python.org/3/library/json.html --prompt "What does indent do?"
 ```
 
+## Instalar e iniciar sesión
+
+```bash
+pip install connectonion
+co auth
+```
+
+`co search` y `co fetch` vienen con el paquete estable de ConnectOnion. `co auth` inicia sesión en OpenOnion. El motor `co` también acepta `OPENONION_API_KEY`.
+
+## Motores de búsqueda
+
+| Motor | Qué devuelve | Autenticación | Cobro | Alternativa |
+| --- | --- | --- | --- | --- |
+| `auto` (por defecto) | Prueba Serper y luego Brave si esas claves están definidas; después `co`; después DuckDuckGo | Depende del motor que responda | Depende del motor que responda | Esta es la cadena de alternativas. `auto` no siempre devuelve resultados de Google. |
+| `co` | Una respuesta de Gemini basada en Google Search, más las páginas citadas (OpenOnion `/api/v1/search`) | `co auth` o `OPENONION_API_KEY` | Créditos de ConnectOnion | Ninguna. Un motor explícito no pasa a otro. |
+| `serper` | Resultados orgánicos de Google | `SERPER_API_KEY` | Tu clave de Serper | Ninguna. Un motor explícito no pasa a otro. |
+| `brave` | Resultados de Brave | `BRAVE_API_KEY` | Tu clave de Brave | Ninguna. Un motor explícito no pasa a otro. |
+| `ddg` | Resultados HTML de DuckDuckGo | Ninguna | Gratis, sin clave | Ninguna. Un motor explícito no pasa a otro. |
+
+`--json` imprime `{engine, answer, results:[{title,url,snippet}], notes}`. `co fetch URL` lee una página como Markdown; `--prompt` / `-p` usa créditos, `--max-chars` vale 20000 por defecto y también existe `--json`. No es una herramienta oficial de Google.
+
+Para un recorrido pensado para agentes de programación, consulta la [CLI de Google Search para agentes de programación](/guides/google-search-cli).
+
 ## co search QUERY
 
 | Opción | Significado |
 | --- | --- |
-| `--engine, -e` | `auto` (por defecto), `co`, `serper`, `brave`, `ddg`; consulta [web_search](../useful_tools/web_search.md#web_searchquery-engineauto-count10) |
+| `--engine, -e` | `auto` (por defecto), `co`, `serper`, `brave`, `ddg`; consulta [web_search](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/web_search.md) |
 | `--count, -n` | De 1 a 20 resultados (por defecto, 10) |
 | `--json` | `{"engine", "answer", "results": [{"title","url","snippet"}], "notes"}` en stdout (`answer` solo con `co`) |
 

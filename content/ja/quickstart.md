@@ -3,7 +3,7 @@ title: "ConnectOnion のインストールと co の使い方 | ConnectOnion"
 description: "Python パッケージをインストールして co init を実行し、AI エージェントを Gmail、ブラウザ、チャットアプリと連携します。設定の確認もターミナルでできます。"
 heading: "クイックスタート"
 lead: "環境を確認し、Outlook と Gmail を連携したら、メール、ブラウザ、ファイル、チャットを同じ co コマンドで操作できます。"
-source: "134f4cf464f9"
+source: "af89a1b5b962"
 anchors: ["install","give-your-agent-an-identity","inspect-and-choose-your-environment","send-and-read-email","connect-gmail","connect-outlook","the-aha-moment-work-across-environments","drive-a-browser","chat-apps","use-it-from-claude-code-and-codex","chat-with-your-agent","find-other-commands","next"]
 ---
 
@@ -128,7 +128,7 @@ co --env-file ./.env outlook
 
 ## 真価がわかる瞬間：環境をまたいで働く
 
-必要なサービスを連携したら、コーディングエージェントにこう頼む場面を想像してください。「Telegram ボットに届いた経緯を読み、公式ドキュメントを確認し、チームメイトのエージェントに許可されたチェックを頼んで、最後に要約を私にメールして」。画面に見えるコマンドは、`co telegram receive`、`co search` と `co fetch`、`co call`、そして宛先を明示した `co email send` になります。
+必要なサービスを連携したら、コーディングエージェントにこう頼む場面を想像してください。「Telegram ボットに届いた経緯を読み、公式ドキュメントを確認し、チームメイトのエージェントに許可されたチェックを頼んで、最後に要約を私にメールして」。画面に見えるコマンドは、`co telegram receive`、`co search` と `co fetch`、`co call`、そして宛先を明示した `co email send` になります。 検索の手順は [AI エージェント向け Web 検索 CLI](/cli/search) を見てください。
 
 ![動作確認済みの co search プレビュー版が、GitHub と公式サイトを情報源に ConnectOnion とは何かを答えている画面](https://www.connectonion.com/aha-search.gif)
 

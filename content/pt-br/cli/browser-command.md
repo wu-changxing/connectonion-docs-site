@@ -2,11 +2,13 @@
 title: "CLI de automação de navegador para agentes de IA (co browser) | ConnectOnion"
 description: "Dê a um agente de IA um navegador de verdade e logado: entre à mão uma vez, inclusive com 2FA, e depois execute funções diretas ou uma tarefa entre aspas. O Chrome do sistema é o padrão e não tem custo."
 heading: "CLI de automação de navegador (`co browser`)"
-source: "900213c093c4"
+source: "0a07c91d0005"
 anchors: ["quick-start-60-seconds","choosing-the-browser-engine","the-wtf-browser-in-applications-macos","why-use-this","how-it-works","how-a-command-is-dispatched","discovering-functions","common-functions","screenshots","scripting","sharing-the-browser-with-other-agents","headless-vs-gui","natural-language-agent","installation","sessions-amp-profile","importing-logins-from-chrome","error-messages","troubleshooting","see-also"]
 ---
 
 Controle um navegador de verdade pelo shell: chame as funções dele diretamente ou entregue uma tarefa ao agente de IA.
+
+Se você só precisa de resultados de busca ou de uma página em Markdown, use a [CLI de busca na web para agentes de IA](/cli/search) em vez de abrir um navegador.
 
 ## Início rápido (60 segundos)
 

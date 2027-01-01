@@ -1,9 +1,9 @@
 ---
-title: "AI 에이전트용 웹 검색 CLI(co search, co fetch) | ConnectOnion"
-description: "터미널에서 웹을 검색하고 어떤 페이지든 마크다운으로 읽는 웹 검색 CLI입니다. 크레딧으로 Google 검색 기반 답변을 받거나, DuckDuckGo를 무료로 쓸 수 있습니다."
-heading: "웹 검색 CLI(`co search`, `co fetch`)"
-source: "dca55f0c1c31"
-anchors: ["co-search-query","co-fetch-url"]
+title: "AI 에이전트용 웹 검색 CLI: JSON 출력 | ConnectOnion"
+description: "터미널에서 웹을 검색하고 페이지를 마크다운으로 읽습니다. Google 검색에 근거한 Gemini 답변이나 무료 DuckDuckGo 결과를 텍스트 또는 JSON으로 받을 수 있습니다."
+heading: "AI 에이전트용 웹 검색 CLI: co search와 co fetch"
+source: "90534edf0d80"
+anchors: ["install-and-sign-in","search-engines","co-search-query","co-fetch-url"]
 ---
 
 `co ai`의 웹 도구를 명령으로 쓸 수 있습니다. 셸로 "웹을 검색"하는 스킬이라면 실행할 명령이 생기고, 에이전트가 본 것을 사람도 그대로 볼 수 있습니다.
@@ -16,11 +16,34 @@ co fetch https://docs.python.org/3/library/json.html
 co fetch https://docs.python.org/3/library/json.html --prompt "What does indent do?"
 ```
 
+## 설치와 로그인
+
+```bash
+pip install connectonion
+co auth
+```
+
+`co search`와 `co fetch`는 안정 버전 ConnectOnion에 들어 있습니다. `co auth`로 OpenOnion에 로그인합니다. `co` 엔진은 `OPENONION_API_KEY`로도 쓸 수 있습니다.
+
+## 검색 엔진
+
+| 엔진 | 반환 내용 | 인증 | 과금 | 대체 |
+| --- | --- | --- | --- | --- |
+| `auto`(기본값) | 해당 키가 있으면 Serper, 다음 Brave를 시도하고, 그다음 `co`, 마지막에 DuckDuckGo | 실제로 답한 엔진에 따라 다름 | 실제로 답한 엔진에 따라 다름 | 이것이 대체 순서입니다. `auto`가 항상 Google 결과를 돌려주지는 않습니다. |
+| `co` | Google 검색에 근거한 Gemini 답변과 인용 페이지(OpenOnion `/api/v1/search`) | `co auth` 또는 `OPENONION_API_KEY` | ConnectOnion 크레딧 | 없음. 엔진을 지정하면 다른 엔진으로 넘어가지 않습니다. |
+| `serper` | Google 일반 검색 결과 | `SERPER_API_KEY` | 본인 Serper 키 | 없음. 엔진을 지정하면 다른 엔진으로 넘어가지 않습니다. |
+| `brave` | Brave 결과 | `BRAVE_API_KEY` | 본인 Brave 키 | 없음. 엔진을 지정하면 다른 엔진으로 넘어가지 않습니다. |
+| `ddg` | DuckDuckGo HTML 결과 | 없음 | 무료, 키 불필요 | 없음. 엔진을 지정하면 다른 엔진으로 넘어가지 않습니다. |
+
+`--json`은 `{engine, answer, results:[{title,url,snippet}], notes}`를 출력합니다. `co fetch URL`은 페이지를 마크다운으로 읽습니다. `--prompt` / `-p`는 크레딧을 쓰고, `--max-chars` 기본값은 20000이며 `--json`도 있습니다. Google 공식 도구가 아닙니다.
+
+코딩 에이전트용 안내는 [코딩 에이전트용 Google 검색 CLI](/ko/guides/google-search-cli)를 보세요.
+
 ## co search QUERY
 
 | 옵션 | 의미 |
 | --- | --- |
-| `--engine, -e` | `auto`(기본값), `co`, `serper`, `brave`, `ddg`. [web_search](../useful_tools/web_search.md#web_searchquery-engineauto-count10) 참고 |
+| `--engine, -e` | `auto`(기본값), `co`, `serper`, `brave`, `ddg`. [web_search](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/web_search.md) 참고 |
 | `--count, -n` | 결과 1~20개(기본값 10) |
 | `--json` | stdout에 `{"engine", "answer", "results": [{"title","url","snippet"}], "notes"}`(`answer`는 `co`에서만) |
 

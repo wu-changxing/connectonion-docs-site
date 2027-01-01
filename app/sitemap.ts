@@ -362,6 +362,8 @@ const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: '/cli/gsheet', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/cli/onedrive', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/cli/search', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/guides/co-search-fetch-web', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/guides/google-search-cli', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/cli/slack', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/cli/init', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/cli/setup', priority: 0.7, changeFrequency: 'monthly' },
@@ -441,13 +443,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const path = '/' + file.replace(/\/?page\.tsx$/, '')
     entries.set(path, { url: `${BASE_URL}${path}`, changeFrequency: 'monthly', priority: 0.6 })
   }
+  const lastModifiedByPath: Record<string, string> = {
+    '/cli/search': '2027-01-01',
+    '/guides/co-search-fetch-web': '2027-01-01',
+    '/guides/google-search-cli': '2027-01-01',
+  }
   for (const { path, priority, changeFrequency } of pages) {
     entries.set(path, {
       url: `${BASE_URL}${path}`,
-      lastModified: '2026-09-03',
+      lastModified: lastModifiedByPath[path] ?? '2026-09-03',
       changeFrequency,
       priority,
     })
+  }
+  for (const [path, lastModified] of Object.entries(lastModifiedByPath)) {
+    const entry = entries.get(path)
+    if (entry) entries.set(path, { ...entry, lastModified })
   }
   // The eight homes list each other as alternates (hreflang), English as x-default.
   // Every target must be a real page.

@@ -24,6 +24,11 @@ export default function WebFetchPage() {
           markdownFilename="web-fetch.md"
         />
 
+        <p className="text-gray-700 mb-10">
+          To search the web or read a page as Markdown from the terminal, use the{' '}
+          <Link href="/cli/search">web search CLI for AI agents</Link>.
+        </p>
+
         {/* Quick Start */}
         <section className="mb-16">
           <div className="flex items-center gap-3 mb-8">

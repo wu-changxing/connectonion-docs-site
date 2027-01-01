@@ -3,9 +3,11 @@ title: "WebFetch：让 Python 智能体抓取网页 | ConnectOnion"
 description: "把 WebFetch() 作为 Agent 的工具传入，抓取、解析和分析网页，也可以把 web_fetch 复制到项目里自行修改。"
 heading: "WebFetch"
 lead: "让你的智能体能够抓取、解析和分析网页。"
-source: "cb4cf54aa5ed"
+source: "119013fb6b4e"
 anchors: ["quick-start","usage","option-1-import-directly","option-2-copy-and-customize","installation","low-level-methods","fetchurl","striptagshtml","gettitlehtml","getlinkshtml","getemailshtml","getsociallinkshtml","high-level-methods-llm-powered","analyzepageurl","getcontactinfourl","composing-functions","research-agent-example","api-reference","configuration","customizing"]
 ---
+
+若要在终端里搜索网页或把页面读成 Markdown，请用[面向 AI 智能体的网页搜索 CLI](/cli/search)。
 
 ## 快速开始
 

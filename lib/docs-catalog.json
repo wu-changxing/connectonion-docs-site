@@ -324,6 +324,26 @@
     "description": "Search the web from the terminal with co search and read any public page as Markdown with co fetch. Choose DuckDuckGo, your own key or paid search.",
     "path": "/guides/co-search-fetch-web"
   },
+  "/guides/google-search-cli": {
+    "title": "Google Search CLI: How to Search from the Terminal | ConnectOnion",
+    "description": "Search Google from the terminal for coding agents. Compare Gemini answers grounded in Google Search, Serper results, and free alternatives, with JSON examples.",
+    "path": "/guides/google-search-cli"
+  },
+  "/zh/guides/google-search-cli": {
+    "title": "Google 搜索 CLI：如何在终端中使用 Google 搜索",
+    "description": "为编程智能体在终端中使用 Google 搜索。对比基于 Google 搜索生成的 Gemini 回答、Serper 搜索结果和免费方案，并附 JSON 示例。",
+    "path": "/zh/guides/google-search-cli"
+  },
+  "/ja/guides/google-search-cli": {
+    "title": "Google検索CLI：ターミナルからGoogleで検索する方法",
+    "description": "コーディングエージェントのために、ターミナルからGoogleで検索できます。Google検索に基づくGeminiの回答、Serperの検索結果、無料の代替手段をJSONの例とともに比較します。",
+    "path": "/ja/guides/google-search-cli"
+  },
+  "/ko/guides/google-search-cli": {
+    "title": "Google 검색 CLI: 터미널에서 Google 검색하는 방법",
+    "description": "코딩 에이전트를 위해 터미널에서 Google을 검색하세요. Google 검색에 기반한 Gemini 답변, Serper 검색 결과, 무료 대안을 JSON 예시와 함께 비교합니다.",
+    "path": "/ko/guides/google-search-cli"
+  },
   "/guides/co-claude-run": {
     "title": "Run Claude Code from scripts with JSON output | ConnectOnion",
     "description": "co claude run sends one prompt to Claude Code and returns JSON with the result, cost and session ID. co claude lets you follow a session from a browser.",
@@ -978,8 +998,8 @@
     "path": "/guides/connectonion-vs-openai-agents-sdk"
   },
   "/cli/search": {
-    "title": "Web search CLI for AI agents (co search, co fetch) | ConnectOnion",
-    "description": "A web search CLI: search from the terminal and read any page as Markdown. Use Google-grounded answers with credits, or DuckDuckGo for free.",
+    "title": "Web Search CLI for AI Agents with JSON Output | ConnectOnion",
+    "description": "Search the web from the terminal and read pages as Markdown. Get Gemini answers grounded in Google Search or free DuckDuckGo results, as text or JSON.",
     "path": "/cli/search"
   },
   "/cli/slack": {

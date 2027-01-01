@@ -3,7 +3,7 @@ title: "ConnectOnion installieren und erste co-Befehle ausführen | ConnectOnion
 description: "Installiere das Python-Paket, führ co init aus und verbinde deinen KI-Agenten mit Gmail, einem Browser oder Chat-Apps. Die Einrichtung prüfst du im Terminal."
 heading: "Schnellstart"
 lead: "Sieh dir deine Umgebung an, verbinde Outlook und Gmail und nutze dann dieselben co-Befehle für Mail, Browser, Dateien und Chat."
-source: "134f4cf464f9"
+source: "af89a1b5b962"
 anchors: ["install","give-your-agent-an-identity","inspect-and-choose-your-environment","send-and-read-email","connect-gmail","connect-outlook","the-aha-moment-work-across-environments","drive-a-browser","chat-apps","use-it-from-claude-code-and-codex","chat-with-your-agent","find-other-commands","next"]
 ---
 
@@ -128,7 +128,7 @@ co --env-file ./.env outlook
 
 ## Der Aha-Moment: über Umgebungen hinweg arbeiten
 
-Wenn du die nötigen Dienste verbunden hast, stell dir vor, du bittest deinen Coding-Agenten: „Lies den Kontext aus meinem Telegram-Bot, sieh in der offiziellen Doku nach, bitte den Agenten eines Teammitglieds, eine erlaubte Prüfung auszuführen, und schick mir dann eine Zusammenfassung per E-Mail.“ Die sichtbaren Befehle wären `co telegram receive`, `co search` und `co fetch`, `co call` und zum Schluss `co email send` mit einem ausdrücklich genannten Empfänger.
+Wenn du die nötigen Dienste verbunden hast, stell dir vor, du bittest deinen Coding-Agenten: „Lies den Kontext aus meinem Telegram-Bot, sieh in der offiziellen Doku nach, bitte den Agenten eines Teammitglieds, eine erlaubte Prüfung auszuführen, und schick mir dann eine Zusammenfassung per E-Mail.“ Die sichtbaren Befehle wären `co telegram receive`, `co search` und `co fetch`, `co call` und zum Schluss `co email send` mit einem ausdrücklich genannten Empfänger. Für den Suchschritt siehe die [Websuche-CLI für KI-Agenten](/cli/search).
 
 ![Die Vorabversion von co search beantwortet in einem geprüften Lauf mit Quellen von GitHub und der Website, was ConnectOnion ist](https://www.connectonion.com/aha-search.gif)
 

@@ -3,9 +3,11 @@ title: "Web scraping en Python pour agents IA : WebFetch | ConnectOnion"
 description: "Passez WebFetch() comme outil d’Agent pour récupérer, parser et analyser des pages web, ou copiez web_fetch dans votre projet pour le personnaliser."
 heading: "WebFetch"
 lead: "Donnez à vos agents des capacités de web scraping. Récupérez, parsez et analysez des pages web."
-source: "cb4cf54aa5ed"
+source: "119013fb6b4e"
 anchors: ["quick-start","usage","option-1-import-directly","option-2-copy-and-customize","installation","low-level-methods","fetchurl","striptagshtml","gettitlehtml","getlinkshtml","getemailshtml","getsociallinkshtml","high-level-methods-llm-powered","analyzepageurl","getcontactinfourl","composing-functions","research-agent-example","api-reference","configuration","customizing"]
 ---
+
+Pour chercher sur le web ou lire une page en Markdown depuis le terminal, utilisez la [CLI de recherche web pour agents IA](/cli/search).
 
 ## Démarrage rapide
 
