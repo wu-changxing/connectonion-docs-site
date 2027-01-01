@@ -71,6 +71,8 @@
   "/guides/daily-email-summary-claude-code": "Resumen diario del correo",
   "/guides/meeting-notes-to-linear-issues": "De notas de reuniones a issues de Linear",
   "/guides/cli-for-ai-agents": "¿Sirve una CLI para un agente?",
+  "/guides/co-search-fetch-web": "Tutorial: buscar en la web",
+  "/guides/google-search-cli": "CLI de Google Search",
   "/cli": "Todos los comandos co",
   "/cli/init": "co init",
   "/cli/auth": "co auth",

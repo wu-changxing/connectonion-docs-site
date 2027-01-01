@@ -2,7 +2,7 @@
 title: "Websuche-CLI für KI-Agenten mit JSON-Ausgabe | ConnectOnion"
 description: "Suche im Terminal im Web und lies Seiten als Markdown. Du erhältst Gemini-Antworten auf Basis der Google-Suche oder kostenlose DuckDuckGo-Ergebnisse, als Text oder JSON."
 heading: "Websuche-CLI für KI-Agenten: co search und co fetch"
-source: "90534edf0d80"
+source: "8470d27048a5"
 anchors: ["install-and-sign-in","search-engines","co-search-query","co-fetch-url"]
 ---
 
@@ -34,6 +34,8 @@ co auth
 | `serper` | Organische Google-Ergebnisse | `SERPER_API_KEY` | Dein Serper-Schlüssel | Keiner. Eine ausdrücklich gewählte Engine weicht nicht aus. |
 | `brave` | Brave-Ergebnisse | `BRAVE_API_KEY` | Dein Brave-Schlüssel | Keiner. Eine ausdrücklich gewählte Engine weicht nicht aus. |
 | `ddg` | DuckDuckGo-HTML-Ergebnisse | Keine | Kostenlos, kein Schlüssel | Keiner. Eine ausdrücklich gewählte Engine weicht nicht aus. |
+
+`auto` stoppt bei der ersten Engine, die antwortet, auch wenn die Ergebnisliste leer ist, und versucht die nächste Engine nicht.
 
 `--json` gibt `{engine, answer, results:[{title,url,snippet}], notes}` aus. `co fetch URL` liest eine Seite als Markdown; `--prompt` / `-p` verbraucht Guthaben, `--max-chars` ist standardmäßig 20000, und `--json` steht bereit. Das ist kein offizielles Google-Werkzeug.
 

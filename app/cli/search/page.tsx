@@ -30,6 +30,8 @@ co auth
 | \`brave\` | Brave results | \`BRAVE_API_KEY\` | Your Brave key | None. Explicit engines do not fall back. |
 | \`ddg\` | DuckDuckGo HTML results | None | Free, no key | None. Explicit engines do not fall back. |
 
+\`auto\` stops at the first engine that answers, even with an empty result list, so it does not try the next engine.
+
 \`--json\` prints \`{engine, answer, results:[{title,url,snippet}], notes}\`. \`co fetch URL\` reads a page as Markdown; \`--prompt\` / \`-p\` uses credits, \`--max-chars\` defaults to 20000, and \`--json\` is available. This is not an official Google tool.
 
 For a walkthrough aimed at coding agents, see the [Google Search CLI for coding agents](/guides/google-search-cli).

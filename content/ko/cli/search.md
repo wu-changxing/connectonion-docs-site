@@ -2,7 +2,7 @@
 title: "AI 에이전트용 웹 검색 CLI: JSON 출력 | ConnectOnion"
 description: "터미널에서 웹을 검색하고 페이지를 마크다운으로 읽습니다. Google 검색에 근거한 Gemini 답변이나 무료 DuckDuckGo 결과를 텍스트 또는 JSON으로 받을 수 있습니다."
 heading: "AI 에이전트용 웹 검색 CLI: co search와 co fetch"
-source: "90534edf0d80"
+source: "8470d27048a5"
 anchors: ["install-and-sign-in","search-engines","co-search-query","co-fetch-url"]
 ---
 
@@ -34,6 +34,8 @@ co auth
 | `serper` | Google 일반 검색 결과 | `SERPER_API_KEY` | 본인 Serper 키 | 없음. 엔진을 지정하면 다른 엔진으로 넘어가지 않습니다. |
 | `brave` | Brave 결과 | `BRAVE_API_KEY` | 본인 Brave 키 | 없음. 엔진을 지정하면 다른 엔진으로 넘어가지 않습니다. |
 | `ddg` | DuckDuckGo HTML 결과 | 없음 | 무료, 키 불필요 | 없음. 엔진을 지정하면 다른 엔진으로 넘어가지 않습니다. |
+
+`auto`는 결과 목록이 비어 있어도 처음 응답한 엔진에서 멈추며, 다음 엔진은 시도하지 않습니다.
 
 `--json`은 `{engine, answer, results:[{title,url,snippet}], notes}`를 출력합니다. `co fetch URL`은 페이지를 마크다운으로 읽습니다. `--prompt` / `-p`는 크레딧을 쓰고, `--max-chars` 기본값은 20000이며 `--json`도 있습니다. Google 공식 도구가 아닙니다.
 

@@ -71,6 +71,8 @@
   "/guides/daily-email-summary-claude-code": "매일 이메일 요약",
   "/guides/meeting-notes-to-linear-issues": "회의록을 Linear 이슈로",
   "/guides/cli-for-ai-agents": "CLI가 에이전트에 맞을까?",
+  "/guides/co-search-fetch-web": "튜토리얼: 웹 검색",
+  "/guides/google-search-cli": "Google 검색 CLI",
   "/cli": "전체 co 명령어",
   "/cli/init": "co init",
   "/cli/auth": "co auth",

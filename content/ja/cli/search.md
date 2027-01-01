@@ -2,7 +2,7 @@
 title: "AI エージェント向け Web 検索 CLI：JSON 出力 | ConnectOnion"
 description: "ターミナルから Web を検索し、ページを Markdown で読めます。Google 検索に基づく Gemini の回答か、無料の DuckDuckGo の結果を、テキストまたは JSON で取得できます。"
 heading: "AI エージェント向け Web 検索 CLI：co search と co fetch"
-source: "90534edf0d80"
+source: "8470d27048a5"
 anchors: ["install-and-sign-in","search-engines","co-search-query","co-fetch-url"]
 ---
 
@@ -34,6 +34,8 @@ co auth
 | `serper` | Google の通常検索結果 | `SERPER_API_KEY` | 自分の Serper キー | なし。エンジンを指定した場合はフォールバックしません。 |
 | `brave` | Brave の結果 | `BRAVE_API_KEY` | 自分の Brave キー | なし。エンジンを指定した場合はフォールバックしません。 |
 | `ddg` | DuckDuckGo の HTML 結果 | なし | 無料、キー不要 | なし。エンジンを指定した場合はフォールバックしません。 |
+
+`auto` は、結果リストが空でも、最初に応答したエンジンで止まり、次のエンジンは試しません。
 
 `--json` は `{engine, answer, results:[{title,url,snippet}], notes}` を出します。`co fetch URL` はページを Markdown で読みます。`--prompt` / `-p` はクレジットを使い、`--max-chars` の標準は 20000、`--json` も使えます。これは Google の公式ツールではありません。
 

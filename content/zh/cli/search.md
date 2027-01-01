@@ -2,7 +2,7 @@
 title: "AI 智能体的网页搜索 CLI：JSON 输出 | ConnectOnion"
 description: "在终端里搜索网页，并把页面读成 Markdown。可以拿到基于 Google 搜索的 Gemini 回答，或免费的 DuckDuckGo 结果，输出文本或 JSON。"
 heading: "AI 智能体的网页搜索 CLI：co search 与 co fetch"
-source: "90534edf0d80"
+source: "8470d27048a5"
 anchors: ["install-and-sign-in","search-engines","co-search-query","co-fetch-url"]
 ---
 
@@ -34,6 +34,8 @@ co auth
 | `serper` | Google 自然搜索结果 | `SERPER_API_KEY` | 你自己的 Serper 密钥 | 无。指定引擎不会回退。 |
 | `brave` | Brave 结果 | `BRAVE_API_KEY` | 你自己的 Brave 密钥 | 无。指定引擎不会回退。 |
 | `ddg` | DuckDuckGo HTML 结果 | 无 | 免费，无需密钥 | 无。指定引擎不会回退。 |
+
+`auto` 会在第一个作出应答的引擎处停止，即使结果列表为空，也不会再试下一个引擎。
 
 `--json` 输出 `{engine, answer, results:[{title,url,snippet}], notes}`。`co fetch URL` 把页面读成 Markdown；`--prompt` / `-p` 会使用额度，`--max-chars` 默认 20000，也可以加 `--json`。这不是 Google 官方工具。
 
