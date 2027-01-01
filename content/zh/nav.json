@@ -235,6 +235,8 @@
   "/guides/gmail-to-telegram": "Gmail 通知发到 Telegram",
   "/guides/claude-code-send-email": "让 Claude Code 发邮件",
   "/guides/gmail-to-obsidian": "Gmail 邮件存进 Obsidian",
+  "/guides/google-drive-folder-size": "查 Google Drive 文件夹大小",
+  "/guides/gmail-find-emails-no-reply": "找出 Gmail 里没回复的邮件",
   "/guides/google-drive-command-line": "Google Drive 命令行",
   "/guides/google-calendar-command-line": "Google Calendar 命令行",
   "/guides/google-sheets-command-line": "Google Sheets 命令行",

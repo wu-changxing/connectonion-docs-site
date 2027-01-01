@@ -1007,6 +1007,24 @@ export const navigation = [
     section: 'Guides',
     keywords: ['gmail to obsidian', 'export gmail to markdown', 'save emails to obsidian', 'gmail obsidian integration'],
     prev: { href: '/guides/claude-code-send-email', title: 'Claude Code sends email' },
+    next: { href: '/guides/google-drive-folder-size', title: 'Google Drive folder size' }
+  },
+  {
+    title: 'Google Drive folder size',
+    href: '/guides/google-drive-folder-size',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['google drive folder size', 'google drive folder size check', 'google drive folder size checker', 'how to see folder size in google drive'],
+    prev: { href: '/guides/gmail-to-obsidian', title: 'Gmail to Obsidian' },
+    next: { href: '/guides/gmail-find-emails-no-reply', title: 'Gmail emails with no reply' }
+  },
+  {
+    title: 'Gmail emails with no reply',
+    href: '/guides/gmail-find-emails-no-reply',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['gmail find emails with no reply', 'gmail emails i have not replied to', 'gmail unanswered emails', 'gmail search no response'],
+    prev: { href: '/guides/google-drive-folder-size', title: 'Google Drive folder size' },
     next: { href: '/guides/daily-email-summary-claude-code', title: 'Daily email summary' }
   },
   {
@@ -1015,7 +1033,7 @@ export const navigation = [
     icon: HiOutlineEnvelope,
     section: 'Guides',
     keywords: ["email", "summary", "cron", "daily"],
-    prev: { href: '/guides/gmail-to-obsidian', title: 'Gmail to Obsidian' },
+    prev: { href: '/guides/gmail-find-emails-no-reply', title: 'Gmail emails with no reply' },
     next: { href: '/guides/meeting-notes-to-linear-issues', title: 'Meeting notes to Linear issues' }
   },
   {

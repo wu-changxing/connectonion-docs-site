@@ -3,7 +3,7 @@ title: "Gmail CLI：Claude Code・Codex 対応（co gmail）| ConnectOnion"
 description: "Google Cloud プロジェクトの設定が要らない Gmail CLI です。メールの閲覧、検索、下書き、送信、返信をターミナルから行えます。Claude Code や Codex に任せることもできます。"
 heading: "Gmail CLI（`co gmail`）"
 source: "0defe3aa7781"
-anchors: ["quick-start","setup","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions-184-candidate","human-output","using-it-from-an-agent","troubleshooting","see-also"]
+anchors: ["quick-start","setup","how-it-compares-with-other-gmail-command-line-tools","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions","human-output","using-it-from-an-agent","troubleshooting","see-also"]
 ---
 
 自分の Gmail アカウントのメールを、ターミナルから送受信します。エージェントが [Gmail ツール](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md)で使うのと同じ Gmail API へのアクセスを、コマンドとして使えます。
@@ -41,6 +41,22 @@ co auth google
 これで Google の OAuth の手続きが始まり、`GOOGLE_*` の認証情報（アクセストークン、リフレッシュトークン、スコープ、メール）が、選んだ env ファイルに保存されます。標準はグローバルの `~/.co/keys.env` です。別のファイルを明示するには `co --env-file /absolute/project/.env auth google` を使います。トークンは自動で更新されます。アクセストークンはコマンドを始めるたびに更新されるので、承認は一度で済みます。下書きの作成と編集には `gmail.modify` スコープが必要です。古いトークンにこのスコープがなければ、連携し直してください。
 
 求めるスコープについては、[Google 連携](../integrations/google.md)を参照してください。
+
+## ほかの Gmail コマンドラインツールとの比較
+
+`co gmail` には Google Cloud プロジェクトもアプリ パスワードも要りません。ブラウザで一度 Google にログインするだけです。表のほかのツールでは、プロジェクト、アプリ パスワード、トークンのいずれかを自分で用意します。
+
+| ツール | メールを読めるか | 最初に用意するもの | 向いている場合 |
+| --- | --- | --- | --- |
+| `co gmail` | 読める | ブラウザで `co auth google` | ターミナルや Claude Code、Codex で Gmail を使い、下書きを送る前に確認したい |
+| [`gwscli`](https://developers.google.com/workspace/guides/workspace-cli)、Google 公式の Workspace CLI | 読める | Google Cloud プロジェクトと OAuth クライアント | Google 自身のツールを使いたい |
+| [`gog`](https://github.com/openclaw/gogcli) | 読める | Google Cloud プロジェクトとデスクトップ用の OAuth クライアント | Google Workspace の大半を 1 つのコマンドで扱い、読み取り専用モードも使いたい |
+| [Himalaya](https://github.com/pimalaya/himalaya) | 読める | アプリ パスワード、または別のプログラムが渡すトークン | IMAP、JMAP、Microsoft Graph でほかのメールも読む |
+| [`msmtp`](https://marlam.de/msmtp/) | 読めない（送信だけ） | アプリ パスワード、または OAuth トークン | サーバーやスクリプトからメールを送るだけでよい |
+
+アプリ パスワードは、2 段階認証プロセスを有効にしたアカウントでしか使えません。また Google は[アプリ パスワードを推奨していません](https://support.google.com/accounts/answer/185833)。
+
+ほかのツールの説明は、それぞれの公式ドキュメント（2027 年 1 月 1 日に確認）によります。
 
 ## コマンド
 
@@ -124,7 +140,7 @@ Google ドキュメント、スプレッドシート、スライド、図形描�
 
 送信の前に、アカウントと下書きに結び付けた非公開の送信記録を、グローバルの `gmail-send-attempts/` ディレクトリに保存します。保存するのはハッシュと受領 ID で、メッセージの内容は保存しません。応答がはっきりしなかった場合、次の送信コマンドは、まず決定的に作られた Message-ID を調べます。Gmail がこのヘッダーを書き換えることがあるため、新しい送信では、確認済みの MIME に `X-ConnectOnion-Send-Attempt` も入れます。Message-ID が見つからなければ、送信の 5 分前以降の送信済みメッセージのメタデータを最大 100 件調べ、一致する送信記録ヘッダーがちょうど 1 件あることを求めます。結果に次のページがある、印が重複している、一致するものがない、のいずれかなら、結果は不確かなままで、再送はしません。このヘッダーのない古い送信記録も引き続き保護されますが、この代替手段は使えません。再試行を強制するために、その記録を削除しないでください。Gmail が下書きを消した後でも、確認済みの受領情報を返せることがあります。HTTP で明示的に拒否された場合は、後から意図して再試行できます。これは手元での再試行の保護で、ほかのクライアントやマシンも含めて、Gmail がちょうど 1 回だけ送ることを保証するものではありません。以前からある、1 回で送る send と reply の動作はこれとは別です。
 
-プロバイダーに残る印を使った代替手段は、`1.8.4a2` で提供され、安定版の `1.8.4` に含まれています（#1460）。プレビュー版の `1.8.4a1` は、Message-ID での検索だけを使います。実環境の受け入れ用スクリプトは、プロバイダーに保存された内容を確認し、受信トレイのラベルが見えたかどうかを別に報告します。メールボックスでの振り分けは送信の受領結果を変えません。また、SMTP で配信されたことの独立した証明にもなりません。
+実環境の受け入れ用スクリプトは、プロバイダーに保存された内容を確認し、受信トレイのラベルが見えたかどうかを別に報告します。メールボックスでの振り分けは送信の受領結果を変えません。また、SMTP で配信されたことの独立した証明にもなりません。
 
 ### `co gmail send <to> <subject> <message>`：すぐに送る
 
@@ -162,7 +178,7 @@ co gmail search "subject:meeting after:2026/07/01" -n 25
 
 ## パイプで使う
 
-### 構造化されたページとメールボックスの操作（1.8.4 候補版）
+### 構造化されたページとメールボックスの操作
 
 ```bash
 co gmail inbox --json
@@ -250,7 +266,7 @@ gmail.get_draft(draft["id"])
 - **`Draft has no attachment #N`** → `co gmail draft preview <draft>` を実行し、現在の添付一覧の番号を使います。
 - **受信者が Drive のリンクを開くとアクセス拒否になる** → 自分で Drive の共有設定を変えるか、`--link` の代わりに `--drive` でファイル自体を添付します。
 - **メッセージの一覧が使えない** → `co gmail inbox` で一覧を取り直し、完全な ID か新しいトークンを使います。アカウントが一致しないとき、別の一覧で代用することはできません。
-- **意図していたプロジェクトのアカウントが選ばれなくなった** → `co --env-file /absolute/project/.env gmail inbox` を使います。1.8.4 の実装では、標準でグローバルの設定を使います。[環境の移行](environment.md)を参照してください。
+- **意図していたプロジェクトのアカウントが選ばれなくなった** → `co --env-file /absolute/project/.env gmail inbox` を使います。標準ではグローバルの設定を使います。[環境の移行](environment.md)を参照してください。
 
 ## 関連項目
 

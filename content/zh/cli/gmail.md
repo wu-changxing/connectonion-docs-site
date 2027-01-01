@@ -3,7 +3,7 @@ title: "Gmail CLI：给 Claude Code、Codex 和脚本用（co gmail） | Connect
 description: "不用创建 Google Cloud 项目的 Gmail CLI。在终端里阅读、搜索、起草、发送和回复邮件，也可以交给 Claude Code 或 Codex 来做。"
 heading: "Gmail CLI（`co gmail`）"
 source: "0defe3aa7781"
-anchors: ["quick-start","setup","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions-184-candidate","human-output","using-it-from-an-agent","troubleshooting","see-also"]
+anchors: ["quick-start","setup","how-it-compares-with-other-gmail-command-line-tools","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions","human-output","using-it-from-an-agent","troubleshooting","see-also"]
 ---
 
 直接在终端里用你的 Gmail 账号收发邮件。它和 [Gmail 工具](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md)给智能体用的是同样的 Gmail API 权限，只是做成了命令。
@@ -41,6 +41,22 @@ co auth google
 这会打开 Google 的 OAuth 授权流程，并把 `GOOGLE_*` 凭据（访问令牌、刷新令牌、权限范围、邮箱）保存到选中的 env 文件，默认是全局的 `~/.co/keys.env`。要明确选择别的文件，请用 `co --env-file /absolute/project/.env auth google`。令牌会自动刷新：每条命令开始时都会更新访问令牌，所以只需要授权一次。创建和编辑草稿需要 `gmail.modify` 权限；如果旧令牌没有这项权限，请重新连接。
 
 会请求哪些权限，见 [Google 集成](../integrations/google.md)。
+
+## 和其他 Gmail 命令行工具对比
+
+`co gmail` 不需要 Google Cloud 项目，也不需要应用专用密码：在浏览器里登录一次 Google 就行。表里的其他工具需要你自己准备项目、应用专用密码或令牌。
+
+| 工具 | 能读邮件吗 | 先要准备什么 | 适合什么情况 |
+| --- | --- | --- | --- |
+| `co gmail` | 能 | 在浏览器里运行一次 `co auth google` | 想在终端里，或在 Claude Code、Codex 里用 Gmail，而且草稿发送前要先检查 |
+| [`gwscli`](https://developers.google.com/workspace/guides/workspace-cli)，Google 官方的 Workspace CLI | 能 | Google Cloud 项目和 OAuth 客户端 | 想用 Google 自己的工具 |
+| [`gog`](https://github.com/openclaw/gogcli) | 能 | Google Cloud 项目和桌面应用类型的 OAuth 客户端 | 想用一条命令管大部分 Google Workspace 应用，并且需要只读模式 |
+| [Himalaya](https://github.com/pimalaya/himalaya) | 能 | 应用专用密码，或另一个程序提供的令牌 | 还要通过 IMAP、JMAP 或 Microsoft Graph 读其他邮箱 |
+| [`msmtp`](https://marlam.de/msmtp/) | 不能，只能发送 | 应用专用密码，或 OAuth 令牌 | 服务器或脚本只需要发邮件 |
+
+应用专用密码只能用在开启了两步验证的账号上，而且 Google 说[不建议使用应用专用密码](https://support.google.com/accounts/answer/185833)。
+
+其他工具的说明来自它们各自的官方文档，查阅日期是 2027 年 1 月 1 日。
 
 ## 命令
 
@@ -124,7 +140,7 @@ Google 文档、表格、幻灯片和绘图的导出格式，和 `co gdrive get`
 
 提交之前，会先在全局的 `gmail-send-attempts/` 目录里保存一个私有的发送标记，范围限定于这个账号和这份草稿。它保存的是哈希和回执 ID，绝不保存邮件内容。如果响应不明确，再次运行发送命令时，会先按确定的 Message-ID 查找。Gmail 可能会改写这个邮件头，所以新的发送还会在检查过的 MIME 里带上 `X-ConnectOnion-Send-Attempt`。找不到 Message-ID 时，恢复流程会检查从提交前五分钟起的已发送邮件元数据，最多 100 条，并要求恰好有一条匹配的发送标记头。如果结果还有下一页、标记重复或没有匹配，结果就仍然是不确定，不会重发。没有这个邮件头的旧发送记录仍然受到保护，但不能使用这种备用查找。不要为了强制重试而删除这条记录。即使 Gmail 已经移除了草稿，也仍然可以返回已确认的回执。如果 HTTP 明确拒绝，之后可以有意再试一次。这只是本地的重试保护，并不代表 Gmail 能在其他客户端或机器之间保证恰好发送一次。现有的一次性 send/reply 仍然是另一套行为，不走这套机制。
 
-这种依靠服务商保留标记的备用查找在 `1.8.4a2` 里推出，并包含在稳定版 `1.8.4` 中，记录在 #1460。预览版 `1.8.4a1` 本身仍然只用 Message-ID 查找。实际验收脚本会核对服务商保存的内容，并单独报告有没有看到收件箱标签；邮件被分到哪个文件夹不影响发送回执，这也不是独立的 SMTP 送达证明。
+实际验收脚本会核对服务商保存的内容，并单独报告有没有看到收件箱标签；邮件被分到哪个文件夹不影响发送回执，这也不是独立的 SMTP 送达证明。
 
 ### `co gmail send <to> <subject> <message>`：立即发送
 
@@ -162,7 +178,7 @@ co gmail search "subject:meeting after:2026/07/01" -n 25
 
 ## 管道
 
-### 结构化分页与邮箱操作（1.8.4 候选版）
+### 结构化分页与邮箱操作
 
 ```bash
 co gmail inbox --json
@@ -250,7 +266,7 @@ gmail.get_draft(draft["id"])
 - **`Draft has no attachment #N`** → 运行 `co gmail draft preview <draft>`，使用当前清单里的编号。
 - **收件人打开云端硬盘链接时显示没有访问权限** → 请自己在云端硬盘里更改共享设置，或用 `--drive` 代替 `--link`，直接附上文件内容。
 - **邮件列表不可用** → 用 `co gmail inbox` 重新列出，再使用完整 ID 或新的列表 ID。账号不匹配时，不会改用别的列表。
-- **原本特意使用的项目账号不再被选中** → 使用 `co --env-file /absolute/project/.env gmail inbox`。1.8.4 的实现默认使用全局设置，见[环境迁移](environment.md)。
+- **原本特意使用的项目账号不再被选中** → 使用 `co --env-file /absolute/project/.env gmail inbox`。默认使用全局设置，见[环境迁移](environment.md)。
 
 ## 相关页面
 

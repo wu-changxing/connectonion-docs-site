@@ -234,6 +234,8 @@
   "/guides/gmail-to-telegram": "Gmail 알림을 Telegram으로",
   "/guides/claude-code-send-email": "Claude Code로 이메일 보내기",
   "/guides/gmail-to-obsidian": "Gmail을 Obsidian에 저장",
+  "/guides/google-drive-folder-size": "Google Drive 폴더 크기 확인",
+  "/guides/gmail-find-emails-no-reply": "답장 없는 Gmail 찾기",
   "/guides/google-drive-command-line": "Google Drive 명령줄",
   "/guides/google-calendar-command-line": "Google Calendar 명령줄",
   "/guides/google-sheets-command-line": "Google Sheets 명령줄",

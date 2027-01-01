@@ -339,6 +339,31 @@ const TERM_GUIDES_ZH: Guide[] = [
     updated: '2026-12-31',
     checked: '命令已对照 ConnectOnion 1.9.8 的帮助核对。',
   },
+  {
+    slug: 'gmail-download-all-attachments',
+    title: 'Gmail 批量下载附件：一条搜索，存进一个文件夹',
+    seoTitle: 'Gmail 批量下载附件：多封邮件一次下载 | ConnectOnion',
+    description: '不装浏览器插件，按发件人、日期或标签，一次下载多封 Gmail 邮件的附件。',
+    answer: '先用 `co gmail search` 找出邮件，再对每一封运行 `co gmail download --all`，附件都会存进同一个文件夹，Gmail 里的邮件不会改动，也不会变成已读。只有一封邮件的话，在 Gmail 里打开它，点附件旁边的“全部下载”就行。',
+    steps: [
+      { name: '登录，找出邮件', text: '还需要 `jq`，在 Mac 或 Linux 上运行。电脑要能连上 Gmail。把发件人和日期换成你要的，一次最多 500 封。', code: 'pip install connectonion\nco init\nco auth google\nco gmail search "has:attachment from:supplier.com after:2026/12/01" -n 500 --json > mail.json' },
+      { name: '先看会下载哪些邮件', text: '有不想要的，就把搜索写得更细。', code: 'jq -r \'.data.items[] | [.date, .from, .subject] | @tsv\' mail.json' },
+      { name: '下载', text: '重名的文件会自动编号，比如 `发票 (1).pdf`，不会互相覆盖。', code: 'mkdir -p attachments\njq -r \'.data.items[].id\' mail.json | while IFS= read -r id; do\n  co gmail download "$id" --all --to ./attachments < /dev/null\ndone' },
+      { name: '换成别的搜索', text: '| 想下载 | 搜索 |\n|---|---|\n| 某个季度的 PDF | `filename:pdf after:2026/10/01 before:2027/01/01` |\n| 贴了“发票”标签的邮件 | `has:attachment label:发票` |\n| 大附件 | `has:attachment larger:10M` |' },
+      { name: '检查有没有漏', text: '显示 `true`，说明超过了 500 封。把日期分成几段再下载。', code: 'jq .data.truncated mail.json' },
+      { name: '让 Claude Code 或 Codex 来做', text: '比如说：“把 12 月供应商邮件里的 PDF 都下载到 attachments，按供应商分文件夹，最后告诉我一共几个。”' },
+    ],
+    faq: [
+      ['为什么文件夹里有小图标？', '`--all` 也会存下邮件正文里的图片，比如签名里的图标。想把 PDF 单独放，运行 `mkdir -p pdfs && mv attachments/*.pdf pdfs/`。'],
+      ['有大小限制吗？', '一个文件最大 25 MB，一封邮件最多 100 MB。没存下来的文件，命令会写出名字。'],
+      ['邮件里的 Google Drive 链接会一起下载吗？', '不会，那不是附件。用 [`co gdrive`](/zh/cli/gdrive) 下载。'],
+      ['重复运行会怎样？', '会再下载一份，文件名后面多一个编号。'],
+    ],
+    related: [['Gmail 命令行', '/zh/cli/gmail'], ['Claude Code 接入 Gmail', '/zh/guides/claude-code-gmail'], ['Codex 接入 Gmail', '/zh/guides/codex-gmail']],
+    keywords: ['gmail 批量下载附件', 'gmail 下载所有附件', 'gmail 附件批量下载', 'gmail 多封邮件附件'],
+    updated: '2027-01-01',
+    checked: '命令已对照 ConnectOnion 1.9.8 的帮助核对。',
+  },
 ]
 
 export const GUIDES_ZH_TERMS: Record<string, Guide> = Object.fromEntries(TERM_GUIDES_ZH.map((g) => [g.slug, g]))

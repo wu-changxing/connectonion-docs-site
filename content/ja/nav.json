@@ -236,6 +236,8 @@
   "/guides/gmail-to-telegram": "Gmail の通知を Telegram に",
   "/guides/claude-code-send-email": "Claude Code でメールを送る",
   "/guides/gmail-to-obsidian": "Gmail を Obsidian に保存",
+  "/guides/google-drive-folder-size": "Google ドライブのフォルダ容量",
+  "/guides/gmail-find-emails-no-reply": "返信のない Gmail を探す",
   "/guides/google-drive-command-line": "Google Drive のコマンドライン",
   "/guides/google-calendar-command-line": "Google Calendar のコマンドライン",
   "/guides/google-sheets-command-line": "Google Sheets のコマンドライン",
