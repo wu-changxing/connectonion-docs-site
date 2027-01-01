@@ -1,4 +1,5 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
+import { slackMarkdown } from '../../../lib/cli-whatsapp-links'
 
 export const metadata = {
   "title": "Slack CLI: read, search and reply (co slack) | ConnectOnion",
@@ -9,5 +10,5 @@ export const metadata = {
 }
 
 export default function Page() {
-  return <ReleaseCliGuide name="slack" />
+  return <ReleaseCliGuide name="slack" transformMarkdown={slackMarkdown} />
 }

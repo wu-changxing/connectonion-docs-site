@@ -252,9 +252,9 @@ export const TERM_GUIDES: Guide[] = [
   {
     slug: "send-whatsapp-message-command-line",
     title: "How to send a WhatsApp message from the command line",
-    seoTitle: "WhatsApp CLI: Send a Message from Linux or Mac Terminal | ConnectOnion",
-    description: "Send WhatsApp messages and files from a Linux or Mac terminal with co whatsapp, or use Meta's Cloud API. What each can do, and the ban risk.",
-    answer: "`co whatsapp send` sends a message from a linked WhatsApp number. **Ban risk:** `co whatsapp` is an unofficial client that links your computer through neonize and whatsmeow, the same mechanism as WhatsApp Web. WhatsApp's terms do not cover this. Automated use of the consumer client is against the Business Messaging Policy, and Meta bans numbers for it. Use only a dedicated number. For messages to customers, use Meta's WhatsApp Cloud API.",
+    seoTitle: "Send a WhatsApp Message from the Terminal | ConnectOnion",
+    description: "Send a WhatsApp message from the Linux, Mac or Windows command line. Send text, photos and files, pipe in script output, and message groups by chat ID.",
+    answer: "`co whatsapp send` sends a message from a linked WhatsApp number. See the [WhatsApp CLI](/cli/whatsapp) for the full command list. **Ban risk:** `co whatsapp` is an unofficial client that links your computer through neonize and whatsmeow, the same mechanism as WhatsApp Web. WhatsApp's terms do not cover this. Automated use of the consumer client is against the Business Messaging Policy, and Meta bans numbers for it. Use only a dedicated number. For messages to customers, use Meta's WhatsApp Cloud API.",
     article: {"faq": "FAQ", "related": "Related"},
     steps: [
       {"name": "1. Choose the account", "text": "| | `co whatsapp` | WhatsApp Cloud API |\n|---|---|---|\n| Number | A dedicated number you link by QR code | A business number registered with Meta |\n| Groups people made | Yes | No |\n| First message to somebody | Any text | A template Meta approved |\n| Allowed by WhatsApp | No, risk of a ban | Yes |"},
@@ -262,7 +262,7 @@ export const TERM_GUIDES: Guide[] = [
       {"name": "3. Link the dedicated number", "text": "On the phone, open Settings, Linked devices, Link a device, and scan the QR code. If you can't see this terminal, use `--phone` with the dedicated number to link by pairing code. Leave the listener running and open a second terminal for the next steps.\n\n```bash\nco whatsapp listen\n# or:\nco whatsapp listen --phone +61412345678\n```"},
       {"name": "4. Check the recipient", "text": "`lookup` says whether a number is on WhatsApp. The person is not notified.\n\n```bash\nco whatsapp lookup +61412345678\n```"},
       {"name": "5. Send text, a photo or a file", "text": "Each command below sends immediately, with no confirmation prompt, and prints the new message ID. Use a full phone number with its country code, a saved contact name or a chat ID. For a group, run `co whatsapp chats` and copy the group's ID, which ends in `@g.us`. The list contains the chats this inbox has seen.\n\n```bash\nco whatsapp chats\nco whatsapp send +61412345678 \"The backup finished\"\nco whatsapp send 1203630000000@g.us \"The backup finished\"\nco whatsapp send +61412345678 --file report.pdf\nco whatsapp send +61412345678 --image chart.png \"Today's chart\"\n```\n\n`--file` sends a document of up to 100 MB. `--image` sends a JPEG, PNG or WebP picture of up to 16 MB. Add `--plain` to send the text exactly as typed, without interpreting Markdown. Text omitted after a recipient is read from standard input, so you can pipe a notification into the command. In a script, use a fixed recipient that you have already checked, and make sure a failed or repeated job won't send unwanted messages.\n\n```bash\necho \"Deploy finished\" | co whatsapp send 1203630000000@g.us\n```"},
-      {"name": "6. Send to a group by name (preview 1.9.9a12 only)", "text": "Sending to a group by its name is available only in the **preview**, checked on 1.9.9a12. Stable 1.9.8.post1 needs the group's chat ID, as shown above. To try the preview, install it in a separate Python environment:\n\n```bash\npip install --pre 'connectonion[whatsapp]'\nco whatsapp group ls --search onboarding\nco whatsapp send \"Acme onboarding\" \"The files are ready\"\n```\n\nSee the [stable command table](/cli/whatsapp#stable-commands-198post1) for the full set of commands."},
+      {"name": "6. Send to a group by name (preview 1.9.9a12 only)", "text": "Sending to a group by its name is available only in the **preview**, checked on 1.9.9a12. Stable 1.9.8.post1 needs the group's chat ID, as shown above. To try the preview, install it in a separate Python environment:\n\n```bash\npip install --pre 'connectonion[whatsapp]'\nco whatsapp group ls --search onboarding\nco whatsapp send \"Acme onboarding\" \"The files are ready\"\n```\n\nSee the [WhatsApp command-line reference](/cli/whatsapp#stable-commands-198post1) for the full set of commands."},
     ],
     faq: [
       ["Can I use my personal number?", "Use a dedicated number instead. The linked device sees every chat on that number, and Meta can ban the number."],
@@ -272,14 +272,14 @@ export const TERM_GUIDES: Guide[] = [
       ["What was checked for this guide?", "The commands were checked against the help text of stable ConnectOnion 1.9.8.post1 and preview 1.9.9a12 on Linux. No WhatsApp account was linked and no message was sent."],
     ],
     related: [
-      ["co whatsapp reference", "/cli/whatsapp"],
+      ["WhatsApp command-line reference", "/cli/whatsapp"],
       ["Claude Code and WhatsApp", "/guides/claude-code-whatsapp"],
       ["Connect an AI agent to WhatsApp", "/guides/ai-agent-whatsapp"],
       ["Send a Telegram message from the command line", "/guides/send-telegram-message-command-line"],
     ],
     checked: "Commands checked against the help text of ConnectOnion 1.9.8.post1 and preview 1.9.9a12.",
-    keywords: ['whatsapp cli', 'send whatsapp message from command line', 'whatsapp command line linux', 'whatsapp cli linux'],
-    updated: '2026-12-30',
+    keywords: ['send whatsapp message from command line', 'whatsapp command line linux', 'whatsapp message from terminal'],
+    updated: '2027-01-01',
   },
 
   {

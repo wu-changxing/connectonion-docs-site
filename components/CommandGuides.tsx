@@ -7,7 +7,7 @@ import { ui } from '../lib/ui'
 
 /** Under a command's reference: the guides that use it. A translated page lists only guides in its language. */
 export function CommandGuides({ name, locale = 'en' }: { name: string; locale?: Locale }) {
-  const guides = guidesForCommand(name, locale === 'en' ? 8 : 100)
+  const guides = guidesForCommand(name, locale === 'en' ? (name === 'whatsapp' ? 12 : 8) : 100)
     .map(({ slug, title }) => ({ slug, title, href: localizeHref(`/guides/${slug}`, locale) }))
     .filter(({ slug, href }) => locale === 'en' || href !== `/guides/${slug}`)
     .slice(0, 8)

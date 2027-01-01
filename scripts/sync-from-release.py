@@ -12,7 +12,10 @@ PyPI published, never from main: main carries features nobody can install yet.
 
 What it copies, from the tag:
 - docs/cli/<name>.md -> public/cli/<name>.md, for every page this site already
-  publishes (a new framework page is listed, not published: some are internal)
+  publishes (a new framework page is listed, not published: some are internal).
+  Site-owned pages in SITE_OWNED_CLI are skipped: this site rewrote them, and a
+  re-sync must not undo that. Copy the same text into the framework file before
+  removing a name from that set.
 - connectonion/cli/commands/wiki_help.md -> public/cli/wiki-help.md when the
   tag still contains it, keeping this site's own introduction above the first
   `## ` heading. New REM previews no longer ship this stable-channel file.
@@ -36,6 +39,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 OLDEST = (1, 8, 8)
+# public/cli/whatsapp.md is the site's WhatsApp CLI page, not a verbatim copy.
+SITE_OWNED_CLI = {"whatsapp.md"}
 
 
 def version_key(name: str):
@@ -77,7 +82,9 @@ def main() -> int:
     for path, data in src.items():
         if path.startswith("docs/cli/") and path.count("/") == 2 and path.endswith(".md"):
             target = SITE / "public/cli" / Path(path).name
-            if target.exists():
+            if Path(path).name in SITE_OWNED_CLI:
+                print(f"kept site-owned {target.relative_to(SITE)}")
+            elif target.exists():
                 write(target, data, changed)
             else:
                 unpublished.append(path)
