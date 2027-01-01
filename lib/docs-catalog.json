@@ -1807,6 +1807,16 @@
     "description": "Label an email in Gmail, run one script, and it becomes a note in your vault with its subject, sender and date.",
     "path": "/guides/gmail-to-obsidian"
   },
+  "/guides/google-drive-folder-size": {
+    "title": "Google Drive Folder Size: Check a Folder and Its Subfolders | ConnectOnion",
+    "description": "A short script adds up every file in a Drive folder and shows which subfolder takes the most space.",
+    "path": "/guides/google-drive-folder-size"
+  },
+  "/guides/gmail-find-emails-no-reply": {
+    "title": "Find Gmail Emails with No Reply, in Both Directions | ConnectOnion",
+    "description": "Two commands list the Gmail conversations that nobody has answered: the ones that wait for you, and the ones where you wrote last.",
+    "path": "/guides/gmail-find-emails-no-reply"
+  },
   "/zh/guides/wechat-group-summary": {
     "title": "微信群聊总结 AI：用 Claude Code、Codex 整理群消息 | ConnectOnion",
     "description": "几百条群消息，让 Claude Code 或 Codex 整理成决定、待办和没人回的问题。只读 Mac 上的聊天记录，不往群里发消息。",
@@ -1876,6 +1886,11 @@
     "title": "Telegram 群 ID 怎么获取：用自己的机器人查 chat ID | ConnectOnion",
     "description": "把机器人拉进群，发一条命令，终端里就能看到群 ID。附私聊、群和频道 ID 的区别。",
     "path": "/zh/guides/telegram-bot-get-chat-id"
+  },
+  "/zh/guides/gmail-download-all-attachments": {
+    "title": "Gmail 批量下载附件：多封邮件一次下载 | ConnectOnion",
+    "description": "不装浏览器插件，按发件人、日期或标签，一次下载多封 Gmail 邮件的附件。",
+    "path": "/zh/guides/gmail-download-all-attachments"
   },
   "/guides/claude-code-whatsapp": {
     "title": "Claude Code WhatsApp CLI: Read and Reply to Messages | ConnectOnion",
