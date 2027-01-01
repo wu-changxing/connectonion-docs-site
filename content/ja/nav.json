@@ -73,6 +73,8 @@
   "/guides/daily-email-summary-claude-code": "毎日のメール要約",
   "/guides/meeting-notes-to-linear-issues": "会議メモから Linear の issue を作る",
   "/guides/cli-for-ai-agents": "その CLI はエージェントで使える？",
+  "/guides/co-search-fetch-web": "チュートリアル：ウェブを検索する",
+  "/guides/google-search-cli": "Google検索CLI",
   "/cli": "co コマンド一覧",
   "/cli/init": "co init",
   "/cli/auth": "co auth",

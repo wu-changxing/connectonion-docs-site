@@ -97,6 +97,10 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
         "/zh/cli/whatsapp"
       ],
       [
+        "面向编程智能体的 Google 搜索 CLI",
+        "/zh/guides/google-search-cli"
+      ],
+      [
         "全部 co 命令",
         "/zh/cli"
       ]
@@ -208,6 +212,10 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
         "/ja/cli/whatsapp"
       ],
       [
+        "コーディングエージェント向け Google 検索 CLI",
+        "/ja/guides/google-search-cli"
+      ],
+      [
         "co コマンド一覧",
         "/ja/cli"
       ]
@@ -317,6 +325,10 @@ export const CLI_VS_MCP_I18N: Record<'zh' | 'ja' | 'ko', Guide> = {
       [
         "WhatsApp CLI",
         "/ko/cli/whatsapp"
+      ],
+      [
+        "코딩 에이전트용 Google 검색 CLI",
+        "/ko/guides/google-search-cli"
       ],
       [
         "모든 co 명령",

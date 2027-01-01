@@ -72,6 +72,8 @@
   "/guides/daily-email-summary-claude-code": "每日邮件摘要",
   "/guides/meeting-notes-to-linear-issues": "把会议笔记变成 Linear issue",
   "/guides/cli-for-ai-agents": "CLI 适合智能体用吗？",
+  "/guides/co-search-fetch-web": "教程：搜索网页",
+  "/guides/google-search-cli": "Google 搜索 CLI",
   "/cli": "全部 co 命令",
   "/cli/init": "co init",
   "/cli/auth": "co auth",

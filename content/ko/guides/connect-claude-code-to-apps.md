@@ -3,7 +3,7 @@ title: "Claude Code 앱 연동: CLI로 연결하는 방법 | ConnectOnion"
 description: "클로드 코드(Claude Code)에 Gmail, Slack, Notion, YouTube 등을 다루는 명령줄 하나를 연결하세요. co를 설치하고 스킬을 링크한 다음, 믿을 수 있는 명령만 허용하면 됩니다."
 heading: "Claude Code를 Gmail, Slack, Notion 등의 앱에 연결하는 방법"
 lead: "Claude Code에 Gmail, Slack, Notion, YouTube 등을 다루는 명령줄 하나를 연결하세요. co를 설치하고 스킬을 링크한 다음, 믿을 수 있는 명령만 허용하면 됩니다."
-source: "709505c05595"
+source: "75c744d19a79"
 anchors: ["install-co-and-link-its-skills","connect-an-app","ask-in-plain-words","allow-reading-keep-approval-for-sending","run-it-without-a-person","faq","do-i-need-an-mcp-server","can-claude-code-send-email-without-asking-me","does-this-use-my-claude-subscription","does-it-work-in-the-claude-app-or-on-claudeai","related"]
 ---
 
@@ -78,5 +78,6 @@ Claude Code는 평소처럼 내 Claude 계정을 씁니다. 대부분의 `co` �
 - [Claude Code·Codex Gmail 연동](/guides/claude-code-gmail)
 - [MCP 서버 없이 Claude Code·Codex Slack 연동하기](/guides/claude-code-slack)
 - [Codex에 앱 연결하기](/guides/connect-codex-to-apps)
+- [코딩 에이전트용 Google 검색 CLI](/ko/guides/google-search-cli)
 
 2026-12-22 업데이트. 스크린샷은 Mac의 ConnectOnion 1.9.9a5에서 찍었습니다. 명령어는 안정 버전 1.9.8의 도움말과 대조해 확인했습니다.

@@ -3,7 +3,7 @@ title: "Instalar ConnectOnion y ejecutar tus primeros comandos co | ConnectOnion
 description: "Instala el paquete de Python, ejecuta co init y conecta tu agente de IA con Gmail, un navegador o apps de chat. Comprueba la configuración desde tu terminal."
 heading: "Inicio rápido"
 lead: "Revisa tu entorno, conecta Outlook y Gmail, y usa los mismos comandos co para el correo, el navegador, los archivos y el chat."
-source: "134f4cf464f9"
+source: "af89a1b5b962"
 anchors: ["install","give-your-agent-an-identity","inspect-and-choose-your-environment","send-and-read-email","connect-gmail","connect-outlook","the-aha-moment-work-across-environments","drive-a-browser","chat-apps","use-it-from-claude-code-and-codex","chat-with-your-agent","find-other-commands","next"]
 ---
 
@@ -128,7 +128,7 @@ co --env-file ./.env outlook
 
 ## El momento en que todo encaja: trabajar entre entornos
 
-Cuando hayas conectado los servicios que necesitas, imagina que le pides a tu agente de programación: "Lee el contexto de mi bot de Telegram, consulta la documentación oficial, pídele al agente de alguien de mi equipo que ejecute una comprobación permitida y luego envíame un resumen por correo". Los comandos visibles serían `co telegram receive`, `co search` y `co fetch`, `co call` y, por último, `co email send` con un destinatario explícito.
+Cuando hayas conectado los servicios que necesitas, imagina que le pides a tu agente de programación: "Lee el contexto de mi bot de Telegram, consulta la documentación oficial, pídele al agente de alguien de mi equipo que ejecute una comprobación permitida y luego envíame un resumen por correo". Los comandos visibles serían `co telegram receive`, `co search` y `co fetch`, `co call` y, por último, `co email send` con un destinatario explícito. Para el paso de búsqueda, consulta la [CLI de búsqueda web para agentes de IA](/cli/search).
 
 ![Una vista previa verificada de co search contesta qué es ConnectOnion con fuentes de GitHub y del sitio web](https://www.connectonion.com/aha-search.gif)
 

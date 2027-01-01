@@ -2,11 +2,13 @@
 title: "co proxy : prêter sa connexion Internet à un agent | ConnectOnion"
 description: "Partagez la connexion Internet de cet ordinateur avec un agent que vous autorisez, pour qu’il navigue depuis votre réseau."
 heading: "co proxy"
-source: "04879dfb78a3"
+source: "06b8fb7cd0c6"
 anchors: ["how-it-connects","what-gets-shared-and-what-does-not","dns-and-the-two-decisions","options","security","verified"]
 ---
 
 Prêtez la connexion Internet de cet ordinateur à un agent que vous autorisez.
+
+Si l’agent distant n’a besoin que de résultats de recherche ou d’une page en Markdown, utilisez la [CLI de recherche web pour agents IA](/cli/search) plutôt qu’une session de navigateur complète.
 
 Un navigateur qui tourne sur un serveur accède à Internet depuis une adresse de centre de données. En partageant votre connexion, vous faites partir son trafic d’*ici* :
 

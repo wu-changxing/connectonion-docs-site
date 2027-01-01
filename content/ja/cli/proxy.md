@@ -2,11 +2,13 @@
 title: "co proxy：エージェントに回線を貸す | ConnectOnion"
 description: "許可したエージェントに、このコンピュータのインターネット接続を共有します。エージェントは、あなたのネットワークから Web を閲覧できます。"
 heading: "co proxy"
-source: "04879dfb78a3"
+source: "06b8fb7cd0c6"
 anchors: ["how-it-connects","what-gets-shared-and-what-does-not","dns-and-the-two-decisions","options","security","verified"]
 ---
 
 このコンピュータのインターネット接続を、許可したエージェントに貸します。
+
+リモートのエージェントが検索結果やページの Markdown だけを必要とするなら、ブラウザ全体のセッションではなく [AI エージェント向け Web 検索 CLI](/cli/search) を使います。
 
 サーバーで動くブラウザは、データセンターのアドレスからインターネットに出ます。接続を共有すると、その通信は代わりに*ここ*から出ていきます。
 

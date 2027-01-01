@@ -8,6 +8,8 @@ anchors: ["quick-start","why","which-tier-travels","commands","co-skills-discove
 
 扫描你各个 AI 编程智能体（Claude Code、Codex、Cursor、Kiro）里的技能文件，把想要的导入 `~/.co/skills/`，让 ConnectOnion 也能使用。
 
+如果技能要求智能体搜索网页，可以运行[面向 AI 智能体的网页搜索 CLI](/cli/search)。
+
 ## 快速开始
 
 ```bash

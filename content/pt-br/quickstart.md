@@ -3,7 +3,7 @@ title: "Instalar o ConnectOnion e usar os primeiros comandos co | ConnectOnion"
 description: "Instale o pacote Python, execute co init e conecte seu agente de IA ao Gmail, a um navegador ou a apps de chat. Verifique a configuração pelo terminal."
 heading: "Início rápido"
 lead: "Inspecione seu ambiente, conecte o Outlook e o Gmail e use os mesmos comandos co para e-mail, navegador, arquivos e chat."
-source: "134f4cf464f9"
+source: "af89a1b5b962"
 anchors: ["install","give-your-agent-an-identity","inspect-and-choose-your-environment","send-and-read-email","connect-gmail","connect-outlook","the-aha-moment-work-across-environments","drive-a-browser","chat-apps","use-it-from-claude-code-and-codex","chat-with-your-agent","find-other-commands","next"]
 ---
 
@@ -128,7 +128,7 @@ co --env-file ./.env outlook
 
 ## O momento "uau": trabalhe entre ambientes
 
-Depois de conectar os serviços de que precisa, imagine pedir ao seu agente de código: “Leia o contexto do meu bot do Telegram, consulte a documentação oficial, peça ao agente de um colega que execute uma verificação permitida e depois me mande um resumo por e-mail.” Os comandos visíveis seriam `co telegram receive`, `co search` e `co fetch`, `co call` e, por fim, `co email send` com um destinatário explícito.
+Depois de conectar os serviços de que precisa, imagine pedir ao seu agente de código: “Leia o contexto do meu bot do Telegram, consulte a documentação oficial, peça ao agente de um colega que execute uma verificação permitida e depois me mande um resumo por e-mail.” Os comandos visíveis seriam `co telegram receive`, `co search` e `co fetch`, `co call` e, por fim, `co email send` com um destinatário explícito. Para a etapa de busca, veja a [CLI de busca na web para agentes de IA](/cli/search).
 
 ![Uma demonstração verificada do co search responde o que é o ConnectOnion, com fontes do GitHub e do site](https://www.connectonion.com/aha-search.gif)
 

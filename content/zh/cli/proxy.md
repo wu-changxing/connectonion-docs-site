@@ -2,11 +2,13 @@
 title: "co proxy：把这台电脑的网络借给智能体 | ConnectOnion"
 description: "把这台电脑的网络连接共享给你授权的智能体，让它从你的网络访问网页。"
 heading: "co proxy"
-source: "04879dfb78a3"
+source: "06b8fb7cd0c6"
 anchors: ["how-it-connects","what-gets-shared-and-what-does-not","dns-and-the-two-decisions","options","security","verified"]
 ---
 
 把这台电脑的网络连接借给你授权的智能体。
+
+如果远程智能体只需要搜索结果或把页面读成 Markdown，请用[面向 AI 智能体的网页搜索 CLI](/cli/search)，不必开完整的浏览器会话。
 
 在服务器上运行的浏览器，是从数据中心的地址访问互联网的。共享你的连接之后，它的流量就会从*这里*发出：
 

@@ -2,11 +2,13 @@
 title: "Alle co-Befehle: das Agent-CLI-Harness | ConnectOnion"
 description: "Alle 42 co-Befehle mit ihren Unterbefehlen, erzeugt aus co commands: Gmail, Outlook, WhatsApp, Telegram, Discord, ein echter Browser, Drive, SSH zu deinen Servern, Claude Code und mehr."
 heading: "Alle co-Befehle"
-source: "4846bdc0c2ef"
+source: "8fb4a8d2405b"
 anchors: ["identity-amp-account","mail-amp-calendar","chat-apps","browser-amp-network","files-amp-media","coding-agents-amp-memory","build-amp-test","run-amp-ship"]
 ---
 
 ConnectOnion ist das Agent-CLI-Harness: 42 Hauptbefehle mit einem gemeinsamen Präfix, `co`. Diese Seite wird aus `co commands` in Version 1.8.8 erzeugt. Von dort stammen auch die Kurzbeschreibungen, hier übersetzt. Mit `co commands` siehst du dieselbe Liste in deinem Terminal, und an jeden Befehl kannst du `--help` anhängen.
+
+Um aus einem Skript oder Agenten im Web zu suchen oder eine Seite als Markdown zu lesen, nutze die [Websuche-CLI für KI-Agenten](/cli/search).
 
 ```bash
 pip install connectonion

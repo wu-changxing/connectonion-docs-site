@@ -2,11 +2,13 @@
 title: "co 명령어 전체 목록: 에이전트 CLI 하네스 | ConnectOnion"
 description: "co commands 출력으로 만든 co 명령어 42개와 하위 명령어 목록입니다. Gmail, Outlook, WhatsApp, Telegram, Discord, 실제 브라우저, Drive, 서버 SSH, Claude Code 등을 다룹니다."
 heading: "전체 co 명령어"
-source: "4846bdc0c2ef"
+source: "8fb4a8d2405b"
 anchors: ["identity-amp-account","mail-amp-calendar","chat-apps","browser-amp-network","files-amp-media","coding-agents-amp-memory","build-amp-test","run-amp-ship"]
 ---
 
 ConnectOnion은 에이전트 CLI 하네스입니다. `co`로 시작하는 최상위 명령어가 42개 있습니다. 이 페이지는 1.8.8의 `co commands`로 생성했고, 요약도 그 출력을 그대로 옮긴 것입니다. 터미널에서 `co commands`를 실행하면 같은 목록을 볼 수 있고, 어떤 명령어든 `--help`를 붙이면 자세한 설명이 나옵니다.
+
+스크립트나 에이전트에서 웹을 검색하거나 페이지를 마크다운으로 읽으려면 [AI 에이전트용 웹 검색 CLI](/cli/search)를 쓰세요.
 
 ```bash
 pip install connectonion

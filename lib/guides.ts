@@ -21,6 +21,7 @@ import { AGENTS_TUTORIALS } from './guides-tutorials-agents'
 import { deepSeekEn } from './guides-deepseek'
 import { AGENT_GUIDES } from './guides-agents'
 import { TOOLS_TUTORIALS } from './guides-tutorials-tools'
+import { GOOGLE_SEARCH_CLI } from './guides-google-search-cli'
 import { MATRIX_GUIDES } from './guides-matrix'
 import { APP_GUIDES } from './guides-apps'
 import { AUTOMATE_TUTORIALS } from './guides-tutorials-automate'
@@ -700,6 +701,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
   deepSeekEn,
   ...MATRIX_GUIDES,
   ...TOOLS_TUTORIALS,
+  GOOGLE_SEARCH_CLI,
   ...NOTION_EN,
   ...WORKSPACE_EN,
   ...AUTOMATE_TUTORIALS,
@@ -801,6 +803,7 @@ print(agent.input("Check INV-42. Has it been paid in full?"))`,
       ["Headless agents and the invoice test", "/guides/headless-agents"],
       ["co mcp", "/cli/mcp"],
       ["WhatsApp CLI", "/cli/whatsapp"],
+      ["Google Search CLI for coding agents", "/guides/google-search-cli"],
       ["All co commands", "/cli"],
     ],
     keywords: ['ConnectOnion vs MCP', 'CLI vs MCP', 'MCP context window', 'MCP token cost', 'co mcp', 'progressive disclosure', 'Claude Code MCP'],

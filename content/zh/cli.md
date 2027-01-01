@@ -2,11 +2,13 @@
 title: "全部 co 命令：智能体的 CLI 工具集 | ConnectOnion"
 description: "全部 42 条 co 命令和子命令，由 co commands 生成：Gmail、Outlook、WhatsApp、Telegram、Discord、真实浏览器、云端硬盘、SSH 连接你的服务器、Claude Code 等。"
 heading: "全部 co 命令"
-source: "4846bdc0c2ef"
+source: "8fb4a8d2405b"
 anchors: ["identity-amp-account","mail-amp-calendar","chat-apps","browser-amp-network","files-amp-media","coding-agents-amp-memory","build-amp-test","run-amp-ship"]
 ---
 
 ConnectOnion 是智能体的 CLI 工具集：42 条顶层命令，统一以 `co` 开头。这一页根据 1.8.8 上 `co commands` 的输出生成，说明一栏译自原文。在终端运行 `co commands` 可以看到同一份清单，在任意命令后面加 `--help` 可以看它的帮助。
+
+若要从脚本或智能体搜索网页、或把页面读成 Markdown，请用[面向 AI 智能体的网页搜索 CLI](/cli/search)。
 
 ```bash
 pip install connectonion

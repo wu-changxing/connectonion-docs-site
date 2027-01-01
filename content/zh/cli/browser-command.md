@@ -2,11 +2,13 @@
 title: "给 AI 智能体用的浏览器自动化 CLI（co browser） | ConnectOnion"
 description: "给 AI 智能体一个真实、已登录的浏览器：手动登录一次（包括 2FA），之后直接调用函数，或用引号交代一个浏览器任务。默认免费使用系统 Chrome。"
 heading: "浏览器自动化 CLI（`co browser`）"
-source: "900213c093c4"
+source: "0a07c91d0005"
 anchors: ["quick-start-60-seconds","choosing-the-browser-engine","the-wtf-browser-in-applications-macos","why-use-this","how-it-works","how-a-command-is-dispatched","discovering-functions","common-functions","screenshots","scripting","sharing-the-browser-with-other-agents","headless-vs-gui","natural-language-agent","installation","sessions-amp-profile","importing-logins-from-chrome","error-messages","troubleshooting","see-also"]
 ---
 
 在 shell 里操作一个真实的浏览器：可以直接调用浏览器函数，也可以把任务交给 AI 智能体。
+
+如果只需要搜索结果或把页面读成 Markdown，请用[面向 AI 智能体的网页搜索 CLI](/cli/search)，不必打开浏览器。
 
 ## 快速开始（60 秒）
 

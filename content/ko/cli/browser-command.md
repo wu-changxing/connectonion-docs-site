@@ -2,11 +2,13 @@
 title: "AI 에이전트용 브라우저 자동화 CLI(co browser) | ConnectOnion"
 description: "AI 에이전트에 로그인된 실제 브라우저를 주세요. 2FA를 포함해 한 번만 직접 로그인하면 함수를 바로 호출하거나 따옴표로 묶은 작업을 맡길 수 있습니다. 시스템 Chrome은 기본적으로 무료입니다."
 heading: "브라우저 자동화 CLI(`co browser`)"
-source: "900213c093c4"
+source: "0a07c91d0005"
 anchors: ["quick-start-60-seconds","choosing-the-browser-engine","the-wtf-browser-in-applications-macos","why-use-this","how-it-works","how-a-command-is-dispatched","discovering-functions","common-functions","screenshots","scripting","sharing-the-browser-with-other-agents","headless-vs-gui","natural-language-agent","installation","sessions-amp-profile","importing-logins-from-chrome","error-messages","troubleshooting","see-also"]
 ---
 
 셸에서 실제 브라우저 하나를 조작하세요. 브라우저 함수를 직접 호출하거나 AI 에이전트에게 작업을 맡길 수 있습니다.
+
+검색 결과나 페이지 마크다운만 필요하면 브라우저를 열지 말고 [AI 에이전트용 웹 검색 CLI](/cli/search)를 쓰세요.
 
 ## 빠른 시작(60초)
 

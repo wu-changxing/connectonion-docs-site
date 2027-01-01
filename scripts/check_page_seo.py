@@ -45,7 +45,9 @@ def review_page(name: str) -> tuple[str, str]:
     verdict = llm_do(
         f"{RUBRIC}\n---\nPage: {name}\nTitle: {title.group(1)}\n"
         f"Description: {desc.group(1)}",
-        model="co/gemini-3.7-flash",
+        # Free CI accounts can call only co/gemini-3.6-flash. 3.7 Flash now
+        # answers paid_account_required, which made every review fail.
+        model="co/gemini-3.6-flash",
     ).strip()
     return name, verdict
 

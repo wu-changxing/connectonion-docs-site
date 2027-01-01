@@ -2,11 +2,13 @@
 title: "co proxy: empreste a internet deste computador a um agente | ConnectOnion"
 description: "Compartilhe a conexão de internet deste computador com um agente que você autorizar, para que ele navegue a partir da sua rede."
 heading: "co proxy"
-source: "04879dfb78a3"
+source: "06b8fb7cd0c6"
 anchors: ["how-it-connects","what-gets-shared-and-what-does-not","dns-and-the-two-decisions","options","security","verified"]
 ---
 
 Empreste a conexão de internet deste computador a um agente que você autorizar.
+
+Se o agente remoto só precisa de resultados de busca ou de uma página em Markdown, use a [CLI de busca na web para agentes de IA](/cli/search) em vez de uma sessão completa de navegador.
 
 Um navegador que roda em um servidor chega à internet com um endereço de data center. Ao compartilhar a sua conexão, o tráfego dele passa a sair *daqui*:
 

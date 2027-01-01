@@ -8,6 +8,8 @@ anchors: ["quick-start","why","which-tier-travels","commands","co-skills-discove
 
 AI コーディングエージェント（Claude Code、Codex、Cursor、Kiro）にあるスキルファイルを調べ、使いたいものを `~/.co/skills/` に取り込んで、ConnectOnion から使えるようにします。
 
+スキルがエージェントに Web 検索を指示するなら、[AI エージェント向け Web 検索 CLI](/cli/search) を実行できます。
+
 ## クイックスタート
 
 ```bash

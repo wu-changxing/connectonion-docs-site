@@ -84,9 +84,9 @@ export const TOOLS_TUTORIALS: Guide[] = [
     "answer": "`co search QUERY` finds pages and `co fetch URL` prints one as Markdown. Together they let a script or an agent research a question without opening a browser.",
     "steps": [
       {
-        "name": "Install the preview",
-        "text": "This walkthrough uses the 1.9.9 preview of ConnectOnion, so install it with `--pre` and check the version with `co --version`.",
-        "code": "pip install --pre connectonion"
+        "name": "Install ConnectOnion",
+        "text": "Install the stable package. `co search` and `co fetch` ship with it. Sign in with `co auth` if you want the `co` engine; `OPENONION_API_KEY` also works.",
+        "code": "pip install connectonion\nco auth"
       },
       {
         "name": "Search for free",
@@ -94,8 +94,13 @@ export const TOOLS_TUTORIALS: Guide[] = [
         "code": "co search \"python json module\" --engine ddg -n 3"
       },
       {
+        "name": "Ask the co engine",
+        "text": "**Not run in our test.** `--engine co` returns a Gemini answer grounded in Google Search, plus cited pages. It needs `co auth` or `OPENONION_API_KEY` and uses ConnectOnion credits. An explicit engine does not fall back to another engine.",
+        "code": "co search \"python json module\" --engine co --json"
+      },
+      {
         "name": "Choose another engine",
-        "text": "**Not run in our test.** This step follows the command's help and reference. The default `auto` uses your own Serper or Brave key first, then ConnectOnion credits, then the free engine.",
+        "text": "**Not run in our test.** This step follows the command's help and reference. The default `auto` tries Serper, then Brave, when those keys are set, then `co`, then DuckDuckGo. `auto` does not always return Google results.",
         "code": "co env set SERPER_API_KEY YOUR_KEY\nco search \"python json module\" --engine serper --json"
       },
       {
@@ -120,8 +125,12 @@ export const TOOLS_TUTORIALS: Guide[] = [
     ],
     "related": [
       [
-        "co search reference",
+        "web search CLI for AI agents",
         "/cli/search"
+      ],
+      [
+        "Google Search CLI for coding agents",
+        "/guides/google-search-cli"
       ],
       [
         "Web fetch tool",
@@ -136,10 +145,11 @@ export const TOOLS_TUTORIALS: Guide[] = [
       "co search",
       "co fetch",
       "web search command line",
+      "web search cli",
       "webpage to markdown CLI"
     ],
-    "updated": "2026-12-29",
-    "checked": "Checked against ConnectOnion 1.9.9a11. Only the error cases were reproduced in our test network."
+    "updated": "2027-01-01",
+    "checked": "Install uses the stable package. Engine behaviour matches ConnectOnion 1.9.8.post1. Earlier error cases were reproduced on 1.9.9a11."
   },
   {
     "slug": "co-claude-run",

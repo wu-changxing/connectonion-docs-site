@@ -3,7 +3,7 @@ title: "ConnectOnion 怎么用：安装并运行第一条 co 命令 | ConnectOni
 description: "安装 Python 包，运行 co init，让你的 AI 智能体连接 Gmail、浏览器或聊天应用，并在终端里检查设置。"
 heading: "快速开始"
 lead: "先查看运行环境，连接 Outlook 和 Gmail，再用同一套 co 命令处理邮件、浏览器、文件和聊天。"
-source: "134f4cf464f9"
+source: "af89a1b5b962"
 anchors: ["install","give-your-agent-an-identity","inspect-and-choose-your-environment","send-and-read-email","connect-gmail","connect-outlook","the-aha-moment-work-across-environments","drive-a-browser","chat-apps","use-it-from-claude-code-and-codex","chat-with-your-agent","find-other-commands","next"]
 ---
 
@@ -128,7 +128,7 @@ co --env-file ./.env outlook
 
 ## 真正的亮点：跨环境完成一件事
 
-连好需要的服务之后，想象一下你对编程智能体说：“从我的 Telegram 机器人读一下背景，查官方文档，让同事的智能体跑一项允许的检查，然后把总结发邮件给我。”你看到的命令会是 `co telegram receive`、`co search` 和 `co fetch`、`co call`，最后是写明收件人的 `co email send`。
+连好需要的服务之后，想象一下你对编程智能体说：“从我的 Telegram 机器人读一下背景，查官方文档，让同事的智能体跑一项允许的检查，然后把总结发邮件给我。”你看到的命令会是 `co telegram receive`、`co search` 和 `co fetch`、`co call`，最后是写明收件人的 `co email send`。 搜索这一步见[面向 AI 智能体的网页搜索 CLI](/cli/search)。
 
 ![经过验证的 co search 预览，用 GitHub 和官网资料回答 ConnectOnion 是什么](https://www.connectonion.com/aha-search.gif)
 

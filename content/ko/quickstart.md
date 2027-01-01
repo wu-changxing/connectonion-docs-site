@@ -3,7 +3,7 @@ title: "ConnectOnion 설치와 첫 co 명령어 사용법 | ConnectOnion"
 description: "Python 패키지를 설치하고 co init을 실행한 뒤 AI 에이전트를 Gmail, 브라우저, 채팅 앱에 연결하세요. 설정 상태는 터미널에서 확인합니다."
 heading: "빠른 시작"
 lead: "환경을 확인하고 Outlook과 Gmail을 연결하세요. 메일, 브라우저, 파일, 채팅에 모두 같은 co 명령어를 씁니다."
-source: "134f4cf464f9"
+source: "af89a1b5b962"
 anchors: ["install","give-your-agent-an-identity","inspect-and-choose-your-environment","send-and-read-email","connect-gmail","connect-outlook","the-aha-moment-work-across-environments","drive-a-browser","chat-apps","use-it-from-claude-code-and-codex","chat-with-your-agent","find-other-commands","next"]
 ---
 
@@ -128,7 +128,7 @@ co --env-file ./.env outlook
 
 ## 진가가 드러나는 순간: 여러 환경을 넘나드는 작업
 
-필요한 서비스를 연결했다면 코딩 에이전트에게 이렇게 부탁한다고 상상해 보세요. "내 Telegram 봇에서 맥락을 읽고, 공식 문서를 확인하고, 동료의 에이전트에게 허용된 점검을 실행해 달라고 한 다음, 요약을 이메일로 보내 줘." 이때 실제로 보이는 명령은 `co telegram receive`, `co search`와 `co fetch`, `co call`, 그리고 마지막으로 수신자를 명시한 `co email send`입니다.
+필요한 서비스를 연결했다면 코딩 에이전트에게 이렇게 부탁한다고 상상해 보세요. "내 Telegram 봇에서 맥락을 읽고, 공식 문서를 확인하고, 동료의 에이전트에게 허용된 점검을 실행해 달라고 한 다음, 요약을 이메일로 보내 줘." 이때 실제로 보이는 명령은 `co telegram receive`, `co search`와 `co fetch`, `co call`, 그리고 마지막으로 수신자를 명시한 `co email send`입니다. 검색 단계는 [AI 에이전트용 웹 검색 CLI](/cli/search)를 보세요.
 
 ![검증된 co search 프리뷰가 GitHub와 웹사이트 출처를 들어 ConnectOnion이 무엇인지 답하는 모습](https://www.connectonion.com/aha-search.gif)
 

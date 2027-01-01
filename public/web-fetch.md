@@ -2,6 +2,8 @@
 
 Web fetching tool with single-responsibility functions.
 
+To search the web or read a page as Markdown from the terminal, use the [web search CLI for AI agents](/cli/search).
+
 ## Usage
 
 **Option 1: Import directly**

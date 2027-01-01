@@ -2,11 +2,13 @@
 title: "Browser-Automation per CLI für KI-Agenten (co browser) | ConnectOnion"
 description: "Gib einem KI-Agenten einen echten, angemeldeten Browser: einmal von Hand anmelden, auch mit 2FA, dann Funktionen direkt aufrufen oder eine Aufgabe in Anführungszeichen übergeben. Das Chrome auf deinem System ist standardmäßig kostenlos."
 heading: "Browser-Automation per CLI (`co browser`)"
-source: "900213c093c4"
+source: "0a07c91d0005"
 anchors: ["quick-start-60-seconds","choosing-the-browser-engine","the-wtf-browser-in-applications-macos","why-use-this","how-it-works","how-a-command-is-dispatched","discovering-functions","common-functions","screenshots","scripting","sharing-the-browser-with-other-agents","headless-vs-gui","natural-language-agent","installation","sessions-amp-profile","importing-logins-from-chrome","error-messages","troubleshooting","see-also"]
 ---
 
 Steuere einen echten Browser aus der Shell: Ruf Browserfunktionen direkt auf oder gib dem KI-Agenten eine ganze Aufgabe.
+
+Wenn du nur Suchergebnisse oder eine Seite als Markdown brauchst, nutze die [Websuche-CLI für KI-Agenten](/cli/search), statt einen Browser zu öffnen.
 
 ## Schnellstart (60 Sekunden)
 

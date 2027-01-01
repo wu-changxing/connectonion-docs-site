@@ -2,11 +2,13 @@
 title: "co コマンド一覧：エージェント CLI ハーネス | ConnectOnion"
 description: "co の全 42 コマンドとサブコマンドの一覧です。co commands の出力から生成しています。Gmail、Outlook、WhatsApp、Telegram、Discord、実際のブラウザ、ドライブ、サーバーへの SSH、Claude Code などに対応します。"
 heading: "co コマンド一覧"
-source: "4846bdc0c2ef"
+source: "8fb4a8d2405b"
 anchors: ["identity-amp-account","mail-amp-calendar","chat-apps","browser-amp-network","files-amp-media","coding-agents-amp-memory","build-amp-test","run-amp-ship"]
 ---
 
 ConnectOnion はエージェント CLI ハーネスです。最上位のコマンドは 42 個で、すべて `co` で始まります。このページは 1.8.8 の `co commands` から生成したもので、説明はその概要文の訳です。ターミナルで `co commands` を実行すれば同じ一覧が出ます。各コマンドの詳細は `--help` を付けて確認してください。
+
+スクリプトやエージェントから Web を検索したり、ページを Markdown で読んだりするには、[AI エージェント向け Web 検索 CLI](/cli/search) を使います。
 
 ```bash
 pip install connectonion

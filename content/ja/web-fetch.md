@@ -3,9 +3,11 @@ title: "WebFetch：AI エージェントの Web スクレイピング | ConnectO
 description: "WebFetch() をエージェントのツールとして渡すと、Web ページを取得、解析、分析できます。web_fetch をプロジェクトにコピーしてカスタマイズすることもできます。"
 heading: "WebFetch"
 lead: "エージェントに Web スクレイピングの力を与えます。Web ページの取得、解析、分析ができます。"
-source: "cb4cf54aa5ed"
+source: "119013fb6b4e"
 anchors: ["quick-start","usage","option-1-import-directly","option-2-copy-and-customize","installation","low-level-methods","fetchurl","striptagshtml","gettitlehtml","getlinkshtml","getemailshtml","getsociallinkshtml","high-level-methods-llm-powered","analyzepageurl","getcontactinfourl","composing-functions","research-agent-example","api-reference","configuration","customizing"]
 ---
+
+ターミナルから Web を検索したり、ページを Markdown で読んだりするには、[AI エージェント向け Web 検索 CLI](/cli/search) を使います。
 
 ## クイックスタート
 
