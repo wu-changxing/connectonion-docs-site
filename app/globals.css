@@ -844,6 +844,8 @@ section > .heading-2:first-child {
     padding: var(--oo-space-2);
     overflow-wrap: anywhere;
   }
+  /* A heading keeps its words whole; the table scrolls sideways if they do not fit. */
+  .doc-content table thead th { overflow-wrap: break-word; }
 }
 
 }
