@@ -1,4 +1,5 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
+import { telegramMarkdown } from '../../../lib/cli-whatsapp-links'
 
 export const metadata = {
   "title": "Telegram CLI: send and answer messages (co telegram) | ConnectOnion",
@@ -9,5 +10,5 @@ export const metadata = {
 }
 
 export default function Page() {
-  return <ReleaseCliGuide name="telegram" />
+  return <ReleaseCliGuide name="telegram" transformMarkdown={telegramMarkdown} />
 }

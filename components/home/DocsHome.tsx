@@ -186,6 +186,7 @@ type Strings = {
   startTitle: string
   cmdTitle: string
   cmdMore: string
+  whatsappCli: string
   communityTitle: string
 }
 
@@ -201,6 +202,7 @@ const T: Record<Locale, Strings> = {
     startTitle: 'Start here',
     cmdTitle: 'Key commands',
     cmdMore: 'Browse all commands',
+    whatsappCli: 'WhatsApp CLI',
     communityTitle: 'Ask, report, contribute',
   },
   zh: {
@@ -214,6 +216,7 @@ const T: Record<Locale, Strings> = {
     startTitle: '从这里开始',
     cmdTitle: '常用命令',
     cmdMore: '查看全部命令',
+    whatsappCli: 'WhatsApp CLI',
     communityTitle: '提问、反馈、参与开发',
   },
   ja: {
@@ -227,6 +230,7 @@ const T: Record<Locale, Strings> = {
     startTitle: 'まずはここから',
     cmdTitle: '主なコマンド',
     cmdMore: 'すべてのコマンドを見る',
+    whatsappCli: 'WhatsApp CLI',
     communityTitle: '質問・不具合の報告・開発への参加',
   },
   ko: {
@@ -240,6 +244,7 @@ const T: Record<Locale, Strings> = {
     startTitle: '여기서 시작하세요',
     cmdTitle: '주요 명령어',
     cmdMore: '모든 명령어 보기',
+    whatsappCli: 'WhatsApp CLI',
     communityTitle: '질문, 버그 제보, 기여',
   },
   es: {
@@ -253,6 +258,7 @@ const T: Record<Locale, Strings> = {
     startTitle: 'Empieza aquí',
     cmdTitle: 'Comandos clave',
     cmdMore: 'Ver todos los comandos',
+    whatsappCli: 'WhatsApp CLI',
     communityTitle: 'Pregunta, reporta, contribuye',
   },
   fr: {
@@ -266,6 +272,7 @@ const T: Record<Locale, Strings> = {
     startTitle: 'Par où commencer',
     cmdTitle: 'Commandes clés',
     cmdMore: 'Voir toutes les commandes',
+    whatsappCli: 'WhatsApp CLI',
     communityTitle: 'Questions, bugs, contributions',
   },
   de: {
@@ -279,6 +286,7 @@ const T: Record<Locale, Strings> = {
     startTitle: 'Hier starten',
     cmdTitle: 'Wichtige Befehle',
     cmdMore: 'Alle Befehle ansehen',
+    whatsappCli: 'WhatsApp CLI',
     communityTitle: 'Fragen, melden, mitmachen',
   },
   'pt-br': {
@@ -292,6 +300,7 @@ const T: Record<Locale, Strings> = {
     startTitle: 'Comece por aqui',
     cmdTitle: 'Comandos principais',
     cmdMore: 'Ver todos os comandos',
+    whatsappCli: 'WhatsApp CLI',
     communityTitle: 'Pergunte, reporte, contribua',
   },
 }
@@ -375,6 +384,19 @@ export function DocsHome({ lang }: { lang: Locale }) {
             </li>
           ))}
         </ul>
+        <p className="mt-6 text-[15px] text-[var(--oo-text-muted)]">
+          {lang === 'en' ? (
+            <>
+              Send and read WhatsApp messages from the terminal with the{' '}
+              <Link href="/cli/whatsapp" className="underline underline-offset-4">{t.whatsappCli}</Link>
+              . Link a dedicated number; the client is unofficial.
+            </>
+          ) : (
+            <>
+              <Link href={localizeHref('/cli/whatsapp', lang)} className="underline underline-offset-4">{t.whatsappCli}</Link>
+            </>
+          )}
+        </p>
       </section>
 
       {/* Community */}

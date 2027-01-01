@@ -178,7 +178,7 @@ co telegram send <chat> "Deploy finished."
 
 Feishu, Lark and Discord use the same verbs (`listen`, `receive`, `send`,
 `reply`). SMS is `co sms pair`.
-→ [co whatsapp](/cli/whatsapp) · [co telegram](/cli/telegram) · [co discord](/cli/discord) · [co feishu](/cli/feishu) · [co sms](/cli/sms)
+→ [WhatsApp CLI](/cli/whatsapp) · [co telegram](/cli/telegram) · [co discord](/cli/discord) · [co feishu](/cli/feishu) · [co sms](/cli/sms)
 
 ## 9. Use it from Claude Code and Codex
 

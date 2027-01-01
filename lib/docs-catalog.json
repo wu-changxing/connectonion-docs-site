@@ -544,6 +544,11 @@
     "description": "A Telegram CLI for a bot you own. Send messages from a script, or let Claude Code or Codex receive and answer them. No webhook needed.",
     "path": "/cli/telegram"
   },
+  "/cli/whatsapp": {
+    "title": "WhatsApp CLI for AI Agents: Send and Read Messages | ConnectOnion",
+    "description": "WhatsApp CLI for the terminal: send, read and reply to messages with co whatsapp. Link a dedicated number by QR code and get incoming messages as JSON.",
+    "path": "/cli/whatsapp"
+  },
   "/guides/xero-cli": {
     "title": "Xero CLI: invoices and profit and loss | ConnectOnion",
     "description": "co xero reads Xero invoices, contacts and the profit and loss report as JSON from the terminal, using a read-only custom connection.",
@@ -748,7 +753,7 @@
   },
   "/guides/ai-agent-whatsapp": {
     "title": "Connect an AI Agent to WhatsApp by QR Code | ConnectOnion",
-    "description": "Connect an AI agent to WhatsApp: co whatsapp links a number by QR code, saves each message locally, and lets Codex or Claude Code receive, reply and send.",
+    "description": "Connect Codex, Claude Code or any agent with a shell to WhatsApp. Link a dedicated number, read incoming messages and let the agent reply.",
     "path": "/guides/ai-agent-whatsapp"
   },
   "/guides/ai-agent-chat-apps": {
@@ -1673,8 +1678,8 @@
     "path": "/guides/send-telegram-message-command-line"
   },
   "/guides/send-whatsapp-message-command-line": {
-    "title": "WhatsApp CLI: Send a Message from Linux or Mac Terminal | ConnectOnion",
-    "description": "Send WhatsApp messages and files from a Linux or Mac terminal with co whatsapp, or use Meta's Cloud API. What each can do, and the ban risk.",
+    "title": "Send a WhatsApp Message from the Terminal | ConnectOnion",
+    "description": "Send a WhatsApp message from the Linux, Mac or Windows command line. Send text, photos and files, pipe in script output, and message groups by chat ID.",
     "path": "/guides/send-whatsapp-message-command-line"
   },
   "/guides/connect-openclaw-to-apps": {
@@ -1893,7 +1898,7 @@
     "path": "/zh/guides/gmail-download-all-attachments"
   },
   "/guides/claude-code-whatsapp": {
-    "title": "Claude Code WhatsApp CLI: Read and Reply to Messages | ConnectOnion",
+    "title": "Connect Claude Code to WhatsApp | ConnectOnion",
     "description": "Connect Claude Code to WhatsApp with co whatsapp. Link a dedicated number, read chats and draft replies, and approve every message before it is sent.",
     "path": "/guides/claude-code-whatsapp"
   }

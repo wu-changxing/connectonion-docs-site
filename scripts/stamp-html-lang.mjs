@@ -134,3 +134,22 @@ for (const file of walkHtml(ROOT)) {
   cards += 1
 }
 console.log(`Stamped twitter:site and twitter:creator on ${cards} pages`)
+
+// Unsetting the /cli layout og:url stopped every child from advertising /cli,
+// but pages that do not set their own openGraph then shipped with no og:url.
+// Copy the canonical, which is already the page's own address.
+let ogUrls = 0
+for (const file of walkHtml(ROOT)) {
+  let text = readFileSync(file, 'utf8')
+  if (text.includes('property="og:url"')) continue
+  const canonical = text.match(/<link rel="canonical" href="([^"]+)"/)
+  if (!canonical) continue
+  const tag = `<meta property="og:url" content="${canonical[1]}"/>`
+  const next = text.includes('property="og:description"')
+    ? text.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, (found) => found + tag)
+    : text.replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, (found) => found + tag)
+  if (next === text) continue
+  writeFileSync(file, next)
+  ogUrls += 1
+}
+console.log(`Stamped og:url from canonical on ${ogUrls} pages`)

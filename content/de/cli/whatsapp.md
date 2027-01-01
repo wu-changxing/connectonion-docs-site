@@ -1,14 +1,16 @@
 ---
-title: "WhatsApp-CLI: Nachrichten im Terminal senden und empfangen (co whatsapp) | ConnectOnion"
-description: "WhatsApp-CLI zum Senden, Empfangen und Beantworten von Nachrichten im Terminal, mit JSON-Ausgabe und QR-Code. Verwende eine separate Nummer; Sperren möglich."
-heading: "WhatsApp-CLI (`co whatsapp`)"
+title: "WhatsApp-CLI: Nachrichten im Terminal senden und empfangen"
+description: "Inoffizielle WhatsApp CLI: Sende und lies Nachrichten mit co whatsapp. Verknüpfe eine separate Nummer per Telefon und erhalte neue Nachrichten als JSON."
+heading: "WhatsApp-CLI für KI-Agenten (`co whatsapp`)"
 source: "297eff162af1"
-anchors: ["stable-commands-198post1", "read-this-before-you-link-a-number", "why-not-the-official-api", "setup", "the-directory", "which-message-a-reply-answers", "photos-documents-and-voice-notes", "joining-a-group-its-earlier-messages", "groups-find-the-chat-id", "groups-when-the-bot-answers", "sending-needs-the-listener-running", "upgrades-reach-the-listener", "a-new-person-check-the-number-save-a-name-then-send", "reading-a-chat-back-your-own-side-included", "sending-photos-and-files", "answer-every-message-with-a-program", "the-protocol-snapshot", "environment", "preview-199a12", "sending-to-a-group-by-its-name", "mentioning-someone-in-a-group", "voice-notes-as-text", "large-file-downloads", "process-messages-without-replying", "frequently-asked-questions", "is-there-a-whatsapp-cli", "can-claude-code-or-codex-use-a-whatsapp-cli", "can-i-send-a-whatsapp-message-from-the-command-line-on-linux-or-mac", "is-there-a-ban-risk", "can-it-work-in-groups", "what-was-checked"]
+anchors: ["stable-commands-198post1", "linked-device-cli-compared-with-the-whatsapp-cloud-api", "why-not-the-official-api", "setup", "the-directory", "which-message-a-reply-answers", "photos-documents-and-voice-notes", "joining-a-group-its-earlier-messages", "groups-find-the-chat-id", "groups-when-the-bot-answers", "sending-needs-the-listener-running", "upgrades-reach-the-listener", "a-new-person-check-the-number-save-a-name-then-send", "reading-a-chat-back-your-own-side-included", "sending-photos-and-files", "answer-every-message-with-a-program", "the-protocol-snapshot", "environment", "preview-199a12", "sending-to-a-group-by-its-name", "mentioning-someone-in-a-group", "voice-notes-as-text", "large-file-downloads", "process-messages-without-replying", "frequently-asked-questions", "is-there-a-whatsapp-cli", "can-claude-code-or-codex-use-a-whatsapp-cli", "can-i-send-a-whatsapp-message-from-the-command-line-on-linux-or-mac", "is-there-a-ban-risk", "can-it-work-in-groups", "what-was-checked"]
 ---
 
-`co whatsapp` ist das Kommandozeilenwerkzeug von ConnectOnion zum Senden und Empfangen von WhatsApp-Nachrichten. Es speichert jede eingehende Nachricht als Zeile in einem Log und als Datei in einer Warteschlange. Du, ein Skript oder ein KI-Agent können sie dort lesen und beantworten.
+Mit dem WhatsApp CLI von ConnectOnion (`co whatsapp`) sendest du Text, Bilder und Dateien und liest neue Nachrichten aus Einzelchats und Gruppen. Du kannst den Befehl selbst im Terminal verwenden oder aus Skripten und KI-Agenten heraus aufrufen. Jede eingehende Nachricht wird als Zeile in einem Log und als Datei in einer Warteschlange gespeichert.
 
-Lies vor dem Verknüpfen den Abschnitt zum [Sperrrisiko](#read-this-before-you-link-a-number): Dies ist ein inoffizieller Client, und du solltest ausschließlich eine separate Nummer dafür verwenden. Die folgenden Befehle gelten für die stabile Version 1.9.8.post1.
+`co whatsapp` ist ein inoffizieller Client auf Basis von neonize und whatsmeow. Wie bei WhatsApp Web brauchst du ein Telefon, um den Computer zu verknüpfen; danach verbindet er sich direkt mit WhatsApp. Er nutzt nicht die Cloud API von Meta, und die Nachrichten laufen nicht über OpenOnion.
+
+Lies vor dem Verknüpfen den Abschnitt zum [Sperrrisiko](#linked-device-cli-compared-with-the-whatsapp-cloud-api). Meta sperrt Nummern, wenn ein privates Konto automatisiert wird. Verknüpfe deshalb ausschließlich eine separate Nummer.
 
 ```bash
 pip install 'connectonion[whatsapp]'

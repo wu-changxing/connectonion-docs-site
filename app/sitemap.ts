@@ -6,6 +6,7 @@ import { isPrerelease } from '../lib/prerelease'
 import { NOTION_EN } from '../lib/guides-notion-matrix'
 import { MATRIX_GUIDES } from '../lib/guides-matrix'
 import { docLanguages, isLocalOnly, TRANSLATED_DOCS } from '../lib/translated-docs'
+import { sitemapLastModified } from '../lib/sitemap-lastmod'
 
 const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1.0, changeFrequency: 'daily' },
@@ -447,12 +448,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       isPrerelease(file.split('/')[1] ?? '')
     ) continue
     const path = '/' + file.replace(/\/?page\.tsx$/, '')
-    entries.set(path, { url: `${BASE_URL}${path}`, changeFrequency: 'monthly', priority: 0.6 })
-  }
-  for (const { path, priority, changeFrequency } of pages) {
+    const lastModified = sitemapLastModified(path)
     entries.set(path, {
       url: `${BASE_URL}${path}`,
-      lastModified: '2026-09-03',
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    })
+  }
+  for (const { path, priority, changeFrequency } of pages) {
+    const lastModified = sitemapLastModified(path)
+    entries.set(path, {
+      url: `${BASE_URL}${path}`,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency,
       priority,
     })
@@ -514,9 +522,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // scripts/i18n/sync.mjs only lists pages it found, so the English entry is enough to check.
     const english = entries.get(englishPath)
     if (!english) throw new Error(`hreflang target has no page: ${englishPath}`)
+    const lastModified = sitemapLastModified(path) ?? english.lastModified
     entries.set(path, {
       ...(entries.get(path) ?? english),
       url: `${BASE_URL}${path}`,
+      ...(lastModified ? { lastModified } : {}),
       alternates: { languages: docLanguages(englishPath)! },
     })
   }

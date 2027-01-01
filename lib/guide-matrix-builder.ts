@@ -81,11 +81,14 @@ export function buildMatrix(lang: 'en' | 'zh' | 'ja', copy: AppCopy, t: Instruct
       const cli = command.split(' ')[0]
       const probe = 'co ' + command
       const task = tasks[agent]
-      const title = {
-        en: `How do I connect ${name} to ${label}?`,
-        zh: `${name} 接入 ${label} 怎么做？`,
-        ja: `${name} ${label} 連携の手順は？`,
-      }[lang]
+      const whatsappEn = lang === 'en' && app === 'whatsapp'
+      const title = whatsappEn
+        ? `How to connect ${name} to WhatsApp`
+        : {
+            en: `How do I connect ${name} to ${label}?`,
+            zh: `${name} 接入 ${label} 怎么做？`,
+            ja: `${name} ${label} 連携の手順は？`,
+          }[lang]
       const example = `${run} "${t.only} [${probe}] ${task}"`
       const equivalent = app === 'whatsapp' ? 'ai-agent-whatsapp' : 'claude-code-' + app
       const install = app === 'whatsapp' ? "pip install 'connectonion[whatsapp]'" : 'pip install connectonion'
@@ -104,15 +107,19 @@ export function buildMatrix(lang: 'en' | 'zh' | 'ja', copy: AppCopy, t: Instruct
         [`${name} — ${t.hub}`, `${links}/connect-${agent}-to-apps`],
         [app === 'whatsapp' ? t.whatsapp : 'Claude Code × ' + label, `${links}/${equivalent}`],
         ['CLI vs MCP', comparison],
-        ['co ' + cli, '/cli/' + cli],
+        [whatsappEn ? 'WhatsApp command-line reference' : 'co ' + cli, '/cli/' + cli],
       ]
       if (app === 'wechat') related.push([t.wechat, `${links}/wechat-ai-agent`])
       return {
         slug: agent + '-' + app,
         title,
-        seoTitle: title + ' | ConnectOnion',
-        description: answer.replaceAll('`', ''),
-        answer,
+        seoTitle: whatsappEn ? `Connect ${name} to WhatsApp | ConnectOnion` : title + ' | ConnectOnion',
+        description: whatsappEn
+          ? `Connect ${name} to WhatsApp with co whatsapp. Link a dedicated number, read unread messages and require approval before sending.`
+          : answer.replaceAll('`', ''),
+        answer: whatsappEn
+          ? `See the [WhatsApp CLI](/cli/whatsapp) for the command reference. ${answer}`
+          : answer,
         steps: [
           { name: `${name} × ${label} — CLI, MCP, Skills`, text: t.skills + ' ' + t.install,
             code: `${install}\nco init\nco skills link` },
@@ -124,7 +131,7 @@ export function buildMatrix(lang: 'en' | 'zh' | 'ja', copy: AppCopy, t: Instruct
         faq: [[title, faqAnswer], limit],
         related,
         keywords: [title, `${name} ${label} MCP`, `${name} ${label} skills`, probe],
-        updated: '2026-12-23',
+        updated: whatsappEn ? '2027-01-01' : '2026-12-23',
         checked: agent === 'codex' ? t.checked + ' ' + t.tested : t.checked,
       }
     }),

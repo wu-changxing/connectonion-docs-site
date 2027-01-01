@@ -1,4 +1,5 @@
 import { ReleaseCliGuide } from '../../../components/ReleaseCliGuide'
+import { discordMarkdown } from '../../../lib/cli-whatsapp-links'
 
 export const metadata = {
   "title": "Discord CLI: Read, Post, Manage a Server | ConnectOnion",
@@ -9,5 +10,5 @@ export const metadata = {
 }
 
 export default function Page() {
-  return <ReleaseCliGuide name="discord" />
+  return <ReleaseCliGuide name="discord" transformMarkdown={discordMarkdown} />
 }

@@ -486,6 +486,12 @@ h3 .heading-anchor:focus {
 }
 .blog-prose th,
 .blog-prose td { border-bottom: 1px solid var(--oo-border); padding: 0.7rem 0.85rem; text-align: left; vertical-align: top; }
+@media (max-width: 640px) {
+  /* Keep words whole on phones and let a wide table scroll sideways. */
+  .blog-prose.break-words table { width: max-content; }
+  .blog-prose.break-words th,
+  .blog-prose.break-words td { overflow-wrap: normal; word-break: normal; }
+}
 .blog-prose tr:last-child td { border-bottom: 0; }
 .blog-prose th { background: var(--oo-surface-sunk); color: var(--oo-text); font-weight: 600; }
 .blog-prose hr { border: 0; border-top: 1px solid var(--oo-border); margin: 3rem 0; }

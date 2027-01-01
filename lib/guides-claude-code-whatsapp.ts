@@ -2,8 +2,8 @@ import type { Guide } from './guides'
 
 export const claudeCodeWhatsApp: Guide = {
   slug: "claude-code-whatsapp",
-  title: "How to use WhatsApp from Claude Code with the command line",
-  seoTitle: "Claude Code WhatsApp CLI: Read and Reply to Messages | ConnectOnion",
+  title: "How to connect Claude Code to WhatsApp",
+  seoTitle: "Connect Claude Code to WhatsApp | ConnectOnion",
   description: "Connect Claude Code to WhatsApp with co whatsapp. Link a dedicated number, read chats and draft replies, and approve every message before it is sent.",
   answer: "Claude Code can read and answer WhatsApp messages by running `co whatsapp` in its terminal. Link a dedicated number yourself, let Claude Code draft replies, and keep a permission prompt on every command that sends.\n\n**Ban risk:** `co whatsapp` is an unofficial client. It links your computer through neonize and whatsmeow as a companion device, the same mechanism as WhatsApp Web. WhatsApp's terms do not cover this. Automated use of the consumer client is against the Business Messaging Policy, and Meta bans numbers for it. **Use only a dedicated number**, such as a spare SIM. The linked device can see every chat on that number, and messages that Claude Code reads are passed to its model.",
   article: {"faq": "FAQ", "related": "Related"},
@@ -22,11 +22,11 @@ export const claudeCodeWhatsApp: Guide = {
     ["What was checked?", "The ConnectOnion commands were checked against the help text of stable 1.9.8.post1 and preview 1.9.9a12 on Linux. `co skills link --only co-inbox` was run in an isolated home. No WhatsApp account was linked, no message was sent, and the Claude Code prompts and permission settings were not run in a Claude Code session."],
   ],
   related: [
-    ["WhatsApp CLI command reference", "/cli/whatsapp"],
+    ["WhatsApp CLI", "/cli/whatsapp"],
     ["Send a WhatsApp message from the command line", "/guides/send-whatsapp-message-command-line"],
     ["Connect Codex to WhatsApp", "/guides/codex-whatsapp"],
     ["Connect any AI agent to WhatsApp", "/guides/ai-agent-whatsapp"],
   ],
   keywords: ["Claude Code", "WhatsApp CLI", "co whatsapp"],
-  updated: '2026-12-30',
+  updated: '2027-01-01',
 }

@@ -1,4 +1,5 @@
 import { GUIDES } from './guides'
+import { SEARCH_GUIDES } from './guides-search'
 
 /** Guides that use a command but link its reference under another command, or not at all. */
 const EXTRA: Record<string, string[]> = {
@@ -19,7 +20,7 @@ const rank = (slug: string) =>
 export function guidesForCommand(name: string, max = 8) {
   if (SKIP.has(name)) return []
   const extra = EXTRA[name] ?? []
-  return GUIDES
+  return [...GUIDES, ...SEARCH_GUIDES]
     .filter((g) => extra.includes(g.slug) || g.related.some(([, href]) => href === `/cli/${name}`))
     .map((g, i) => ({ slug: g.slug, title: g.title, i }))
     .sort((a, b) => rank(a.slug) - rank(b.slug) || a.i - b.i)
