@@ -3,7 +3,7 @@ title: "Claude Code·Codex·스크립트용 Gmail CLI(co gmail) | ConnectOnion"
 description: "Google Cloud 프로젝트를 만들 필요가 없는 Gmail CLI입니다. 터미널에서 메일을 읽고, 검색하고, 초안을 쓰고, 보내고, 답장하거나 Claude Code나 Codex에게 맡기세요."
 heading: "Gmail CLI(`co gmail`)"
 source: "0defe3aa7781"
-anchors: ["quick-start","setup","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions-184-candidate","human-output","using-it-from-an-agent","troubleshooting","see-also"]
+anchors: ["quick-start","setup","how-it-compares-with-other-gmail-command-line-tools","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions","human-output","using-it-from-an-agent","troubleshooting","see-also"]
 ---
 
 터미널에서 바로 내 Gmail 계정으로 이메일을 보내고 읽으세요. 에이전트가 [Gmail 도구](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md)로 쓰는 것과 같은 Gmail API 접근을 명령어로 제공합니다.
@@ -41,6 +41,22 @@ co auth google
 이 명령은 Google OAuth 절차를 열고 `GOOGLE_*` 자격 증명(액세스 토큰, 리프레시 토큰, 스코프, 이메일)을 선택한 env 파일에 저장합니다. 기본값은 전역 `~/.co/keys.env`입니다. 다른 파일을 명시적으로 고르려면 `co --env-file /absolute/project/.env auth google`을 쓰세요. 토큰은 자동으로 갱신됩니다. 명령을 실행할 때마다 액세스 토큰을 갱신하므로 인증은 한 번만 하면 됩니다. 초안을 만들고 수정하려면 `gmail.modify` 스코프가 필요합니다. 예전 토큰에 이 스코프가 없으면 다시 연결하세요.
 
 요청하는 스코프는 [Google 연동](../integrations/google.md)을 참고하세요.
+
+## 다른 Gmail 명령줄 도구와 비교
+
+`co gmail`은 Google Cloud 프로젝트도 앱 비밀번호도 필요 없습니다. 브라우저에서 Google에 한 번 로그인하면 됩니다. 표의 다른 도구는 프로젝트, 앱 비밀번호, 토큰 중 하나를 직접 준비해야 합니다.
+
+| 도구 | 메일 읽기 | 먼저 준비할 것 | 이럴 때 고르세요 |
+| --- | --- | --- | --- |
+| `co gmail` | 가능 | 브라우저에서 `co auth google` | 터미널이나 Claude Code, Codex에서 Gmail을 쓰고, 초안을 보내기 전에 검토하고 싶을 때 |
+| [`gwscli`](https://developers.google.com/workspace/guides/workspace-cli), Google 공식 Workspace CLI | 가능 | Google Cloud 프로젝트와 OAuth 클라이언트 | Google이 직접 만든 도구를 쓰고 싶을 때 |
+| [`gog`](https://github.com/openclaw/gogcli) | 가능 | Google Cloud 프로젝트와 데스크톱 OAuth 클라이언트 | 명령 하나로 Google Workspace 대부분을 다루고 읽기 전용 모드도 쓰고 싶을 때 |
+| [Himalaya](https://github.com/pimalaya/himalaya) | 가능 | 앱 비밀번호, 또는 다른 프로그램이 주는 토큰 | IMAP, JMAP, Microsoft Graph로 다른 메일도 읽을 때 |
+| [`msmtp`](https://marlam.de/msmtp/) | 불가능, 보내기만 함 | 앱 비밀번호, 또는 OAuth 토큰 | 서버나 스크립트에서 메일을 보내기만 하면 될 때 |
+
+앱 비밀번호는 2단계 인증을 켠 계정에서만 쓸 수 있고, Google은 [앱 비밀번호를 권장하지 않는다](https://support.google.com/accounts/answer/185833)고 말합니다.
+
+다른 도구에 대한 설명은 각 도구의 공식 문서를 2027년 1월 1일에 읽고 정리한 것입니다.
 
 ## 명령어
 
@@ -124,7 +140,7 @@ Google Docs, Sheets, Slides, Drawings는 `co gdrive get`과 같은 형식으로 
 
 제출하기 전에 계정과 초안 단위의 비공개 발송 표시를 전역 `gmail-send-attempts/` 디렉터리에 저장합니다. 해시와 영수증 ID만 저장하며 메시지 내용은 절대 저장하지 않습니다. 응답이 모호하면 다음 발송 명령은 먼저 결정적으로 만든 Message-ID를 확인합니다. Gmail이 이 헤더를 바꿀 수 있으므로, 새 시도에는 검토한 MIME에 `X-ConnectOnion-Send-Attempt`도 들어갑니다. Message-ID가 없으면 복구 과정은 제출 5분 전부터의 보낸 메일 메타데이터를 최대 100건 살펴보고, 일치하는 시도 헤더가 정확히 하나일 것을 요구합니다. 결과 페이지가 더 있거나, 표시가 중복되거나, 일치하는 것이 없으면 결과는 불확실한 채로 남으며 다시 보내지 않습니다. 이 헤더가 없는 예전 시도 기록도 계속 보호되지만 이 대체 방법은 쓸 수 없습니다. 재시도를 강제하려고 그 기록을 지우지 마세요. Gmail이 초안을 제거한 뒤에도 확인된 영수증은 돌려받을 수 있습니다. HTTP로 명시적으로 거부되었다면 나중에 의도적으로 다시 시도할 수 있습니다. 이는 로컬 재시도 방지 장치이지, 다른 클라이언트나 컴퓨터까지 아우르는 Gmail의 exactly-once(정확히 한 번) 보장이 아닙니다. 기존의 단발성 보내기/답장 동작은 이와 별개입니다.
 
-제공자가 보존하는 표시를 쓰는 대체 방법은 `1.8.4a2`에서 나왔고 안정 버전 `1.8.4`에 포함되어 있으며, #1460에서 추적합니다. 프리뷰 `1.8.4a1` 자체는 여전히 Message-ID 조회만 사용합니다. 실환경 인수 테스트 스크립트는 제공자에 저장된 내용을 확인하고, 받은편지함 라벨이 관찰되었는지는 따로 보고합니다. 메일함 분류는 발송 영수증을 바꾸지 않으며, 이것이 SMTP 배달을 독립적으로 증명하지는 않습니다.
+실환경 인수 테스트 스크립트는 제공자에 저장된 내용을 확인하고, 받은편지함 라벨이 관찰되었는지는 따로 보고합니다. 메일함 분류는 발송 영수증을 바꾸지 않으며, 이것이 SMTP 배달을 독립적으로 증명하지는 않습니다.
 
 ### `co gmail send <to> <subject> <message>`: 즉시 보내기
 
@@ -162,7 +178,7 @@ co gmail search "subject:meeting after:2026/07/01" -n 25
 
 ## 파이프로 쓰기
 
-### 구조화된 페이지와 메일함 동작(1.8.4 후보)
+### 구조화된 페이지와 메일함 동작
 
 ```bash
 co gmail inbox --json
@@ -250,7 +266,7 @@ gmail.get_draft(draft["id"])
 - **`Draft has no attachment #N`** → `co gmail draft preview <draft>`를 실행하고 현재 첨부 목록의 번호를 쓰세요.
 - **받는 사람이 Drive 링크를 열면 접근이 거부됨** → Drive에서 직접 공유 설정을 바꾸거나, `--link` 대신 `--drive`로 파일 자체를 첨부하세요.
 - **메시지 목록을 쓸 수 없음** → `co gmail inbox`로 목록을 다시 불러온 뒤 전체 ID나 새 토큰을 쓰세요. 계정이 맞지 않을 때 다른 목록으로 대체하는 일은 없습니다.
-- **의도한 프로젝트 계정이 더 이상 선택되지 않음** → `co --env-file /absolute/project/.env gmail inbox`를 쓰세요. 1.8.4 구현은 전역 설정이 기본값입니다. [환경 옮겨 오기](environment.md)를 참고하세요.
+- **의도한 프로젝트 계정이 더 이상 선택되지 않음** → `co --env-file /absolute/project/.env gmail inbox`를 쓰세요. 기본값은 전역 설정입니다. [환경 옮겨 오기](environment.md)를 참고하세요.
 
 ## 관련 문서
 

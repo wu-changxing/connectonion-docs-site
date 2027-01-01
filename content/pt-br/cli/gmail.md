@@ -3,7 +3,7 @@ title: "CLI do Gmail para Claude Code, Codex e scripts (co gmail) | ConnectOnion
 description: "Uma CLI do Gmail sem projeto no Google Cloud para configurar. Leia, busque, crie rascunhos, envie e responda pelo terminal ou deixe o Claude Code ou o Codex fazer isso."
 heading: "CLI do Gmail (`co gmail`)"
 source: "0defe3aa7781"
-anchors: ["quick-start","setup","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions-184-candidate","human-output","using-it-from-an-agent","troubleshooting","see-also"]
+anchors: ["quick-start","setup","how-it-compares-with-other-gmail-command-line-tools","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions","human-output","using-it-from-an-agent","troubleshooting","see-also"]
 ---
 
 Envie e leia e-mails da sua conta do Gmail direto no terminal: o mesmo acesso à API do Gmail que seus agentes têm com a [ferramenta do Gmail](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md), em forma de comando.
@@ -41,6 +41,22 @@ co auth google
 Isto abre o fluxo OAuth do Google e salva as credenciais `GOOGLE_*` (token de acesso, token de atualização, escopos, e-mail) no arquivo env selecionado: por padrão, o `~/.co/keys.env` global. Use `co --env-file /absolute/project/.env auth google` para selecionar outro arquivo explicitamente. Os tokens se renovam sozinhos: o token de acesso é renovado no início de cada comando, então você autoriza uma única vez. Criar e editar rascunhos precisa do escopo `gmail.modify`; reconecte se um token mais antigo não o tiver.
 
 Veja os escopos pedidos em [Integração com o Google](../integrations/google.md).
+
+## Comparação com outras ferramentas de Gmail para a linha de comando
+
+O `co gmail` não precisa de projeto no Google Cloud nem de senha de app: você faz login no Google uma vez, no navegador. As outras ferramentas da tabela precisam de um projeto, de uma senha de app ou de um token que você fornece.
+
+| Ferramenta | Lê e-mails | O que preparar antes | Escolha quando |
+| --- | --- | --- | --- |
+| `co gmail` | Sim | `co auth google`, no navegador | Você quer o Gmail no terminal, ou no Claude Code ou Codex, e revisar um rascunho antes do envio |
+| [`gwscli`](https://developers.google.com/workspace/guides/workspace-cli), a CLI oficial do Google Workspace | Sim | Um projeto no Google Cloud e um cliente OAuth | Você quer a ferramenta do próprio Google |
+| [`gog`](https://github.com/openclaw/gogcli) | Sim | Um projeto no Google Cloud e um cliente OAuth para computador | Você quer um só comando para quase todo o Google Workspace, com um modo somente leitura |
+| [Himalaya](https://github.com/pimalaya/himalaya) | Sim | Uma senha de app, ou um token de outro programa | Você também lê e-mails de outros provedores, por IMAP, JMAP ou Microsoft Graph |
+| [`msmtp`](https://marlam.de/msmtp/) | Não, só envia | Uma senha de app, ou um token OAuth | Um servidor ou um script só precisa enviar e-mails |
+
+Uma senha de app só funciona em uma conta com a verificação em duas etapas, e o Google diz que [senhas de app não são recomendadas](https://support.google.com/accounts/answer/185833).
+
+As outras ferramentas são descritas com base na própria documentação delas, consultada em 1º de janeiro de 2027.
 
 ## Comandos
 
@@ -124,7 +140,7 @@ O envio busca o rascunho de novo e recusa qualquer token alterado; depois, forne
 
 Antes da submissão, um marcador privado de envio, restrito à conta e ao rascunho, é gravado no diretório global `gmail-send-attempts/`. Ele guarda hashes e IDs de comprovante, nunca o conteúdo da mensagem. Diante de uma resposta ambígua, outro comando de envio confere primeiro o Message-ID determinístico. O Gmail pode reescrever esse cabeçalho, então as novas tentativas também levam `X-ConnectOnion-Send-Attempt` no MIME revisado. Se o Message-ID não for encontrado, a recuperação inspeciona no máximo 100 registros de metadados de mensagens enviadas desde cinco minutos antes da submissão e exige exatamente um cabeçalho de tentativa correspondente. Uma página a mais de resultados, um marcador duplicado ou a falta de correspondência deixam o resultado incerto; nada é reenviado. Registros de tentativas mais antigos, sem esse cabeçalho, continuam protegidos, mas não podem usar a alternativa. Não remova esse registro para forçar uma nova tentativa. Um comprovante confirmado pode ser retornado mesmo depois de o Gmail ter removido o rascunho. Recusas HTTP explícitas permitem uma tentativa posterior intencional. Isto é uma proteção local contra repetição, não uma garantia de envio único do Gmail entre outros clientes ou computadores. O comportamento atual de envio e resposta em um só passo continua separado.
 
-A alternativa pelo marcador preservado pelo provedor chegou na `1.8.4a2` e está na versão estável `1.8.4`, acompanhada em #1460. A versão prévia `1.8.4a1` em si ainda usa apenas a consulta por Message-ID. O script de aceitação ao vivo confere o conteúdo armazenado no provedor e informa separadamente se o marcador (label) da caixa de entrada foi observado; o roteamento da caixa de e-mail não muda o comprovante de envio, e isso não é uma prova independente de entrega por SMTP.
+O script de aceitação ao vivo confere o conteúdo armazenado no provedor e informa separadamente se o marcador (label) da caixa de entrada foi observado; o roteamento da caixa de e-mail não muda o comprovante de envio, e isso não é uma prova independente de entrega por SMTP.
 
 ### `co gmail send <to> <subject> <message>`: enviar na hora
 
@@ -162,7 +178,7 @@ Os resultados da busca seguem as mesmas regras de ID completo e `--listing` da c
 
 ## Uso com pipes
 
-### Páginas estruturadas e ações na caixa de e-mail (candidata a 1.8.4)
+### Páginas estruturadas e ações na caixa de e-mail
 
 ```bash
 co gmail inbox --json
@@ -250,7 +266,7 @@ Leia a causa impressa e o próximo comando mesmo quando mandar a saída para um 
 - **`Draft has no attachment #N`** → execute `co gmail draft preview <draft>` e use o número do manifesto atual.
 - **Um link do Drive abre com acesso negado para o destinatário** → mude você mesmo o compartilhamento no Drive ou anexe os bytes do arquivo com `--drive` em vez de `--link`.
 - **Listagem de mensagens indisponível** → liste de novo com `co gmail inbox` e use um ID completo ou o token novo. Quando a conta não corresponde, não há como recorrer a outra lista.
-- **Uma conta de projeto intencional não está mais selecionada** → use `co --env-file /absolute/project/.env gmail inbox`. A implementação da 1.8.4 usa por padrão as configurações globais; veja a [migração de ambiente](environment.md).
+- **Uma conta de projeto intencional não está mais selecionada** → use `co --env-file /absolute/project/.env gmail inbox`. O padrão são as configurações globais; veja a [migração de ambiente](environment.md).
 
 ## Veja também
 

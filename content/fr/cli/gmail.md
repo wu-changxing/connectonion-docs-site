@@ -3,7 +3,7 @@ title: "CLI Gmail pour Claude Code, Codex et scripts (co gmail) | ConnectOnion"
 description: "Une CLI Gmail sans projet Google Cloud à configurer. Lisez, cherchez, rédigez des brouillons, envoyez et répondez depuis le terminal, ou laissez faire Claude Code ou Codex."
 heading: "CLI Gmail (`co gmail`)"
 source: "0defe3aa7781"
-anchors: ["quick-start","setup","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions-184-candidate","human-output","using-it-from-an-agent","troubleshooting","see-also"]
+anchors: ["quick-start","setup","how-it-compares-with-other-gmail-command-line-tools","commands","co-gmail-show-the-inbox","co-gmail-read-ltgt-read-one-email","co-gmail-reply-ltgt-ltmessagegt-reply","co-gmail-draft-build-and-review-an-unsent-message","co-gmail-send-lttogt-ltsubjectgt-ltmessagegt-send-immediately","co-gmail-sent-recently-sent","co-gmail-search-ltquerygt-search","piping","structured-pages-and-mailbox-actions","human-output","using-it-from-an-agent","troubleshooting","see-also"]
 ---
 
 Envoyez et lisez les e-mails de votre compte Gmail directement dans le terminal : c’est le même accès à l’API Gmail que celui de vos agents avec l’[outil Gmail](https://github.com/openonion/connectonion/blob/main/docs/useful_tools/gmail.md), sous forme de commande.
@@ -41,6 +41,22 @@ co auth google
 Cette commande ouvre le parcours OAuth de Google et enregistre les identifiants `GOOGLE_*` (jeton d’accès, jeton d’actualisation, scopes, e-mail) dans le fichier env sélectionné : par défaut le fichier global `~/.co/keys.env`. Utilisez `co --env-file /absolute/project/.env auth google` pour choisir explicitement un autre fichier. Les jetons s’actualisent automatiquement : le jeton d’accès est renouvelé au début de chaque commande, et vous n’autorisez donc qu’une fois. Créer et modifier des brouillons exige le scope `gmail.modify` ; reconnectez-vous si un ancien jeton ne l’a pas.
 
 Voir [Intégration Google](../integrations/google.md) pour les scopes demandés.
+
+## Comparaison avec d’autres outils Gmail en ligne de commande
+
+`co gmail` ne demande ni projet Google Cloud ni mot de passe d’application : vous vous connectez à Google une fois, dans le navigateur. Les autres outils du tableau demandent un projet, un mot de passe d’application ou un jeton que vous fournissez.
+
+| Outil | Lit les e-mails | À préparer d’abord | À choisir quand |
+| --- | --- | --- | --- |
+| `co gmail` | Oui | `co auth google`, dans le navigateur | Vous voulez Gmail dans le terminal, ou dans Claude Code ou Codex, et relire un brouillon avant son envoi |
+| [`gwscli`](https://developers.google.com/workspace/guides/workspace-cli), la CLI officielle de Google Workspace | Oui | Un projet Google Cloud et un client OAuth | Vous voulez l’outil de Google lui-même |
+| [`gog`](https://github.com/openclaw/gogcli) | Oui | Un projet Google Cloud et un client OAuth de bureau | Vous voulez une seule commande pour presque tout Google Workspace, avec un mode lecture seule |
+| [Himalaya](https://github.com/pimalaya/himalaya) | Oui | Un mot de passe d’application, ou un jeton fourni par un autre programme | Vous lisez aussi les e-mails d’autres fournisseurs, par IMAP, JMAP ou Microsoft Graph |
+| [`msmtp`](https://marlam.de/msmtp/) | Non, il envoie seulement | Un mot de passe d’application, ou un jeton OAuth | Un serveur ou un script doit seulement envoyer des e-mails |
+
+Un mot de passe d’application ne fonctionne que sur un compte avec la validation en deux étapes, et Google [déconseille les mots de passe d’application](https://support.google.com/accounts/answer/185833).
+
+Les autres outils sont décrits d’après leur propre documentation, consultée le 1er janvier 2027.
 
 ## Commandes
 
@@ -124,7 +140,7 @@ L’envoi récupère à nouveau le brouillon et rejette tout jeton modifié, pui
 
 Un marqueur d’envoi privé, propre au compte et au brouillon, est conservé dans le dossier global `gmail-send-attempts/` avant l’envoi. Il stocke des hashes et des ID de reçu, jamais le contenu du message. Après une réponse ambiguë, une nouvelle commande d’envoi vérifie d’abord le Message-ID déterministe. Comme Gmail peut réécrire cet en-tête, les nouvelles tentatives portent aussi `X-ConnectOnion-Send-Attempt` dans le MIME relu. Si le Message-ID est introuvable, la reprise inspecte au plus 100 enregistrements de métadonnées de messages envoyés depuis les cinq minutes précédant l’envoi, et exige exactement un en-tête de tentative correspondant. Une page de résultats supplémentaire, un marqueur en double ou l’absence de correspondance laissent le résultat incertain ; rien n’est renvoyé. Les anciens enregistrements de tentative sans cet en-tête restent protégés mais ne peuvent pas utiliser cette solution de secours. Ne supprimez pas cet enregistrement pour forcer une nouvelle tentative. Un reçu confirmé peut être renvoyé même après que Gmail a retiré le brouillon. Un rejet HTTP explicite permet une nouvelle tentative volontaire plus tard. Il s’agit d’une protection locale contre les renvois, pas d’une garantie Gmail d’envoi exactement une fois entre d’autres clients ou machines. Le comportement existant de l’envoi et de la réponse directs reste distinct.
 
-La solution de secours par marqueur conservé chez le fournisseur a été livrée dans `1.8.4a2` et figure dans la version stable `1.8.4` ; elle est suivie dans #1460. La préversion `1.8.4a1` n’utilise encore que la recherche par Message-ID. Le script d’acceptation en conditions réelles vérifie le contenu stocké chez le fournisseur et indique séparément si le libellé de boîte de réception a été observé ; le routage dans la boîte mail ne change pas le reçu d’envoi, et ce n’est pas une preuve SMTP indépendante de livraison.
+Le script d’acceptation en conditions réelles vérifie le contenu stocké chez le fournisseur et indique séparément si le libellé de boîte de réception a été observé ; le routage dans la boîte mail ne change pas le reçu d’envoi, et ce n’est pas une preuve SMTP indépendante de livraison.
 
 ### `co gmail send <to> <subject> <message>` : envoyer immédiatement
 
@@ -162,7 +178,7 @@ Les résultats de recherche suivent les mêmes règles d’ID complet et de `--l
 
 ## Utilisation dans un pipe
 
-### Pages structurées et actions sur la boîte mail (candidate 1.8.4)
+### Pages structurées et actions sur la boîte mail
 
 ```bash
 co gmail inbox --json
@@ -250,7 +266,7 @@ Lisez la cause affichée et la commande suivante, même quand vous passez la sor
 - **`Draft has no attachment #N`** → lancez `co gmail draft preview <draft>` et utilisez le numéro du manifeste actuel.
 - **Un lien Drive s’ouvre avec un accès refusé pour le destinataire** → changez vous-même le partage dans Drive, ou joignez les octets du fichier avec `--drive` au lieu de `--link`.
 - **Liste de messages indisponible** → relancez la liste avec `co gmail inbox`, puis utilisez un ID complet ou le nouveau jeton. Si le compte ne correspond pas, aucune autre liste ne prend le relais.
-- **Un compte de projet voulu n’est plus sélectionné** → utilisez `co --env-file /absolute/project/.env gmail inbox`. L’implémentation 1.8.4 utilise par défaut les réglages globaux ; voir [la migration de l’environnement](environment.md).
+- **Un compte de projet voulu n’est plus sélectionné** → utilisez `co --env-file /absolute/project/.env gmail inbox`. Par défaut, les réglages globaux sont utilisés ; voir [la migration de l’environnement](environment.md).
 
 ## Voir aussi
 
