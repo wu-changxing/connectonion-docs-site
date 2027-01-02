@@ -1052,6 +1052,15 @@ export const navigation = [
     section: 'Guides',
     keywords: ['co audit', 'agent-friendly cli', 'help pages'],
     prev: { href: '/guides/meeting-notes-to-linear-issues', title: 'Meeting notes to Linear issues' },
+    next: { href: '/guides/typescript-tui', title: 'TypeScript TUI' }
+  },
+  {
+    title: 'TypeScript TUI',
+    href: '/guides/typescript-tui',
+    icon: HiOutlineCommandLine,
+    section: 'Guides',
+    keywords: ['typescript tui', 'tui typescript', 'tui for typescript', 'ink', 'opentui'],
+    prev: { href: '/guides/cli-for-ai-agents', title: 'Is a CLI fit for an agent?' },
     next: { href: '/cli', title: 'All co commands' }
   },
   // ─── CLI: Start Here ─────────────────────────────────────────────
@@ -1061,7 +1070,7 @@ export const navigation = [
     icon: HiOutlineCommandLine,
     section: 'CLI: Start Here',
     keywords: ['command', 'terminal', 'co', 'commands', 'cli'],
-    prev: { href: '/guides/cli-for-ai-agents', title: 'Is a CLI fit for an agent?' },
+    prev: { href: '/guides/typescript-tui', title: 'TypeScript TUI' },
     next: { href: '/cli/init', title: 'co init' }
   },
   {

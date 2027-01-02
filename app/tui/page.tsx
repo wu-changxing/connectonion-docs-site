@@ -241,7 +241,7 @@ Chat(handler=lambda text: f"You said: {text}", title="Echo").run()`}
             ConnectOnion does not ship one. The components on this page are Python only.
           </p>
           <p className="text-gray-700 mb-4">
-            To build a terminal UI in TypeScript, look at <a href="https://github.com/vadimdemedes/ink" className="underline underline-offset-4 hover:text-gray-900">Ink</a> or <a href="https://opentui.com" className="underline underline-offset-4 hover:text-gray-900">OpenTUI</a>. Both are separate projects.
+            To build a terminal UI in TypeScript, look at <a href="https://github.com/vadimdemedes/ink" className="underline underline-offset-4 hover:text-gray-900">Ink</a> or <a href="https://opentui.com" className="underline underline-offset-4 hover:text-gray-900">OpenTUI</a>. Both are separate projects. The <Link href="/guides/typescript-tui" className="underline underline-offset-4 hover:text-gray-900">TypeScript TUI guide</Link> covers those libraries and the npm connectonion client.
           </p>
           <p className="text-gray-700">
             ConnectOnion does have a <a href="https://github.com/openonion/connectonion-ts" className="underline underline-offset-4 hover:text-gray-900">TypeScript SDK</a>. It connects TypeScript apps to agents written in Python and has no terminal components. The <Link href="/connect" className="underline underline-offset-4 hover:text-gray-900">connect() page</Link> shows how to use it.

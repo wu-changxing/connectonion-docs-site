@@ -224,6 +224,11 @@
     "description": "A Gmail CLI with no Google Cloud project to set up. Read, search, draft, send and reply from the terminal, or let Claude Code or Codex do it.",
     "path": "/cli/gmail"
   },
+  "/cli/host": {
+    "title": "co host: show, stop and serve your Host | ConnectOnion",
+    "description": "co host shows whether the Host is running, stops or starts it, and can serve a project in this terminal with --serve or --agent.",
+    "path": "/cli/host"
+  },
   "/cli/onenote": {
     "title": "OneNote CLI: read and create pages (co onenote) | ConnectOnion",
     "description": "A OneNote CLI to list notebooks, read a page as text and create new pages from the terminal, for you or for an AI agent.",
@@ -638,6 +643,11 @@
     "title": "Playwright Detection: Why Your Automated Click Gets Blocked",
     "description": "A manual click works in the same browser. Check whether Playwright reached the button, what the page saw and how the server responded.",
     "path": "/guides/playwright-detection"
+  },
+  "/guides/typescript-tui": {
+    "title": "TypeScript TUI: Ink and OpenTUI with a Python agent",
+    "description": "ConnectOnion has no TypeScript TUI. This guide covers Ink and OpenTUI, shows an Ink chat box that calls a hosted Python agent through the npm connectonion client, and says when to use the Python connectonion.tui instead.",
+    "path": "/guides/typescript-tui"
   },
   "/guides/forward-deployed-engineer": {
     "title": "Forward Deployed Engineer (FDE) | AI Deployment Workflow",
