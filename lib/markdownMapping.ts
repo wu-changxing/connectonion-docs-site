@@ -24,6 +24,7 @@ const routeToMarkdownMap: Record<string, string> = {
   '/cli/gdrive': '/cli/gdrive.md',
   '/cli/gmail': '/cli/gmail.md',
   '/cli/handoff': '/cli/handoff.md',
+  '/cli/host': '/cli/host.md',
   '/cli/init': '/cli/init.md',
   '/cli/mcp': '/cli/mcp.md',
   '/cli/schedule': '/cli/schedule.md',

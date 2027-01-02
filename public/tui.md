@@ -185,6 +185,6 @@ Data providers for autocomplete (FileProvider, StaticProvider)
 
 ConnectOnion does not ship one. The components on this page are Python only.
 
-To build a terminal UI in TypeScript, look at [Ink](https://github.com/vadimdemedes/ink) or [OpenTUI](https://opentui.com). Both are separate projects.
+To build a terminal UI in TypeScript, look at [Ink](https://github.com/vadimdemedes/ink) or [OpenTUI](https://opentui.com). Both are separate projects. The [TypeScript TUI guide](/guides/typescript-tui) covers those libraries and the npm connectonion client.
 
 ConnectOnion does have a [TypeScript SDK](https://github.com/openonion/connectonion-ts). It connects TypeScript apps to agents written in Python and has no terminal components. The [connect() page](/connect) shows how to use it.

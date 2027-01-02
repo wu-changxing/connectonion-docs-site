@@ -1,3 +1,4 @@
+import { typescriptTui } from './guides-typescript-tui'
 import { playwrightDetection } from './guides-playwright-detection'
 import { fdeEn } from './guides-forward-deployed-engineer'
 import { transformationEn } from './guides-ai-native-enterprise-transformation'
@@ -25,6 +26,7 @@ const WECHAT_LIMIT =
 
 export const SEARCH_GUIDES: Guide[] = [
   caseStudies,
+  typescriptTui,
   playwrightDetection,
   fdeEn,
   transformationEn,

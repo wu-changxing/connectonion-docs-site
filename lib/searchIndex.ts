@@ -19,6 +19,13 @@ export interface PageContent {
 // Page content database - comprehensive full-text search index
 export const pageContentIndex: PageContent[] = [
   {
+    title: 'TypeScript TUI: Ink and OpenTUI with a Python agent',
+    href: '/guides/typescript-tui',
+    section: 'Guides',
+    keywords: ['typescript tui', 'tui typescript', 'tui for typescript', 'Ink', 'OpenTUI', 'connectonion npm'],
+    content: 'ConnectOnion has no TypeScript TUI. This guide covers Ink and OpenTUI, shows an Ink chat box that calls a hosted Python agent through the npm connectonion client, and says when to use the Python connectonion.tui instead.'
+  },
+  {
     title: 'Playwright Detection: Why Your Automated Click Gets Blocked',
     href: '/guides/playwright-detection',
     section: 'Guides',
